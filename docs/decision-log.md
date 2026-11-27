@@ -2433,3 +2433,9 @@ Stejné čtení jako průvodcovský jídelníček (28. 10. 2026): dny od dneška
 na mobilu den jako blok. Alergeny u jídla jako štítek „Alergeny 1, 8", legenda pod stravným.
 Listování týdny v hlavičce zrušeno – rodič jídelníček neupravuje a minulost ho nezajímá.
 Styly jídelníčku (`.jid-*`, `.vh`) přesunuty ze screens-pruvodce.css do components.css.
+
+## Tématický plán rodiče ve vzhledu C (27. 11. 2026)
+
+Listování měsíci v `.dfield` jako ostatní hlavičky (`planHlavicka()`; třída `.plan-head-nav`
+zrušena). Bez teček: „Téma měsíce: nadšení", „Plakát z nástěnky". Karta písniček dostala
+kresbu ptáčka s notami (`basnicka`) jako básnička na přehledu.

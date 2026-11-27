@@ -36,7 +36,7 @@ function renderHead(){
     : section==='profil'  ? `<h1 class="dh-t">Profil dítěte</h1><div class="dfield"><button class="btn-ghost" onclick="openProfEdit()">Upravit údaje</button></div>`
     : section==='platby'  ? `<h1 class="dh-t">Platby</h1>${platbyHlavicka()}`
     : section==='kalendar'? `<h1 class="dh-t">Kalendář</h1>${kalHlavicka()}`
-    : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1><div class="dnav plan-head-nav"><button onclick="stepPlan(-1)" ${planIdx<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${planLabel()}</span><button onclick="stepPlan(1)" ${planIdx>=TEMA_MESICE.length-1?'disabled':''} aria-label="Další měsíc">›</button></div>`
+    : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1>${planHlavicka()}`
     : `<h1 class="dh-t">${PAGEH[section]||''}</h1>`;
   const el=document.getElementById('kidsel');
   if(overlay){el.style.display='none';return;}

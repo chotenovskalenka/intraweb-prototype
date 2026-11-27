@@ -328,8 +328,6 @@ table.wt td.pastc{opacity:.45}
 .dh-step:disabled{color:var(--color-text-hint);cursor:default}
 .dh-lbl{font-family:var(--font-serif);font-size:var(--text-action);color:var(--color-primary-strong);padding:0 6px;white-space:nowrap}
 /* listovadlo na řádku s H1 v topbaru – přisazené doprava */
-.plan-head-nav{margin-left:auto}
-.plan-head-nav span{min-width:130px;text-align:center}
 
 /* Napodobenina Google Kalendáře – sdílený kalendář školky, stejný v rodičovské i
    průvodcovské appce. Barvy a kompaktní rozměry jsou záměrná kopie Googlu, nesahat. */
