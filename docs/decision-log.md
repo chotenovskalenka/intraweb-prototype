@@ -2419,3 +2419,9 @@ Stav faktur (Vše / Neuhrazené / Uhrazené) a školní rok přesunuty z karty d
 u Docházky (`platbyHlavicka()`, `.dfield`); rok se listuje šipkami místo rozbalovacího
 seznamu. Bez teček: „K úhradě 21 168 Kč (2 faktury)", řádek faktury „Školné za květen 2026"
 a pod ním jen „Vystaveno …" (splatnost je v rozbaleném boxu s QR).
+
+## Kalendář rodiče: měsíc v hlavičce (27. 11. 2026)
+
+Listování měsíců přesunuto z karty kalendáře do hlavičky (`kalHlavicka()`, „‹ Červen 2026 ›"),
+stejně jako období v Docházce. Samostatné listování rokem zrušeno – měsíce plynule
+přecházejí přes konec roku. Průvodcovský pohled Měsíc má navigaci zatím v kartě.
