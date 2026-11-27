@@ -235,7 +235,6 @@ const TODAY_M=5;   // měsíc „dneška" (0=leden … 5=červen) – zdroj pro 
 // 6. pád (lokativ) pro nadpisy typu „Co se děje v červnu / Narozeniny v červnu"
 const MONTHS_V=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'];
 const editable=d=>d>TODAY;
-const dayLabel=d=>d===TODAY?'Dnes · St 3. 6.':DOW[wd(d)]+' '+d+'. 6.';
 
 // celodenní docházka je jen v úterý – v ostatní dny platí odpolední
 const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==1?'O':c.base);
