@@ -2439,3 +2439,8 @@ Styly jídelníčku (`.jid-*`, `.vh`) přesunuty ze screens-pruvodce.css do comp
 Listování měsíci v `.dfield` jako ostatní hlavičky (`planHlavicka()`; třída `.plan-head-nav`
 zrušena). Bez teček: „Téma měsíce: nadšení", „Plakát z nástěnky". Karta písniček dostala
 kresbu ptáčka s notami (`basnicka`) jako básnička na přehledu.
+
+## Fotky rodiče jako u průvodců (27. 11. 2026)
+
+Datum alba v závorce místo „·" (stejně jako průvodcovské Fotky), nad seznamem krátká
+poznámka „Fotky ukládají průvodci na Google Drive školky. Album otevřete klepnutím."
