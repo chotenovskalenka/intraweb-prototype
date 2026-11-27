@@ -12,7 +12,22 @@ function fakeQR(seed,px){
 }
 const faktCena=x=>x.cena-x.sleva;
 const vsFmt=v=>String(v).replace(/(\d{4})(\d{2})(\d{2})/,'$1 $2 $3');
-const fplural=n=>n===1?'neuhrazená faktura':(n>=2&&n<=4?'neuhrazené faktury':'neuhrazených faktur');
+// Roky faktur od nejnovějšího (pořadí z generátoru); vybraný rok drží faktRok.
+const faktRoky=c=>[...new Set(c.faktury.map(x=>x.rok))];
+function faktVyber(c){
+  const roky=faktRoky(c);
+  if(!roky.includes(faktRok))faktRok=roky[0];
+  return c.faktury.filter(x=>x.rok===faktRok&&(faktStav==='vse'||(faktStav==='ne'?!x.paid:x.paid)));
+}
+/* Hlavička sekce: stav faktur jako přepínač, školní rok jako listování – stejně jako Docházka. */
+function platbyHlavicka(){
+  const c=cur(), roky=faktRoky(c); faktVyber(c);
+  const i=roky.indexOf(faktRok);
+  const tog=`<div class="switch dsw">`+[['vse','Vše'],['ne','Neuhrazené'],['ano','Uhrazené']].map(([k,l])=>`<button class="${faktStav===k?'on':''}" aria-pressed="${faktStav===k}" onclick="setFaktStav('${k}')">${l}</button>`).join('')+`</div>`;
+  const nav=`<div class="dnav"><button onclick="setFaktRok('${roky[i+1]}')" ${i>=roky.length-1?'disabled':''} aria-label="Předchozí školní rok">‹</button><span>${faktRok}</span><button onclick="setFaktRok('${roky[i-1]}')" ${i<=0?'disabled':''} aria-label="Další školní rok">›</button></div>`;
+  return `<div class="dfield">${tog}${nav}</div>`;
+}
+const fplural=n=>n===1?'faktura':(n>=2&&n<=4?'faktury':'faktur');
 
 function renderPlatby(){
   const c=cur();
@@ -23,17 +38,13 @@ function renderPlatby(){
 
   let h=`<div class="doch"><div class="page-2col">`;
 
-  /* --- Faktury: filtr rok + stav; neuhrazené rovnou rozevřené s QR --- */
-  const roky=[...new Set(c.faktury.map(x=>x.rok))];          // newest-first (pořadí z generátoru)
-  if(!roky.includes(faktRok))faktRok=roky[0];
-  const list=c.faktury.filter(x=>x.rok===faktRok&&(faktStav==='vse'||(faktStav==='ne'?!x.paid:x.paid)));
+  /* --- Faktury: rok a stav se vybírají v hlavičce (platbyHlavicka); neuhrazené rovnou rozevřené s QR --- */
+  const list=faktVyber(c);
   h+=`<div class="tile"><div class="ch">Faktury</div>`;
-  if(unpaid.length)h+=`<div class="fakt-due">K úhradě: ${unpaid.length} ${fplural(unpaid.length)} · celkem <b>${kc(dluh)} Kč</b></div>`;
-  h+=`<div class="fakt-filter"><select class="pf-in fakt-rok" onchange="setFaktRok(this.value)">${roky.map(r=>`<option${r===faktRok?' selected':''}>${r}</option>`).join('')}</select>`;
-  h+=`<div class="filters">${[['vse','Vše',''],['ne','Neuhrazené','danger'],['ano','Uhrazené','']].map(([k,l,cls])=>`<button class="${cls}${faktStav===k?' on':''}" onclick="setFaktStav('${k}')">${l}</button>`).join('')}</div></div>`;
+  if(unpaid.length)h+=`<div class="fakt-due">K úhradě <b>${kc(dluh)} Kč</b> (${unpaid.length} ${fplural(unpaid.length)})</div>`;
   if(list.length){
     h+=list.map(x=>{
-      let r=`<div class="frow${x.paid?'':' frow-due'}"><div class="fL"><div class="fo">Školné · ${x.obdobi}</div><div class="fv">Vystaveno ${x.vystaveno}${x.paid?'':' · splatnost '+x.splatnost}</div></div><div class="fa">${kc(faktCena(x))} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><button class="fbtn" onclick="downloadFaktura('${x.id}')">PDF ↓</button></div>`;
+      let r=`<div class="frow${x.paid?'':' frow-due'}"><div class="fL"><div class="fo">Školné za ${x.obdobi.toLowerCase()}</div><div class="fv">Vystaveno ${x.vystaveno}</div></div><div class="fa">${kc(faktCena(x))} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><button class="fbtn" onclick="downloadFaktura('${x.id}')">PDF ↓</button></div>`;
       if(!x.paid){
         r+=`<div class="pay-box"><div class="qrbox">${fakeQR(x.cena,150)}</div><div class="pay-info"><div class="np"><span>Částka</span><b>${kc(faktCena(x))} Kč</b></div><div class="np"><span>Variabilní symbol</span><b>${vsFmt(x.vs)}</b></div><div class="np"><span>Splatnost</span><b>${x.splatnost}</b></div><div class="pay-hint">Naskenujte QR ve své bankovní aplikaci.</div></div></div>`;
       }

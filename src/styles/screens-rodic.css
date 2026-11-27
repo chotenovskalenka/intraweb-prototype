@@ -256,9 +256,6 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
 /* souhrn k úhradě nad seznamem faktur */
 .fakt-due{font-size:var(--text-small);font-weight:600;color:var(--color-danger);background:var(--state-danger-bg);border-radius:var(--radius-md);padding:9px 12px;margin:2px 0 10px}
 /* filtr faktur (rok + stav) */
-.fakt-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 6px}
-.fakt-rok{width:auto;flex:0 0 auto;padding:7px 10px;font-size:var(--text-small)}
-.fakt-filter .filters{margin:0}
 /* filtr Neuhrazené = červený */
 .filters button.danger{color:var(--color-danger)}
 .filters button.danger.on{color:var(--color-danger);border-bottom-color:var(--color-danger)}

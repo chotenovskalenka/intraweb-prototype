@@ -2412,3 +2412,10 @@ Kontakt rodičů: telefon a e-mail pod sebou místo „·". Konzultace s datem v
 údajů: „Eliška. Držte prosím informace aktuální." Dialogy rodiče: „Eliška, středa 3. 6.",
 informace pro průvodce „Uvidí to průvodci, kteří jsou ten den ve školce, na svém přehledu."
 (bez slova „ve službě"), toasty omluvenky větami („Omluvenka odeslána. Připsáno 1 h náhrad.").
+
+## Platby rodiče: filtr v hlavičce (27. 11. 2026)
+
+Stav faktur (Vše / Neuhrazené / Uhrazené) a školní rok přesunuty z karty do hlavičky jako
+u Docházky (`platbyHlavicka()`, `.dfield`); rok se listuje šipkami místo rozbalovacího
+seznamu. Bez teček: „K úhradě 21 168 Kč (2 faktury)", řádek faktury „Školné za květen 2026"
+a pod ním jen „Vystaveno …" (splatnost je v rozbaleném boxu s QR).
