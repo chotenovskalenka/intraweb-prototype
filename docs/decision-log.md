@@ -2425,3 +2425,11 @@ a pod ním jen „Vystaveno …" (splatnost je v rozbaleném boxu s QR).
 Listování měsíců přesunuto z karty kalendáře do hlavičky (`kalHlavicka()`, „‹ Červen 2026 ›"),
 stejně jako období v Docházce. Samostatné listování rokem zrušeno – měsíce plynule
 přecházejí přes konec roku. Průvodcovský pohled Měsíc má navigaci zatím v kartě.
+
+## Jídelníček rodiče od dneška, jako u průvodců (27. 11. 2026)
+
+Stejné čtení jako průvodcovský jídelníček (28. 10. 2026): dny od dneška dál po týdnech
+(„Tento týden", „Týden 8.–12. 6."), štítky „dnes" / „zítra", na desktopu tabulka den × chod,
+na mobilu den jako blok. Alergeny u jídla jako štítek „Alergeny 1, 8", legenda pod stravným.
+Listování týdny v hlavičce zrušeno – rodič jídelníček neupravuje a minulost ho nezajímá.
+Styly jídelníčku (`.jid-*`, `.vh`) přesunuty ze screens-pruvodce.css do components.css.

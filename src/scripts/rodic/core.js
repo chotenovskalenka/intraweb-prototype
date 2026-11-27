@@ -15,7 +15,6 @@ let pfEdit=null;   // rozpracovaná editace profilu (overlay 'profedit')
 let faktRok='2025/26', faktStav='vse';   // filtr faktur (rok/stav)
 let planIdx=9;   // vybraný měsíc v tématickém plánu (index do TEMA_MESICE; 9 = červen)
 let novStrana=1;   // stránka v seznamu ostatních (neduležitých) novinek
-let jidTyden=jidIndex(TODAY,6);   // výchozí = aktuální týden (před červnem je květnová historie)
 
 const RENDER={prehled:renderDashboard,aktuality:renderAktuality,dochazka:renderDochazka,profil:renderProfil,platby:renderPlatby,kalendar:renderKalendar,jidelnicek:renderJidelnicek,plan:renderPlan,fotky:renderFotky,kontakty:renderKontakty};
 
@@ -28,7 +27,7 @@ function renderDrawer(){
       <button class="ditem" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
 }
 /* Nadpis sekce (H1) se renderuje do topbaru (v řádku s přepínačem dítěte), ne do obsahu. */
-const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
+const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',jidelnicek:'Jídelníček',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
 function renderHead(){
   const dh=document.getElementById('dashhead');
   dh.innerHTML = overlay ? ''
@@ -38,7 +37,6 @@ function renderHead(){
     : section==='platby'  ? `<h1 class="dh-t">Platby</h1>${platbyHlavicka()}`
     : section==='kalendar'? `<h1 class="dh-t">Kalendář</h1>${kalHlavicka()}`
     : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1><div class="dnav plan-head-nav"><button onclick="stepPlan(-1)" ${planIdx<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${planLabel()}</span><button onclick="stepPlan(1)" ${planIdx>=TEMA_MESICE.length-1?'disabled':''} aria-label="Další měsíc">›</button></div>`
-    : section==='jidelnicek' ? `<h1 class="dh-t">Jídelníček</h1><div class="dnav plan-head-nav"><button onclick="stepJidTyden(-1)" ${jidTyden<=0?'disabled':''} aria-label="Předchozí týden">‹</button><span>${jidLabel()}</span><button onclick="stepJidTyden(1)" ${jidTyden>=JIDELNICEK.length-1?'disabled':''} aria-label="Další týden">›</button></div>`
     : `<h1 class="dh-t">${PAGEH[section]||''}</h1>`;
   const el=document.getElementById('kidsel');
   if(overlay){el.style.display='none';return;}
