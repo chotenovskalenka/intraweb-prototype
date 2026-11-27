@@ -526,8 +526,6 @@ table.wt td.pastc{opacity:.45}
 .dh-step:disabled{color:var(--color-text-hint);cursor:default}
 .dh-lbl{font-family:var(--font-serif);font-size:var(--text-action);color:var(--color-primary-strong);padding:0 6px;white-space:nowrap}
 /* listovadlo na řádku s H1 v topbaru – přisazené doprava */
-.plan-head-nav{margin-left:auto}
-.plan-head-nav span{min-width:130px;text-align:center}
 
 /* Napodobenina Google Kalendáře – sdílený kalendář školky, stejný v rodičovské i
    průvodcovské appce. Barvy a kompaktní rozměry jsou záměrná kopie Googlu, nesahat. */
@@ -713,6 +711,38 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
   .dfield .dsw button{padding:10px 12px}
   .dfield{gap:8px}
 }
+
+/* Jídelníček – sdílí průvodce i rodič (přesunuto ze screens-pruvodce.css 27. 11. 2026) */
+/* Den jídelníčku: chod jako popisek nad jídlem (dřív vlevo – různě široké popisky rozhodily
+   začátek jídla), porce bez alergenu jako štítky pod jídlem. Na desktopu dny v mřížce. */
+.jid-chod{padding:9px 0;border-top:1px solid var(--color-border)}
+.jid-chod:first-of-type{border-top:none;padding-top:2px}
+.jid-k{font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:2px}
+.jid-v{font-size:var(--text-body);line-height:var(--leading-snug);color:var(--color-text)}
+.jid-algs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.jid-algs .jid-alerg{margin-top:0}
+/* Jídelníček jako tabulka po týdnech (28. 10. 2026): desktop tabulka den × chod, mobil den jako blok */
+.jid-mx{display:none;width:100%;border-collapse:collapse;table-layout:fixed}
+.jid-mx th,.jid-mx td{padding:10px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--color-border)}
+.jid-mx thead th{border-top:none;padding-top:2px;font-size:var(--text-note);font-weight:500;color:var(--color-text-muted)}
+.jid-mx tbody th{width:120px;font-weight:400}
+.jid-mx .jid-chod{padding:0;border:none}
+.jid-mx .jid-v{font-size:var(--text-small)}
+.jid-mx tr.dnes>*{background:var(--wash-primary)}
+.jid-mx tr.dnes>th{border-radius:12px 0 0 12px}.jid-mx tr.dnes>td:last-child{border-radius:0 12px 12px 0}
+.jid-td{display:block;font-size:var(--text-body);font-weight:600;color:var(--color-text)}
+.jid-mx .bdg,.jid-mdh .bdg{margin-top:3px}
+.jid-md{padding:12px 0;border-top:1px solid var(--color-border)}
+.jid-md:first-child{border-top:none;padding-top:2px}
+.jid-mdh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.jid-mdh .jid-td{display:inline}
+.jid-md .jid-chod{padding:5px 0;border-top:none}
+.jid-md .jid-k{font-size:var(--text-chip)}
+.jid-md.dnes{margin:0 -10px;padding:12px 10px;border-radius:14px;background:var(--wash-primary);border-top-color:transparent}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:900px){
+  .jid-mx{display:table}
+  .jid-ml{display:none}
 </style>
 <style>
 /* SCREENS: RODIC – rodičovské obrazovky + rodičovské varianty sdílených tříd.
@@ -973,9 +1003,6 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
 /* souhrn k úhradě nad seznamem faktur */
 .fakt-due{font-size:var(--text-small);font-weight:600;color:var(--color-danger);background:var(--state-danger-bg);border-radius:var(--radius-md);padding:9px 12px;margin:2px 0 10px}
 /* filtr faktur (rok + stav) */
-.fakt-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 6px}
-.fakt-rok{width:auto;flex:0 0 auto;padding:7px 10px;font-size:var(--text-small)}
-.fakt-filter .filters{margin:0}
 /* filtr Neuhrazené = červený */
 .filters button.danger{color:var(--color-danger)}
 .filters button.danger.on{color:var(--color-danger);border-bottom-color:var(--color-danger)}
@@ -1716,7 +1743,7 @@ button.chk.ro{cursor:default}
   <div class="scroll">
     <div class="topbar"><button class="burger" onclick="openDrawer()" aria-label="Otevřít menu"><span class="burger-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-lb">Menu</span></button><div class="dashhead" id="dashhead"></div><span class="ttl" id="ttl">Přehled</span><div class="kidsel" id="kidsel"></div></div>
     <div id="content"></div>
-    <footer class="appfoot"><span>IS Vhaaji · prototyp</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
+    <footer class="appfoot"><span>IS Vhaaji (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
   </div>
 </div></div>
 <div id="modalRoot"></div>
@@ -2345,7 +2372,6 @@ const TODAY_M=5;   // měsíc „dneška" (0=leden … 5=červen) – zdroj pro 
 // 6. pád (lokativ) pro nadpisy typu „Co se děje v červnu / Narozeniny v červnu"
 const MONTHS_V=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'];
 const editable=d=>d>TODAY;
-const dayLabel=d=>d===TODAY?'Dnes · St 3. 6.':DOW[wd(d)]+' '+d+'. 6.';
 
 // celodenní docházka je jen v úterý – v ostatní dny platí odpolední
 const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==1?'O':c.base);
@@ -2832,7 +2858,22 @@ function fakeQR(seed,px){
 }
 const faktCena=x=>x.cena-x.sleva;
 const vsFmt=v=>String(v).replace(/(\d{4})(\d{2})(\d{2})/,'$1 $2 $3');
-const fplural=n=>n===1?'neuhrazená faktura':(n>=2&&n<=4?'neuhrazené faktury':'neuhrazených faktur');
+// Roky faktur od nejnovějšího (pořadí z generátoru); vybraný rok drží faktRok.
+const faktRoky=c=>[...new Set(c.faktury.map(x=>x.rok))];
+function faktVyber(c){
+  const roky=faktRoky(c);
+  if(!roky.includes(faktRok))faktRok=roky[0];
+  return c.faktury.filter(x=>x.rok===faktRok&&(faktStav==='vse'||(faktStav==='ne'?!x.paid:x.paid)));
+}
+/* Hlavička sekce: stav faktur jako přepínač, školní rok jako listování – stejně jako Docházka. */
+function platbyHlavicka(){
+  const c=cur(), roky=faktRoky(c); faktVyber(c);
+  const i=roky.indexOf(faktRok);
+  const tog=`<div class="switch dsw">`+[['vse','Vše'],['ne','Neuhrazené'],['ano','Uhrazené']].map(([k,l])=>`<button class="${faktStav===k?'on':''}" aria-pressed="${faktStav===k}" onclick="setFaktStav('${k}')">${l}</button>`).join('')+`</div>`;
+  const nav=`<div class="dnav"><button onclick="setFaktRok('${roky[i+1]}')" ${i>=roky.length-1?'disabled':''} aria-label="Předchozí školní rok">‹</button><span>${faktRok}</span><button onclick="setFaktRok('${roky[i-1]}')" ${i<=0?'disabled':''} aria-label="Další školní rok">›</button></div>`;
+  return `<div class="dfield">${tog}${nav}</div>`;
+}
+const fplural=n=>n===1?'faktura':(n>=2&&n<=4?'faktury':'faktur');
 
 function renderPlatby(){
   const c=cur();
@@ -2843,17 +2884,13 @@ function renderPlatby(){
 
   let h=`<div class="doch"><div class="page-2col">`;
 
-  /* --- Faktury: filtr rok + stav; neuhrazené rovnou rozevřené s QR --- */
-  const roky=[...new Set(c.faktury.map(x=>x.rok))];          // newest-first (pořadí z generátoru)
-  if(!roky.includes(faktRok))faktRok=roky[0];
-  const list=c.faktury.filter(x=>x.rok===faktRok&&(faktStav==='vse'||(faktStav==='ne'?!x.paid:x.paid)));
+  /* --- Faktury: rok a stav se vybírají v hlavičce (platbyHlavicka); neuhrazené rovnou rozevřené s QR --- */
+  const list=faktVyber(c);
   h+=`<div class="tile"><div class="ch">Faktury</div>`;
-  if(unpaid.length)h+=`<div class="fakt-due">K úhradě: ${unpaid.length} ${fplural(unpaid.length)} · celkem <b>${kc(dluh)} Kč</b></div>`;
-  h+=`<div class="fakt-filter"><select class="pf-in fakt-rok" onchange="setFaktRok(this.value)">${roky.map(r=>`<option${r===faktRok?' selected':''}>${r}</option>`).join('')}</select>`;
-  h+=`<div class="filters">${[['vse','Vše',''],['ne','Neuhrazené','danger'],['ano','Uhrazené','']].map(([k,l,cls])=>`<button class="${cls}${faktStav===k?' on':''}" onclick="setFaktStav('${k}')">${l}</button>`).join('')}</div></div>`;
+  if(unpaid.length)h+=`<div class="fakt-due">K úhradě <b>${kc(dluh)} Kč</b> (${unpaid.length} ${fplural(unpaid.length)})</div>`;
   if(list.length){
     h+=list.map(x=>{
-      let r=`<div class="frow${x.paid?'':' frow-due'}"><div class="fL"><div class="fo">Školné · ${x.obdobi}</div><div class="fv">Vystaveno ${x.vystaveno}${x.paid?'':' · splatnost '+x.splatnost}</div></div><div class="fa">${kc(faktCena(x))} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><button class="fbtn" onclick="downloadFaktura('${x.id}')">PDF ↓</button></div>`;
+      let r=`<div class="frow${x.paid?'':' frow-due'}"><div class="fL"><div class="fo">Školné za ${x.obdobi.toLowerCase()}</div><div class="fv">Vystaveno ${x.vystaveno}</div></div><div class="fa">${kc(faktCena(x))} Kč</div><span class="ubadge ${x.paid?'ano':'ne'}">${x.paid?'Uhrazeno':'Neuhrazeno'}</span><button class="fbtn" onclick="downloadFaktura('${x.id}')">PDF ↓</button></div>`;
       if(!x.paid){
         r+=`<div class="pay-box"><div class="qrbox">${fakeQR(x.cena,150)}</div><div class="pay-info"><div class="np"><span>Částka</span><b>${kc(faktCena(x))} Kč</b></div><div class="np"><span>Variabilní symbol</span><b>${vsFmt(x.vs)}</b></div><div class="np"><span>Splatnost</span><b>${x.splatnost}</b></div><div class="pay-hint">Naskenujte QR ve své bankovní aplikaci.</div></div></div>`;
       }
@@ -2894,14 +2931,17 @@ window.downloadFaktura=id=>{
 };
 </script>
 <script>
-/* SCREEN: RODIC_KALENDAR */
+/* SCREEN: RODIC_KALENDAR
+   Měsíc se listuje v hlavičce (kalHlavicka) jako období v Docházce; přes konec roku plynule. */
+function kalHlavicka(){
+  return `<div class="dfield"><div class="dnav"><button onclick="kalStep(-1,0)" aria-label="Předchozí měsíc">‹</button><span>${MONTHS[kalM].replace(/^./,m=>m.toUpperCase())} ${kalY}</span><button onclick="kalStep(1,0)" aria-label="Další měsíc">›</button></div></div>`;
+}
 function renderKalendar(){
   const dim=daysInMonth(kalY,kalM), off=firstOffset(kalY,kalM), isJune=(kalY===2026&&kalM===5);
   if(kalSel>dim)kalSel=1;
   // Desktop: mřížka vlevo, vybraný den vpravo (uvnitř bílého .gcalwrap – Google vzhled zůstává).
   let h=`<div class="doch"><div class="gcal-note">Sdílený Google Kalendář školky – akce, rozvrh, narozeniny a organizace školního roku. (Simulace; v ostré verzi napojený kalendář školky.)</div>`;
   h+=`<div class="gcalwrap kal-wrap"><div class="kal-main">`;
-  h+=`<div class="gcalnav"><div class="gstep"><button onclick="kalStep(-1,0)">‹</button><span class="gmo">${MONTHS[kalM]}</span><button onclick="kalStep(1,0)">›</button></div><div class="gstep"><button onclick="kalStep(0,-1)">‹</button><span class="gyr">${kalY}</span><button onclick="kalStep(0,1)">›</button></div></div>`;
   h+=`<div class="gcal">`;
   ['P','Ú','S','Č','P','S','N'].forEach(x=>h+=`<div class="gh">${x}</div>`);
   for(let i=0;i<off;i++)h+=`<div class="gcell gempty"></div>`;
@@ -2920,32 +2960,53 @@ window.kalPick=d=>{kalSel=d;render();};
 window.kalStep=(dm,dy)=>{kalM+=dm;if(kalM>11){kalM=0;kalY++;}if(kalM<0){kalM=11;kalY--;}kalY+=dy;render();};
 </script>
 <script>
-/* SCREEN: RODIC_JIDELNICEK – celý jídelníček, navigace po týdnech (JIDELNICEK v data.js).
-   H1 + stepper týdnů se renderuje do topbaru (core.js renderHead, stejný vzor jako Tématický plán).
-   Řádkově: dny pod sebou v chronologickém pořadí (ne mřížka/sloupce – ty řadí dny nepřehledně). */
-function jidLabel(){return jidTydenLabel(JIDELNICEK[jidTyden]);}
+/* SCREEN: RODIC_JIDELNICEK – jídelníček od dneška dál, po týdnech (JIDELNICEK v shared.js).
+   Stejné čtení jako u průvodců (designérka 28. 10. 2026, rodiče 27. 11. 2026): minulost nikoho
+   nezajímá, dnešek je i na přehledu. Desktop: tabulka den × chod; mobil: den jako blok.
+   Listování týdny zrušeno – rodič jídelníček neupravuje. */
+function jidDnyOdDneska(){
+  const out=[];
+  for(let d=TODAY;d<=30;d++){
+    const t=jidelnicekTyden(d,6); if(!t)continue;      // víkend nebo mimo dodané týdny
+    out.push({d,m:t.m,dow:d-t.od,t,den:t.dny[d-t.od]});
+  }
+  return out;
+}
+const jidKdyLbl=d=>d===TODAY?'dnes':d===TODAY+1?'zítra':'';
+function jidChodHTML(it){
+  return `<div class="jid-chod"><div class="jid-k">${it[0]}</div><div class="jid-v">${it[1]||'–'}</div>`
+    +(it[2]?`<div class="jid-algs"><span class="alerg">Alergeny ${it[2]}</span></div>`:'')+`</div>`;
+}
 function renderJidelnicek(){
-  const t=JIDELNICEK[jidTyden];
-  let h=`<div class="doch">`;
-  t.dny.forEach((den,i)=>{
-    // „dnes" jen když sedí i měsíc – v květnové historii by se jinak označil špatný den
-    const d=t.od+i, dnes=(d===TODAY&&t.m===6);
-    h+=`<div class="tile"><div class="tlab">${DOW[i]} ${d}. ${t.m}.${dnes?' · dnes':''}</div>`
-      +den.map(it=>`<div class="mrow"><span class="mk2">${it[0]}</span><span class="mv">${it[1]}</span>${it[2]?`<span class="alerg">${it[2]}</span>`:''}</div>`).join('')
-      +`</div>`;
-  });
-  const vsechnyDny=t.dny.flat();
-  h+=`<div class="tile"><div class="tlab">Stravné</div><div class="np"><span>Dopolední svačina</span><b>20 Kč</b></div><div class="np"><span>Oběd</span><b>80 Kč</b></div><div class="np"><span>Odpolední svačina</span><b>15 Kč</b></div></div>`;
-  h+=alergenyLegenda(vsechnyDny);
+  const dny=jidDnyOdDneska();
+  let h=`<div class="doch jid">`;
+  if(!dny.length)h+=`<div class="empty">Na další dny zatím jídelníček není.</div>`;
+  const tydny=[];dny.forEach(x=>{if(!tydny.length||tydny[tydny.length-1].t!==x.t)tydny.push({t:x.t,dny:[]});tydny[tydny.length-1].dny.push(x);});
+  const datum=x=>{const k=jidKdyLbl(x.d);return `<span class="jid-td">${DOW[x.dow]} ${x.d}. ${x.m}.</span>${k?`<span class="bdg ${x.d===TODAY?'st-ok':'st-muted'}">${k}</span>`:''}`;};
+  const bunka=it=>jidChodHTML(it).replace(/<div class="jid-k">.*?<\/div>/,'');
+  h+=tydny.map((w,wi)=>{
+    const chody=w.dny[0].den.map(it=>it[0]);
+    let t=`<div class="tile jid-tw"><div class="ch">${wi?`Týden ${jidTydenLabel(w.t)}`:'Tento týden'}</div>`;
+    t+=`<table class="jid-mx"><thead><tr><th scope="col"><span class="vh">Den</span></th>${chody.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>`
+      +w.dny.map(x=>`<tr class="${x.d===TODAY?'dnes':''}"><th scope="row">${datum(x)}</th>${x.den.map(it=>`<td>${bunka(it)}</td>`).join('')}</tr>`).join('')
+      +`</tbody></table>`;
+    t+=`<div class="jid-ml">`+w.dny.map(x=>`<div class="jid-md${x.d===TODAY?' dnes':''}"><div class="jid-mdh">${datum(x)}</div>${x.den.map(jidChodHTML).join('')}</div>`).join('')+`</div>`;
+    return t+`</div>`;
+  }).join('');
+  h+=`<div class="tile"><div class="ch">Stravné</div><div class="np"><span>Dopolední svačina</span><b>20 Kč</b></div><div class="np"><span>Oběd</span><b>80 Kč</b></div><div class="np"><span>Odpolední svačina</span><b>15 Kč</b></div>`
+    +alergenyLegenda(dny.map(x=>x.den).flat())+`</div>`;
   h+=`<div class="note2">Jídelníček dodává Mamafood. Alergeny jsou uvedené čísly dle přílohy vyhlášky. Při omluvě do 20:00 předchozího dne se stravné nepočítá.</div>`;
   return h+`</div>`;
 }
-window.stepJidTyden=d=>{jidTyden=Math.max(0,Math.min(JIDELNICEK.length-1,jidTyden+d));render();};
 </script>
 <script>
 /* SCREEN: RODIC_PLAN – tématický plán: navigace po měsících (jen aktuální školní rok),
    plný obsah (plakát + písničky) má v prototypu jen červen; plakát lze zvětšit i stáhnout.
    Desktop: vlevo téma + písničky (proklik na YouTube), vpravo plakáty. */
+/* Hlavička: listování měsíci v .dfield jako v Docházce a Kalendáři. */
+function planHlavicka(){
+  return `<div class="dfield"><div class="dnav"><button onclick="stepPlan(-1)" ${planIdx<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${planLabel()}</span><button onclick="stepPlan(1)" ${planIdx>=TEMA_MESICE.length-1?'disabled':''} aria-label="Další měsíc">›</button></div></div>`;
+}
 function planLabel(){const t=TEMA_MESICE[planIdx],mName=MONTHS[t.m-1];return mName.charAt(0).toUpperCase()+mName.slice(1)+' '+t.y;}
 function renderPlan(){
   const t=TEMA_MESICE[planIdx], mName=MONTHS[t.m-1], cap=mName.charAt(0).toUpperCase()+mName.slice(1);
@@ -2953,15 +3014,15 @@ function renderPlan(){
 
   let h=`<div class="doch">`;
   h+=`<div class="page-2col"><div class="pcol">`;
-  h+=`<div class="tile"><div class="ch">Téma měsíce · ${t.hodnota}</div>${t.full?`<div class="tval">${t.intro}</div>`:`<div class="note2">Hodnota měsíce: <b>${t.hodnota}</b>.</div>`}</div>`;
+  h+=`<div class="tile"><div class="ch">Téma měsíce: ${t.hodnota}</div>${t.full?`<div class="tval">${t.intro}</div>`:`<div class="note2">Hodnota měsíce: <b>${t.hodnota}</b>.</div>`}</div>`;
 
   if(t.full){
-    h+=`<div class="tile"><div class="ch">Písničky a básničky</div><div class="note2">Klepnutím na „Poslech" se přehraje na YouTube – můžete si je zazpívat i doma.</div>${PISNE_CERVEN.map(song).join('')}</div>`;
+    h+=`<div class="tile has-kresba">${kresba('basnicka','kresba-k')}<div class="ch">Písničky a básničky</div><div class="note2">Klepnutím na „Poslech" se přehraje na YouTube – můžete si je zazpívat i doma.</div>${PISNE_CERVEN.map(song).join('')}</div>`;
     h+=`</div><div class="pcol">`;
-    h+=`<div class="tile"><div class="ch">Plán měsíce · nástěnka</div><div class="note2">Tak, jak ho průvodci vyrábějí a věší ve školce. Klepnutím plakát zvětšíte nebo stáhnete.</div>`+TEMA_POSTERS.map((p,i)=>`<button class="poster-btn" onclick="openPoster(${i})" aria-label="Zvětšit plakát"><img class="tema-poster" src="${p}" alt="Tématický plán ${cap}" loading="lazy"><span class="poster-zoom">⤢</span></button>`).join('')+`</div>`;
+    h+=`<div class="tile"><div class="ch">Plakát z nástěnky</div><div class="note2">Tak, jak ho průvodci vyrábějí a věší ve školce. Klepnutím plakát zvětšíte nebo stáhnete.</div>`+TEMA_POSTERS.map((p,i)=>`<button class="poster-btn" onclick="openPoster(${i})" aria-label="Zvětšit plakát"><img class="tema-poster" src="${p}" alt="Tématický plán ${cap}" loading="lazy"><span class="poster-zoom">⤢</span></button>`).join('')+`</div>`;
   }else{
     h+=`</div><div class="pcol">`;
-    h+=`<div class="tile"><div class="ch">Plán měsíce · nástěnka</div><div class="empty" style="margin:0">Plakát a písničky pro ${mName} ${t.y} nejsou v prototypu k dispozici – ukázku najdete na červnu.</div></div>`;
+    h+=`<div class="tile"><div class="ch">Plakát z nástěnky</div><div class="empty" style="margin:0">Plakát a písničky pro ${mName} ${t.y} nejsou v prototypu k dispozici – ukázku najdete na červnu.</div></div>`;
   }
   h+=`</div></div></div>`;
   return h;
@@ -2972,8 +3033,8 @@ window.stepPlan=d=>{planIdx=Math.max(0,Math.min(TEMA_MESICE.length-1,planIdx+d))
 /* SCREEN: RODIC_FOTKY – fotky žijí na Google Drive (mimo IS), sem se jen odkazuje.
    Jedno album = jeden časový úsek (nepravidelně týden až měsíc), FOTO_ALBA v data.js. Nejnovější první. */
 function renderFotky(){
-  let h=`<div class="doch"><div class="tile">`;
-  h+=FOTO_ALBA.map(a=>`<a class="doc doc-dl" href="${a.url}" target="_blank" rel="noopener"><span>${a.nazev}<span class="dt2"> · ${fmtAlbum(a)}</span></span><span class="drivelink">Otevřít na Drive ↗</span></a>`).join('');
+  let h=`<div class="doch"><div class="note2">Fotky ukládají průvodci na Google Drive školky. Album otevřete klepnutím.</div><div class="tile">`;
+  h+=FOTO_ALBA.map(a=>`<a class="doc doc-dl" href="${a.url}" target="_blank" rel="noopener"><span>${a.nazev}<span class="dt2"> (${fmtAlbum(a)})</span></span><span class="drivelink">Otevřít na Drive ↗</span></a>`).join('');
   return h+`</div></div>`;
 }
 </script>
@@ -3256,7 +3317,6 @@ let pfEdit=null;   // rozpracovaná editace profilu (overlay 'profedit')
 let faktRok='2025/26', faktStav='vse';   // filtr faktur (rok/stav)
 let planIdx=9;   // vybraný měsíc v tématickém plánu (index do TEMA_MESICE; 9 = červen)
 let novStrana=1;   // stránka v seznamu ostatních (neduležitých) novinek
-let jidTyden=jidIndex(TODAY,6);   // výchozí = aktuální týden (před červnem je květnová historie)
 
 const RENDER={prehled:renderDashboard,aktuality:renderAktuality,dochazka:renderDochazka,profil:renderProfil,platby:renderPlatby,kalendar:renderKalendar,jidelnicek:renderJidelnicek,plan:renderPlan,fotky:renderFotky,kontakty:renderKontakty};
 
@@ -3269,15 +3329,16 @@ function renderDrawer(){
       <button class="ditem" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
 }
 /* Nadpis sekce (H1) se renderuje do topbaru (v řádku s přepínačem dítěte), ne do obsahu. */
-const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
+const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',jidelnicek:'Jídelníček',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
 function renderHead(){
   const dh=document.getElementById('dashhead');
   dh.innerHTML = overlay ? ''
     : section==='prehled' ? renderDashHead()
     : section==='dochazka' ? `<h1 class="dh-t">Docházka a náhrady</h1>${dochHlavicka()}`
     : section==='profil'  ? `<h1 class="dh-t">Profil dítěte</h1><div class="dfield"><button class="btn-ghost" onclick="openProfEdit()">Upravit údaje</button></div>`
-    : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1><div class="dnav plan-head-nav"><button onclick="stepPlan(-1)" ${planIdx<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${planLabel()}</span><button onclick="stepPlan(1)" ${planIdx>=TEMA_MESICE.length-1?'disabled':''} aria-label="Další měsíc">›</button></div>`
-    : section==='jidelnicek' ? `<h1 class="dh-t">Jídelníček</h1><div class="dnav plan-head-nav"><button onclick="stepJidTyden(-1)" ${jidTyden<=0?'disabled':''} aria-label="Předchozí týden">‹</button><span>${jidLabel()}</span><button onclick="stepJidTyden(1)" ${jidTyden>=JIDELNICEK.length-1?'disabled':''} aria-label="Další týden">›</button></div>`
+    : section==='platby'  ? `<h1 class="dh-t">Platby</h1>${platbyHlavicka()}`
+    : section==='kalendar'? `<h1 class="dh-t">Kalendář</h1>${kalHlavicka()}`
+    : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1>${planHlavicka()}`
     : `<h1 class="dh-t">${PAGEH[section]||''}</h1>`;
   const el=document.getElementById('kidsel');
   if(overlay){el.style.display='none';return;}

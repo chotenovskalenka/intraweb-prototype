@@ -526,8 +526,6 @@ table.wt td.pastc{opacity:.45}
 .dh-step:disabled{color:var(--color-text-hint);cursor:default}
 .dh-lbl{font-family:var(--font-serif);font-size:var(--text-action);color:var(--color-primary-strong);padding:0 6px;white-space:nowrap}
 /* listovadlo na řádku s H1 v topbaru – přisazené doprava */
-.plan-head-nav{margin-left:auto}
-.plan-head-nav span{min-width:130px;text-align:center}
 
 /* Napodobenina Google Kalendáře – sdílený kalendář školky, stejný v rodičovské i
    průvodcovské appce. Barvy a kompaktní rozměry jsou záměrná kopie Googlu, nesahat. */
@@ -713,6 +711,38 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
   .dfield .dsw button{padding:10px 12px}
   .dfield{gap:8px}
 }
+
+/* Jídelníček – sdílí průvodce i rodič (přesunuto ze screens-pruvodce.css 27. 11. 2026) */
+/* Den jídelníčku: chod jako popisek nad jídlem (dřív vlevo – různě široké popisky rozhodily
+   začátek jídla), porce bez alergenu jako štítky pod jídlem. Na desktopu dny v mřížce. */
+.jid-chod{padding:9px 0;border-top:1px solid var(--color-border)}
+.jid-chod:first-of-type{border-top:none;padding-top:2px}
+.jid-k{font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:2px}
+.jid-v{font-size:var(--text-body);line-height:var(--leading-snug);color:var(--color-text)}
+.jid-algs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.jid-algs .jid-alerg{margin-top:0}
+/* Jídelníček jako tabulka po týdnech (28. 10. 2026): desktop tabulka den × chod, mobil den jako blok */
+.jid-mx{display:none;width:100%;border-collapse:collapse;table-layout:fixed}
+.jid-mx th,.jid-mx td{padding:10px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--color-border)}
+.jid-mx thead th{border-top:none;padding-top:2px;font-size:var(--text-note);font-weight:500;color:var(--color-text-muted)}
+.jid-mx tbody th{width:120px;font-weight:400}
+.jid-mx .jid-chod{padding:0;border:none}
+.jid-mx .jid-v{font-size:var(--text-small)}
+.jid-mx tr.dnes>*{background:var(--wash-primary)}
+.jid-mx tr.dnes>th{border-radius:12px 0 0 12px}.jid-mx tr.dnes>td:last-child{border-radius:0 12px 12px 0}
+.jid-td{display:block;font-size:var(--text-body);font-weight:600;color:var(--color-text)}
+.jid-mx .bdg,.jid-mdh .bdg{margin-top:3px}
+.jid-md{padding:12px 0;border-top:1px solid var(--color-border)}
+.jid-md:first-child{border-top:none;padding-top:2px}
+.jid-mdh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.jid-mdh .jid-td{display:inline}
+.jid-md .jid-chod{padding:5px 0;border-top:none}
+.jid-md .jid-k{font-size:var(--text-chip)}
+.jid-md.dnes{margin:0 -10px;padding:12px 10px;border-radius:14px;background:var(--wash-primary);border-top-color:transparent}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:900px){
+  .jid-mx{display:table}
+  .jid-ml{display:none}
 </style>
 <style>
 .specbar{background:var(--wash-accent);border:1px solid var(--edge-accent);border-radius:var(--radius-lg);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-md)}
@@ -845,37 +875,7 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .rozh-top .zsdil{margin:-12px 0}   /* dotykový cíl zůstává 44 px, řádek se nenafoukne */
 .rozh-chybi{margin-top:4px;font-size:var(--text-note);color:var(--state-warn-ink)}
 .jid-kdo{border-top:none}
-/* Den jídelníčku: chod jako popisek nad jídlem (dřív vlevo – různě široké popisky rozhodily
-   začátek jídla), porce bez alergenu jako štítky pod jídlem. Na desktopu dny v mřížce. */
-.jid-chod{padding:9px 0;border-top:1px solid var(--color-border)}
-.jid-chod:first-of-type{border-top:none;padding-top:2px}
-.jid-k{font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:2px}
-.jid-v{font-size:var(--text-body);line-height:var(--leading-snug);color:var(--color-text)}
-.jid-algs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.jid-algs .jid-alerg{margin-top:0}
 .jid-den .ch .bdg{margin-left:6px;vertical-align:middle}
-/* Jídelníček jako tabulka po týdnech (28. 10. 2026): desktop tabulka den × chod, mobil den jako blok */
-.jid-mx{display:none;width:100%;border-collapse:collapse;table-layout:fixed}
-.jid-mx th,.jid-mx td{padding:10px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--color-border)}
-.jid-mx thead th{border-top:none;padding-top:2px;font-size:var(--text-note);font-weight:500;color:var(--color-text-muted)}
-.jid-mx tbody th{width:120px;font-weight:400}
-.jid-mx .jid-chod{padding:0;border:none}
-.jid-mx .jid-v{font-size:var(--text-small)}
-.jid-mx tr.dnes>*{background:var(--wash-primary)}
-.jid-mx tr.dnes>th{border-radius:12px 0 0 12px}.jid-mx tr.dnes>td:last-child{border-radius:0 12px 12px 0}
-.jid-td{display:block;font-size:var(--text-body);font-weight:600;color:var(--color-text)}
-.jid-mx .bdg,.jid-mdh .bdg{margin-top:3px}
-.jid-md{padding:12px 0;border-top:1px solid var(--color-border)}
-.jid-md:first-child{border-top:none;padding-top:2px}
-.jid-mdh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.jid-mdh .jid-td{display:inline}
-.jid-md .jid-chod{padding:5px 0;border-top:none}
-.jid-md .jid-k{font-size:var(--text-chip)}
-.jid-md.dnes{margin:0 -10px;padding:12px 10px;border-radius:14px;background:var(--wash-primary);border-top-color:transparent}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (min-width:900px){
-  .jid-mx{display:table}
-  .jid-ml{display:none}
 }
 @media (min-width:900px){
   /* karty stejně vysoké (designérka 28. 10. 2026) – řádky mřížky mají výšku nejvyšší karty; mřížka je na týden */
@@ -1610,7 +1610,7 @@ button.chk.ro{cursor:default}
   <div class="scroll">
     <div class="topbar"><button class="burger" onclick="openDrawer()" aria-label="Otevřít menu"><span class="burger-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-lb">Menu</span></button><div class="dashhead" id="dashhead"></div><span class="ttl" id="ttl">Přehled</span><button class="role" id="rolechip" onclick="togHosp()" title="Přepnout roli (prototyp)">Průvodce</button></div>
     <div id="content"></div>
-    <footer class="appfoot"><span>IS Vhaaji · prototyp</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
+    <footer class="appfoot"><span>IS Vhaaji (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
   </div>
 </div></div>
 <div id="modalRoot"></div>
