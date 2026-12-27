@@ -1,13 +1,17 @@
 /* ŠKOLKY – jediné místo, kde se nastavuje, čím se školky liší: název, kontakty, logo
    a pravidlo náhrad. Barvy jsou v styles/skolky.css, pozadí v jaata-vlna.css a maata-papir.css.
    Školka se volí odkazem ?skolka=vhaaji | jaata | maata (stejně jako ?role=), výchozí je Vhaaji.
-   Kuchyň vaří pro všechny školky najednou, má proto vždy společný vzhled Vhaaji.
+   Kuchyň a vedení pracují se všemi školkami najednou, mají proto společný vzhled (`spolecna`): stejné písmo a karty,
+   neutrální barva, žádné postavy ani obrázky. Školka se v nich pozná podle barevné tečky u názvu (skolkaZn).
    Načítá se hned po shared.js, před data.js. */
 const JAATA_WEB='https://jaata.cz/wp-content/uploads/';   // NÁVRH: logo se zatím čte z webu školky; nahradit souborem od Jaaty
 /* tři lístky z loga Maaty bez nápisu: v menu stojí hned vedle názvu, celé logo by ho opakovalo.
    Křivky i barvy jsou změřené přímo z pixelů logo_maata.png (obrys sedí na zlomek pixelu) */
 const MAATA_LISTKY='<svg xmlns="http://www.w3.org/2000/svg" class="brand-mark" viewBox="0 1.5 43 42" aria-hidden="true"><path fill="#F05A5B" d="M9.84 3.21C19.12 9.40 19.12 21.53 9.82 27.71C0.54 21.52 0.54 9.39 9.84 3.21Z"/><path fill="#FAA626" d="M37.69 7.72C39.87 18.66 31.29 27.23 20.35 25.03C18.16 14.08 26.75 5.51 37.69 7.72Z"/><path fill="#50BE95" d="M41.43 36.11C35.24 45.40 23.11 45.39 16.93 36.10C23.12 26.82 35.25 26.82 41.43 36.11Z"/></svg>';
+/* tři skvrny = tři školky (barvy --sk-* v tokens.css); značka společného vzhledu, není to logo */
+const SPOLECNA_ZNACKA='<svg xmlns="http://www.w3.org/2000/svg" class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#2B7059" d="M23.6 4.2c6.1-.5 10.6 3.6 10.9 9.300.3 6-3.900 10.400-10 10.700-6.200.3-10.800-3.700-11-9.500-.2-5.900 3.900-10 10.100-10.500z"/><path fill="#BE3F84" d="M13.100 23.800c5.900-.7 10.400 3.200 11 8.900.6 5.900-3.400 10.500-9.300 11.100-6.100.6-10.900-3-11.500-8.900-.6-5.700 3.700-10.400 9.800-11.100z"/><path fill="#FAA626" d="M34.400 23.300c5.900-.1 10.200 4.200 10.200 9.900 0 6-4.300 10.200-10.200 10.200-6.100 0-10.500-4-10.500-9.800 0-5.900 4.400-10.200 10.500-10.300z"/></svg>';
 const SKOLY={
+  spolecna:{id:'spolecna',nazev:'všechny školky',is:'Intraweb školek',plny:'Intraweb školek',znacka:SPOLECNA_ZNACKA,bezKreseb:true,kontakt:{}},
   vhaaji:{id:'vhaaji',nazev:'Vhaaji',is:'IS Vhaaji',plny:'Lesní školka Vhaaji',logo:VHAAJI_LOGO,
     /* v hlavičce zdraví Dubánek, dřevěná loutka školky (originál z podkladů se zvednutou rukou, podle ročního období má jiný věneček), na kartě novinek se linky drží kočička Andělka.
        Obrázky karet jsou vodovky (vygenerované). Poslední dvě čísla: výška na kartě a přesah pod linku v px. (designérka 27. 12. 2026) */
@@ -86,7 +90,7 @@ const NAHR_PRAVIDLA={
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
-const SKOLA=SKOLY[SKOLKA_URL.get('role')==='kuchyn'?'vhaaji':(SKOLKA_URL.get('skolka')||'').toLowerCase()]||SKOLY.vhaaji;
+const SKOLA=SKOLY[document.querySelector('.admin')||SKOLKA_URL.get('role')==='kuchyn'?'spolecna':(SKOLKA_URL.get('skolka')||'').toLowerCase()]||SKOLY.vhaaji;
 document.documentElement.dataset.skolka=SKOLA.id;
 document.title=document.title.replace('Vhaaji',SKOLA.nazev);
 document.querySelectorAll('.is-nazev').forEach(el=>{el.textContent=SKOLA.is;});
@@ -103,3 +107,6 @@ function predmet(k,cls){const [src,W,H,x,y,w,h,vyska,presah]=SKOLA.predmety[k];
   return `<span class="kresba foto p-${k} ${cls||''}" aria-hidden="true" style="${st}aspect-ratio:${w}/${h};background-image:url(${src.startsWith('data:')?src:JAATA_WEB+src});background-size:${100*W/w}% ${100*H/h}%;background-position:${W>w?100*x/(W-w):0}% ${H>h?100*y/(H-h):0}%"></span>`;}
 /* hlavička menu: logo (když ho máme) a název */
 const skolaZnacka=()=>(SKOLA.znacka||(SKOLA.logo?`<img class="brand-mark" src="${SKOLA.logo}" alt="">`:''))+`<span class="brand-txt">${SKOLA.is}</span>`;
+/* název školky s barevnou tečkou – pro kuchyň a vedení, kde jsou školky vedle sebe. Barva nikdy sama, vždy s názvem. */
+const skolkaZn=(nazev,za='')=>{const k={'Vhaaji':'vhaaji','Jaata':'jaata','Maata':'maata','Kouzlo lesa':'kouzlo'}[nazev];
+  return k?`<span class="skz skz-${k}">${nazev}${za}</span>`:nazev+za;};

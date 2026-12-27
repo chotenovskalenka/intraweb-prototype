@@ -54,7 +54,7 @@ function renderObjednavka(){
   const sk=kuchynSkolky(), ks=objCelkem(sk), m=objMail(sk), hotovo=objPoslano&&!objZmeneno(sk), ceka=kuchCeka(sk);
   let h=`<div class="kuch obj"><div class="tile"><div class="ch">Kolik obědů</div>${kuchStav(sk)}`
     +sk.map(s=>{const d=objDietyTxt(s), x=s.zitra, u=kuchUpravuje('zitra',s);
-      return `<div class="kuch-karta"><div class="kk-h"><b>${s.nazev}</b><span class="kk-akce">${u?'':kuchTlacitko('zitra',s)+kuchCheck(s)}</span></div>`
+      return `<div class="kuch-karta"><div class="kk-h"><b>${skolkaZn(s.nazev)}</b><span class="kk-akce">${u?'':kuchTlacitko('zitra',s)+kuchCheck(s)}</span></div>`
         +(u?kuchForm('zitra',s):`<div class="np"><span>Obědy</span><b>${x.obed}${kuchAuto(x,'obed')}</b></div>`)
         +(d?`<div class="obj-diety">${d}</div>`:'')+`</div>`;}).join('')
     +`<div class="np vyk-suma"><span>Celkem</span><b>${ks} ${obedyPl(ks)}</b></div>`

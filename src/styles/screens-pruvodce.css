@@ -201,7 +201,7 @@
 .obj-text{white-space:pre-line;line-height:var(--leading-normal)}
 /* název školky vede na její podstránku */
 .kuch-sk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:none;font:inherit;font-weight:600;color:var(--color-text);cursor:pointer}
-.kuch-sk span{color:var(--color-primary)}
+.kuch-sk .ks-sip{color:var(--color-primary)}
 .kk-akce{display:flex;align-items:center;gap:var(--space-md)}
 .kuch-tabwrap{overflow-x:auto;min-width:0}
 .kuch-tab{display:none}

@@ -144,8 +144,8 @@ function renderKuchyn(){
    Otevírá se klepnutím na název školky. Jména dětí má v prototypu jen Vhaaji. */
 let kuchDetail=null;   // název školky / null = společný přehled
 window.openKuchSkolku=nazev=>{kuchDetail=nazev;kuchEdit=null;kuchDraft=null;render();navPush();window.scrollTo(0,0);};
-const kuchSkolkaBtn=s=>`<button class="kuch-sk" onclick="openKuchSkolku('${s.nazev}')" aria-label="${s.nazev}: co se dnes vaří a alergie">${s.nazev}<span aria-hidden="true">›</span></button>`;
-const kuchDetailHlavicka=()=>`<div class="dite-hd"><button class="back" onclick="navZpet()">← Zpět na přehled</button><h1 class="dh-t">${kuchDetail} dnes</h1></div>`;
+const kuchSkolkaBtn=s=>`<button class="kuch-sk" onclick="openKuchSkolku('${s.nazev}')" aria-label="${s.nazev}: co se dnes vaří a alergie">${skolkaZn(s.nazev)}<span class="ks-sip" aria-hidden="true">›</span></button>`;
+const kuchDetailHlavicka=()=>`<div class="dite-hd"><button class="back" onclick="navZpet()">← Zpět na přehled</button><h1 class="dh-t">${skolkaZn(kuchDetail,' dnes')}</h1></div>`;
 function renderKuchSkolku(){
   const s=kuchynSkolky().find(x=>x.nazev===kuchDetail), p=s.zive?porceDne(TODAYD):null;
   const menu=[...(jidelnicekDen(TODAYD)||[])];

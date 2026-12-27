@@ -9,6 +9,7 @@ const KRESBA_K=80;
 // optické doladění: třídnice (sešit) je hutná a vyplní celé plátno, na oko působila větší
 const KRESBA_OPT={tridnice:.9};
 function kresba(k,cls){
+  if(typeof SKOLA!=='undefined'&&SKOLA.bezKreseb)return '';   // společný vzhled kuchyně a vedení
   if(typeof SKOLA!=='undefined'&&SKOLA.predmety){if(SKOLA.predmety[k])return predmet(k,cls);}
   const x=KRESBY[k];if(!x)return '';
   let st='';
@@ -20,5 +21,5 @@ const kartaSKresbou=(k,cls='')=>{const o=kresba(k,'kresba-k');return `<div class
 /* Roční období podle měsíce (školní rok začíná podzimem): jaro 3–5, léto 6–8, podzim 9–11, zima 12–2. */
 const OBDOBI_URL=new URLSearchParams(location.search).get('obdobi');   // náhled: ?obdobi=jaro|leto|podzim|zima
 /* odrážky v hlavičce: školka s fotkami je střídá (chomáčky vlny), jinak jedna kresba */
-const kresbaOdrazka=i=>kresba(typeof SKOLA!=='undefined'&&SKOLA.predmety&&SKOLA.predmety.odrazka_0?'odrazka_'+i%4:'odrazka');
+const kresbaOdrazka=i=>typeof SKOLA!=='undefined'&&SKOLA.bezKreseb?'<span class="odr" aria-hidden="true"></span>':kresba(typeof SKOLA!=='undefined'&&SKOLA.predmety&&SKOLA.predmety.odrazka_0?'odrazka_'+i%4:'odrazka');
 function kresbaPtacek(m,cls){const o=cls&&['jaro','leto','podzim','zima'].includes(OBDOBI_URL)?OBDOBI_URL:m>=3&&m<=5?'jaro':m>=6&&m<=8?'leto':m>=9&&m<=11?'podzim':'zima';return kresba('ptacek_'+o,cls);}

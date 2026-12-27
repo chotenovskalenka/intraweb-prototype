@@ -34,6 +34,9 @@
   --soft-accent:rgba(200,188,133,.14);
   --edge-accent:rgba(200,188,133,.30);
   /* UI tinty (směr whitespace + barva) – světlé kategorie/stavy */
+  /* Barvy školek pro tečku u názvu (kuchyň a vedení): Vhaaji zelená, Jaata růžová z loga (její zelená by splývala
+     s Vhaaji), Maata oranžová z loga, Kouzlo lesa vlastní vzhled nemá = šedá. */
+  --sk-vhaaji:#2B7059; --sk-jaata:#BE3F84; --sk-maata:#FAA626; --sk-kouzlo:#8A8F8B;
   --tint-brand:#E3EDE7;   /* světlá značková plocha (vedlejší tlačítko, počítadlo) – mění se se školkou */
   --tint-green:#E3EDE7;   /* přítomni – stav, společný všem školkám */
   --tint-rose:#F1E1DC;
