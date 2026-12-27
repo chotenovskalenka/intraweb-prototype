@@ -352,7 +352,7 @@ const trVyplneno=k=>TR_POLE.filter(p=>!p.volitelne&&((TRIDNICE[k]||{pole:{}}).po
    Dnešek bez zápisu není chyba – den ještě běží. */
 function trStav(k){
   const x=trInfo(k);
-  if(x&&x.zav)return {k:'zavreno',lab:'zavřeno · '+x.zav,cls:'muted'};
+  if(x&&x.zav)return {k:'zavreno',lab:'zavřeno: '+x.zav,cls:'muted'};
   if(k>TR_DNES)return {k:'budouci',lab:'ještě neproběhl',cls:'muted'};
   const n=trVyplneno(k);
   if(n>=TR_POVINNE)return {k:'hotovo',lab:'zapsáno',cls:'ok'};

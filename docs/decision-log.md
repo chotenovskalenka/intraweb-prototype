@@ -2444,3 +2444,16 @@ kresbu ptáčka s notami (`basnicka`) jako básnička na přehledu.
 
 Datum alba v závorce místo „·" (stejně jako průvodcovské Fotky), nad seznamem krátká
 poznámka „Fotky ukládají průvodci na Google Drive školky. Album otevřete klepnutím."
+
+## Děti v průvodcovské appce ve vzhledu C (27. 12. 2026)
+
+- **Soupis:** na mobilu jeden seznam místo 25 samostatných boxů. „Stáhnout jako CSV" a u alergiků
+  „Seznam na výdej (PDF)" jsou v hlavičce (`detiHlavicka()`, `.dfield`). Tabulky Děti, Akce
+  a Fond mají záhlaví jako Kontakty (bez šedého pruhu a verzálek).
+- **Profil dítěte:** jméno s fotkou je nadpis stránky, zpět nad ním; řádek „celodenní · předškolák"
+  zrušen, obojí je hned pod ním v Přehledu. Karty v zónách „Vidí rodiče" a „Jen pro tým" tečou
+  ve dvou sloupcích (dřív se lepily na sebe a nechávaly díry).
+- **Bez teček:** „Jarní konzultace (16. 4. 2026)", „Táňa (29. 5. 2026)", „Jana Procházková (matka)",
+  hlášky větami („Uloženo. Uvidí to rodiče."). V třídnici „zavřeno: vánoční zavření".
+
+Táňa Kynclová je i v kontaktech rodiče „Táňa", ne „Tatiana" (designérka).
