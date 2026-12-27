@@ -2753,6 +2753,7 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
   V buňce je hodina, do kdy dítě zůstává (13 / 15 / 17), u absence „om" nebo „ne". Stav tak nenese jen barva.
 - Měsíc ukazuje dny, obědy a stravné po dětech a dá se z něj stravné za květen rovnou vystavit. Náhled v Platbách vede zpět
   na kontrolu. Částky faktur se počítají ze stejné docházky, dřív byly nezávislé.
+- Designérka: barvy výraznější. Náhrada, omluveno a neomluveno mají plnou barvu s bílým textem, běžný den zůstává světlý.
 - Klepnutím na datum se otevře den s důvody omluv. Rozsah je květen a červen 2026, budoucí dny jsou plán.
 - Ukázková data srovnaná: dítě s celodenní docházkou už náhradu nečerpá na delší den (jen na tábor), odpolední jen na celodenní den.
 - **K ověření u Radky:** že fialová v dnešním IS znamená čerpanou náhradu. Ze snímků plyne jen to, že je vždy u dne prodlouženého

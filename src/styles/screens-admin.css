@@ -424,11 +424,12 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 .dm-sk .dm-n{font-size:var(--text-small);font-weight:600}.dm-sk small{display:block;padding-left:19px;font-size:var(--text-note);font-weight:400;color:var(--color-text-muted)}
 .dm-c{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:26px;height:26px;border-radius:var(--radius-xs);font-size:var(--text-note);font-weight:500;line-height:1}
 .dm-c.ok{color:var(--state-ok-ink);background:var(--state-ok-bg)}
-.dm-c.om{color:var(--state-info-ink);background:var(--state-info-bg)}
-.dm-c.ne{color:var(--state-danger-ink);background:var(--state-danger-bg)}
-.dm-c.nahr{color:var(--state-makeup-ink);background:var(--state-makeup-bg);font-weight:700}
+/* výjimky plnou barvou, běžný den světlý – ať je na první pohled vidět, co se lišilo (designérka 27. 12. 2026) */
+.dm-c.om{color:var(--color-on-primary);background:var(--state-info-ink);font-weight:600}
+.dm-c.ne{color:var(--color-on-primary);background:var(--state-danger-ink);font-weight:600}
+.dm-c.nahr{color:var(--color-on-primary);background:var(--state-makeup-ink);font-weight:700}
 .dm-c.plan{background:none;color:var(--color-text-muted)}
-.dm-c.nahr.plan{color:var(--state-makeup-ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.dm-c.nahr.plan{color:var(--state-makeup-ink);background:var(--state-makeup-bg);box-shadow:inset 0 0 0 2px currentColor}
 .dm-t td{padding:3px 4px}.dm-t .dm-c{height:30px;max-width:130px;font-size:var(--text-small)}.dm-k{display:none}
 .dm-leg .dm-c{width:auto;padding:0 6px}
 @media (max-width:720px){.dm .dm-n{min-width:118px;max-width:132px;padding-left:12px}.dm tbody .dm-n button{min-height:44px;white-space:normal;line-height:1.25}.dm-sk .dm-n{white-space:normal}
