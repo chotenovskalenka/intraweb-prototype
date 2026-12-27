@@ -2695,3 +2695,12 @@ Otázky pro vývojáře:
   Docházku zapisuje a nevyřešené uzavírá dál vedoucí průvodce. Jde listovat po dnech 1.–3. 6., z dítěte se otevře matrika a šipka vrátí zpět.
 - Čísla na přehledu se počítají z téhož seznamu (`dochazkaDne`), Vhaaji sedí s průvodcovskou appkou.
 - Vysvětlení „nevyřešeno" je u ikonky v řádku, ne pod panelem. V patě menu je přihlášená osoba a odhlášení.
+
+## Časy docházky a pořadí školek (27. 12. 2026)
+
+- Designérka: dopolední do **13:30**, odpolední do **15:00**, celodenní do **17:00**; Jaata stejně jako Vhaaji, Maata možná jinak.
+- Časy jsou jednou v `skoly.js` (`DOCH_CASY`), berou je všechny appky. Delší dopoledne = 5,5 h, náhrada za omluvený dopolední den je 1,1 h (dřív 1 h).
+- Příručka Vhaaji uvádí odchod po obědě 12:45–13:00; platí novější údaj designérky.
+- **Maata:** příručka 2024/25 má dopolední do 13:00, zkrácený do 15:00, odpolední do 17:00 (do 17 jednou týdně). V prototypu 13:00 / 15:00 / 17:00 – ověřit pro 2025/26.
+- **Kouzlo lesa:** časy v podkladech nejsou, převzato z Vhaaji. Ve vedení je vždy poslední v pořadí.
+- Celodenní zůstává jen v úterý; detail docházky ve vedení proto ukazuje režim platný ten den, jako průvodci.
