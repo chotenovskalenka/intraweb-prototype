@@ -410,6 +410,12 @@ table.wt td.pastc{opacity:.45}
 /* menu ikony (SVG line, stroke=currentColor → barevnost dle položky: neaktivní tmavá, aktivní zelená) */
 .ditem .ic,.sb-item .ic{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;opacity:.72}
 .ditem.on .ic,.sb-item.on .ic{opacity:1}
+/* přepnutí role v patě menu (ucty.js) */
+.role-pr{padding:10px 0 6px;margin:4px 0;border-block:1px solid var(--color-border)}
+.role-l{display:block;padding:0 22px 2px;font-size:var(--text-note);color:var(--color-text-muted)}
+.drawer .role-l{padding-inline:20px}
+.role-pr a{text-decoration:none}
+.role-pr small{display:block;font-size:var(--text-note);font-weight:400;color:var(--color-text-muted)}
 .ic svg{width:20px;height:20px;display:block}
 .ch{font-family:var(--font-serif);font-size:var(--text-heading);font-weight:600;color:var(--color-primary-strong);margin-bottom:var(--space-sm)}
 .prog-day{font-family:var(--font-serif);font-size:var(--text-title);font-weight:600;color:var(--color-primary);margin:0 0 4px}
@@ -1862,7 +1868,8 @@ html[data-skolka="spolecna"] .tile.has-kresba>.ch{padding-right:0;min-height:0}
 .va-karty .cardlink:hover{background:var(--wash-primary);text-decoration:none}
 @media (max-width:1179px){.va-panel{grid-template-columns:1fr 1fr}.va-sk:nth-child(odd){border-left:none}.va-sk:nth-child(n+3){border-top:1px solid var(--color-border)}
   .va-karty{grid-template-columns:1fr 1fr}.va-karty>.tile:last-child{grid-column:1/-1}}
-@media (max-width:720px){.sidebar{display:block}.sb-foot{display:flex;align-items:center;margin:8px 0 0;padding:4px 4px 0 16px}.sb-kdo{padding:0;margin-right:auto}.sb-foot .sb-item{padding:9px 10px;min-height:44px;font-size:var(--text-small)}.sb-foot .sb-item .ic{display:none}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
+@media (max-width:720px){.sidebar{display:block}.sb-foot{display:flex;align-items:center;margin:8px 0 0;padding:4px 4px 0 16px}.sb-kdo{padding:0;margin-right:auto}.sb-foot .sb-item{padding:9px 10px;min-height:44px;font-size:var(--text-small)}.sb-foot .sb-item .ic,.role-pr small{display:none}
+  .sb-foot{flex-wrap:wrap}.role-pr{order:1;flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;margin:0 0 0 -16px;padding:0 0 0 16px;border-bottom:none}.role-l{padding:0 6px 0 0}.role-pr .sb-item{font-weight:600}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
   .content-wrap .vhead-row>.vhead+.vhead-act{width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:480px){.va-panel{grid-template-columns:minmax(0,1fr)}.va-sk{border-left:none}.va-sk+.va-sk{border-top:1px solid var(--color-border)}}
@@ -2359,6 +2366,9 @@ const UCTY={
   alice:{jmeno:'Alice Borová',tel:'731200400',mail:'a.borova@email.cz',sit:'kouzlo',role:[
     ['vedeni','Vedení','kouzlo',''],['rodic','Rodič','kouzlo','Eliška a Matěj']]},
 };
+// od nejvyšší funkce: do první z nich se člověk přihlásí, na ostatní se přepne v menu (designérka 27. 12. 2026)
+const ROLE_PORADI=['vedeni','vedouci','hospodarka','pruvodce','kuchyn','rodic'];
+Object.values(UCTY).forEach(u=>u.role.sort((a,b)=>ROLE_PORADI.indexOf(a[0])-ROLE_PORADI.indexOf(b[0])));
 const UCET_ID=SKOLKA_URL.get('ucet'), UCET=UCTY[UCET_ID]||null;
 // v dist/ se soubory jmenují prototyp_*.html, v src/ bez předpony
 const appSoubor=n=>(/prototyp_[^/]*$/.test(location.pathname)?'prototyp_':'')+n+'.html';
@@ -2368,10 +2378,21 @@ function urlRole(id,[klic,,skolka]){
   const app=klic==='rodic'?'rodic':klic==='vedeni'?'admin':'pruvodce';
   return appSoubor(app)+'?'+[app==='pruvodce'?'role='+klic:'',skolkaDotaz(skolka),'ucet='+id].filter(Boolean).join('&');
 }
+// role, ve které člověk zrovna je (v menu se nabízejí jen ty ostatní)
+const roleTed=document.querySelector('.admin')?'vedeni':/pruvodce\.html$/.test(location.pathname)?SKOLKA_URL.get('role'):'rodic';
+// po přihlášení krátce řekne, kde člověk je a že má i jiné role; po obnovení stránky už ne
+if(UCET&&SKOLKA_URL.has('nove')){
+  const r=UCET.role.find(x=>x[0]===roleTed);SKOLKA_URL.delete('nove');history.replaceState(null,'','?'+SKOLKA_URL);
+  if(r&&UCET.role.length>1)setTimeout(()=>showToast(`Přihlášení: ${r[1]}. Další role jsou v menu.`),300);
+}
 window.odhlasit=()=>{location.href=urlPrihlaseni();};
-window.prepnoutRoli=()=>{location.href=urlPrihlaseni('ucet='+UCET_ID);};
-/* pata menu ve všech appkách: přepnutí role (jen kdo jich má víc) a odhlášení */
-const uctyPata=cls=>(UCET&&UCET.role.length>1?`<button class="${cls}" onclick="prepnoutRoli()"><span class="ic">⇄</span>Přepnout roli</button>`:'')
+/* pata menu ve všech appkách: ostatní role přihlášeného člověka rovnou na jedno klepnutí (designérka 27. 12. 2026) a odhlášení.
+   Školka u role se píše jen tehdy, když je jiná než ta, kterou má člověk otevřenou. */
+const uctyRole=cls=>{
+  const dalsi=UCET?UCET.role.filter(r=>r[0]!==roleTed):[];if(!dalsi.length)return '';
+  return `<div class="role-pr" role="group" aria-labelledby="rolePr"><span class="role-l" id="rolePr">Přepnout na</span>`+dalsi.map(r=>
+    `<a class="${cls}" href="${esc(urlRole(UCET_ID,r))}"><span class="ic">⇄</span><span>${r[1]}${r[2]===SKOLA.id?'':`<small>${r[2]==='spolecna'?'všechny školky':SKOLY[r[2]].nazev}</small>`}</span></a>`).join('')+`</div>`;};
+const uctyPata=cls=>uctyRole(cls)
   +`<button class="${cls}" onclick="odhlasit()"><span class="ic">⏻</span>Odhlásit se</button>`;
 </script>
 <script>
