@@ -705,10 +705,6 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .rnote-info{background:var(--wash-primary);color:var(--color-text)}
 .rnote .rn-cas{color:var(--color-text-hint);font-weight:400}
 .pn-pozn{margin-top:var(--space-xs);font-size:var(--text-note);color:var(--color-text-muted);font-weight:400}
-/* „bez náhrady" u omluvenky zapsané vedoucí – důsledek, ne stav; drobně a tlumeně. */
-.rn-bez{display:inline-block;font-size:var(--text-chip);font-weight:600;text-transform:uppercase;
-  letter-spacing:.03em;color:var(--state-muted-ink);background:var(--state-muted-bg);
-  border-radius:var(--radius-xs);padding:var(--space-2xs) var(--space-sm-tight);vertical-align:1px}
 /* Prázdný stav v dlaždici a součtový řádek – používá průvodce i admin, proto sdílené. */
 .empty-l{font-size:var(--text-small);color:var(--color-text-muted);padding:var(--space-xs) 0 var(--space-2xs)}
 .vyk-suma{border-top:1px solid var(--color-border);margin-top:var(--space-xs);padding-top:var(--space-sm)}
@@ -2620,11 +2616,13 @@ const LEZ=[0,2,3,6,8,11,14,18,21,24];
 const data=DETI_VHAAJI.map((c,i)=>({...c,status:'pritomen',att:{},lez:LEZ.includes(i),vek:2026-Number(c.nar.slice(-4))}));
 // demo odchylky docházky na konkrétní dny
 data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[2]='OM'; data[3].att[11]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
-// dnes nepřítomné děti – 2 s rodičovskou omluvenkou (čas + důvod), 1 neomluvená
-data[5].status='omluveno'; data[5].parentExcuse={time:'6:40',reason:'nemoc',obed:false,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
-data[1].status='omluveno'; data[1].parentExcuse={time:'7:15',reason:'rodinné důvody',obed:true,pozn:''};
+/* Dnešní stavy (designérka 27. 12. 2026): omluveno = rodič do 20:00 předchozího dne; neomluveno = později, s důvodem
+   (do 8:30 nahlásí rodič, potom zapíše vedoucí průvodce).
+   Mezistav „nevyřešeno" není: dokud vedoucí docházku nezmění, platí ta naplánovaná. */
+data[5].status='neomluveno'; data[5].parentExcuse={vcas:false,time:'6:40',reason:'nemoc',obed:true,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
+data[1].status='omluveno'; data[1].parentExcuse={vcas:true,time:'včera 18:20',reason:'rodinné důvody',obed:false,pozn:''};
 /* Simulované „teď" průvodcovské appky. Záměrně JINÉ než v rodičovské (7:40): tady musí být po
-   8:30, aby šlo ukázat, jak vedoucí uzavírá absenci, kterou rodič už nahlásit nemohl.
+   8:30, aby šlo ukázat, jak vedoucí zapisuje absenci, kterou rodič už nahlásit nemohl.
    Appky spolu data nesdílejí, takže se to nepotká. Žádný Date.now(). */
 const TEDCAS='10:00';
 /* Číselník důvodů absence je společný s rodičovskou appkou (tam DUVODY v rodic/data.js);
@@ -2632,19 +2630,17 @@ const TEDCAS='10:00';
 const DUVODY_P=[['nemoc','Nemoc'],['rodinné důvody','Rodinné důvody'],['dovolená','Dovolená'],['jiné','Jiné']];
 
 /* Po 8:30 (začátek programu) už rodič absenci nenahlásí – zapíše ji ručně vedoucí průvodce
-   a je to vždy „omluveno bez náhrady". Odlišeno od rodičovské omluvenky: jiný autor, jiný
-   důsledek. `neomluveno` zůstává pro dítě, které nepřišlo a zatím to nikdo nezapsal. */
-data[20].status='omluveno'; data[20].guideExcuse={by:'Táňa',time:'9:10',reason:'nemoc',obed:false,pozn:'Volala maminka, má teplotu.'};
-data[15].status='neomluveno';
+   jako „neomluveno"; důvod doplní, když ho zná. */
+data[20].status='neomluveno'; data[20].guideExcuse={by:'Táňa',time:'9:10',reason:'nemoc',obed:false,pozn:'Volala maminka, má teplotu.'};
+data[15].status='neomluveno'; data[15].guideExcuse={by:'Táňa',time:'8:50',reason:'',obed:false,pozn:''};
 // zobrazení propsané omluvenky (jen text; žádná logika ani sdílení dat mezi appkami)
-function parentExcuseLine(c){return c.parentExcuse?'omluveno rodičem':'';}
 /* Detail omluvenky pod jménem – stejný tvar jako v soupisu docházky: důvod tučně, za ním
    text od rodiče a čas odeslání. Obálka jen když rodič opravdu něco napsal. */
 function guideExcuseDetail(c){
   const e=c.guideExcuse; if(!e)return '';
-  const d=(e.reason||'').replace(/^./,m=>m.toUpperCase());
+  const d=(e.reason||'důvod neznáme').replace(/^./,m=>m.toUpperCase());
   return `<b>${d}${e.pozn?':':''}</b>`+(e.pozn?` ${esc(e.pozn)}`:'')
-    +` <span class="rn-cas">zapsala ${esc(e.by)} ${e.time}</span> <span class="rn-bez">bez náhrady</span>`;
+    +` <span class="rn-cas">zapsala ${esc(e.by)} ${e.time}</span>`;
 }
 function parentExcuseDetail(c){
   const e=c.parentExcuse; if(!e)return '';
@@ -2891,7 +2887,7 @@ const byAlpha=(a,b)=>a.c.n.localeCompare(b.c.n,'cs');
 const TODAYD=3;
 // celodenní docházka je jen jeden den v týdnu (podle školky, celoden v skoly.js) – jindy se dítě počítá jako odpolední
 const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':b;};
-function todayCode(c){if(c.status==='omluveno')return 'OM';if(c.status==='neomluveno')return '';return baseCode(c,TODAYD);}
+function todayCode(c){if(c.status==='omluveno')return 'OM';if(!here(c))return '';return baseCode(c,TODAYD);}
 function getCode(c,d){if(d===TODAYD)return todayCode(c);if(Object.prototype.hasOwnProperty.call(c.att,d))return c.att[d];return isWE(d)?'':baseCode(c,d);}
 function presentCount(d){return data.filter(c=>{const k=getCode(c,d);return k&&k!=='OM';}).length;}
 
@@ -3412,20 +3408,15 @@ function renderPrehled(){
      blkZpravy+=`</div><button class="cardlink" onclick="go('vzkazy')">Všechny vzkazy<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
    }}
 
-  /* Kdo dnes nepřijde – nevyřešené (neomluveno) nahoře, omluvené pod nimi.
-     Červená jen u toho, kde má průvodce jednat. */
+  /* Kdo dnes nepřijde: omluveno (včas), nebo neomluveno, a důvod, pokud ho známe. */
   const absent=data.filter(x=>x.status!=='pritomen');
-  const otevrene=x=>!x.parentExcuse&&!x.guideExcuse&&x.status!=='omluveno';
-  absent.sort((a,b)=>otevrene(b)-otevrene(a));
   let blkNeprijde=`<div class="tile"><div class="ch">Nepřijdou</div><div class="dash-scroll">`;
   if(absent.length){
     absent.forEach(x=>{
-      // z pohledu průvodce: kdo o absenci ví; „zatím bez omluvy" zní jako úkol (zjistit), ne jako přestupek
-      const r=x.parentExcuse?'omluva od rodiče':x.guideExcuse?'omluva zapsaná vedoucí':(x.status==='omluveno'?'omluva zapsaná v docházce':'zatím bez omluvy');
       const e=x.parentExcuse||x.guideExcuse;
-      const det=e?`<b>${(e.reason||'').replace(/^./,m=>m.toUpperCase())}</b>`+(e.pozn?`: ${esc(e.pozn)}`:'')
+      const det=e?`<b>${(e.reason||'důvod neznáme').replace(/^./,m=>m.toUpperCase())}</b>`+(e.pozn?`: ${esc(e.pozn)}`:'')
         +(x.guideExcuse?` (${esc(e.by)} ${e.time})`:` (${e.time})`):'';   // náhrady řeší vedení a rodiče, ne průvodce
-      blkNeprijde+=`<button class="prehl-abs" onclick="goDochTab('neprit')">${avatar(x,24)}<span class="pa-nm">${kratke(x)}</span><span class="pa-r${otevrene(x)?'':' ok'}">${r}</span>`
+      blkNeprijde+=`<button class="prehl-abs" onclick="goDochTab('neprit')">${avatar(x,24)}<span class="pa-nm">${kratke(x)}</span><span class="pa-r ok">${x.status}</span>`
         +(det?`<span class="pa-pozn">${det}</span>`:'')+`</button>`;
     });
   }else{
@@ -3541,22 +3532,23 @@ function rezimPill(c,d){
   if(k==='D')return '<span class="pill p-dop">dopolední</span>';
   if(k==='O')return '<span class="pill p-odp">odpolední</span>';
   if(k==='OM')return '<span class="pill p-abs">omluveno</span>';
-  return `<span class="pill p-abs">${d===TODAYD&&c.status==='neomluveno'?'nepřišlo':'absence'}</span>`;
+  return `<span class="pill p-abs">${d===TODAYD?'neomluveno':'absence'}</span>`;
 }
 function cellMark(code){if(!code)return '<span class="wc c-N">N</span>';if(code==='OM')return '<span class="bdg al" style="font-size:9px">om</span>';return `<span class="wc c-${code}">${code}</span>`;}
 function codeLabel(code){const M={C:['celodenní',CODES.C[1]],D:['dopolední',CODES.D[1]],O:['odpolední',CODES.O[1]],OM:['omluveno',CODES.OM[1]]};const m=M[code];return m?`<span style="color:${m[1]}">${m[0]}</span>`:'<span style="color:var(--color-text-hint)">absence</span>';}
 /* Doplněk k režimu jako obyčejný šedý text, ne další štítek: „spí" (odpoledne v maringotce)
-   a dnes „na výpravě". Omluveno/nepřišlo nese štítek režimu, „po obědě domů" říká už „dopolední"
+   a dnes „na výpravě". Omluveno/neomluveno nese štítek režimu, „po obědě domů" říká už „dopolední"
    a „nespí" je výchozí stav – řádek je tak čitelný jedním pohledem. */
 function doplnek(c,d){
   if(d===TODAYD&&here(c)&&onTrip(c))return '<span class="r-dopl">na výpravě</span>';
   const k=getCode(c,d);
   return (k==='O'||k==='C')&&c.spi?'<span class="r-dopl">spí</span>':'';
 }
-/* Omluveno jen s důvodem, stejně jako u rodiče (rozhodnutí 27. 12. 2026): klepnutí na „Omluveno"
-   otevře výběr důvodu a stav se změní, až když je vybraný. omlCeka = dítě, u kterého se čeká. */
-let omlCeka=-1;
-const maOmluvu=c=>!!(c.parentExcuse||c.guideExcuse);
+/* Dnešek už omluvit nejde (rodič mohl do 20:00 včera). Dítě má svou
+   plánovanou docházku a vedoucí ji změní na „neomluveno", když se ukáže, že nepřijde. Důvod je nepovinný. */
+// stav, který plyne ze zprávy od rodiče: včas omluveno, po 20:00 neomluveno
+const stavRodic=c=>c.parentExcuse.vcas?'omluveno':'neomluveno';
+const stavyDnes=c=>[['pritomen','Přítomen'],...(c.parentExcuse?[c.parentExcuse.vcas?['omluveno','Omluveno']:['neomluveno','Neomluveno']]:[['neomluveno','Neomluveno']])];
 const duvodVolby=cur=>`<option value=""${cur?'':' selected'}>Vyber důvod…</option>`
   +DUVODY_P.map(([k,l])=>`<option value="${k}"${cur===k?' selected':''}>${l}</option>`).join('');
 // omluva na jiný den než dnešek: jen důvod, zapsaný vedoucí ({den: {duvod, kdo}})
@@ -3566,19 +3558,18 @@ function omluvaDneHTML(c,d){const o=omluvaDne(c,d);if(!o)return '';
 function editPanel(c,i){
   const seg=(arr,cur,fn)=>arr.map(o=>`<button class="${cur===o[0]?'on':''}" onclick="${fn}(${i},'${o[0]}')">${o[1]}</button>`).join('');
   let h=`<div class="field"><div class="l">Docházka</div><div class="mini">${seg([['dopolední','Dopol.'],['odpolední','Odpol.'],['celodenní','Celodenní']],c.plan,'setPlan')}</div></div>`;
-  h+=`<div class="field"><div class="l">Stav</div><div class="mini warn">${seg([['pritomen','Přítomen'],['omluveno','Omluveno'],['neomluveno','Nepřišlo']],omlCeka===i?'omluveno':c.status,'setStatus')}</div></div>`;
-  /* Uzavření absence vedoucím: dokud to nikdo neudělá, dítě se počítá jako přítomné (vaří se
-     mu oběd). Důvod je povinný stejně jako u rodiče – „omluveno" bez důvodu by byla výmluva
-     za rodinu, o které nic nevíme. Vzniklá omluvenka je vždy bez náhrady (po 8:30). */
-  if((c.status!=='pritomen'||omlCeka===i)&&!c.parentExcuse){
+  h+=`<div class="field"><div class="l">Stav</div><div class="mini warn">${seg(stavyDnes(c),c.status,'setStatus')}</div></div>`;
+  /* Dokud vedoucí docházku nezmění, dítě se počítá jako přítomné (vaří se mu oběd). Den je neomluvený,
+     náhrada za něj nevzniká; důvod je nepovinný, školka ho nemusí znát. */
+  if(c.status!=='pritomen'&&!c.parentExcuse){
     const cur=c.guideExcuse?c.guideExcuse.reason:'';
-    h+=`<div class="field"><div class="l">Uzavřít jako omluveno bez náhrady</div>`
+    h+=`<div class="field"><div class="l">Důvod, když ho znáš</div>`
       +`<select class="pin" onchange="setGuideReason(${i},this.value)">`
       +duvodVolby(cur)+`</select>`
       +`<textarea class="pta" style="margin-top:var(--space-sm)" placeholder="Co ti rodič řekl (nepovinné)" oninput="setGuidePozn(${i},this.value)">${c.guideExcuse?esc(c.guideExcuse.pozn||''):''}</textarea></div>`;
   }
-  if(c.guideExcuse)h+=`<div class="field"><div class="l">Omluveno vedoucí – po 8:30, bez náhrady</div><div class="pnote">${guideExcuseDetail(c)}</div></div>`;
-  if(c.parentExcuse)h+=`<div class="field"><div class="l">Omluvenka od rodiče</div><div class="pnote">${c.parentExcuse.reason} (${c.parentExcuse.time})${c.parentExcuse.pozn?`<div class="pn-pozn">${esc(c.parentExcuse.pozn)}</div>`:''}</div></div>`;
+  if(c.guideExcuse)h+=`<div class="field"><div class="l">Zapsáno po 8:30</div><div class="pnote">${guideExcuseDetail(c)}</div></div>`;
+  if(c.parentExcuse)h+=`<div class="field"><div class="l">${c.parentExcuse.vcas?'Omluvenka od rodiče':'Nahlásil rodič po 20:00'}</div><div class="pnote">${c.parentExcuse.reason} (${c.parentExcuse.time})${c.parentExcuse.pozn?`<div class="pn-pozn">${esc(c.parentExcuse.pozn)}</div>`:''}</div></div>`;
   {const zpr=(c.zpravy||[]).filter(z=>z.den===TODAYD);
    if(zpr.length)h+=`<div class="field"><div class="l">Vzkazy od rodičů dnes</div>`
      +zpr.map(z=>`<div class="pnote">${zpravaShrnuti(z)}<div class="pn-pozn">odesláno ${z.odeslano}</div></div>`).join('')+`</div>`;}
@@ -3765,26 +3756,22 @@ window.presenceD=(i,d)=>{if(!denEditovatelny(d))return;const pos=poziceChk(i);co
 // z panelu „Dnes k řešení": přepne na záložku, kde dítě je, rozbalí ho (kdo zapisuje) a doroluje k němu
 window.dochUkaz=i=>{const c=data[i];query='';if(!inTab(c,tab))tab=here(c)?(mode==='bezny'?'rano':'skolka'):'neprit';
   open=smiZapisovat()?i:-1;render();const r=document.getElementById('r'+i);if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
-window.toggle=i=>{if(!smiZapisovat())return;omlCeka=-1;open=open===i?-1:i;document.getElementById('roster').innerHTML=rosterHTML();vratFokus(`#r${i} .rmain`);};
+window.toggle=i=>{if(!smiZapisovat())return;open=open===i?-1:i;document.getElementById('roster').innerHTML=rosterHTML();vratFokus(`#r${i} .rmain`);};
 window.onSearch=v=>{query=v;document.getElementById('roster').innerHTML=rosterHTML();};
-/* Jediné místo, kde se mění dnešní stav: vrácení do školky i „nepřišlo" ruší ruční omluvenku,
+/* Jediné místo, kde se mění dnešní stav: vrácení do školky ruší zápis vedoucí,
    jinak by zůstala viset u přítomného dítěte. Omluvenka od rodiče zůstává – po omylem
-   zaškrtnutém dítěti se odškrtnutím vrátí „omluveno", ne „nepřišlo". */
-function nastavStav(c,v){omlCeka=-1;c.status=v;if(v!=='omluveno')delete c.guideExcuse;}
-window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);nastavStav(c,bylTu?(c.parentExcuse?'omluveno':'neomluveno'):'pritomen');
-  render();vratFokusChk(i,pos);showToast(bylTu?`${full(c)} → absence`:`${full(c)} → ve školce`);};
+   zaškrtnutém dítěti se odškrtnutím vrátí stav z ní. */
+function nastavStav(c,v){c.status=v;if(v!=='neomluveno')delete c.guideExcuse;
+  else if(!c.parentExcuse&&!c.guideExcuse)c.guideExcuse={by:'Táňa',time:TEDCAS,reason:'',pozn:''};}
+window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);nastavStav(c,bylTu?(c.parentExcuse?stavRodic(c):'neomluveno'):'pritomen');
+  render();vratFokusChk(i,pos);showToast(bylTu?`${full(c)} → ${c.status}`:`${full(c)} → ve školce`);};
 window.setPlan=(i,v)=>{if(!smiZapisovat())return;data[i].plan=v;render();showToast('Docházka uložena ✓');};
 window.setStatus=(i,v)=>{if(!smiZapisovat())return;
-  if(v==='omluveno'&&!maOmluvu(data[i])){omlCeka=i;render();vratFokus(`#r${i} select.pin`);showToast('Vyber důvod absence');return;}
-  omlCeka=-1;nastavStav(data[i],v);
+  nastavStav(data[i],v);
   render();showToast('Docházka uložena ✓');};
-/* Vedoucí uzavírá absenci: důvod → vznikne ruční omluvenka (vždy bez náhrady) a stav omluveno. */
+// důvod k neomluvenému dni (nepovinný), zapisuje vedoucí
 window.setGuideReason=(i,v)=>{if(!smiZapisovat())return;const c=data[i];
-  if(!v&&omlCeka===i)return;
-  omlCeka=-1;
-  if(!v){delete c.guideExcuse;c.status='neomluveno';render();return;}
-  c.guideExcuse={by:'Táňa',time:TEDCAS,reason:v,pozn:(c.guideExcuse&&c.guideExcuse.pozn)||''};
-  c.status='omluveno';render();showToast(`${kratke(c)} → omluveno bez náhrady`);};
+  nastavStav(c,'neomluveno');c.guideExcuse.reason=v;render();showToast('Docházka uložena ✓');};
 window.setGuidePozn=(i,v)=>{const c=data[i];if(c.guideExcuse)c.guideExcuse.pozn=v;};
 window.onWSearch=v=>{wquery=v;renderKeepFocus();};
 window.setDochSeznam=v=>{dochSeznam=v;render();};
@@ -5220,7 +5207,7 @@ function porceDne(d){
   const jedi=data.filter(c=>{const x=k(c);return x&&x!=='OM';});
   const odp=jedi.filter(c=>k(c)!=='D');
   // omluvené dítě, jehož rodič si oběd vyzvedne – porce navíc (jen dnes, zítřek se neví)
-  const vyzv=d===TODAYD?data.filter(c=>c.status==='omluveno'&&((c.parentExcuse&&c.parentExcuse.obed)||(c.guideExcuse&&c.guideExcuse.obed))):[];
+  const vyzv=d===TODAYD?data.filter(c=>!here(c)&&((c.parentExcuse&&c.parentExcuse.obed)||(c.guideExcuse&&c.guideExcuse.obed))):[];
   return {jedi,odp,vyzv,dop:jedi.length,obed:jedi.length+vyzv.length,odpN:odp.length};
 }
 const JIDLA_KUCHYNE=[['Dopolední svačina','dop'],['Oběd','obed'],['Odpolední svačina','odp']];
@@ -5239,8 +5226,8 @@ function alergieSouhrn(deti){
 // Vhaaji živě z docházky; tvar stejný jako u KUCH_SKOLKY, aby šly všechny školky do jedné tabulky
 function kuchynVhaaji(){
   const p=porceDne(TODAYD);
-  // včerejší objednávka = plán na dnešek po deadlinu (bez dnešních ranních omluv)
-  const objednano=data.filter(c=>{const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
+  // včerejší objednávka = plán na dnešek po deadlinu (včas omluvené děti v ní nejsou, ranní hlášení se už nestihlo)
+  const objednano=data.filter(c=>{if(c.parentExcuse&&c.parentExcuse.vcas)return false;const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
   const z=kuchDalsiDen();
   const pz=porceDne(z);
   return {nazev:'Vhaaji',zive:true,zapsano:data.length,objednano,dop:p.dop,obed:p.obed,odp:p.odpN,vyzv:p.vyzv.length,
@@ -5372,7 +5359,7 @@ function renderKuchSkolku(){
   h+=`<div class="dcol"><div class="tile"><div class="ch">Oběd k vyzvednutí</div>`
     +(p&&p.vyzv.length?p.vyzv.map(c=>`<div class="np"><span>${kratke(c)}</span><b>1 porce</b></div>`).join('')
       :`<div class="empty-l">Dnes si nikdo oběd nevyzvedává.</div>`)
-    +`<div class="note2" style="margin-top:var(--space-sm)">Rodič omluveného dítěte si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
+    +`<div class="note2" style="margin-top:var(--space-sm)">Rodič dítěte, které nepřišlo, si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
   const al=p?p.jedi.filter(c=>c.alergie).sort((a,b)=>a.n.localeCompare(b.n,'cs')):[];
   h+=`<div class="dcol"><div class="tile"><div class="ch">Alergie na výdej (dnes ve školce)</div>`
     +(p?(al.length?al.map(c=>`<div class="np"><span>${kratke(c)}</span><b class="kuch-al">${c.alergie}</b></div>`).join('')
@@ -5489,15 +5476,15 @@ function akceDetailHTML(){
 function cellModalHTML(){
   const c=data[cellM.ci],d=cellM.d,today=d===TODAYD;
   // dnešek se řídí stavem, budoucí dny plánovaným kódem docházky – slovník jako v soupisu
-  // („nepřišlo" = nevyřešená absence; uzavřít ji s důvodem jde v detailu dítěte v Docházce)
-  const opts=today?[['pritomen','Přítomen'],['omluveno','Omluveno'],['neomluveno','Nepřišlo']]
+  // („neomluveno" jde uložit i bez důvodu, když ho školka nezná)
+  const opts=today?stavyDnes(c)
     :[['C','Celodenní'],['D','Dopolední'],['O','Odpolední'],['OM','Omluveno'],['','Nepřítomen']];
-  const cur=cellM.oml?(today?'omluveno':'OM'):today?c.status:getCode(c,d);
+  const cur=cellM.oml?(today?'neomluveno':'OM'):today?c.status:getCode(c,d);
   return `<div class="modal-scrim" onclick="if(event.target===this)closeCell()"><div class="modal">
     <h3>Docházka – ${c.n}</h3><div class="pl" style="margin-top:calc(-1 * var(--space-2xs))">${DOW[wd(d)]} ${d}. 6.${today?' (dnes)':''}</div>${d<TODAYD?'<div class="note2 note-info" style="padding:var(--space-sm) var(--space-md);border-radius:var(--radius-sm);border:1px solid var(--edge-primary)">Zpětná oprava uzavřeného dne – vidí ji vedení.</div>':''}
     <div class="pchips">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" onclick="setCell('${o[0]}')">${o[1]}</button>`).join('')}</div>
-    ${cellM.oml?`<label class="pl" for="cell-duv">Důvod absence</label><select class="pin" id="cell-duv" onchange="cellM.duvod=this.value">${duvodVolby(cellM.duvod)}</select>`:''}
-    <div class="mbtns"><button class="btn-ghost" onclick="closeCell()">Zavřít</button>${cellM.oml?'<button class="btn-primary" onclick="saveCellOml()">Uložit omluvu</button>':''}</div>
+    ${cellM.oml?`<label class="pl" for="cell-duv">Důvod absence${today?' (když ho znáš)':''}</label><select class="pin" id="cell-duv" onchange="cellM.duvod=this.value">${duvodVolby(cellM.duvod)}</select>`:''}
+    <div class="mbtns"><button class="btn-ghost" onclick="closeCell()">Zavřít</button>${cellM.oml?'<button class="btn-primary" onclick="saveCellOml()">Uložit</button>':''}</div>
   </div></div>`;
 }
 function akceModalHTML(){
@@ -5627,15 +5614,15 @@ window.editFromDetail=()=>{const id=detailA;detailA=null;openAkce(id);};
 window.openCell=(ci,d)=>{if(!denEditovatelny(d))return;
   // omluvený den se otevře i s důvodem; omluvu od rodiče vedoucí nepřepisuje
   const c=data[ci],dnes=d===TODAYD,o=dnes?c.guideExcuse&&{duvod:c.guideExcuse.reason}:omluvaDne(c,d);
-  cellM={ci,d,oml:dnes?c.status==='omluveno'&&!c.parentExcuse:getCode(c,d)==='OM',duvod:o?o.duvod:''};renderModalRoot();};
+  cellM={ci,d,oml:dnes?c.status==='neomluveno'&&!c.parentExcuse:getCode(c,d)==='OM',duvod:o?o.duvod:''};renderModalRoot();};
 window.closeCell=()=>{cellM=null;renderModalRoot();};
 window.saveCellOml=()=>{const {ci,d,duvod}=cellM,c=data[ci];
-  if(!duvod){showToast('Vyber důvod absence');return;}
+  if(!duvod&&d!==TODAYD){showToast('Vyber důvod absence');return;}
   cellM=null;renderModalRoot();
   if(d===TODAYD){setGuideReason(ci,duvod);return;}
   c.att[d]='OM';(c.omluvy=c.omluvy||{})[d]={duvod,kdo:ja().n};render();showToast('Docházka uložena ✓');};
 window.setCell=code=>{const d=cellM.d,c=data[cellM.ci];
-  if(code==='OM'||(code==='omluveno'&&!c.parentExcuse)){cellM.oml=true;renderModalRoot();return;}
+  if(code==='OM'||(code==='neomluveno'&&!c.parentExcuse)){cellM.oml=true;renderModalRoot();return;}
   if(d===TODAYD)nastavStav(c,code);else c.att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
 
 /* --- P4: nový seznam dětí (kroužek, výjezd, …) --- název + zaškrtnutí dětí. */

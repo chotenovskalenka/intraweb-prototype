@@ -671,10 +671,6 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .rnote-info{background:var(--wash-primary);color:var(--color-text)}
 .rnote .rn-cas{color:var(--color-text-hint);font-weight:400}
 .pn-pozn{margin-top:var(--space-xs);font-size:var(--text-note);color:var(--color-text-muted);font-weight:400}
-/* „bez náhrady" u omluvenky zapsané vedoucí – důsledek, ne stav; drobně a tlumeně. */
-.rn-bez{display:inline-block;font-size:var(--text-chip);font-weight:600;text-transform:uppercase;
-  letter-spacing:.03em;color:var(--state-muted-ink);background:var(--state-muted-bg);
-  border-radius:var(--radius-xs);padding:var(--space-2xs) var(--space-sm-tight);vertical-align:1px}
 /* Prázdný stav v dlaždici a součtový řádek – používá průvodce i admin, proto sdílené. */
 .empty-l{font-size:var(--text-small);color:var(--color-text-muted);padding:var(--space-xs) 0 var(--space-2xs)}
 .vyk-suma{border-top:1px solid var(--color-border);margin-top:var(--space-xs);padding-top:var(--space-sm)}
@@ -1962,12 +1958,6 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:var(--space-lg)}
 /* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
 @media (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
 @media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:var(--space-md) var(--space-sm)}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 var(--space-sm)}}
-/* vysvětlivka u ikonky „i"; dotyková plocha 44 px přes ::before, bublina se drží ve sloupci školky */
-.va-r:has(.va-tip){position:relative}
-.va-tip button{position:relative;width:18px;height:18px;margin-left:var(--space-sm);padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:var(--state-warn-ink);font:600 11px/1 var(--font-sans);vertical-align:1px;cursor:help}
-.va-tip button::before{content:"";position:absolute;inset:-14px}
-.va-tip-t{position:absolute;left:0;top:calc(100% + 6px);z-index:10;width:max-content;max-width:min(260px,100%);padding:var(--space-md-tight) var(--space-md);border-radius:var(--radius-md);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-note);line-height:var(--leading-normal);opacity:0;visibility:hidden;transition:opacity .12s}
-.va-tip button:is(:hover,:focus)+.va-tip-t,.va-tip-t:hover{opacity:1;visibility:visible}
 /* pata sloupce školky na přehledu: odkaz na detail docházky */
 .va-sk .cardlink{display:flex;justify-content:space-between;width:calc(100% + 2*var(--space-lg));min-height:48px;margin:auto calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg));padding:var(--space-md) var(--space-lg);border:none;border-top:1px solid var(--color-border);border-radius:0;background:none}
 .va-sk .cardlink:hover{background:var(--wash-primary);text-decoration:none}
@@ -2822,17 +2812,18 @@ const matrikaChybi=c=>MATRIKA_POLE.filter(([k])=>Array.isArray(c[k])?!c[k].lengt
 
 /* Docházka po dnech – červen (1.–3. 6. a omluvy předem); květen se odvozuje níž. Zapisuje se jen, kdo chybí; ostatní jsou ve školce. Z téhož seznamu
    se počítají i čísla na přehledu. Vhaaji sedí s průvodcovskou appkou (dnes 21 z 25, 4 průvodci), ostatní počty
-   s přehledem kuchyně (KUCH_SKOLKY). Omluva po 20:00 předchozího dne = bez náhrady.
-   [jméno, stav om/ne, důvod, kdy a kdo omluvil, včas] */
+   s přehledem kuchyně (KUCH_SKOLKY). Po 20:00 předchozího dne = neomluveno (ne) s důvodem;
+   ne bez důvodu = zapsala vedoucí a důvod školka nezná.
+   [jméno, stav om/ne, důvod, kdy a kdo nahlásil] */
 const DOCH_CHYBI={
-  vhaaji:{1:[],2:[['Eliška Dvořáková','om','nemoc','rodič, 2. 6. v 6:50',false]],
-    3:[['Vilém Růžička','ne'],['Róza Veselá','om','nemoc','rodič, dnes v 6:40',false],['Tonička Procházková','om','rodinné důvody','rodič, dnes v 7:15',false],['Linda Kolářová','om','nemoc','Táňa, dnes v 9:10',false]],
-    11:[['Eliška Dvořáková','om','rodinné důvody','rodič předem',true]]},
-  jaata:{1:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],2:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],
-    3:[['Kryštof Růžička','om','rodinné důvody','rodič, 1. 6. v 20:30',true],['Ida Doležalová','om','nemoc','rodič, dnes v 7:20',false]]},
-  kouzlo:{1:[['Quido Dvořák','om','nemoc','rodič, 31. 5. v 17:40',true]],2:[],
-    3:[['Lukáš Pospíšil','ne'],['Pavla Hájková','om','nemoc','rodič, 2. 6. v 18:10',true]]},
-  maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30',true]],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15',true]]},
+  vhaaji:{1:[],2:[['Eliška Dvořáková','ne','nemoc','rodič, 2. 6. v 6:50']],
+    3:[['Vilém Růžička','ne','','Táňa, dnes v 8:50'],['Róza Veselá','ne','nemoc','rodič, dnes v 6:40'],['Tonička Procházková','om','rodinné důvody','rodič, 2. 6. v 18:20'],['Linda Kolářová','ne','nemoc','Táňa, dnes v 9:10']],
+    11:[['Eliška Dvořáková','om','rodinné důvody','rodič předem']]},
+  jaata:{1:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05']],2:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05']],
+    3:[['Kryštof Růžička','om','rodinné důvody','rodič, 1. 6. v 20:30'],['Ida Doležalová','ne','nemoc','rodič, dnes v 7:20']]},
+  kouzlo:{1:[['Quido Dvořák','om','nemoc','rodič, 31. 5. v 17:40']],2:[],
+    3:[['Lukáš Pospíšil','ne','','průvodce, dnes v 8:45'],['Pavla Hájková','om','nemoc','rodič, 2. 6. v 18:10']]},
+  maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30']],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15']]},
 };
 const DOCH_PRUVODCI={vhaaji:{1:['Táňa','Darča','Míša'],2:['Táňa','Gabča'],3:['Táňa','Darča','Honza','Míša']},jaata:2,kouzlo:2,maata:3};   // jména máme jen ve Vhaaji
 /* Kalendář docházky: květen a červen 2026. Den v týdnu jako u wd() (0 = pondělí), 1. 5. byl pátek. */
@@ -2863,7 +2854,7 @@ NAHRADY_DETI.forEach((c,i)=>{
   if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'úterní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
 }
 /* Květen: kdo který den chyběl. Včas omluvené dny vycházejí ze stejných hodin jako „Vznik" v Náhradách, takže obě
-   sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Pozdní omluvy a neomluvené dny náhradu nedávají. */
+   sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Neomluvené dny náhradu nedávají. */
 {
   const KV=Array.from({length:31},(_,i)=>i+1).filter(d=>skolniDen(5,d)), DUV=['nemoc','rodinné důvody','nemoc','nemoc','jiné'], porad={};
   NAHRADY_DETI.forEach((c,i)=>{
@@ -2878,11 +2869,11 @@ NAHRADY_DETI.forEach((c,i)=>{
       if(!n)c.vznik=c.vznik.filter(x=>x!==v);
       dny=volne.slice(od,od+n);
     }
-    dny.forEach(d=>{const o=el?d:dny[0];c.kveten[d]={stav:'om',duvod:DUV[i%5],kdy:`rodič, ${o-1}. 5. v 1${7+i%3}:${10+i%5*10}`,vcas:true};});
+    dny.forEach(d=>{const o=el?d:dny[0];c.kveten[d]={stav:'om',duvod:DUV[i%5],kdy:`rodič, ${o-1}. 5. v 1${7+i%3}:${10+i%5*10}`};});
     if(el)return;
     const jen=x=>{const z=volne.filter(d=>!c.kveten[d]);return z[x%z.length];};
-    if(k%6===2){const d=jen(i*5+4);c.kveten[d]={stav:'om',duvod:'nemoc',kdy:`rodič, ${d}. 5. v 6:50`,vcas:false};}
-    if(k%12===8)c.kveten[jen(i*3+7)]={stav:'ne'};
+    if(k%6===2){const d=jen(i*5+4);c.kveten[d]={stav:'ne',duvod:'nemoc',kdy:`rodič, ${d}. 5. v 6:50`};}
+    if(k%12===8){const d=jen(i*3+7);c.kveten[d]={stav:'ne',duvod:'',kdy:`průvodce, ${d}. 5. v 8:45`};};
     if(k===5)c.bezObeda=[jen(i*4+2)];   // poznámka v docházce „odchod před obědem"
   });
 }
@@ -2891,16 +2882,16 @@ NAHRADY_DETI.forEach((c,i)=>{
 function denDitete(c,m,d){
   if(!skolniDen(m,d))return {stav:'volno'};
   const plan=dochKod(c,m,d), r=m===6&&(DOCH_CHYBI[c.skolka][d]||[]).find(x=>x[0]===c.n+' '+c.sur);
-  const ch=m===5?c.kveten[d]:r&&{stav:r[1],duvod:r[2],kdy:r[3],vcas:r[4]};
+  const ch=m===5?c.kveten[d]:r&&{stav:r[1],duvod:r[2],kdy:r[3]};
   if(ch)return {kod:plan,plan,...ch};
   const nah=[...c.cerp,...(c.naplan||[])].find(x=>x.typ!=='tabor'&&x.datum===`${d}. ${m}. 2026`);
   return {stav:minule(m,d)?'ok':'plan',plan,kod:nah?(nah.typ==='utery'?'C':'O'):plan,nah:nah&&nah.h,bezObeda:m===5&&c.bezObeda.includes(d)};
 }
 /* Součet za dny, které už byly. Stravné = snědená jídla: oběd ne při odchodu před ním, odpolední svačina jen nad dopolední docházku. */
 function soucetDnu(c,dny){
-  const s={dny:0,om:0,pozde:0,ne:0,nah:0,nahH:0,obedy:0,kc:0};
+  const s={dny:0,om:0,ne:0,nah:0,nahH:0,obedy:0,kc:0};
   dny.forEach(([m,d])=>{if(!minule(m,d))return;const x=denDitete(c,m,d);
-    if(x.stav==='om'){s.om++;if(!x.vcas)s.pozde++;}
+    if(x.stav==='om')s.om++;
     if(x.stav==='ne')s.ne++;
     if(x.stav!=='ok')return;
     s.dny++;if(x.nah){s.nah++;s.nahH+=x.nah;}
@@ -2913,7 +2904,7 @@ function dochazkaDne(sk,d,m=6){
   const deti=NAHRADY_DETI.filter(c=>c.skolka===sk).map(c=>({c,...denDitete(c,m,d)}))
     .sort((a,b)=>poradi[a.stav]-poradi[b.stav]||(a.c.sur+a.c.n).localeCompare(b.c.sur+b.c.n,'cs'));
   const n=s=>deti.filter(x=>x.stav===s).length, pr=DOCH_PRUVODCI[sk], sm=pr[1]&&pr[m===6?d:d%3+1];   // květen: směny se opakují
-  return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:sm?sm.length:pr,jmena:sm||[]};
+  return {deti,pritomno:n('ok'),omluveno:n('om'),neomluveno:n('ne'),pruvodci:sm?sm.length:pr,jmena:sm||[]};
 }
 
 /* Kouzlo lesa a MaHaJa o sobě nevědí (designérka 27. 12. 2026): data druhé strany se z appky odstraní, ne jen schovají. */
@@ -2935,16 +2926,14 @@ function dochazkaDne(sk,d,m=6){
    porady (mají vlastní sekci) z přehledu vypadly.
    Kostra jako u průvodců a rodičů (27. 12. 2026): nahoře panel, sloupec = školka, pod ním karty k řešení. */
 const vaPata=(lab,onclick)=>`<button class="cardlink" onclick="${onclick}">${lab}<span class="cl-sip" aria-hidden="true">→</span></button>`;
-// vysvětlivka u ikonky: ukáže se po najetí, na dotyk i z klávesnice (Esc ji zavře)
-const vaTip=(id,text)=>`<span class="va-tip"><button type="button" aria-label="Co znamená nevyřešeno" aria-describedby="tip-${id}" onkeydown="if(event.key==='Escape')this.blur()">i</button><span class="va-tip-t" role="tooltip" id="tip-${id}">${text}</span></span>`;
 function renderPrehled(){
-  // (a) dnes ve školkách; nevyřešená absence je úkol pro vedoucí, obsazenost = místa ve školce
+  // (a) dnes ve školkách, obsazenost = místa ve školce
   let h=`<div class="va-panel">`;
   SKOLKY.forEach(s=>{const d=dochazkaDne(s.id,TODAYD),obs=obsazeno(s),full=obs>=s.kapacita;
     h+=`<div class="va-sk"><div class="ch">${skolkaZn(s.nazev)}</div>`
       +`<div class="va-num">${d.pritomno}<span>z ${obs} dětí dnes</span></div>`
       +`<div class="va-r">${d.omluveno} omluveno</div>`
-      +`<div class="va-r">${d.nevyreseno?`<b class="ds-warn">${d.nevyreseno} nevyřešeno</b>${vaTip(s.id,'Dítě nepřišlo a nikdo ho neomluvil. Uzavírá to vedoucí průvodce jako omluveno bez náhrady.')}`:'vše vyřešeno'}</div>`
+      +`<div class="va-r">${d.neomluveno} neomluveno</div>`
       +`<div class="va-r">${d.pruvodci} průvodci</div>`
       +`<div class="va-kap"><div class="cap-top"><span>Obsazená místa</span><b class="${full?'ds-warn':''}">${obs} z ${s.kapacita}${full?' (plno)':''}</b></div>`
       +`<div class="cap-bar"><span class="cap-fill skz-${s.id}" style="width:${Math.min(100,Math.round(obs/s.kapacita*100))}%"></span></div>`
@@ -2991,7 +2980,7 @@ window.goNahradyMinus=()=>{nhSkolka='vse';nhJenMinus=true;nhJenBez=false;nhOpen=
 /* SCREEN: ADMIN_DOCHAZKA – docházka dětí po dnech, týdnech a měsících, všechny školky nebo jedna (designérka 27. 12. 2026).
    Den = kdo dnes chybí a proč. Týden a měsíc = mřížka děti × dny jako „Podklady" k vyúčtování v dnešním IS;
    měsíc je zároveň kontrola před vystavením stravného. Z přehledu se otevírá den s vybranou školkou.
-   Jen čtení – docházku zapisuje a nevyřešené uzavírá vedoucí průvodce.
+   Jen čtení – docházku zapisuje vedoucí průvodce.
    Fialová = náhrada: dítě zůstalo déle, než má běžně. V dnešním IS je fialová nejspíš totéž – ověřit u Radky. */
 let dsSkolka='vse', dsPohled='den', dsM=6, dsDen=TODAYD;
 const dsReset=()=>{dsSkolka='vse';dsPohled='den';dsM=6;dsDen=TODAYD;};
@@ -3033,23 +3022,23 @@ function renderDochazkaA(){
   return h+(dsPohled==='den'?dsRenderDen():dsRenderMrizka());
 }
 function dsRenderDen(){
-  const sks=dsSkolky(), vic=sks.length>1, tridy=!vic&&sks[0].tridy.length>1, dnes=dsPor()===DS_DNES;
+  const sks=dsSkolky(), vic=sks.length>1, tridy=!vic&&sks[0].tridy.length>1;
   const dny=sks.map(s=>({s,d:dochazkaDne(s.id,dsDen,dsM)})), sum=f=>dny.reduce((n,x)=>n+x.d[f],0);
   const poradi={ne:0,om:1,ok:2};
   const deti=dny.flatMap(({s,d})=>d.deti.map(x=>({...x,sk:s.nazev}))).sort((a,b)=>poradi[a.stav]-poradi[b.stav]);
-  const om=sum('omluveno'), ne=sum('nevyreseno');
+  const om=sum('omluveno'), ne=sum('neomluveno');
   let h=`<div class="nh-sum">`
     +dsK('Ve školce',sum('pritomno'),`z ${deti.length} dětí`)+dsK('Omluveno',om,om?'důvod je u dítěte':'nikdo')
-    +(dnes?dsK('Nevyřešeno',ne,ne?'uzavírá vedoucí průvodce':'vše vyřešeno',ne?'ds-warn':''):dsK('Neomluveno',ne,ne?'nikdo neomluvil':'nikdo'))
+    +dsK('Neomluveno',ne,ne?'náhrada nevzniká':'nikdo')
     +dsK('Průvodci',sum('pruvodci'),vic?'ve službě':dny[0].d.jmena.join(', ')||'ve službě')+`</div>`;
   const stav=x=>x.stav==='ok'?(x.nah?'<span class="bdg nahr">náhrada</span>':'<span class="bdg ok">ve školce</span>'):x.stav==='om'?'<span class="bdg wait">omluveno</span>'
-    :dnes?'<span class="bdg part">nevyřešeno</span>':'<span class="bdg ne">neomluveno</span>';
+    :'<span class="bdg ne">neomluveno</span>';
   const doKdy=x=>dochCasy(x.c.skolka)[x.kod], nah=x=>`Zůstává déle, běžně do ${dochCasy(x.c.skolka)[x.plan]}`;
-  const pozn=x=>x.stav==='om'?`${dsVelke(x.duvod)}<small>${x.kdy}${x.vcas?'':', bez náhrady'}</small>`:x.stav==='ne'?'Nepřišlo, nikdo neomluvil':x.nah?nah(x):x.bezObeda?'Odchod před obědem':'';
-  h+=`<div class="dtab-wrap"><table class="dtab"><thead><tr>${['Dítě',...(vic?['Školka']:tridy?['Třída']:[]),'Docházka','Do kdy','Stav','Důvod a kdo omluvil'].map(x=>`<th><span>${x}</span></th>`).join('')}</tr></thead><tbody>`
+  const pozn=x=>x.kdy?`${dsVelke(x.duvod||'důvod neznáme')}<small>${x.kdy}</small>`:x.nah?nah(x):x.bezObeda?'Odchod před obědem':'';
+  h+=`<div class="dtab-wrap"><table class="dtab"><thead><tr>${['Dítě',...(vic?['Školka']:tridy?['Třída']:[]),'Docházka','Do kdy','Stav','Důvod a kdo nahlásil'].map(x=>`<th><span>${x}</span></th>`).join('')}</tr></thead><tbody>`
     +deti.map(x=>`<tr onclick="dsDite('${x.c.id}')" ${KLAV}><td class="nm">${x.c.n} ${x.c.sur}</td>${vic?`<td>${skolkaZn(x.sk)}</td>`:tridy?`<td>${x.c.trida}</td>`:''}<td>${REZIM_LAB[x.kod]}</td><td>${x.stav==='ok'?doKdy(x):'<span class="dt-no">–</span>'}</td><td>${stav(x)}</td><td>${pozn(x)||'<span class="dt-no">–</span>'}</td></tr>`).join('')+`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+deti.map(x=>`<button class="acard" onclick="dsDite('${x.c.id}')"><span style="flex:1"><span class="aname">${x.c.n} ${x.c.sur}</span><div class="ameta">${x.stav==='om'?`${dsVelke(x.duvod)} (${x.kdy}${x.vcas?'':', bez náhrady'})`:x.stav==='ne'?'Nepřišlo, nikdo neomluvil':`${REZIM_LAB[x.kod]}, do ${doKdy(x)}${x.nah?` (běžně do ${dochCasy(x.c.skolka)[x.plan]})`:''}${tridy?`, ${x.c.trida}`:''}`}</div>${vic?`<div class="ameta">${skolkaZn(x.sk)}</div>`:''}</span>${stav(x)}</button>`).join('')+`</div>`;
-  return h+`<div class="note2">Docházku zapisují průvodci ve své aplikaci, tady je jen ke čtení. „Bez náhrady" znamená omluvu až po 20:00 předchozího dne. ${dsCeloden()}</div>`;
+  h+=`<div class="nh-cards">`+deti.map(x=>`<button class="acard" onclick="dsDite('${x.c.id}')"><span style="flex:1"><span class="aname">${x.c.n} ${x.c.sur}</span><div class="ameta">${x.kdy?`${dsVelke(x.duvod||'důvod neznáme')} (${x.kdy})`:`${REZIM_LAB[x.kod]}, do ${doKdy(x)}${x.nah?` (běžně do ${dochCasy(x.c.skolka)[x.plan]})`:''}${tridy?`, ${x.c.trida}`:''}`}</div>${vic?`<div class="ameta">${skolkaZn(x.sk)}</div>`:''}</span>${stav(x)}</button>`).join('')+`</div>`;
+  return h+`<div class="note2">Docházku zapisují průvodci ve své aplikaci, tady je jen ke čtení. Omluvit jde do 20:00 předchozího dne, potom je den neomluvený a náhrada nevzniká. ${dsCeloden()}</div>`;
 }
 /* Mřížka děti × dny. V buňce je hodina, do kdy dítě zůstává (13 / 15 / 17) – stejná zkratka, jakou vedení zná
    z dnešního IS. Stav nese vždy i text, nejen barva. */
@@ -3061,9 +3050,9 @@ function dsRenderMrizka(){
   let h='';
   if(bylo){
     h+=`<div class="nh-sum">`+dsK('Dny ve školce',kc(sum('dny')),`${vse.length} dětí, ${bylo} ${bylo===1?'den':bylo<5?'dny':'dní'} provozu`)
-      +dsK('Omluvené dny',sum('om'),!sum('om')?'žádné':!sum('pozde')?'všechny včas':sum('pozde')===sum('om')?'pozdě, bez náhrady':`z toho ${sum('pozde')} bez náhrady`)
+      +dsK('Omluvené dny',sum('om'),sum('ne')?`a ${sum('ne')} neomluvených`:'žádné neomluvené')
       +dsK('Čerpané náhrady',sum('nah'),sum('nah')?`${fmtHod(sum('nahH'))} h, dítě zůstalo déle`:'nikdo nezůstal déle')
-      +(mes?dsK('Stravné',kc(sum('kc'))+' Kč',`${kc(sum('obedy'))} obědů${dsM===6?', zatím':''}`):dsK('Neomluvené dny',sum('ne'),sum('ne')?'nikdo neomluvil':'žádné'))+`</div>`;
+      +(mes?dsK('Stravné',kc(sum('kc'))+' Kč',`${kc(sum('obedy'))} obědů${dsM===6?', zatím':''}`):dsK('Neomluvené dny',sum('ne'),sum('ne')?'náhrada nevzniká':'žádné'))+`</div>`;
   }else h+=`<div class="note2 dm-plan">Tenhle týden teprve přijde, vidíte plánovanou docházku.</div>`;
   if(mes&&dsM===5)h+=`<div class="tile pl-akce"><div class="ch">Podklad pro stravné za květen</div><div class="pl-akce-r">`
     +(STRAVNE_KVETEN_VYST?`<span class="pl-hotovo">✓ Stravné za květen vystaveno</span>`:`<button class="btn-primary" onclick="plNahledStravne()">Vystavit stravné za květen</button>`)+`</div></div>`;
@@ -3071,17 +3060,17 @@ function dsRenderMrizka(){
   const je=f=>vse.some(r=>r.x.some(f)), leg=(cls,z,t)=>`<span><i class="dm-c ${cls}">${z}</i>${t}</span>`;
   h+=`<div class="dm-leg">`+leg('ok','15','ve školce do 15 hodin')
     +(je(x=>x.nah)?leg('nahr','17','náhrada, zůstává déle než běžně'):'')+(je(x=>x.stav==='om')?leg('om','om','omluveno'):'')
-    +(je(x=>x.stav==='ne')?leg('ne','ne',dsM===6?'neomluveno nebo nevyřešeno':'neomluveno'):'')+(je(x=>x.bezObeda)?leg('ok','15*','odchod před obědem'):'')
+    +(je(x=>x.stav==='ne')?leg('ne','ne','neomluveno'):'')+(je(x=>x.bezObeda)?leg('ok','15*','odchod před obědem'):'')
     +(je(x=>x.stav==='plan')?leg('plan','15','plán'):'')+`</div>`;
   const konec=([m,d],i)=>mes&&i&&wdm(m,d)===0?' ty':'', dnes=([m,d])=>poradiDne(m,d)===DS_DNES?' dnes':'';
   const hl=dny.map((x,i)=>{const [m,d]=x,t=`${DOW[wdm(m,d)]}<b>${d}.${mes?'':` ${m}.`}</b>`, sv=SVATKY[m][d];
     return `<th scope="col" class="${konec(x,i)}${dnes(x)}">${skolniDen(m,d)&&minule(m,d)?`<button onclick="dsOtevriDen(${m},${d})" title="Otevřít den ${d}. ${m}.">${t}</button>`:`<span${sv?` title="${sv}"`:''}>${t}</span>`}</th>`;}).join('');
-  const popis=(c,x,[m,d])=>`${c.n} ${c.sur}, ${d}. ${m}.: `+(x.stav==='om'?`omluveno, ${x.duvod} (${x.kdy}${x.vcas?'':', bez náhrady'})`:x.stav==='ne'?(poradiDne(m,d)===DS_DNES?'nevyřešeno, nikdo neomluvil':'neomluveno')
+  const popis=(c,x,[m,d])=>`${c.n} ${c.sur}, ${d}. ${m}.: `+(x.kdy?`${x.stav==='om'?'omluveno':'neomluveno'}, ${x.duvod||'důvod neznáme'} (${x.kdy})`
     :`${x.stav==='plan'?'plán ':''}do ${dochCasy(c.skolka)[x.kod]}${x.nah?`, náhrada (běžně do ${dochCasy(c.skolka)[x.plan]})`:''}${x.bezObeda?', odchod před obědem':''}`);
   const bunka=(c,x,den,i)=>{
     if(x.stav==='volno')return `<td class="${konec(den,i)} sv" title="${SVATKY[den[0]][den[1]]}"></td>`;
     const cas=dochCasy(c.skolka)[x.kod], hv=x.bezObeda?'*':'';
-    const [kr,dl]=x.stav==='om'?['om','omluveno']:x.stav==='ne'?['ne',poradiDne(...den)===DS_DNES?'nevyřešeno':'neomluveno']:[cas.slice(0,2)+hv,cas+hv];
+    const [kr,dl]=x.stav==='om'?['om','omluveno']:x.stav==='ne'?['ne','neomluveno']:[cas.slice(0,2)+hv,cas+hv];
     return `<td class="${konec(den,i)}${dnes(den)}"><span class="dm-c ${x.nah?'nahr'+(x.stav==='plan'?' plan':''):x.stav}" title="${esc(popis(c,x,den))}">${mes?kr:`<span class="dm-k">${kr}</span><span class="dm-d">${dl}</span>`}</span></td>`;};
   const sl=mes?['Dnů','Obědů','Stravné']:['Dnů'];
   h+=`<div class="dm-wrap" tabindex="0" role="region" aria-label="Docházka dětí po dnech"><table class="dm ${mes?'dm-m':'dm-t'}"><thead><tr><th scope="col" class="dm-n">Dítě</th>${hl}${sl.map(x=>`<th scope="col" class="dm-s">${x}</th>`).join('')}</tr></thead>`
