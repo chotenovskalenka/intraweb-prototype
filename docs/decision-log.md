@@ -2571,3 +2571,8 @@ opraveny, pravidla provozu a vzhled čekají na designérku. Co se tím změnilo
 - **Dnešní stav dítěte** u průvodců se mění jen přes `nastavStav` (ruší ruční omluvenku, nechá rodičovskou).
 - **Akce** se ukládají do měsíce vylistovaného v Seznamu (`modal.mi`).
 - **`esc()`** ošetřuje i `<`. Text od uživatele se nikdy nevypisuje bez `esc`/`escTa`.
+
+**Rozhodnuto designérkou (27. 12. 2026), body 1–6 zprávy:** platby k řešení přes všechny měsíce
+(`goPlatbyKResi`), upomínka jen po splatnosti a u částečně uhrazených (`lzeUpominat`), omluva
+u průvodců jen s důvodem (`omlCeka`, u jiných dnů `child.omluvy`), rozpis mění jen vedoucí
+(`smiSmeny`), povinná odpověď na oběd u dnešní absence, novinka z přehledu rodiče rovnou v detailu.

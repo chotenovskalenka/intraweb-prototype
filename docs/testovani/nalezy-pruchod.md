@@ -5,7 +5,8 @@ hospodářka, kuchyň a vedení. Technický průchod skriptem v prohlížeči, n
 
 **Výsledek:** žádná obrazovka nespadla, nic nepřetéká do strany, žádné tlačítko nevolá
 neexistující funkci. Chyby byly v ukládání, v kontrole formulářů a v údajích, které si mezi
-aplikacemi odporovaly. Jasné chyby jsou opravené, zbytek čeká na rozhodnutí.
+aplikacemi odporovaly. Jasné chyby jsou opravené, matoucí místa rozhodnutá, zbývají drobnosti
+a otázky k ukázkovým datům.
 
 ## Opraveno
 
@@ -34,21 +35,19 @@ aplikacemi odporovaly. Jasné chyby jsou opravené, zbytek čeká na rozhodnutí
 - Otcové se jmenovali „Petr Dvořáková", telefony měly šest číslic.
 - U některých dětí v matrice neodpovídalo rodné číslo pohlaví.
 
-## Potřebuje rozhodnutí
+## Rozhodnutí a otevřené body
 
-**Matoucí**
+**Matoucí** – rozhodnuto a hotovo 27. 12. 2026 (designérka souhlasila se všemi návrhy)
 
-1. **Platby k řešení (vedení).** Přehled hlásí 19 plateb, ale otevře červen, kde po splatnosti
-   nic není. Návrh: po kliknutí ukázat všechny k řešení bez ohledu na měsíc.
-2. **Upomínka (vedení).** Jde poslat i na fakturu, která ještě není splatná nebo čeká na
-   spárování. Návrh: jen po splatnosti a částečně uhrazené.
-3. **Omluveno bez důvodu (vedoucí).** Vedoucí může dítě označit „Omluveno" a důvod nevyplnit,
-   rodič ho vyplnit musí. Návrh: chtít důvod i tady.
-4. **Rozpis průvodců.** Směny kolegů může měnit i řadový průvodce. Návrh: jen vedoucí.
-5. **Oběd při dnešní absenci (rodič).** Když rodič nevybere, zda oběd vyzvedne, uloží se „propadá".
-   Návrh: odpověď vyžadovat.
-6. **Novinka z přehledu (rodič).** Klepnutí otevře seznam, ne tu konkrétní novinku.
-   Návrh: otevřít rovnou ji.
+1. **Platby k řešení (vedení).** Klepnutí na přehledu otevře všechny platby k řešení bez ohledu
+   na měsíc, od nejstaršího dluhu. Zpět vede „Zobrazit po měsících".
+2. **Upomínka (vedení).** Jde poslat jen po splatnosti a k částečně uhrazeným, ostatní vybrané
+   faktury se vynechají a hláška řekne kolik.
+3. **Omluveno jen s důvodem (vedoucí, hospodářka).** Stav se změní, až když je důvod vybraný.
+   Platí i pro budoucí a zpětné dny v týdenní tabulce.
+4. **Rozpis průvodců** mění jen vedoucí, ostatní (i hospodářka) ho mají ke čtení.
+5. **Oběd při dnešní absenci (rodič).** Bez odpovědi, zda si ho vyzvedne, absence nejde odeslat.
+6. **Novinka z přehledu (rodič)** se otevře rovnou, zpět vede na přehled.
 
 **Drobnosti**
 
