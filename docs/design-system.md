@@ -463,7 +463,8 @@ v textu píšeme Lexendem: Alegreya má minuskové číslice, v datu se hůř č
 
 **Kresby** – linoryty designérky ([src/scripts/kresby.js](../src/scripts/kresby.js), `kresba(k)`),
 barvu berou z inkoustu (`currentColor`), jsou dekorace (`aria-hidden`):
-- **ptáček v hlavičce** ve čtyřech ročních obdobích (`kresbaPtacek(měsíc)`): jaro 3–5, léto 6–8,
+- **Dubánek v hlavičce** (od 27. 12. 2026 místo ptáčka, `SKOLA.hlavicka`): dřevěná loutka školky, originál z podkladů, sedí za kartami, po celý rok stejný. **Andělka**, kočička školky malovaná vodovkami, vykukuje zpoza karty Novinky ze školky;
+- **ptáček** (v `kresby.js` zůstává, v hlavičce už není) ve čtyřech ročních obdobích (`kresbaPtacek(měsíc)`): jaro 3–5, léto 6–8,
   podzim 9–11, zima 12–2. Všechny varianty mají stejný formát, kompozice se nehýbe; text hlavičky
   má vyhrazený sloupec a pod kresbu nezajíždí;
 - **kresby v kartách** vpravo nahoře, přesahují do rohu (třídnice, básnička, akce); obsah karty

@@ -2632,3 +2632,11 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
   Vhaaji ne, tam by to měly být linoryty designérky.
 - **Užší okno počítače (900–1239 px):** přehled průvodců má dva sloupce místo tří a čtyř, Nepřijdou je přes celou šířku.
   Dřív čísla docházky přesahovala do Vzkazů a obrázky do nadpisů. Platí pro všechny školky.
+
+## Vhaaji: Dubánek v hlavičce, kočička Andělka na novinkách (27. 12. 2026)
+
+- Designérka: ptáčka školka moc nepoužívá. Její postavy jsou **Dubánek** (dřevěná loutka), **vodovky** a nově živá **kočička Andělka**.
+- **Dubánek** je v hlavičce přehledu u rodičů i všech rolí průvodců. Je to originál z podkladů, nic se negenerovalo.
+  Karty jdou přes něj, proto jsou ve Vhaaji neprůhledné.
+- **Andělka** se drží horní hrany karty „Novinky ze školky" u rodičů. Obrázek je vygenerovaný podle popisu její podoby.
+- Linoryty na ostatních kartách zůstaly.
