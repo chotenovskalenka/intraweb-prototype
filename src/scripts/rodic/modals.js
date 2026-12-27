@@ -191,8 +191,9 @@ window.absClose=()=>{absModal=null;render();};
 window.absSubmit=()=>{
   const c=cur();
   if(!absModal.duvod){showToast('Vyberte důvod absence');return;}
+  if(absModal.obed===null){showToast('Vyberte, zda si oběd vyzvednete');return;}
   c.att[TODAY]='OM'; c.duvody[TODAY]=absModal.duvod; if(absModal.pozn)c.notes[TODAY]=absModal.pozn;
-  c.obed=c.obed||{}; c.obed[TODAY]=absModal.obed===true;
+  c.obed=c.obed||{}; c.obed[TODAY]=absModal.obed;
   const om={id:uid(),od:TODAY,do:TODAY,duvod:absModal.duvod,pozn:absModal.pozn,stav:'po-deadlinu',nahradaIds:[]};
   const n=nahFrom(juneDate(TODAY),'nevznikla',{den:TODAY,omId:om.id,exp:'–',expT:Infinity,h:0});
   c.nahrady.push(n); om.nahradaIds.push(n.id); c.omluvenky.unshift(om);
