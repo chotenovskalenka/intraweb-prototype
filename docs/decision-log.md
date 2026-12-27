@@ -2520,3 +2520,5 @@ i objednávka; jestli kuchyň přijetí potvrzuje.
   historie „Odeslané objednávky" včetně oprav, po rozkliknutí počty po školkách.
 - **Zbývá pro vývoj:** adresa kuchyně; přístup Radky do téhle sekce (v prototypu je v roli Ksenia)
   a kdo posílá, když Radka nemůže; jestli kuchyň přijetí potvrzuje.
+- **„Hotovo" jen u objednávky, u dneška zrušeno** (designérka): dnešní čísla už nikdo nepotvrzuje,
+  rozhoduje se večer před odesláním. Přehled ukazuje, na koho se u objednávky čeká.

@@ -166,6 +166,7 @@
 .kuch .np b{text-align:right}
 .kuch-tab .pin{width:72px;min-height:44px;margin:0}
 .kuch-tab .dt-no{white-space:nowrap}
+.kuch-tab .kuch-td{text-align:right}
 .kuch-tab .kuch-akce{margin:0}
 .kuch-tab .kuch-akce .btn-primary,.kuch-tab .kuch-akce .btn-ghost{padding:0 14px}
 .kuch-upr{display:block;white-space:nowrap;font-size:var(--text-note);font-weight:500;color:var(--state-warn-ink)}
@@ -180,7 +181,7 @@
 .kuch-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap;font-size:var(--text-small)}
 .kuch-check input{width:20px;height:20px;margin:0;accent-color:var(--color-primary)}
 .kuch-check.on{color:var(--state-ok-ink);font-weight:600}
-.kuch-stav{margin:0 2px var(--space-sm);font-size:var(--text-body)}
+.kuch-stav{margin:0 0 var(--space-sm);font-size:var(--text-body)}
 .kuch-stav.on{color:var(--state-ok-ink);font-weight:600}
 .kuch-stav.warn{color:var(--state-warn-ink);font-weight:600}
 /* Objednávka: vlevo počty, vpravo náhled mailu kuchyni */
@@ -210,7 +211,7 @@
   .obj-hist{grid-column:1/-1}
   #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
 }
-/* tabulka až tam, kde se vejde i s „Hotovo“ a úpravou; pod tím karty */
+/* tabulka až tam, kde se vejde i s rozepsanou úpravou; pod tím karty */
 @media (min-width:1240px){
   .kuch-karty{display:none}
   .kuch-tab{display:table;width:100%}
