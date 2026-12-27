@@ -151,7 +151,7 @@ window.closeAkceDetail=()=>{detailA=null;renderModalRoot();};
 window.editFromDetail=()=>{const id=detailA;detailA=null;openAkce(id);};
 window.openCell=(ci,d)=>{if(!denEditovatelny(d))return;cellM={ci,d};renderModalRoot();};
 window.closeCell=()=>{cellM=null;renderModalRoot();};
-window.setCell=code=>{const d=cellM.d;if(d===TODAYD)data[cellM.ci].status=code;else data[cellM.ci].att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
+window.setCell=code=>{const d=cellM.d;if(d===TODAYD)nastavStav(data[cellM.ci],code);else data[cellM.ci].att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
 
 /* --- P4: nový seznam dětí (kroužek, výjezd, …) --- název + zaškrtnutí dětí. */
 let seznamM=null;

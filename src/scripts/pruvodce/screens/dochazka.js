@@ -261,11 +261,14 @@ window.dochUkaz=i=>{const c=data[i];query='';if(!inTab(c,tab))tab=here(c)?(mode=
   open=smiZapisovat()?i:-1;render();const r=document.getElementById('r'+i);if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
 window.toggle=i=>{if(!smiZapisovat())return;open=open===i?-1:i;document.getElementById('roster').innerHTML=rosterHTML();vratFokus(`#r${i} .rmain`);};
 window.onSearch=v=>{query=v;document.getElementById('roster').innerHTML=rosterHTML();};
-window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);c.status=bylTu?'neomluveno':'pritomen';
+/* Jediné místo, kde se mění dnešní stav: vrácení do školky i „nepřišlo" ruší ruční omluvenku,
+   jinak by zůstala viset u přítomného dítěte. Omluvenka od rodiče zůstává – po omylem
+   zaškrtnutém dítěti se odškrtnutím vrátí „omluveno", ne „nepřišlo". */
+function nastavStav(c,v){c.status=v;if(v!=='omluveno')delete c.guideExcuse;}
+window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);nastavStav(c,bylTu?(c.parentExcuse?'omluveno':'neomluveno'):'pritomen');
   render();vratFokusChk(i,pos);showToast(bylTu?`${full(c)} → absence`:`${full(c)} → ve školce`);};
 window.setPlan=(i,v)=>{if(!smiZapisovat())return;data[i].plan=v;render();showToast('Docházka uložena ✓');};
-window.setStatus=(i,v)=>{if(!smiZapisovat())return;const c=data[i];c.status=v;
-  if(v==='pritomen')delete c.guideExcuse;   // vrácení do školky ruší i ruční omluvenku
+window.setStatus=(i,v)=>{if(!smiZapisovat())return;nastavStav(data[i],v);
   render();showToast('Docházka uložena ✓');};
 /* Vedoucí uzavírá absenci: důvod → vznikne ruční omluvenka (vždy bez náhrady) a stav omluveno. */
 window.setGuideReason=(i,v)=>{if(!smiZapisovat())return;const c=data[i];
