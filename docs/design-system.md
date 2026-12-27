@@ -158,7 +158,7 @@ body 15/23, label 13/18, hint 12/16 (px/px). Ladí se ve 4.2.
 
 > **Stav: V2 schváleno.** Barvy ✅, nadpisy Bricolage Grotesque ✅, tělo/UI Inter ✅, směr UI
 > whitespace + barva (sweet spot) ✅. Fáze 4.1 uzavřena. Hodnoty se přenesou do `tokens.css`
-> ve fázi 4.2. Skiny sesterských školek mění **jen barevnost**; typografie je společná (BRIEF kap. 10).
+> ve fázi 4.2. Kuchyň a vedení mají společný neutrální vzhled (`spolecna`, viz decision-log 27. 12. 2026). Skiny sesterských školek mění **jen barevnost**; typografie je společná (BRIEF kap. 10).
 
 ---
 

@@ -2655,3 +2655,13 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
   Kalendář ukazuje na počítači pět akcí a odkaz na celý, dřív celý měsíc. Pořadí na mobilu se nezměnilo.
 - **Rozcestník podle školek** (designérka, týž den: ukázat design vývojáři). Karta školky = její pozadí a postava, rodič, vedoucí průvodce, design systém.
   Na kartě jsou všechny role školky (rodič, vedoucí, průvodce, hospodářka), kuchyň a vedení mají společnou kartu pod nimi. Obrázky jsou zmenšené kopie z appky, vložené přímo v `index.html`.
+
+## Společný vzhled pro kuchyň a vedení (27. 12. 2026)
+
+- Kuchyň a vedení pracují se všemi školkami najednou, proto nemají vzhled žádné z nich (dřív měly Vhaaji). Schválil směr: designérka.
+- Písmo, karty, tlačítka a krémová jsou stejné jako u školek, hlavní barva je **břidlicová**. Bez akvarelu, postav a obrázků.
+- **Školka = barevná tečka a název** (`skolkaZn`): Vhaaji zelená, Jaata růžová z loga (její zelená by splývala s Vhaaji),
+  Maata oranžová, Kouzlo lesa šedá, protože vlastní vzhled nemá. Barva nikdy nestojí sama. Domluvená byla malá loga; tečka je místo nich, protože detailní logo by v řádku bylo příliš drobné (úsudek, nevyzkoušeno, k potvrzení).
+- Značka v menu jsou tři skvrny v barvách školek, název „Intraweb školek". Obojí je návrh, není to logo.
+- **Přehled vedení:** nahoře panel se sloupcem na školku (docházka dnes i obsazená místa, dřív dvě karty), pod ním tři karty k řešení s odkazem v patě.
+- Ostatní sekce vedení zatím dostaly jen písmo a barvy, rozložení a „·" se upraví po odsouhlasení přehledu.
