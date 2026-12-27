@@ -71,10 +71,11 @@ window.plTog=id=>{plSel.has(id)?plSel.delete(id):plSel.add(id);render();};
 window.plVybratVse=on=>{plList().forEach(f=>on?plSel.add(f.id):plSel.delete(f.id));render();};
 window.plUpominka=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
   if(!v.length){showToast('Vybrané faktury jsou uhrazené – upomínka není potřeba');return;}
-  v.forEach(f=>f.upominka='3. 6.');plSel.clear();render();showToast(`Upomínka odeslána ${v.length} ${v.length===1?'rodině':'rodinám'} · e-mailem podle šablony`);};
+  v.forEach(f=>f.upominka='3. 6.');plSel.clear();render();const r=new Set(v.map(f=>f.ditId)).size;showToast(`Upomínka odeslána ${r} ${r===1?'rodině':'rodinám'} · e-mailem podle šablony`);};
 window.plUhrazeno=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
+  if(!v.length){showToast('Vybrané faktury už jsou uhrazené');return;}
   v.forEach(f=>{f.stav='uhrazeno';f.uhrazeno=0;f.poDnu=0;f.rucne=true;});plSel.clear();render();
-  showToast(`${v.length} ${v.length===1?'faktura označena':'faktury označeny'} jako uhrazené · spárováno ručně`);};
+  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'} · spárováno ručně`);};
 /* Stravné za květen z docházky – náhled napřed, jak to chtěla Radka: kolik faktur, a děti
    s poznámkou „odchod před obědem", u kterých se oběd účtovat nemá. */
 window.plNahledStravne=()=>{
