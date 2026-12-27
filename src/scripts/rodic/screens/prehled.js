@@ -90,7 +90,7 @@ function renderDashboard(){
   let blkNovinky='';
   {const nws=NEWS.filter(n=>TODAY<=n.until).slice(0,5);
    if(nws.length){blkNovinky=`<div class="tile newsbox"><div class="ch">Novinky ze školky</div>`;
-     nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="go('aktuality')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
+     nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="openNovinka('${n.id}')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
      blkNovinky+=`<button class="cardlink" onclick="go('aktuality')">Všechny novinky<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}}
 
   // Měsíční program – bez narozenin (mobil: 7.)

@@ -39,7 +39,7 @@ window.stepNovStrana=d=>{novStrana=Math.max(1,novStrana+d);render();};
 // datum → vlasová linka → text → fotky. Bez boxů (prostor a linky, ne rámečky).
 function renderNovinka(){
   const n=NEWS.find(x=>x.id===overlay.id);if(!n)return '';
-  let h=`<div class="novdet"><button class="back" onclick="closeOverlay()">← Zpět na novinky</button>`;
+  let h=`<div class="novdet"><button class="back" onclick="closeOverlay()">← ${section==='prehled'?'Zpět na přehled':'Zpět na novinky'}</button>`;
   if(n.img)h+=photoBox('nd-hero',n.img);
   h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}`;
   h+=`<h1 class="nd-t">${n.t}</h1>`;
@@ -48,4 +48,4 @@ function renderNovinka(){
   if(n.imgs&&n.imgs.length)h+=`<div class="nd-gal"><div class="ch">Fotky</div><div class="gal">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div></div>`;
   return h+`</div>`;
 }
-window.openNovinka=id=>{overlay={type:'novinka',id};render();};
+window.openNovinka=id=>{overlay={type:'novinka',id};render();window.scrollTo(0,0);const s=document.querySelector('.scroll');if(s)s.scrollTop=0;};
