@@ -50,7 +50,7 @@ html[data-skolka="jaata"]{
 html[data-skolka="jaata"] .dh-t{color:var(--color-text)}
 /* vlna je jen nahoře za nadpisem a vpravo pod panenkou; řádky „Dnes je…" leží na čisté béžové (designérka 27. 12. 2026) */
 html[data-skolka="jaata"] .screen::before{height:270px;opacity:1;
-  background:var(--rouno) center -30px/980px auto no-repeat;
+  background:var(--hlavicka) center -30px/980px auto no-repeat;
   --maska:linear-gradient(#000 30px,transparent 84px),radial-gradient(150px 250px at calc(100% - 62px) 0,#000 55%,transparent);
   -webkit-mask-image:var(--maska);mask-image:var(--maska)}
 html[data-skolka="jaata"] .screen::after{display:none}
@@ -99,3 +99,9 @@ html[data-skolka="jaata"]{   /* tyrkysová tlačítka, zelené odkazy a výběr 
   --wash-primary:rgba(120,195,90,.09); --soft-primary:rgba(120,195,90,.2); --edge-primary:rgba(0,103,43,.24); --state-brand-bg:rgba(120,195,90,.2)}
 html[data-skolka="jaata"] :is(.btn-primary,.addbig,.omluvbtn,.savebtn,.odbtn):not(:disabled,.dis,.danger,.ghost,.ghostred,.tr-btn-danger){background:var(--color-action)}
 html[data-skolka="jaata"] .c-badge{background:var(--tint-pop);color:var(--color-pop)}
+/* Jaata: pod nadpisem stránky je vždy světlý pramen, vlna je proto přichycená k levému okraji obsahu, ne ke středu.
+   (286 px = menu a okraj; 50vw - 369px = levý okraj obsahu na širokém monitoru.) */
+html[data-skolka="jaata"] .screen::before{background-repeat:repeat-x;background-size:1960px auto;background-position:-256px -86px}
+@media (min-width:900px){
+  html[data-skolka="jaata"] .screen::before{background-size:2800px auto;background-position:calc(max(286px,50vw - 369px) - 536px) -6px}
+}
