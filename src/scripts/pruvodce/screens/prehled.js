@@ -46,7 +46,7 @@ function renderPrehled(){
   const todays=GUIDESHIFT.map((g,i)=>({g,i})).filter(x=>serving(x.g.days[TODAY])).sort((a,b)=>minOf(a.g.days[TODAY])-minOf(b.g.days[TODAY]));
   const prvni=todays.length?minOf(todays[0].g.days[TODAY]):0;
   const usIdx=todays.some(x=>x.i===uspavaToday)?uspavaToday:(todays[0]?todays[0].i:-1);
-  const dlouhy=wd(TODAYD)===celoden(SKOLA.id).den;
+  const dlouhy=jeCeloden(SKOLA.id,wd(TODAYD));
 
   /* ── Docházka: počty jako skvrny ──
      Přítomni + Absence = všechny děti. Pod nimi „z přítomných": dopolední, odpolední

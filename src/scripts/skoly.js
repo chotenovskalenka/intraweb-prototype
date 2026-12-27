@@ -91,16 +91,17 @@ const NAHR_PRAVIDLA={
   maata:{typ:'balik',pololeti:.5,overeno:true,
     dopoledne:{2:44,3:66,4:100,5:110},celyDen:{2:60,3:90,4:120,5:150}},
 };
-/* Do kdy děti zůstávají (designérka 27. 12. 2026): Vhaaji a Jaata do 13:30 / 15:00 / 17:00.
-   Maata má podle příručky 2024/25 dopolední do 13:00 – ověřit. Kouzlo lesa v podkladech není, převzato z Vhaaji.
-   `h` = délka dne v hodinách, počítá se z ní náhrada. */
-const DOCH_CASY={zaklad:{D:'13:30',O:'15:00',C:'17:00',h:{D:5.5,O:7,C:9}},maata:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
+/* Do kdy děti zůstávají (designérka 27. 12. 2026): všude 13:00 / 15:00 / 17:00.
+   `h` = délka dne v hodinách od 8:00, počítá se z ní náhrada. Školka s jinými časy dostane vlastní záznam. */
+const DOCH_CASY={zaklad:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
 const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
-/* Celodenní docházka je jen jeden den v týdnu, jindy se dítě počítá jako odpolední. Vhaaji úterý (příručka),
-   Jaata čtvrtek (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek). Maata a Kouzlo
-   lesa v podkladech nejsou, převzato úterý – ověřit. Číslo = index dne v týdnu jako u wd(). */
-const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'}};
+/* Kdy je celodenní docházka; v ostatní dny se dítě počítá jako odpolední. Vhaaji úterý (příručka), Jaata čtvrtek
+   (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek), Maata každý den (designérka
+   27. 12. 2026). Kouzlo lesa v podkladech není, převzato úterý – ověřit. `den` = index dne v týdnu jako u wd(). */
+const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'},
+  maata:{kazdy:true,den:1,nazev:'úterý',kdy:'každý den',prid:'celodenní'}};
 const celoden=id=>CELODEN[id]||CELODEN.zaklad;
+const jeCeloden=(id,dow)=>!!celoden(id).kazdy||celoden(id).den===dow;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);

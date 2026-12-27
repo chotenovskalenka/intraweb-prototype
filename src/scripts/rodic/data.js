@@ -31,12 +31,12 @@ const duvodSelect=(val,onchange)=>`<select class="pin" onchange="${onchange}">`
   +DUVODY.map(([k,l])=>`<option value="${k}"${val===k?' selected':''}>${l}</option>`).join('')+`</select>`;
 /* Náhrady v HODINÁCH (rozhodnutí 10. 10. 2026, shodně s adminem). Pravidlo Vhaaji (příručka):
    náhrada = 20 % omluvené absence. Každý včas omluvený den tedy připíše 20 % své délky –
-   dopolední 5,5 h → 1,1 h, odpolední 7 h → 1,4 h, celodenní úterý 9 h → 1,8 h. Záznam v poli
+   dopolední 5 h → 1 h, odpolední 7 h → 1,4 h, celodenní úterý 9 h → 1,8 h. Záznam v poli
    `nahrady` zůstává jeden na omluvený den, jen nese hodiny (`h`). */
 const HOD_KODU=dochCasy(SKOLA.id).h, NAHR=NAHR_PRAVIDLA[SKOLA.id];   // pravidlo školky viz skoly.js
 /* Maata má pevný balík hodin na školní rok – omluva ho nezvyšuje, jen dovolí den nahradit. */
 const jeBalik=NAHR.typ==='balik';
-const planKod=(c,d)=>c.base==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':c.base;              // plán dne bez omluvy
+const planKod=(c,d)=>c.base==='C'&&!jeCeloden(SKOLA.id,wd(d))?'O':c.base;              // plán dne bez omluvy
 const hodinyNahrady=(c,d)=>jeBalik?0:Math.round(HOD_KODU[planKod(c,d)]*NAHR.p*10)/10;
 const fmtHod=h=>(Math.round(h*10)/10).toLocaleString('cs-CZ')+' h';
 // zůstatek se všude odvozuje z pole – součet hodin dostupných náhrad
@@ -244,8 +244,8 @@ const TODAY_M=5;   // měsíc „dneška" (0=leden … 5=červen) – zdroj pro 
 const MONTHS_V=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'];
 const editable=d=>d>TODAY;
 
-// celodenní docházka je jen jeden den v týdnu (celoden v skoly.js) – v ostatní dny platí odpolední
-const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':c.base);
+// celodenní docházka je jen v celodenní dny školky (jeCeloden v skoly.js) – v ostatní dny platí odpolední
+const code=(c,d)=>c.att[d]||(c.base==='C'&&!jeCeloden(SKOLA.id,wd(d))?'O':c.base);
 /* Do 20:00 předchozího dne OM (omluveno, vznikne náhrada), potom NE (neomluveno s důvodem, bez náhrady). */
 const jeAbs=k=>k==='OM'||k==='NE';
 const absKod=d=>beforeDeadline(d)?'OM':'NE';

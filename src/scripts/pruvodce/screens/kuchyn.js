@@ -4,8 +4,8 @@
    jídla porce bez alergenu. Jména jen tam, kde je kuchyň opravdu potřebuje: oběd
    k vyzvednutí a alergie na výdej (ten se tiskne na papír, u výdeje se do mobilu nekouká).
 
-   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:30
-   (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní v úterý do 17:00. */
+   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:00
+   (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní do 17:00. */
 // další pracovní den – na ten se objednává
 function kuchDalsiDen(){let z=TODAYD+1;while(isWE(z)&&z<30)z++;return z;}
 function porceDne(d){

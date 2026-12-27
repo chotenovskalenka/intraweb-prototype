@@ -311,8 +311,8 @@ const DNU_MES={5:31,6:30}, SVATKY={5:{1:'Svátek práce',8:'Den vítězství'},6
 const wdm=(m,d)=>m===6?wd(d):(d+3)%7;
 const poradiDne=(m,d)=>m===5?d:31+d, zPoradi=p=>p>31?[6,p-31]:[5,p];   // pořadí od 1. 5.
 const skolniDen=(m,d)=>wdm(m,d)<5&&!SVATKY[m][d], minule=(m,d)=>poradiDne(m,d)<=poradiDne(6,TODAYD);
-// režim platný ten den: celodenní jen v celodenní den školky (celoden v skoly.js), jinak odpolední – stejně jako u průvodců a rodičů
-const dochKod=(c,m,d)=>c.rezim==='C'&&wdm(m,d)!==celoden(c.skolka).den?'O':c.rezim;
+// režim platný ten den: celodenní jen v celodenní dny školky (jeCeloden v skoly.js), jinak odpolední – stejně jako u průvodců a rodičů
+const dochKod=(c,m,d)=>c.rezim==='C'&&!jeCeloden(c.skolka,wdm(m,d))?'O':c.rezim;
 
 /* Čerpání náhrad musí sedět s kalendářem i s režimem dítěte: dopolední si bere odpoledne do 15:00 nebo celodenní den
    do 17:00, odpolední jen celodenní den, celodenní už nemá co prodloužit (zbývá mu tábor). */
@@ -323,15 +323,15 @@ NAHRADY_DETI.forEach((c,i)=>{
   c.cerp.forEach((x,j)=>{if(x.typ==='tabor')return;
     if(c.rezim==='O')x.typ='utery';
     const [d,m,r]=x.datum.split('. ').map(Number), t=new Date(r,m-1,d);
-    let den=cd.den;if(x.typ!=='utery'){den=(i+j)%5;if(den===cd.den)den=(den+1)%5;}
+    let den=cd.den;if(cd.kazdy)den=(i+j)%5;else if(x.typ!=='utery'){den=(i+j)%5;if(den===cd.den)den=(den+1)%5;}
     t.setDate(t.getDate()-(t.getDay()+6)%7+den+(m===5&&d===12&&i%2?7:0));
     x.datum=`${t.getDate()}. ${t.getMonth()+1}. ${t.getFullYear()}`;
     x.popis=x.typ==='utery'?`${cd.prid} docházka do 17:00`:'odpoledne navíc (do 15:00)';});
   c.cerpanoH=c.cerp.reduce((n,x)=>n+x.h,0);
 });
-{ // jedna náhrada i v tomhle týdnu, ať je fialová vidět i v červnu (úterý 2. 6., Maata)
+{ // jedna náhrada i v tomhle týdnu, ať je fialová vidět i v červnu (2. 6., Maata)
   const c=NAHRADY_DETI.find(x=>x.skolka==='maata'&&x.rezim==='O'&&x.n!=='Sam');
-  if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'úterní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
+  if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'celodenní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
 }
 /* Květen: kdo který den chyběl. Včas omluvené dny vycházejí ze stejných hodin jako „Vznik" v Náhradách, takže obě
    sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Neomluvené dny náhradu nedávají. */

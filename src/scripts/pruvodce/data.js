@@ -1,8 +1,5 @@
 /* DATA: PRUVODCE – seed data + čisté datové helpery sdílené více obrazovkami */
 function planCode(p){return p==='celodenní'?'C':p==='dopolední'?'D':'O';}
-// celodenní docházka je jen v úterý (index 1) – v ostatní dny platí odpolední
-function weekFor(i,plan){const b=planCode(plan),a=b==='C'?['O','C','O','O','O']:[b,b,b,b,b];
-  if(i%3===0)a[1]='C';if(i%5===0)a[0]='D';if(i%4===0)a[3]='';if(i%7===0)a[4]='';return a;}
 const LEZ=[0,2,3,6,8,11,14,18,21,24];
 // jména, docházka, narození, předškoláci a alergie jsou ve sdíleném deti-vhaaji.js
 const data=DETI_VHAAJI.map((c,i)=>({...c,status:'pritomen',att:{},lez:LEZ.includes(i),vek:2026-Number(c.nar.slice(-4))}));
@@ -277,8 +274,8 @@ const kratke=c=>c.sur?`${c.n} ${c.sur.charAt(0)}.`:c.n;
 const byAlpha=(a,b)=>a.c.n.localeCompare(b.c.n,'cs');
 
 const TODAYD=3;
-// celodenní docházka je jen jeden den v týdnu (podle školky, celoden v skoly.js) – jindy se dítě počítá jako odpolední
-const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':b;};
+// celodenní docházka je jen v celodenní dny školky (jeCeloden v skoly.js) – jindy se dítě počítá jako odpolední
+const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&!jeCeloden(SKOLA.id,wd(d))?'O':b;};
 function todayCode(c){if(c.status==='omluveno')return 'OM';if(!here(c))return '';return baseCode(c,TODAYD);}
 function getCode(c,d){if(d===TODAYD)return todayCode(c);if(Object.prototype.hasOwnProperty.call(c.att,d))return c.att[d];return isWE(d)?'':baseCode(c,d);}
 function presentCount(d){return data.filter(c=>{const k=getCode(c,d);return k&&k!=='OM';}).length;}

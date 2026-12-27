@@ -23,14 +23,14 @@ const inTab=(c,t)=>{
    Pořadí jako dlaždice na přehledu: přítomni, absence, pak rozpad přítomných a spáči na konci. */
 const TABS_BEZNY=[['rano','Přítomni'],['neprit','Absence'],['poobede','Dopolední'],['odpoledni','Odpolední'],['spi','Spí']];
 const TABS_SPEC=g=>[['skolka','Školka ráno'],['vyprava',g],['obed','Oběd'],['spi','Spí'],['neprit','Absence']];
-const TABS_BY=()=>mode==='bezny'?(wd(TODAYD)===celoden(SKOLA.id).den?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY):TABS_SPEC(mode==='pred'?'Předškoláci':'Lezci');
+const TABS_BY=()=>mode==='bezny'?(jeCeloden(SKOLA.id,wd(TODAYD))?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY):TABS_SPEC(mode==='pred'?'Předškoláci':'Lezci');
 const CTX={rano:['Kdo dnes přišel',''],
   skolka:['Ráno ve školce',''],
   vyprava:['Na výpravě',''],
   obed:['Oběd – všichni',''],
   spi:['Spáči v maringotce','Zaškrtnuté dítě je ve školce. Odškrtnutím ho zapíšeš jako absenci – zaškrtnutím ho vrátíš zpět.'],
   poobede:['Dopolední docházka',`Tyhle děti odcházejí po obědě (do ${dochCasy(SKOLA.id).D}).`],
-  celodenni:['Celodenní docházka',`${celoden(SKOLA.id).prid.replace(/^./,z=>z.toUpperCase())} dlouhý den – tyhle děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
+  celodenni:['Celodenní docházka',`${celoden(SKOLA.id).kazdy?'Tyhle':celoden(SKOLA.id).prid.replace(/^./,z=>z.toUpperCase())+' dlouhý den – tyhle'} děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
   odpoledni:['Odpolední docházka',`Tyhle děti zůstávají i odpoledne (do ${dochCasy(SKOLA.id).O}).`],
   neprit:['Absence','']};
 function counts(){const o={};TABS_BY().forEach(([k])=>o[k]=data.filter(c=>inTab(c,k)).length);o.pres=data.filter(here).length;return o;}
@@ -122,7 +122,7 @@ function inTabD(c,t,d){
   if(t==='spi')return (k==='O'||k==='C')&&!!c.spi;
   return pr;
 }
-const tabsDne=d=>d===TODAYD?TABS_BY():(wd(d)===celoden(SKOLA.id).den?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY);
+const tabsDne=d=>d===TODAYD?TABS_BY():(jeCeloden(SKOLA.id,wd(d))?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY);
 /* Řádek dítěte je stejný každý den: zaškrtávátko, dítě, tečka vzkazu, jeden štítek režimu,
    šedý doplněk. Den, který role nesmí měnit, má zaškrtávátko neaktivní (stav je vidět, nejde
    klepnout). Dnešek rozbaluje řádek s úpravami, jiný den otevře volbu kódu (openCell). */

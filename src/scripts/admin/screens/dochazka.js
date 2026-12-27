@@ -34,9 +34,10 @@ function dsHlavicka(){
 const dsK=(l,n,t,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${n}</div><div class="nh-s">${t}</div></div>`;
 const dsVelke=t=>t.replace(/^./,z=>z.toUpperCase());
 const dsSkolky=()=>SKOLKY.filter(s=>dsSkolka==='vse'||s.id===dsSkolka);
-// „Celodenní docházka je jen v úterý, v Jaatě ve čtvrtek" – podle toho, které školky jsou vidět
-const dsCeloden=()=>{const s=dsSkolky().map(x=>x.id), j=s.includes('jaata');
-  return `Celodenní docházka je jen ${j&&s.length===1?celoden('jaata').kdy:celoden().kdy+(j?`, v Jaatě ${celoden('jaata').kdy}`:'')}, ostatní dny jsou tyto děti zapsané jako odpolední.`;};
+// kdy je celodenní docházka, podle toho, které školky jsou vidět
+const celodenKdy=sk=>sk.length===1?celoden(sk[0].id).kdy:sk.map(s=>`${s.nazev} ${celoden(s.id).kdy}`).join(', ');
+const dsCeloden=()=>{const sk=dsSkolky();
+  return `Celodenní docházka${sk.length===1?' je':':'} ${celodenKdy(sk)}.`+(sk.every(s=>celoden(s.id).kazdy)?'':' V ostatní dny jsou tyto děti zapsané jako odpolední.');};
 function renderDochazkaA(){
   const h=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([id,l])=>
     `<button class="${dsSkolka===id?'on':''}" aria-pressed="${dsSkolka===id}" onclick="setDsSkolka('${id}')">${id==='vse'?l:skolkaZn(l)}</button>`).join('')+`</div>`;
