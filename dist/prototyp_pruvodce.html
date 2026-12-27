@@ -2353,7 +2353,7 @@ const skolkaZn=(nazev,za='')=>{const k={'Vhaaji':'vhaaji','Jaata':'jaata','Maata
    role: [klíč, název, školka (null = ta, ve které se přihlásil), upřesnění]. Kouzlo lesa má účty zvlášť, s MaHaJa se nepotkají. */
 const UCTY={
   katerina:{jmeno:'Kateřina Dvořáková',tel:'774512908',mail:'k.dvorakova@email.cz',role:[
-    ['rodic','Rodič','vhaaji','Eliška a Matěj'],['hospodarka','Hospodářka','vhaaji',''],['vedeni','Vedení','spolecna','']]},
+    ['rodic','Rodič','vhaaji','Eliška a Matěj'],['hospodarka','Kulturní fond','vhaaji',''],['vedeni','Vedení','spolecna','']]},
   jan:{jmeno:'Jan Dvořák',tel:'603847221',mail:'j.dvorak@email.cz',role:[['rodic','Rodič','vhaaji','Eliška a Matěj']]},
   alice:{jmeno:'Alice Borová',tel:'731200400',mail:'a.borova@email.cz',sit:'kouzlo',role:[
     ['vedeni','Vedení','kouzlo',''],['rodic','Rodič','kouzlo','Eliška a Matěj']]},
@@ -4896,7 +4896,7 @@ function renderFondChild(i){
     (c.fondLog&&c.fondLog.length
       ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
       : `<div class="empty">Zatím se nic nečerpalo.</div>`)+
-    (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí průvodce s právy hospodářky.</div>`)+`</div>`;
+    (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí ten, kdo spravuje kulturní fond.</div>`)+`</div>`;
   h+=`</div>`;
   return h+`</div>`;
 }
@@ -5156,7 +5156,7 @@ window.downloadSkolniDoc=i=>{const t=SKOLNI_DOKUMENTY[i];downloadBlob(dlName(t)+
 /* Hospodářka je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
    (Míša je průvodkyně, designérka 30. 10. 2026). Nemá telefon ani řádek v rozpisu sestavy. */
 const JA_PODLE_ROLE={pruvodce:'Darča',vedouci:'Táňa',kuchyn:'Ksenia'};
-const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Hospodářka',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:'kmenová data a fond',phone:''};
+const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'fond a údaje dětí',phone:''};
 const ja=()=>role==='hospodarka'?JA_HOSPODARKA:([...guides,...ZAZEMI].find(g=>g.n===JA_PODLE_ROLE[role])||guides[0]);
 // délka služby v hodinách ("07:30"–"16:00" → 8,5)
 const hodinySluzby=d=>{if(!serving(d))return 0;const m=t=>(+t.split(':')[0])*60+(+t.split(':')[1]);return (m(d.e)-m(d.s))/60;};
@@ -5705,13 +5705,13 @@ let section='prehled', drawerOpen=false, wquery='';
    se třemi stavy, ne tři appky:
      pruvodce    – běžný; minulé dny docházky jsou zamčené
      vedouci     – vedoucí průvodce (Táňa); smí opravit docházku zpětně
-     hospodarka  – hospodářka (bez jména – kdo to je, zatím nevíme); kmenová data dětí a fond
+     hospodarka  – v appce „Kulturní fond" (designérka 27. 12. 2026), dřív hospodářka (bez jména – kdo to je, zatím nevíme); kmenová data dětí a fond
      kuchyn      – kuchyň (Ksenia); přehled porcí a jídelníček (P3 z testování)
    Pro testování se role bere z URL (?role=vedouci) – respondent si ji nemá jak přepnout.
    Bez parametru je štítek v topbaru přepínač, aby šly stavy ukázat při moderaci. */
-const ROLE_LABEL={pruvodce:'Průvodce',vedouci:'Průvodce (vedoucí)',hospodarka:'Hospodářka',kuchyn:'Kuchyň'};
+const ROLE_LABEL={pruvodce:'Průvodce',vedouci:'Průvodce (vedoucí)',hospodarka:'Kulturní fond',kuchyn:'Kuchyň'};
 /* Role česky pod jménem v patě menu (v horní liště ji designérka zrušila, 28. 10. 2026). */
-const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:'kmenová data a fond',kuchyn:'kuchyň'};
+const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:UCET?'kulturní fond':'fond a údaje dětí',kuchyn:'kuchyň'};
 const ROLE_URL=(new URLSearchParams(location.search).get('role')||'').toLowerCase();
 const ROLE_PINNED=Object.prototype.hasOwnProperty.call(ROLE_LABEL,ROLE_URL);
 let role=ROLE_PINNED?ROLE_URL:'hospodarka';
