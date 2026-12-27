@@ -164,7 +164,8 @@ window.exportDeti=()=>{
     list.map(x=>{const c=x.c;return [full(c),c.plan,c.vek,c.nar,c.predskolak?'ano':'',c.alergie||''];}));
   showToast('Staženo '+pocetDeti(list.length)+' ✓');
 };
-window.alergiePDF=()=>{const al=data.filter(c=>c.alergie).sort((a,b)=>a.n.localeCompare(b.n,'cs'));
+// jenDnes = kuchyň: jen děti, které dnes jedí (stejně jako karta nad tlačítkem)
+window.alergiePDF=jenDnes=>{const al=(jenDnes?porceDne(TODAYD).jedi:data).filter(c=>c.alergie).sort((a,b)=>a.n.localeCompare(b.n,'cs'));
   downloadBlob('alergie-na-vydej.pdf',makePDF('Alergie – seznam na výdej',al.map(c=>`${kratke(c)} – ${c.alergie}`)),'application/pdf');
   showToast('Stahuji seznam alergiků ✓');};
 window.setDetiSort=k=>{if(detiSort===k)detiDir=-detiDir;else{detiSort=k;detiDir=1;}render();};

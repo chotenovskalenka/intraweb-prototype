@@ -59,7 +59,7 @@ let shiftT=SHIFT_AKT;
 let akceM=AKCE_AKT;   // listovaný měsíc akcí   // listovaný týden rozpisu služeb
 let detiFilter='all', detiQuery='', detiOpen=-1, odQuery='', kalSel=3, kalY=2026, kalM=5, cellM=null, detailA=null, monthDay=-1, denDay=3, weekStart=1;
 
-const RENDER={prehled:()=>role==='kuchyn'?renderKuchyn():renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,objednavka:renderObjednavka,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
+const RENDER={prehled:()=>role==='kuchyn'?(kuchDetail?renderKuchSkolku():renderKuchyn()):renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,objednavka:renderObjednavka,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
 
 function renderDrawer(){
   const d=document.getElementById('drawer');
@@ -74,7 +74,7 @@ function renderDrawer(){
 }
 function render(){
   // Nadpis sekce (H1) do topbaru – v řádku s rolí, ne pod ním v obsahu.
-  document.getElementById('dashhead').innerHTML = section==='prehled' ? renderPrehledHead()
+  document.getElementById('dashhead').innerHTML = section==='prehled' ? (role==='kuchyn'&&kuchDetail?kuchDetailHlavicka():renderPrehledHead())
     // Novinka jde všem rodičům; vzkaz jednomu rodiči je vedle, protože ho tu respondentka hledala (P6)
     : section==='novinky' ? `<h1 class="dh-t">Novinky</h1><button class="btn-primary" onclick="openNovForm()">+ Nová novinka</button>`
     // vzkaz jedné rodině má vlastní sekci s evidencí (dřív tlačítko v Novinkách)
@@ -107,18 +107,18 @@ function render(){
    iPhonu) appku rovnou zavíralo – přepínání obrazovek nezapisovalo historii prohlížeče.
    Každý přechod teď zapíše stav a zpět vrací o jednu obrazovku. URL se nemění, role
    zadaná odkazem (?role=…) tak zůstává. */
-const navStav=()=>({s:section,dite:detiOpen,fc:fondChild});
+const navStav=()=>({s:section,dite:detiOpen,fc:fondChild,ks:kuchDetail});
 function navPush(){const st=navStav(),h=history.state;
-  if(h&&h.s===st.s&&h.dite===st.dite&&h.fc===st.fc)return;history.pushState(st,'');}
+  if(h&&h.s===st.s&&h.dite===st.dite&&h.fc===st.fc&&h.ks===st.ks)return;history.pushState(st,'');}
 window.addEventListener('popstate',e=>{const st=e.state||{s:'prehled',dite:-1,fc:-1};
-  section=sekceVidi(st.s)?st.s:'prehled';detiOpen=st.dite>=0?st.dite:-1;fondChild=st.fc>=0?st.fc:-1;
+  section=sekceVidi(st.s)?st.s:'prehled';detiOpen=st.dite>=0?st.dite:-1;fondChild=st.fc>=0?st.fc:-1;kuchDetail=st.ks||null;
   drawerOpen=false;kuchEdit=null;kuchDraft=null;render();});
 // z detailu dítěte / fondu jde tlačítko „Zpět" tou samou cestou jako systémové zpět
-window.navZpet=()=>{if(history.state&&(history.state.dite>=0||history.state.fc>=0))history.back();
-  else{detiOpen=-1;fondChild=-1;render();}};
-window.go=s=>{if(!sekceVidi(s))s='prehled';kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
+window.navZpet=()=>{if(history.state&&(history.state.dite>=0||history.state.fc>=0||history.state.ks))history.back();
+  else{detiOpen=-1;fondChild=-1;kuchDetail=null;render();}};
+window.go=s=>{if(!sekceVidi(s))s='prehled';kuchDetail=null;kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
 window.togHosp=()=>{if(ROLE_PINNED)return;
-  const p=['pruvodce','vedouci','hospodarka','kuchyn'];role=p[(p.indexOf(role)+1)%p.length];
+  const p=['pruvodce','vedouci','hospodarka','kuchyn'];role=p[(p.indexOf(role)+1)%p.length];kuchDetail=null;
   render();showToast('Role: '+ROLE_LABEL[role]);};
 window.openDrawer=()=>{drawerOpen=true;render();};
 window.closeDrawer=()=>{drawerOpen=false;render();};

@@ -2522,3 +2522,14 @@ i objednávka; jestli kuchyň přijetí potvrzuje.
   a kdo posílá, když Radka nemůže; jestli kuchyň přijetí potvrzuje.
 - **„Hotovo" jen u objednávky, u dneška zrušeno** (designérka): dnešní čísla už nikdo nepotvrzuje,
   rozhoduje se večer před odesláním. Přehled ukazuje, na koho se u objednávky čeká.
+
+## Kuchyň: podrobnosti až na podstránce školky (27. 12. 2026)
+
+Designérka: přehled je společný pro všechny kuchyně, „Vhaaji podrobně" na něj nepatří.
+
+- **Přehled** má jen společné: součty dne, tabulku podle školek a stav objednávky.
+- **Podstránka školky** (klepnutí na název, `kuchDetail`): co se vaří a kolik porcí, porce bez
+  alergenu, oběd k vyzvednutí, alergie na výdej s tiskem. Má ji i Jaata a Maata (vlastní svačiny,
+  společný oběd); jména dětí má v prototypu jen Vhaaji. Funguje i systémové zpět.
+- **Opraveno:** PDF alergií z kuchyně tisklo všechny alergiky, teď jen ty, kdo dnes jedí, stejně
+  jako karta. V sekci Děti tiskne dál všechny.
