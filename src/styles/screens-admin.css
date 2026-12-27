@@ -261,7 +261,7 @@
 .content-wrap #content{max-width:none}
 .main>.appfoot{width:calc(100% - 72px);max-width:1100px;margin:0 auto}
 .ttl-a{font-size:32px;color:var(--color-text)}
-.va-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.va-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .va-sk{padding:18px;border-left:1px solid var(--color-border);display:flex;flex-direction:column}
 .va-sk:first-child{border-left:none}
 .va-num{font-family:var(--font-serif);font-weight:700;font-size:38px;line-height:1.1;color:var(--color-text);margin:4px 0 6px}
@@ -282,8 +282,10 @@
 .va-karty .cardlink{display:flex;justify-content:space-between;width:calc(100% + 36px);min-height:52px;margin:auto -18px -16px;padding:14px 18px;border:none;border-top:1px solid var(--color-border);
   border-radius:0 0 var(--radius-card) var(--radius-card);background:none}
 .va-karty .cardlink:hover{background:var(--wash-primary);text-decoration:none}
-@media (max-width:1179px){.va-panel{grid-template-columns:1fr 1fr}.va-sk:nth-child(odd){border-left:none}.va-sk:nth-child(n+3){border-top:1px solid var(--color-border)}
+@media (max-width:959px){.va-panel{grid-template-columns:1fr 1fr}.va-sk:nth-child(odd){border-left:none}.va-sk:nth-child(n+3){border-top:1px solid var(--color-border)}.va-sk:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:1179px){
   .va-karty{grid-template-columns:1fr 1fr}.va-karty>.tile:last-child{grid-column:1/-1}}
+@media (max-width:820px){.va-karty{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.sidebar{display:block}.sb-foot{display:flex;align-items:center;margin:8px 0 0;padding:4px 4px 0 16px}.sb-kdo{padding:0;margin-right:auto}.sb-foot .sb-item{padding:9px 10px;min-height:44px;font-size:var(--text-small)}.sb-foot .sb-item .ic,.role-pr small{display:none}
   .sb-foot{flex-wrap:wrap}.role-pr{order:1;flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;margin:0 0 0 -16px;padding:0 0 0 16px;border-bottom:none}.role-l{padding:0 6px 0 0}.role-pr .sb-item{font-weight:600}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
@@ -383,8 +385,8 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 .va-sk:first-child .cardlink{border-bottom-left-radius:var(--radius-card)}
 .va-sk:last-child .cardlink{border-bottom-right-radius:var(--radius-card)}
 .nh-n.ds-warn{color:var(--state-warn-ink)}
-@media (max-width:1179px){.va-sk:first-child .cardlink{border-radius:0}.va-sk:nth-child(3) .cardlink{border-bottom-left-radius:var(--radius-card)}}
-@media (max-width:480px){.va-sk:nth-child(3) .cardlink{border-radius:0}.va-sk:last-child .cardlink{border-radius:0 0 var(--radius-card) var(--radius-card)}}
+@media (max-width:959px){.va-sk:first-child:not(:last-child) .cardlink{border-radius:0}.va-sk:nth-child(3) .cardlink{border-bottom-left-radius:var(--radius-card)}}
+@media (max-width:480px){.va-sk:last-child .cardlink{border-radius:0 0 var(--radius-card) var(--radius-card)}}
 /* vedení jediné školky (Kouzlo lesa): výběr školky ani její název v řádcích nedávají smysl */
 .jedna-skolka .filters,.jedna-skolka .vyber-skolky,.jedna-skolka .va-row small:has(>.skz){display:none}
 .jedna-skolka .va-panel{grid-template-columns:minmax(0,1fr)}

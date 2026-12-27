@@ -13,7 +13,7 @@ function renderMatrika(){
   if(mtOpen)return renderMatrikaDite(NAHRADY_DETI.find(c=>c.id===mtOpen));
   const vse=NAHRADY_DETI.filter(c=>mtSkolka==='vse'||c.skolka===mtSkolka), nekompl=vse.filter(c=>matrikaChybi(c).length);
   let h=`<div class="nh-sum">`
-    +`<div class="tile nh-k"><div class="nh-l">Dětí</div><div class="nh-n">${vse.length}</div><div class="nh-s">${SKOLKY.length===1?SKOLKY[0].nazev:mtSkolka==='vse'?'ve 4 školkách':SKOLKY.find(s=>s.id===mtSkolka).nazev}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">Dětí</div><div class="nh-n">${vse.length}</div><div class="nh-s">${SKOLKY.length===1?SKOLKY[0].nazev:mtSkolka==='vse'?`ve ${SKOLKY.length} školkách`:SKOLKY.find(s=>s.id===mtSkolka).nazev}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Předškoláci</div><div class="nh-n">${vse.filter(c=>c.predskolak).length}</div><div class="nh-s">nástup do ZŠ 2026</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Alergici</div><div class="nh-n">${vse.filter(c=>c.alergie).length}</div><div class="nh-s">pro kuchyň a výlety</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Neúplná matrika</div><div class="nh-n ${nekompl.length?'nh-minus':''}">${nekompl.length}</div><div class="nh-s">${nekompl.length?'chybí údaje pro výkaz':'vše vyplněno'}</div></div>`

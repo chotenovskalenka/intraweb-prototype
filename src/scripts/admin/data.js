@@ -1,4 +1,4 @@
-/* DATA: ADMIN – seed pro appku vedení/administrativy (čtyři školky).
+/* DATA: ADMIN – seed pro appku vedení/administrativy (tři školky MaHaJa + zvlášť Kouzlo lesa).
    Data se s ostatními appkami NESDÍLEJÍ; kde to dává smysl, čísla sedí s mobilními appkami
    (např. Eliška Dvořáková má neuhrazenou fakturu za březen – viz rodic/data.js). */
 
@@ -8,7 +8,7 @@ const TODAYD=3;                    // St 3. 6. 2026 – shodný simulovaný čas
    appkou (25 dětí). Názvy převzaty z reálného intrawebu – viz decision-log, revize dle
    reality. Kouzlo lesa je samostatná školka (ne třída Jaaty). Školka s jednou skupinou
    má jednu třídu pojmenovanou po sobě (obsazenost se všude odvozuje z pole tříd).
-   Pořadí platí všude ve vedení; Kouzlo lesa je poslední (cizí školka). */
+   Pořadí platí všude ve vedení; Kouzlo lesa má vlastní vstup, v MaHaJa není (konec souboru). */
 const SKOLKY=[
   {id:'vhaaji',nazev:'Vhaaji',kapacita:28,tridy:[
     {n:'Vhaaji',obs:13,kap:14},
@@ -313,10 +313,12 @@ function dochazkaDne(sk,d){
   return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:pr[d]?pr[d].length:pr,jmena:pr[d]||[]};
 }
 
-/* Vedení Kouzla lesa vidí jen svou školku: data ostatních se z appky odstraní, ne jen schovají. */
-if(SKOLA.id==='kouzlo'){
+/* Kouzlo lesa a MaHaJa o sobě nevědí (designérka 27. 12. 2026): data druhé strany se z appky odstraní, ne jen schovají. */
+{
+  const kl=SKOLA.id==='kouzlo', moje=id=>(id==='kouzlo')===kl, mojeN=n=>(n==='Kouzlo lesa')===kl;
   const nech=(a,ano)=>{for(let i=a.length-1;i>=0;i--)if(!ano(a[i]))a.splice(i,1);};
-  nech(SKOLKY,s=>s.id==='kouzlo');nech(NAHRADY_DETI,c=>c.skolka==='kouzlo');nech(FAKTURY,f=>f.skolkaId==='kouzlo');
-  nech(AKTUALITY,a=>a.recip.kouzlo);AKTUALITY.forEach(a=>{a.recip={kouzlo:a.recip.kouzlo};});
-  nech(ZAPISY,z=>z.skolka==='Kouzlo lesa');nech(UPOZORNENI,u=>!u.skolka||u.skolka==='Kouzlo lesa');
+  nech(SKOLKY,s=>moje(s.id));nech(NAHRADY_DETI,c=>moje(c.skolka));nech(FAKTURY,f=>moje(f.skolkaId));
+  AKTUALITY.forEach(a=>{Object.keys(a.recip).forEach(k=>{if(!moje(k))delete a.recip[k];});});
+  nech(AKTUALITY,a=>Object.keys(a.recip).length);
+  nech(ZAPISY,z=>!z.skolka&&!kl||mojeN(z.skolka));nech(UPOZORNENI,u=>!u.skolka||mojeN(u.skolka));
 }
