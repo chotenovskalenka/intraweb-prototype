@@ -66,9 +66,6 @@ html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen::after{display:none
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .drawer .dh{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .brand-mark{width:74px;height:auto}
 .kresba.foto{background-repeat:no-repeat}
-/* obrázek přesahuje přes horní okraj karty, aby text mohl začít hned pod nadpisem */
-.tile>.kresba-k.foto{top:-26px}
-html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile.has-kresba>.ch{padding-right:96px;min-height:34px}
 .c-head .c-bird.foto{height:auto}
 /* panenka je hlavní motiv: velká, nakloněná a s měkkým stínem leží na vlně v pozadí. Karty jdou přes ni a v mezerách
    mezi nimi je vidět dál, neořezávat (lišta proto nesmí tvořit vlastní vrstvu). Určuje se výškou, období mají různý poměr stran. */
@@ -123,19 +120,21 @@ html[data-skolka="maata"] .c-head .c-lines{max-width:calc(100% - 158px)}
   html[data-skolka="maata"] .screen:has(.c-head):not(:has(.p-head))::before{background-position:center -254px}
   html[data-skolka="maata"] .c-head .c-bird{height:256px;top:6px;right:14px}
 }
-/* Maata: mezery. Obrázky na kartách jsou menší a přesahují jen o kousek, nemusí se pro ně nechávat místo navíc,
+/* Mezery u Jaaty a Maaty. Obrázky na kartách jsou menší a přesahují jen o kousek, nemusí se pro ně nechávat místo navíc,
    a tak jsou mezi kartami všude stejné mezery (20 px na počítači) a obsah začíná stejně daleko od nadpisu. */
 html[data-skolka="maata"] .brand-mark{width:40px;height:40px}
-html[data-skolka="maata"] .tile>.kresba-k.foto{top:-8px}
-html[data-skolka="maata"] .tile.has-kresba>.ch{padding-right:74px;min-height:0}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile>.kresba-k.foto{top:-8px}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile.has-kresba>.ch{padding-right:74px;min-height:0}
 html[data-skolka="maata"] .c-head .c-lines{margin:6px 0}
 @media (min-width:900px){
   html[data-skolka="maata"] .c-head .c-lines{margin:14px 0 0}
-  html[data-skolka="maata"] #content>.dash-row{margin-bottom:20px}
-  html[data-skolka="maata"] .dash3 .tile,html[data-skolka="maata"] #content>.neuhr{margin-bottom:20px}
-  html[data-skolka="maata"] .dash-c{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr)}   /* jídlo je nejdelší, v širším sloupci nenatahuje ostatní karty */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) #content>.dash-row{margin-bottom:20px}
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .dash3 .tile,html:is([data-skolka="jaata"],[data-skolka="maata"]) #content>.neuhr{margin-bottom:20px}
   html[data-skolka="maata"] .scroll>.topbar:has(.c-head):not(:has(.p-head)){min-height:124px}
   html[data-skolka="maata"] .c-head:not(.p-head) .c-bird{height:214px;top:2px}
+}
+@media (min-width:1240px){
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .dash-c{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr)}   /* jídlo je nejdelší, v širším sloupci nenatahuje ostatní karty */
 }
 /* Jaata: pod nadpisem stránky je vždy světlý pramen, vlna je proto přichycená k levému okraji obsahu, ne ke středu.
    (286 px = menu a okraj; 50vw - 369px = levý okraj obsahu na širokém monitoru.) */
