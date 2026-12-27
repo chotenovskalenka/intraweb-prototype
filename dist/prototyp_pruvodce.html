@@ -930,14 +930,25 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .kuch-check.on{color:var(--state-ok-ink);font-weight:600}
 .kuch-stav{margin:0 2px var(--space-sm);font-size:var(--text-body)}
 .kuch-stav.on{color:var(--state-ok-ink);font-weight:600}
+.kuch-stav.warn{color:var(--state-warn-ink);font-weight:600}
+/* Objednávka: vlevo počty, vpravo náhled mailu kuchyni */
+.obj .kuch-stav{margin:0 0 var(--space-md)}
+.obj .np{gap:var(--space-sm)}
+.obj .np .obj-sk{display:block;text-align:left}
+.obj-diety{display:block;font-size:var(--text-note);color:var(--color-danger);font-weight:500}
+.obj-mail{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-md);font-size:var(--text-small)}
+.obj-r{display:flex;padding-bottom:var(--space-sm);margin-bottom:var(--space-sm);border-bottom:1px solid var(--color-border)}
+.obj-r span{flex:0 0 72px;color:var(--color-text-muted)}
+.obj-text{white-space:pre-line;line-height:var(--leading-normal)}
 .kk-akce{display:flex;align-items:center;gap:var(--space-md)}
 .kuch-tabwrap{overflow-x:auto;min-width:0}
 .kuch-tab{display:none}
-.kuch-celkem td{font-weight:600;border-top:2px solid var(--color-border-strong)}
 .kuch-karta{padding:8px 0;border-top:1px solid var(--color-border)}
 .kuch-karta:first-child{border-top:none}
 .kk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
 @media (min-width:900px){
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .obj .tile{margin:0}
   #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
 }
 /* tabulka až tam, kde se vejde i s „Hotovo“ a úpravou; pod tím karty */
@@ -1914,6 +1925,7 @@ const ICON_SVG={
   coins:'<ellipse cx="12" cy="7" rx="6.5" ry="2.5"/><path d="M5.5 7v5c0 1.38 2.9 2.5 6.5 2.5s6.5-1.12 6.5-2.5V7"/><path d="M5.5 12c0 1.38 2.9 2.5 6.5 2.5s6.5-1.12 6.5-2.5"/>',
   clipboard:'<rect x="5.5" y="5" width="13" height="16" rx="2.5"/><path d="M9 5V3.5h6V5"/><path d="M8.5 10.5h.01"/><path d="M11 10.5h4"/><path d="M8.5 14h.01"/><path d="M11 14h4"/><path d="M8.5 17.5h.01"/><path d="M11 17.5h3"/>',
   refresh:'<path d="M20 11.5A8 8 0 0 0 6.3 6L4 8"/><path d="M4 4.5V8h3.5"/><path d="M4 12.5A8 8 0 0 0 17.7 18L20 16"/><path d="M20 19.5V16h-3.5"/>',
+  objednavka:'<path d="M20.25 3.75 3.75 10.5l6.75 3 3 6.75z"/><path d="m10.5 13.5 9.75-9.75"/>',
   jidelnicek:'<circle cx="12" cy="12" r="5.25"/><path d="M4.5 4.5v5.25"/><path d="M3 4.5v3.25a1.5 1.5 0 0 0 3 0V4.5"/><path d="M4.5 9.75v9.75"/><path d="M19.5 4.5v15"/><path d="M19.5 4.5c-1.6 1.1-2.5 2.8-2.5 4.75 0 1.35.85 2.25 2.5 2.25"/>',
   // vzkazy – bublina (dokresleno ve stejném stylu)
   vzkaz:'<path d="M5.5 5h13A2 2 0 0 1 20.5 7v8a2 2 0 0 1-2 2H11l-4.5 3.5V17h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8.5 10h7"/><path d="M8.5 13h4.5"/>',
@@ -1922,7 +1934,7 @@ const ICON_SVG={
 };
 /* klíč sekce (napříč appkami) → ikona */
 const ICON_KEY={prehled:'prehled',aktuality:'news',novinky:'news',dochazka:'dochazka',profil:'profil',
-  platby:'platby',kalendar:'kalendar',plan:'plan',akce:'kalendar',priprava:'plan',fotky:'fotky',kontakty:'kontakty',jidelnicek:'jidelnicek',
+  platby:'platby',kalendar:'kalendar',plan:'plan',akce:'kalendar',priprava:'plan',fotky:'fotky',kontakty:'kontakty',jidelnicek:'jidelnicek',objednavka:'objednavka',
   pruvodci:'clock',deti:'smile',fond:'coins',porady:'clipboard',nahrady:'refresh',tridnice:'kniha',vzkazy:'vzkaz'};
 function icon(key){const k=ICON_KEY[key];return k?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_SVG[k]}</svg>`:'';}
 </script>
@@ -4438,7 +4450,7 @@ window.confirmOdecet=()=>{const a=AKCE.find(x=>x.id===odecet.akceId);if(!odecet.
       svačina byla slaná"). Měřilo špatnou věc, tak je pryč. */
 
 /* Kolik porcí jednoho jídla musí být bez kterého alergenu. Vrací [[alergen, počet]]. */
-const ALERGEN_BEZ={lepek:'lepku',ryby:'ryb','arašídy':'arašídů','sója':'sóji','mléko':'mléka','skořápkové plody':'skořápkových plodů',celer:'celeru'};
+const ALERGEN_BEZ={lepek:'lepku',ryby:'ryb','arašídy':'arašídů','sója':'sóji','mléko':'mléka','skořápkové plody':'skořápkových plodů',celer:'celeru',vejce:'vajec'};
 function porceBez(kody,deti){
   if(!kody)return [];
   const koho=deti||data;   // jídelníček: všechny děti; kuchyň: jen ty, které dnes jedí
@@ -4669,6 +4681,8 @@ function renderMujProfil(){
 
    Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:00
    (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní v úterý do 17:00. */
+// další pracovní den – na ten se objednává
+function kuchDalsiDen(){let z=TODAYD+1;while(isWE(z)&&z<30)z++;return z;}
 function porceDne(d){
   const k=c=>getCode(c,d);
   const jedi=data.filter(c=>{const x=k(c);return x&&x!=='OM';});
@@ -4695,7 +4709,7 @@ function kuchynVhaaji(){
   const p=porceDne(TODAYD);
   // včerejší objednávka = plán na dnešek po deadlinu (bez dnešních ranních omluv)
   const objednano=data.filter(c=>{const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
-  let z=TODAYD+1; while(isWE(z)&&z<30)z++;
+  const z=kuchDalsiDen();
   const pz=porceDne(z);
   return {nazev:'Vhaaji',zive:true,zapsano:data.length,objednano,dop:p.dop,obed:p.obed,odp:p.odpN,vyzv:p.vyzv.length,
     alergie:alergieSouhrn(p.jedi),zitra:{dop:pz.dop,obed:pz.obed,odp:pz.odpN}};
@@ -4736,7 +4750,7 @@ const kuchAkce=()=>`<div class="kuch-akce"><button class="btn-primary" onclick="
   +`${KUCH_UPR[kuchEdit.kdy][kuchEdit.nazev]?`<button class="zsdil" onclick="kuchVratit()">Vrátit počty z docházky</button>`:''}</div>`;
 function kuchForm(kdy,s){
   const c=kdy==='dnes'?s:s.zitra;
-  return `<div class="kuch-form">`+KUCH_CHODY.map(ch=>`<div><span class="kf-h">${ch[1]}</span>${kuchPole(s,c,ch)}</div>`).join('')+`</div>`+kuchAkce();
+  return `<div class="kuch-form">`+KUCH_CHODY.filter(([k])=>kdy==='dnes'||k==='obed').map(ch=>`<div><span class="kf-h">${ch[1]}</span>${kuchPole(s,c,ch)}</div>`).join('')+`</div>`+kuchAkce();
 }
 const kuchNajdi=()=>{const s=kuchynSkolky().find(x=>x.nazev===kuchEdit.nazev);return kuchEdit.kdy==='dnes'?s:s.zitra;};
 // změna dnešních čísel po „Hotovo" = už to není to, co školka potvrdila
@@ -4764,7 +4778,7 @@ const algTxt=a=>a.length?a.map(([n,c])=>`${n} ${c}`).join(', '):'<span class="dt
 function renderKuchyn(){
   const sk=kuchynSkolky(), sum=k=>sk.reduce((n,s)=>n+s[k],0);
   const sumNavic=sk.reduce((n,s)=>n+navic(s),0), sumObj=sum('objednano');
-  let z=TODAYD+1; while(isWE(z)&&z<30)z++;
+  const z=kuchDalsiDen();
   const sumAuto=k=>{const a=sk.reduce((n,s)=>n+s.auto[k],0);return a!==sum(k)?`, z docházky ${a}`:'';};
 
   // ── nahoře: součty za všechny školky – „jen se koukne a ví" ──
@@ -4786,16 +4800,14 @@ function renderKuchyn(){
   const bunka=(s,i,cislo)=>kuchUpravuje('dnes',s)?kuchPole(s,s,KUCH_CHODY[i]):cislo;
   h+=`<div class="kuch-tabwrap"><table class="dtab kuch-tab"><thead><tr><th><span>Školka</span></th><th><span>Dop. svačina</span></th><th><span>Oběd</span></th><th><span>Objednáno</span></th><th><span>Navíc</span></th><th><span>Odp. svačina</span></th><th><span>Alergie dnes</span></th><th><span>Na dnešek</span></th><th></th></tr></thead><tbody>`
     +sk.map(s=>`<tr><td><b>${s.nazev}</b></td><td>${bunka(s,0,`${s.dop}${kuchAuto(s,'dop')}`)}</td><td>${bunka(s,1,`<b>${s.obed}</b>${s.vyzv?` <span class="dt-no">(${s.vyzv} k vyzv.)</span>`:''}${kuchAuto(s,'obed')}`)}</td><td>${s.objednano}</td><td>${navic(s)?`<b class="kuch-navic">${navic(s)}</b>`:'<span class="dt-no">–</span>'}</td><td>${bunka(s,2,`${s.odp}${kuchAuto(s,'odp')}`)}</td><td class="kuch-al">${algTxt(s.alergie)}</td>${kuchUpravuje('dnes',s)?`<td colspan="2">${kuchAkce()}</td>`:`<td>${kuchCheck(s)}</td><td>${kuchTlacitko('dnes',s)}</td>`}</tr>`).join('')
-    +`<tr class="kuch-celkem"><td>Celkem</td><td>${sum('dop')}</td><td><b>${sum('obed')}</b></td><td>${sumObj}</td><td>${sumNavic?`<b class="kuch-navic">${sumNavic}</b>`:'–'}</td><td>${sum('odp')}</td><td></td><td></td><td></td></tr>`
     +`</tbody></table></div>`;
   h+=`<div class="note2" style="margin-top:8px">„Navíc" = obědy objednané včera, které dnes nikdo nesní – dítě ráno nedorazilo. Svačiny chystá každá školka sama podle aktuálního čísla, proto u nich nic navíc nevzniká.</div></div>`;
 
-  // ── zítřek na objednávku ──
-  const zAuto=x=>KUCH_CHODY.some(([k])=>x[k]!==x.auto[k])?`<span class="kuch-upr">z docházky ${x.auto.obed} (svačiny ${x.auto.dop} / ${x.auto.odp})</span>`:'';
-  h+=`<div class="tile kuch-zitra"><div class="ch">Objednávka na ${DOW[wd(z)]}&nbsp;${z}.&nbsp;6.</div>`
-    +sk.map(s=>`<div class="np"><span>${s.nazev}</span><b>${s.zitra.obed} obědů <span class="dt-no">(svačiny ${s.zitra.dop} / ${s.zitra.odp})</span>${zAuto(s.zitra)}</b>${kuchUpravuje('zitra',s)?'':kuchTlacitko('zitra',s)}</div>${kuchUpravuje('zitra',s)?kuchForm('zitra',s):''}`).join('')
-    +`<div class="np vyk-suma"><span>Celkem obědů</span><b>${sk.reduce((n,s)=>n+s.zitra.obed,0)}</b></div>`
-    +`<div class="note2" style="margin-top:8px">Podle přihlášek k ${TEDCAS}. Omluvy do 20:00 dnes se ještě odečtou; zítřejší ranní omluvy už ne – z nich je pak „navíc".</div></div>`;
+  // ── zítřek: jen stav, počty a mail kuchyni mají vlastní sekci (objednavka.js) ──
+  const ks=objCelkem(sk);
+  h+=`<div class="tile"><div class="ch">Objednávka na ${objDatum().replace(/ /g,'&nbsp;')}</div>`
+    +`<div class="np"><span>${objStav(sk)}</span><b>${ks} ${obedyPl(ks)}</b></div>`
+    +`<button class="cardlink" onclick="go('objednavka')">Otevřít objednávku<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
   // ── detail Vhaaji: co se vaří, porce bez alergenu, oběd k vyzvednutí, alergie na výdej ──
   const p=porceDne(TODAYD), menu=jidelnicekDen(TODAYD);
@@ -4822,6 +4834,60 @@ function renderKuchyn(){
   h+=`</div>`;
   h+=`<div class="note2">Čísla se počítají z docházky každé školky a můžeš je upravit. V prototypu má jména a jídelníček jen Vhaaji; ostatní školky jsou souhrnem.</div></div>`;
   return h;
+}
+</script>
+<script>
+/* SCREEN: PRUVODCE_OBJEDNAVKA – objednávka obědů na další den a mail kuchyni, která vaří
+   (role kuchyn; designérka 27. 12. 2026). Dřív karta na přehledu, vypadala jako duplicita dneška.
+   Z rozhovorů: obědy se dnes objednávají večer po 20:00 přes WhatsApp skupinu a kuchyň musí
+   čísla znát v 7:00 ráno. Objednávají se jen obědy – svačiny si chystá každá školka sama.
+   Do mailu jdou jen počty, žádná jména dětí. Odeslání je v prototypu jen naoko. */
+let objPoslano=null;   // {cas, ks, text} – co kuchyň opravdu dostala
+const OBJ_DNY=['pondělí','úterý','středu','čtvrtek','pátek'];
+const obedyPl=k=>k===1?'oběd':(k>=2&&k<=4?'obědy':'obědů');
+/* Porce bez alergenu na objednávku. Skládá se podle dítěte, ne podle alergenu: dítě s alergií
+   na mléko i vejce je jedna porce „bez mléka a vajec", ne dvě. */
+function objDiety(s){
+  if(!s.zive)return s.alergie.map(([n,k])=>[ALERGEN_BEZ[n]||n,k]);
+  const m=new Map();
+  porceDne(kuchDalsiDen()).jedi.filter(c=>c.alergie).forEach(c=>{
+    const k=c.alergie.split(',').map(x=>x.trim()).filter(Boolean).map(n=>ALERGEN_BEZ[n]||n).join(' a ');m.set(k,(m.get(k)||0)+1);});
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]);
+}
+const objDietyTxt=s=>objDiety(s).map(([n,k])=>`${k} bez ${n}`).join(', ');
+const objCelkem=sk=>sk.reduce((n,s)=>n+s.zitra.obed,0);
+const objDatum=()=>{const z=kuchDalsiDen();return `${OBJ_DNY[wd(z)]} ${z}. 6.`;};
+// seznam školek je základ mailu i test, jestli se od odeslání něco změnilo
+const objSeznam=sk=>sk.map(s=>{const d=objDietyTxt(s);return `${s.nazev}: ${s.zitra.obed}${d?`, z toho ${d}`:''}`;}).join('\n');
+function objMail(sk){
+  const ks=objCelkem(sk), oprava=!!objPoslano;
+  return {predmet:`${oprava?'Oprava: obědy':'Obědy'} na ${objDatum()} – ${ks} ${porcePl(ks)}`,
+    text:`Dobrý den,\n${oprava?`posíláme opravu, platí tyto počty na ${objDatum()}:`:`na ${objDatum()} prosíme:`}\n\n${objSeznam(sk)}\n\nCelkem: ${ks} ${obedyPl(ks)}\n\nDěkujeme\n${ja().n} ${ja().sur}`};
+}
+const objZmeneno=sk=>!!objPoslano&&objPoslano.text!==objSeznam(sk);
+// jedna věta o stavu – stejná tady i na přehledu kuchyně
+function objStav(sk){
+  if(!objPoslano)return 'Ještě neodesláno';
+  return objZmeneno(sk)?`Od odeslání v ${objPoslano.cas} se počty změnily, pošli opravu`:`✓ Odesláno v ${objPoslano.cas}`;
+}
+window.objOdeslat=()=>{if(kuchEdit)return;const sk=kuchynSkolky(), oprava=!!objPoslano;
+  objPoslano={cas:TEDCAS,ks:objCelkem(sk),text:objSeznam(sk)};render();
+  showToast(oprava?'Oprava odeslána kuchyni ✓':'Objednávka odeslána kuchyni ✓');};
+
+function renderObjednavka(){
+  const sk=kuchynSkolky(), ks=objCelkem(sk), zm=objZmeneno(sk), m=objMail(sk), hotovo=objPoslano&&!zm;
+  let h=`<div class="kuch obj"><div class="tile kuch-zitra"><div class="ch">Kolik obědů</div>`
+    +sk.map(s=>{const d=objDietyTxt(s), x=s.zitra, u=kuchUpravuje('zitra',s);
+      return `<div class="np"><span><b class="obj-sk">${s.nazev}</b>${d?`<span class="obj-diety">${d}</span>`:''}</span>`
+        +(u?'':`<b>${x.obed}${kuchAuto(x,'obed')}</b>${kuchTlacitko('zitra',s)}`)+`</div>${u?kuchForm('zitra',s):''}`;}).join('')
+    +`<div class="np vyk-suma"><span>Celkem</span><b>${ks} ${obedyPl(ks)}</b></div>`
+    +`<div class="note2" style="margin-top:8px">Počty jsou podle docházky v ${TEDCAS}. Rodiče můžou omlouvat do 20:00, do té doby se ještě můžou změnit.</div></div>`;
+  h+=`<div class="tile"><div class="ch">Mail do kuchyně</div><div class="kuch-stav${hotovo?' on':zm?' warn':''}">${objStav(sk)}</div>`;
+  if(hotovo)h+=`<div class="note2">Kuchyň dostala objednávku na ${objPoslano.ks} ${obedyPl(objPoslano.ks)}. Když se počty ještě změní, půjde odtud poslat oprava.</div>`;
+  else h+=`<div class="obj-mail"><div class="obj-r"><span>Komu</span>Mamafood (adresa se teprve doplní)</div><div class="obj-r"><span>Předmět</span>${m.predmet}</div><div class="obj-text">${m.text}</div></div>`
+    +`<button class="btn-primary" onclick="objOdeslat()" ${kuchEdit?'disabled':''}>${objPoslano?'Poslat opravu':'Odeslat do kuchyně'}</button>`
+    +(kuchEdit?`<div class="note2" style="margin-top:8px">Nejdřív ulož rozepsané počty.</div>`:'');
+  return h+`</div></div>`;
 }
 </script>
 <script>
@@ -5041,6 +5107,7 @@ const SECTIONS=[
   ['prehled','Přehled','⌂'],
   ['dochazka','Docházka','✓'],
   ['tridnice','Třídnice','▤'],
+  ['objednavka','Objednávka','➤'],
   ['jidelnicek','Jídelníček','▯'],
   ['novinky','Novinky','✉'],
   ['vzkazy','Vzkazy','✉'],
@@ -5056,10 +5123,10 @@ const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 TITLES.mujprofil='Můj profil';   // mimo menu – otevírá se z paty menu
 // Sekce viditelné pro aktuální roli. Kulturní fond vede hospodářka – řadový průvodce
 // ani vedoucí ho v menu nemají (a přímý go('fond') je vrátí na přehled).
-const SEKCE_ROLE={fond:()=>jeHospodar()};
+const SEKCE_ROLE={fond:()=>jeHospodar(),objednavka:()=>false};   // objednávku obědů má jen kuchyň (níž)
 /* Kuchyň (Ksenia, obědy a svačiny) nedělá práci s dětmi – vidí jen svůj přehled porcí,
    jídelníček, který zadává, a kontakty. Ostatní sekce by jí jen překážely v menu. */
-const KUCHYN_SEKCE=['prehled','jidelnicek','kontakty','mujprofil'];
+const KUCHYN_SEKCE=['prehled','objednavka','jidelnicek','kontakty','mujprofil'];
 const sekceVidi=k=>role==='kuchyn'?KUCHYN_SEKCE.includes(k):(!SEKCE_ROLE[k]||SEKCE_ROLE[k]());
 
 let section='prehled', drawerOpen=false, wquery='';
@@ -5096,7 +5163,7 @@ let shiftT=SHIFT_AKT;
 let akceM=AKCE_AKT;   // listovaný měsíc akcí   // listovaný týden rozpisu služeb
 let detiFilter='all', detiQuery='', detiOpen=-1, odQuery='', kalSel=3, kalY=2026, kalM=5, cellM=null, detailA=null, monthDay=-1, denDay=3, weekStart=1;
 
-const RENDER={prehled:()=>role==='kuchyn'?renderKuchyn():renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
+const RENDER={prehled:()=>role==='kuchyn'?renderKuchyn():renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,objednavka:renderObjednavka,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
 
 function renderDrawer(){
   const d=document.getElementById('drawer');
@@ -5120,6 +5187,7 @@ function render(){
     // Docházka: přepínač Den/Týden a listování data v řádku nadpisu, ne pod ním (ladění C, 28. 10. 2026)
     : section==='dochazka' ? `<h1 class="dh-t">Docházka</h1>${renderDochNav()}`
     : section==='tridnice' ? `<h1 class="dh-t">Třídnice</h1>${trHlavicka()}`
+    : section==='objednavka' ? `<h1 class="dh-t">Objednávka na ${objDatum()}</h1>`
     : section==='deti' ? detiHlavicka()
     : section==='akce' ? `<h1 class="dh-t">Kalendář a akce</h1>${akceHlavicka()}`
     : section==='priprava' ? `<h1 class="dh-t">Příprava</h1>${temaHlavicka()}`
@@ -5148,11 +5216,11 @@ function navPush(){const st=navStav(),h=history.state;
   if(h&&h.s===st.s&&h.dite===st.dite&&h.fc===st.fc)return;history.pushState(st,'');}
 window.addEventListener('popstate',e=>{const st=e.state||{s:'prehled',dite:-1,fc:-1};
   section=sekceVidi(st.s)?st.s:'prehled';detiOpen=st.dite>=0?st.dite:-1;fondChild=st.fc>=0?st.fc:-1;
-  drawerOpen=false;render();});
+  drawerOpen=false;kuchEdit=null;kuchDraft=null;render();});
 // z detailu dítěte / fondu jde tlačítko „Zpět" tou samou cestou jako systémové zpět
 window.navZpet=()=>{if(history.state&&(history.state.dite>=0||history.state.fc>=0))history.back();
   else{detiOpen=-1;fondChild=-1;render();}};
-window.go=s=>{if(!sekceVidi(s))s='prehled';section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
+window.go=s=>{if(!sekceVidi(s))s='prehled';kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
 window.togHosp=()=>{if(ROLE_PINNED)return;
   const p=['pruvodce','vedouci','hospodarka','kuchyn'];role=p[(p.indexOf(role)+1)%p.length];
   render();showToast('Role: '+ROLE_LABEL[role]);};
