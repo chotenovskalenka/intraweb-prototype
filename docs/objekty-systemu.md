@@ -1,5 +1,7 @@
 # Objekty systému
 
+> Celkový přehled pro vývoj, pravidla podle školek a objekty, které tu chybí (vzkaz, faktura, den docházky, třídnice, fond): [predani-vyvoj.md](predani-vyvoj.md).
+
 Průběžná definice hlavních objektů systému (viz `docs/BRIEF.md`, kap. 3 a 4). Zatím jen objekty zavedené v prototypu; ostatní z briefu se doplní v dalších fázích.
 
 Zdroj pravdy pro data: `src/scripts/rodic/data.js` (rodičovská appka). Počty a stavy se **odvozují z polí**, nikde nejsou natvrdo.
@@ -181,15 +183,15 @@ Tři cesty, jak absence vznikne:
 | Stav | Kdo a kdy | Náhrada |
 |---|---|---|
 | **omluveno rodičem** | rodič ve své appce, do **8:30** (začátek programu) | podle deadlinu 20:00 předchozího dne: včas → vznikne, po termínu → ne |
-| **nepřišlo · nevyřešeno** (`neomluveno`) | průvodce odškrtne dítě v soupisu – „není tu a zatím nevím proč" | – |
-| **omluveno vedoucí** (`guideExcuse`) | vedoucí průvodce / hospodářka uzavře nevyřešenou absenci; po 8:30 to je jediná cesta | **nikdy** |
+| **nepřišlo – nevyřešeno** (`neomluveno`) | průvodce odškrtne dítě v soupisu – „není tu a zatím nevím proč" | – |
+| **omluveno vedoucí** (`guideExcuse`) | vedoucí průvodce nebo Kulturní fond uzavře nevyřešenou absenci; po 8:30 to je jediná cesta | **nikdy** |
 
-**`neomluveno` je pracovní stav, ne verdikt o rodině.** Proto se v UI píše „nepřišlo ·
+**`neomluveno` je pracovní stav, ne verdikt o rodině.** Proto se v UI píše „nepřišlo –
 nevyřešeno", ne „absence bez omluvy". Uzavírá ho vedoucí výběrem důvodu ze stejného číselníku,
-jaký má rodič (nemoc · rodinné důvody · dovolená · jiné); **důvod je povinný** – „omluveno"
+jaký má rodič (nemoc, rodinné důvody, dovolená, jiné); **důvod je povinný** – „omluveno"
 bez důvodu by byla výmluva za rodinu, o které nic nevíme. Vrácení stavu na „přítomen" ruční
 omluvenku smaže.
 
-Ruční omluvenka nese autora a čas (`{by,time,reason,pozn}`) – u hospodářky je to podklad
+Ruční omluvenka nese autora a čas (`{by,time,reason,pozn}`) – u Kulturního fondu je to podklad
 k tomu, proč za tento den nevznikla náhrada.
 

@@ -12,7 +12,7 @@ A prototype for **Vhaaji** (Lesní školka Vhaaji), a Czech forest kindergarten.
 
 Each app is built from **modular source files in `src/`** and compiled by [build.sh](build.sh) into a **single self-contained file in `dist/`** for sharing with respondents. All UI text and domain vocabulary is **Czech**. No framework, no package manager, no test suite. The only external network dependency is the Google Fonts `<link>` (Bricolage Grotesque + Inter). The logo is an inline PNG `data:` URI (offline).
 
-The restructuring from the original monoliths into this layout is documented in [docs/plan-faze-0.md](docs/plan-faze-0.md); decisions and known bugs are logged in [docs/decision-log.md](docs/decision-log.md). Product brief: [docs/BRIEF.md](docs/BRIEF.md).
+The restructuring from the original monoliths into this layout is documented in [docs/plan-faze-0.md](docs/plan-faze-0.md); decisions and known bugs are logged in [docs/decision-log.md](docs/decision-log.md). Product brief: [docs/BRIEF.md](docs/BRIEF.md). Developer handoff (rules with confirmed / proposal / to-verify labels, open questions): [docs/predani-vyvoj.md](docs/predani-vyvoj.md) — keep it in sync when a rule or permission changes.
 
 ## Discovery (výzkum před prototypem)
 
