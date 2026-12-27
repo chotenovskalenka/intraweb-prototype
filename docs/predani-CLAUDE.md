@@ -49,7 +49,7 @@ Nepřebírej vykreslování přes `innerHTML`, globální proměnné, ukázková
 ## Role
 
 Rodič, průvodce, vedoucí průvodce, Kulturní fond, kuchyň, vedení. Jeden člověk má jeden účet a může mít víc rolí.
-Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách. Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na serveru u každého čtení i zápisu**, skrytí tlačítka nestačí.
+Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách. Kulturní fond je běžný průvodce, který navíc spravuje fond. Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na serveru u každého čtení i zápisu**, skrytí tlačítka nestačí.
 
 ## Pravidla, která se nesmí rozbít
 

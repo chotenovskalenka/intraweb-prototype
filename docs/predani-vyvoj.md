@@ -60,16 +60,16 @@ v neutrálním vzhledu.
 ## 3. Role a práva
 
 Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách (**platí**). Prototyp to zatím neukazuje: docházku a třídnici má vedení jen ke čtení
-a rozpis průvodců tam není. Ostatní práva odpovídají prototypu, v kódu jsou na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
+a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (**platí**). Ostatní práva odpovídají prototypu, v kódu jsou na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
 
 | Co | Průvodce | Vedoucí průvodce | Kulturní fond | Kuchyň | Vedení | Rodič |
 |---|---|---|---|---|---|---|
 | Číst docházku | ano | ano | ano | jen počty porcí | všechny školky | své dítě |
-| Zapsat dnešní docházku | ne | ano | ano | ne | ano | ne, omluvit ji může do 20:00 předchozího dne |
+| Zapsat dnešní docházku | ne | ano | ne | ne | ano | ne, omluvit ji může do 20:00 předchozího dne |
 | Opravit minulý nebo budoucí den | ne | ano | ne | ne | ano | jen budoucí |
-| Uzavřít nevyřešenou absenci | ne | ano | ano | ne | ano | ne |
+| Uzavřít nevyřešenou absenci | ne | ano | ne | ne | ano | ne |
 | Měnit rozpis průvodců | ne | ano | ne | ne | ano | ne |
-| Měnit jídelníček | ne | ne | ano | ano | ne | ne |
+| Měnit jídelníček | ne | ne | ne | ano | ne | ne |
 | Upravit počty porcí, poslat objednávku | ne | ne | ne | ano | ne | ne |
 | Spravovat kulturní fond | ne | ne | ano | ne | ne | vidí zůstatek dítěte |
 | Psát novinky | ano | ano | ano | ne | ano | ne |
@@ -88,7 +88,7 @@ a rozpis průvodců tam není. Ostatní práva odpovídají prototypu, v kódu j
 |---|---|---|---|
 | do 20:00 předchozího dne | rodič | omluveno, náhrada vznikne | platí |
 | po 20:00 a ráno do 8:30 | rodič jen nahlásí, že dítě nepřijde | omluveno, náhrada nevznikne | návrh, ověřit, jestli zůstane |
-| po 8:30 | vedoucí průvodce, Kulturní fond nebo vedení | omluveno, náhrada nikdy | návrh |
+| po 8:30 | vedoucí průvodce nebo vedení | omluveno, náhrada nikdy | návrh |
 | nikdo neomluvil | odškrtne vedoucí průvodce | „nepřišlo, nevyřešeno", dokud se neuzavře | návrh |
 
 - Důvod je povinný a nemá předvolbu: nemoc, rodinné důvody, dovolená, jiné.

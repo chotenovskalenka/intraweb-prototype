@@ -2765,6 +2765,8 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
 
 - **Vedení má stejné pravomoci jako vedoucí průvodce** (designérka), a to ve všech školkách: zapisuje a opravuje docházku, uzavírá nevyřešené absence,
   mění rozpis průvodců, píše do třídnice. Nahrazuje dřívější „docházka vedení jen ke čtení". Prototyp je zatím beze změny, vedení v něm docházku a třídnici jen čte.
+- **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (designérka). Docházku nezapisuje, absence neuzavírá, jídelníček a údaje dětí nemění.
+  Jídelníček zadává jen kuchyň, údaje dětí vedení. V prototypu hotovo (`smiZapisovat`, `smiJidelnicek` v `core.js`). Nahrazuje práva dřívější „hospodářky".
 - **Rodič omlouvá do 20:00 předchozího dne** (designérka). Dnešní docházku nezapisuje. Prototyp navíc nechává rodiče do 8:30 nahlásit, že dítě dnes nepřijde (bez náhrady);
   jestli to má zůstat, je otevřené.
 

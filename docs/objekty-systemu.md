@@ -184,7 +184,7 @@ Tři cesty, jak absence vznikne:
 |---|---|---|
 | **omluveno rodičem** | rodič ve své appce, do **8:30** (začátek programu) | podle deadlinu 20:00 předchozího dne: včas → vznikne, po termínu → ne |
 | **nepřišlo – nevyřešeno** (`neomluveno`) | průvodce odškrtne dítě v soupisu – „není tu a zatím nevím proč" | – |
-| **omluveno vedoucí** (`guideExcuse`) | vedoucí průvodce nebo Kulturní fond uzavře nevyřešenou absenci; po 8:30 to je jediná cesta | **nikdy** |
+| **omluveno vedoucí** (`guideExcuse`) | vedoucí průvodce nebo vedení uzavře nevyřešenou absenci; po 8:30 to je jediná cesta | **nikdy** |
 
 **`neomluveno` je pracovní stav, ne verdikt o rodině.** Proto se v UI píše „nepřišlo –
 nevyřešeno", ne „absence bez omluvy". Uzavírá ho vedoucí výběrem důvodu ze stejného číselníku,
@@ -192,6 +192,6 @@ jaký má rodič (nemoc, rodinné důvody, dovolená, jiné); **důvod je povinn
 bez důvodu by byla výmluva za rodinu, o které nic nevíme. Vrácení stavu na „přítomen" ruční
 omluvenku smaže.
 
-Ruční omluvenka nese autora a čas (`{by,time,reason,pozn}`) – u Kulturního fondu je to podklad
+Ruční omluvenka nese autora a čas (`{by,time,reason,pozn}`) – je to podklad
 k tomu, proč za tento den nevznikla náhrada.
 
