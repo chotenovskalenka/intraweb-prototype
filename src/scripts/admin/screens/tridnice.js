@@ -109,20 +109,28 @@ const TRA_POZN=['Ráno delší loučení, po svačině pohoda.','Dopoledne ve dv
   'Básnička týdne už celá zpaměti.','Rýma a kašel, odpoledne zvýšená teplota – rodiče vyzvedli dřív.','Mokré ponožky, v batohu chyběly náhradní – napsat rodičům.',
   'Pomoc nejmenším s holinkami, hezká péče.','Strkání ve frontě na oběd, promluvili jsme si.','Kresba pohádky plná detailů, poprvé postava s rukama.',
   'Při výletu celá cesta bez stížností.'];
-// Eliška (jediné dítě společné s průvodcovskou appkou) – stejná poznámka jako tam
-const TRA_POZN_VHAAJI_TED=[{n:'Eliška',sur:'Dvořáková',d:2,t:'Odpoledne vyzvedla babička, loučení v pohodě. Celý den hodně povídala o hvězdárně.',kdo:'Gabča'}];
+// Vhaaji tento týden – stejné děti i texty jako v průvodcovské appce (TR_DETI)
+const TRA_POZN_VHAAJI_TED=[
+  {n:'Eliška',sur:'Dvořáková',d:2,t:'Odpoledne vyzvedla babička, loučení v pohodě. Celý den hodně povídala o hvězdárně.',kdo:'Gabča'},
+  {n:'Mia',sur:'Pokorná',d:3,t:'Narozeninový kruh – sama zapálila svíčku, celé dopoledne zářila.',kdo:'Honza'},
+  {n:'Meda',sur:'Nováková',d:1,t:'Celé dopoledne s Toničkou u tanečků, odpoledne unavená.',kdo:'Darča'},
+  {n:'Matěj',sur:'Černý',d:1,t:'Postavil s Vojtou největší domeček, ostatní ho obdivovali.',kdo:'Táňa'},
+  {n:'Matěj',sur:'Černý',d:2,t:'Cestou zpět bolely nohy, chvíli nesen.',kdo:'Gabča'},
+  {n:'Vojta',sur:'Němec',d:2,t:'Šišky třídil s velkým zaujetím, vydržel u toho nejdéle ze všech.',kdo:'Gabča'},
+  {n:'Anežka',sur:'Kučerová',d:2,t:'Ráno dlouhé loučení s maminkou, pak v pohodě. Sledovat (maminka psala do vzkazů).',kdo:'Gabča'},
+  {n:'Klárka',sur:'Fialová',d:1,t:'Při rytmice se drží stranou, zkusit jí dát roli (bubínek).',kdo:'Darča'},
+  {n:'Oskar',sur:'Urban',d:1,t:'Odřené koleno u potoka – ošetřeno, rodičům řečeno při vyzvednutí.',kdo:'Táňa'},
+];
 /* Poznámky k dětem jedné školky za týden – zhruba u tří čtvrtin dětí (Jaata: 19 z 23)
    jedna až dvě poznámky ke dnům se zápisem. Deterministicky – každý render ukazuje totéž. */
 function traPoznamky(r,si,wi){
   const deti=NAHRADY_DETI.filter(c=>c.skolka===r.sk.id), dny=r.dny.filter(d=>d.n);
   if(!dny.length)return [];
-  /* Vhaaji tento týden: průvodcovská appka má poznámky u 7 dětí – tady stejný počet;
-     jména se s adminem kryjí jen u Elišky, ta má i stejný text. */
   if(r.sk.id==='vhaaji'&&r.w.aktualni){
-    const pevne=TRA_POZN_VHAAJI_TED.map(p=>({c:deti.find(c=>c.n===p.n&&c.sur===p.sur)||{n:p.n,sur:p.sur,trida:''},
-      pozn:[{den:r.dny.find(d=>d.d===p.d),t:p.t,kdo:p.kdo}]}));
-    const ostatni=traPoznamkyGen(deti.filter(c=>!pevne.some(p=>p.c===c)),dny,si,wi).slice(0,7-pevne.length);
-    return [...pevne,...ostatni].sort((a,b)=>(a.c.sur||'').localeCompare(b.c.sur||'','cs'));
+    const m=new Map();
+    TRA_POZN_VHAAJI_TED.forEach(p=>{const c=deti.find(c=>c.n===p.n&&c.sur===p.sur);if(!m.has(c))m.set(c,[]);
+      m.get(c).push({den:r.dny.find(d=>d.d===p.d),t:p.t,kdo:p.kdo});});
+    return [...m].map(([c,pozn])=>({c,pozn})).sort((a,b)=>a.c.sur.localeCompare(b.c.sur,'cs'));
   }
   return traPoznamkyGen(deti,dny,si,wi);
 }

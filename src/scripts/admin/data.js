@@ -209,7 +209,10 @@ const NAHRADY_DETI=(()=>{
   out.forEach(c=>{const base=c.sur.replace(/ová$/,'');c.sur=zen.includes(c.n)?zenske(base):base;});
   // jména, která znají ostatní appky (rodič: Eliška; faktury dřív v PLATBY) – ať sedí napříč appkami
   const ren=(sk,i,n,sur,rezim)=>{const c=out.filter(x=>x.skolka===sk)[i];c.n=n;c.sur=sur;if(rezim)c.rezim=rezim;};
-  ren('vhaaji',0,'Eliška','Dvořáková','O');ren('vhaaji',1,'Kuba','Svoboda');ren('jaata',0,'Tomáš','Beran');ren('maata',0,'Ela','Marešová');
+  // Vhaaji: tytéž děti jako v průvodcovské appce (Eliška a Kuba první kvůli vlastním seedům níž)
+  const REZ={'dopolední':'D','odpolední':'O','celodenní':'C'}, prvni=c=>c.n==='Eliška'?0:c.n==='Kuba'?1:2;
+  DETI_VHAAJI.slice().sort((a,b)=>prvni(a)-prvni(b)).forEach((d,i)=>ren('vhaaji',i,d.n,d.sur,REZ[d.plan]));
+  ren('jaata',0,'Tomáš','Beran');ren('maata',0,'Ela','Marešová');
   return out;
 })();
 
@@ -270,6 +273,10 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
     c.zz=[{role:'Matka',jm:'Jana '+zen(c.sur),tel:`+420 6${String(10+i).padStart(2,'0')} ${100+(i*37)%900} ${100+(i*53)%900}`,mail:base+'.matka@email.cz'}];
     c.gdpr=true; c.lekar=true;
   });
+  // Vhaaji: narození, předškoláci, alergie a rodiče ze sdíleného seznamu
+  NAHRADY_DETI.filter(c=>c.skolka==='vhaaji').forEach(c=>{const d=DETI_VHAAJI.find(x=>x.n===c.n&&x.sur===c.sur), [den,mes,rok]=d.nar.split('. ').map(Number);
+    Object.assign(c,{narozen:d.nar,predskolak:d.predskolak,alergie:d.alergie,zz:parentsFor(d).map(p=>({role:p.role,jm:p.name,tel:p.phone,mail:p.email}))});
+    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.sur.endsWith('á')?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${c.rc.split('/')[1]}`;});
   // chybějící údaje – rozložení jako v dřívějších upozorněních (Vhaaji 2× kontakt, Maata 1× GDPR) + dvě další
   const v=k=>NAHRADY_DETI.filter(x=>x.skolka===k);
   v('vhaaji')[5].zz=[]; v('vhaaji')[17].zz=[];
@@ -278,7 +285,7 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
   v('kouzlo')[2].lekar=false;
   // Eliška sedí s rodičovskou appkou (narozena 14. 3. 2021, rodné číslo, bydliště, bez alergie)
   const el=NAHRADY_DETI.find(c=>c.n==='Eliška'&&c.sur==='Dvořáková');
-  Object.assign(el,{narozen:'14. 3. 2021',predskolak:false,alergie:'',rc:'215314/1001',adresa:'Nad Rokoskou 1230/8, Praha 8 – Libeň'});
+  Object.assign(el,{rc:'215314/1001',adresa:'Nad Rokoskou 1230/8, Praha 8 – Libeň'});
   // náhrady stejné jako v rodičovské appce: 5 včas omluvených dní × 7 h = 35 h → 20 % = 7 h,
   // vyčerpáno 1,4 h (úterý 15. 5.) → zbývá 5,6 h (rodič: 4,2 h dostupné + 1,4 h naplánováno)
   Object.assign(el,{omluvenoH:35,cerpanoH:1.4,

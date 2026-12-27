@@ -229,7 +229,7 @@ let TR_TYDNY={
    Klíč = pondělí týdne → index dítěte → [{d,t,kdo}] (d = klíč dne). Píšou se v zápisu dne
    (blok „K dětem"), čtou se po dnech, za týden (záložka Děti) i za rok v profilu dítěte. */
 let TR_DETI={20260601:{
-  // Eliška je jediné dítě společné s adminem – tam vedení čte tutéž poznámku
+  // tytéž poznámky čte vedení (TRA_POZN_VHAAJI_TED v admin/screens/tridnice.js)
   3:[{d:20260602,t:'Odpoledne vyzvedla babička, loučení v pohodě. Celý den hodně povídala o hvězdárně.',kdo:'Gabča'}],
   18:[{d:20260603,t:'Narozeninový kruh – sama zapálila svíčku, celé dopoledne zářila.',kdo:'Honza'}],
   0:[{d:20260601,t:'Celé dopoledne s Toničkou u tanečků, odpoledne unavená.',kdo:'Darča'}],

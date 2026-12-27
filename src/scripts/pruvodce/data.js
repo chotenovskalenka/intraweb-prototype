@@ -1,27 +1,11 @@
 /* DATA: PRUVODCE – seed data + čisté datové helpery sdílené více obrazovkami */
-const raw=[
-  ['Meda','Nováková','odpolední',true],['Tonička','Procházková','celodenní',true],['Kuba','Svoboda','celodenní',false],
-  ['Eliška','Dvořáková','odpolední',true],['Matěj','Černý','celodenní',true],['Róza','Veselá','dopolední',false],
-  ['Áda','Horáková','celodenní',true],['Vojta','Němec','celodenní',false],['Mína','Marková','celodenní',true],
-  ['Bára','Pospíšilová','celodenní',true],['Šimon','Král','celodenní',false],['Lukáš','Jelínek','celodenní',true],
-  ['Anežka','Kučerová','celodenní',true],['Tobiáš','Veselý','celodenní',false],['Klárka','Fialová','odpolední',true],
-  ['Vilém','Růžička','dopolední',false],['Stela','Doležalová','celodenní',true],['Jonáš','Sedláček','celodenní',false],
-  ['Mia','Pokorná','celodenní',true],['Kryštof','Zeman','celodenní',false],['Linda','Kolářová','dopolední',false],
-  ['Oskar','Urban','celodenní',true],['Zuzka','Malá','celodenní',true],['Edita','Bláhová','celodenní',false],
-  ['Damián','Tichý','dopolední',false],
-];
-/* [předškolák, alergie]. Alergie na mléko má pět dětí – ve školce je to nejčastější alergen
-   a zároveň to drží obrazovku Jídelníček u reálného nejhoršího případu: mléčná svačina se
-   týká pětice, ne jednotlivce. Eliška zůstává bez alergie, ať sedí s rodičovským seedem. */
-const meta=[[false,''],[true,''],[false,'lepek'],[false,''],[true,''],[false,'mléko'],[true,''],[false,'mléko, vejce'],
-  [false,''],[true,'mléko'],[false,''],[false,''],[false,''],[false,''],[true,'arašídy'],[false,''],[true,'mléko'],[false,''],
-  [false,''],[false,''],[false,'celer'],[true,''],[false,'mléko'],[false,''],[false,'']];
 function planCode(p){return p==='celodenní'?'C':p==='dopolední'?'D':'O';}
 // celodenní docházka je jen v úterý (index 1) – v ostatní dny platí odpolední
 function weekFor(i,plan){const b=planCode(plan),a=b==='C'?['O','C','O','O','O']:[b,b,b,b,b];
   if(i%3===0)a[1]='C';if(i%5===0)a[0]='D';if(i%4===0)a[3]='';if(i%7===0)a[4]='';return a;}
 const LEZ=[0,2,3,6,8,11,14,18,21,24];
-const data=raw.map(([n,sur,plan,spi],i)=>({n,sur,plan,spi,status:'pritomen',att:{},predskolak:meta[i][0],lez:LEZ.includes(i),alergie:meta[i][1]}));
+// jména, docházka, narození, předškoláci a alergie jsou ve sdíleném deti-vhaaji.js
+const data=DETI_VHAAJI.map((c,i)=>({...c,status:'pritomen',att:{},lez:LEZ.includes(i),vek:2026-Number(c.nar.slice(-4))}));
 // demo odchylky docházky na konkrétní dny
 data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[2]='OM'; data[3].att[11]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
 // dnes nepřítomné děti – 2 s rodičovskou omluvenkou (čas + důvod), 1 neomluvená
@@ -55,8 +39,6 @@ function parentExcuseDetail(c){
   const d=(e.reason||'').replace(/^./,m=>m.toUpperCase());
   return `<b>${d}${e.pozn?':':''}</b>`+(e.pozn?` ${esc(e.pozn)}`:'')+` <span class="rn-cas">${e.time}</span>`;
 }
-data.forEach((c,i)=>{const dd=((i*7)%27)+1,mm=((i*5)%12)+1,yy=c.predskolak?2020:2021;c.nar=`${dd}. ${mm}. ${yy}`;c.vek=2026-yy;});
-data[3].nar='14. 3. 2021';   // Eliška sedí s rodičovskou appkou a matrikou vedení
 /* P1 z testování (3 ze 3): interní záznamy musí být oddělené od toho, co vidí rodič.
    Každý dokument nese `sdileno`. Výchozí je VŽDY interní – sdílí se až vědomým krokem,
    protože odborné zprávy se před předáním rodiči upravují (změkčují) a respondenti se báli,
@@ -69,16 +51,6 @@ function zaznamyFor(i){const c=data[i];if(!zaznamyMap[i]){zaznamyMap[i]=[
   {nazev:'Pozorování v lese',datum:'3/2026',sdileno:false}];
   if(c.predskolak)zaznamyMap[i].push({nazev:'Posouzení školní zralosti',datum:'4/2026',sdileno:true});}
   return zaznamyMap[i];}
-/* Příjmení rodičů: dítě má jen svůj tvar, druhý se dohledá v tabulce (jinak vznikal „Petr Dvořáková"). */
-const PRIJMENI=[['Novák','Nováková'],['Procházka','Procházková'],['Svoboda','Svobodová'],['Dvořák','Dvořáková'],['Černý','Černá'],['Veselý','Veselá'],
-  ['Horák','Horáková'],['Němec','Němcová'],['Marek','Marková'],['Pospíšil','Pospíšilová'],['Král','Králová'],['Jelínek','Jelínková'],['Kučera','Kučerová'],
-  ['Fiala','Fialová'],['Růžička','Růžičková'],['Doležal','Doležalová'],['Sedláček','Sedláčková'],['Pokorný','Pokorná'],['Zeman','Zemanová'],['Kolář','Kolářová'],
-  ['Urban','Urbanová'],['Malý','Malá'],['Bláha','Bláhová'],['Tichý','Tichá']];
-const telRodice=(pred,klic)=>`+420 ${pred} ${100+avHash(klic)%900} ${100+avHash(klic+pred)%900}`;
-function parentsFor(c){const [otec,matka]=PRIJMENI.find(p=>p.includes(c.sur))||[c.sur,c.sur];const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
-  {role:'Matka',name:'Jana '+matka,phone:telRodice('605',c.n),email:base+'.matka@email.cz'},
-  {role:'Otec',name:'Petr '+otec,phone:telRodice('606',c.sur),email:base+'.otec@email.cz'},
-];}
 /* Konzultace s rodiči probíhají 2× ročně – v listopadu a dubnu. */
 let rozhovoryMap={};
 /* Záznam z konzultace má dvě části: co se s rodiči domluvilo (uvidí rodič) a interní
