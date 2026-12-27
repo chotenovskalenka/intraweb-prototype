@@ -14,7 +14,11 @@ html[data-skolka="maata"] .pr-obr .kresba{height:160px}
 .pr-l{display:block;margin-bottom:6px;font-weight:600;font-size:var(--text-small)}
 .prihl .pin{min-height:52px;padding:0 16px;font-size:17px}
 .prihl .pin[aria-invalid]{border-color:var(--color-danger)}
-.pr-kod{letter-spacing:.35em;font-variant-numeric:tabular-nums}
+.pr-karta form{margin-top:18px}
+.pr-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
+.pr-hl .pr-odkaz,.pr-heslo .pr-odkaz{font-size:var(--text-small)}
+.pr-heslo{position:relative}.prihl .pr-heslo .pin{padding-right:104px}
+.pr-heslo .pr-odkaz{position:absolute;right:8px;top:4px;height:44px;margin:0;padding:0 10px}
 .pr-chyba{margin-top:8px;color:var(--color-danger);font-size:var(--text-small)}
 .prihl .btn-block{min-height:52px;margin-top:18px}
 .pr-pam{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:6px 0;cursor:pointer}
