@@ -2509,3 +2509,14 @@ v rozhovorech: obědy se dnes objednávají večer po 20:00 přes WhatsApp skupi
 **Otevřené:** kdo a kdy odesílá (ručně, nebo automaticky po 20:00 – Radka dnes nechává rodičům
 40–60 minut navíc); adresa kuchyně a jestli jí mail vyhovuje; jestli má mít „Hotovo" za školku
 i objednávka; jestli kuchyň přijetí potvrzuje.
+
+**Dořešeno s designérkou (27. 12. 2026):**
+- **Objednávku posílá Radka po 21:00.** Přes den je mail jen náhled bez tlačítka, odeslat jde až
+  večer. Prototyp je v 10:00, večer ukáže přepínač „Ukázat večer v 21:05 (prototyp)" v hlavičce.
+- **Mail kuchyni: ano.** Příjemce Mamafood, adresa se doplní.
+- **„Hotovo" za školku má i objednávka** (`KUCH_HOTOVO.zitra`), zvlášť od dneška. Úprava počtu ho
+  zruší. Odeslat jde i bez všech „Hotovo", jen je vypsané, kdo chybí.
+- **Informace o odeslání je důležitá:** kdo, kdy a kolik je v Objednávce i na přehledu, pod tím
+  historie „Odeslané objednávky" včetně oprav, po rozkliknutí počty po školkách.
+- **Zbývá pro vývoj:** adresa kuchyně; přístup Radky do téhle sekce (v prototypu je v roli Ksenia)
+  a kdo posílá, když Radka nemůže; jestli kuchyň přijetí potvrzuje.

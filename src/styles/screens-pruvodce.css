@@ -164,7 +164,6 @@
 /* ruční úprava porcí: každá školka svůj řádek; původní počet z docházky pod číslem */
 .kuch-btn{width:auto;min-height:44px;padding:0 6px;white-space:nowrap}
 .kuch .np b{text-align:right}
-.kuch-zitra .np>span:first-child{flex:1}
 .kuch-tab .pin{width:72px;min-height:44px;margin:0}
 .kuch-tab .dt-no{white-space:nowrap}
 .kuch-tab .kuch-akce{margin:0}
@@ -186,12 +185,18 @@
 .kuch-stav.warn{color:var(--state-warn-ink);font-weight:600}
 /* Objednávka: vlevo počty, vpravo náhled mailu kuchyni */
 .obj .kuch-stav{margin:0 0 var(--space-md)}
-.obj .np{gap:var(--space-sm)}
-.obj .np .obj-sk{display:block;text-align:left}
-.obj-diety{display:block;font-size:var(--text-note);color:var(--color-danger);font-weight:500}
+.obj-diety{padding-bottom:4px;font-size:var(--text-note);color:var(--color-danger);font-weight:500}
 .obj-mail{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-md);font-size:var(--text-small)}
 .obj-r{display:flex;padding-bottom:var(--space-sm);margin-bottom:var(--space-sm);border-bottom:1px solid var(--color-border)}
 .obj-r span{flex:0 0 72px;color:var(--color-text-muted)}
+.obj-det{border-top:1px solid var(--color-border)}
+.obj-det summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);min-height:44px;padding:8px 0;cursor:pointer;list-style:none}
+.obj-det summary::-webkit-details-marker{display:none}
+.obj-det summary>b{white-space:nowrap}
+.obj-det summary>b::after{content:'▾';margin-left:8px;color:var(--color-text-muted)}
+.obj-det[open] summary>b::after{content:'▴'}
+.obj-det small{display:block;font-size:var(--text-note);color:var(--color-text-muted)}
+.obj-det .obj-text{padding-bottom:var(--space-md);font-size:var(--text-small)}
 .obj-text{white-space:pre-line;line-height:var(--leading-normal)}
 .kk-akce{display:flex;align-items:center;gap:var(--space-md)}
 .kuch-tabwrap{overflow-x:auto;min-width:0}
@@ -202,6 +207,7 @@
 @media (min-width:900px){
   .obj{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
   .obj .tile{margin:0}
+  .obj-hist{grid-column:1/-1}
   #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
 }
 /* tabulka až tam, kde se vejde i s „Hotovo“ a úpravou; pod tím karty */

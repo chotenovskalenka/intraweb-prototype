@@ -83,7 +83,7 @@ function render(){
     // Docházka: přepínač Den/Týden a listování data v řádku nadpisu, ne pod ním (ladění C, 28. 10. 2026)
     : section==='dochazka' ? `<h1 class="dh-t">Docházka</h1>${renderDochNav()}`
     : section==='tridnice' ? `<h1 class="dh-t">Třídnice</h1>${trHlavicka()}`
-    : section==='objednavka' ? `<h1 class="dh-t">Objednávka na ${objDatum()}</h1>`
+    : section==='objednavka' ? `<h1 class="dh-t">Objednávka na ${objDatum()}</h1>${objHlavicka()}`
     : section==='deti' ? detiHlavicka()
     : section==='akce' ? `<h1 class="dh-t">Kalendář a akce</h1>${akceHlavicka()}`
     : section==='priprava' ? `<h1 class="dh-t">Příprava</h1>${temaHlavicka()}`
