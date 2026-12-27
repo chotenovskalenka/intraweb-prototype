@@ -2778,6 +2778,11 @@ Rozhodla designérka. Nahrazuje „Pozdní omluvenka = omluveno" i uzavírání 
 - **Stav „nepřišlo, nevyřešeno" se ruší.** Dítě má naplánovanou docházku, dokud ji někdo nezmění. Z přehledu vedení zmizel i s vysvětlivkou.
 - Testování ukázalo, že „Neomluveno" u pozdní omluvenky může rodič číst jako výtku. Appka to proto řekne předem v okně a u dne uvádí „Po termínu".
 
+## Časy docházky a celodenní dny (27. 12. 2026)
+
+- **Dopolední je všude do 13:00** (designérka, nahrazuje 13:30). Den má 5 h, náhrada ve Vhaaji a Jaatě za omluvené dopoledne je 1 h místo 1,1 h.
+- **Maata má celodenní docházku každý den**, Vhaaji dál v úterý a Jaata ve čtvrtek (`jeCeloden` v `skoly.js`). Kouzlo lesa zůstává k ověření.
+
 ## Mezery převedené na tokeny (27. 12. 2026)
 
 Podrobnosti v design-system.md „Mezery". Škála má nově půlkroky `-tight`, aby se schválený vzhled neposunul. Porovnáno před a po převodu na 342 obrazovkách

@@ -58,7 +58,7 @@ Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách. Ku
 - **Lhůta 20:00 předchozího dne** rozhoduje, jestli omluva vytvoří náhradu. Počítá se podle času serveru v pásmu `Europe/Prague`.
   Vícedenní omluva se posuzuje den po dni.
 - **Náhrady jsou v hodinách** a pravidlo má každá školka své: Vhaaji 20 % omluveného dne, Maata pevný roční balík. Jaatu ověřit.
-- **Celodenní docházka je jen jeden den v týdnu** a ten se liší: Vhaaji úterý, Jaata čtvrtek, Maatu ověřit.
+- **Kdy je celodenní docházka, se liší podle školky:** Vhaaji úterý, Jaata čtvrtek, Maata každý den. Časy jsou všude stejné: 13:00, 15:00 a 17:00.
 - **Co se liší podle školky, patří do nastavení,** ne do podmínek v kódu: časy, celodenní den, náhrady, ceny jídla, vzhled, kontakty.
 - **Rodič dostane jen data svých dětí,** průvodce jen svou školku. Všechny tři školky (Vhaaji, Jaata, Maata) vidí jen vedení a kuchyň.
 - **Záznamy o dítěti jsou interní,** dokud je někdo vědomě nenasdílí rodiči. Interní poznámku nesmí server rodiči vůbec poslat.

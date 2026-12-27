@@ -99,11 +99,11 @@ a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který m�
 
 | Typ | Vhaaji | Jaata | Maata |
 |---|---|---|---|
-| Dopolední do | 13:30 | 13:30 | 13:00 (ověřit) |
-| Odpolední do | 15:00 | 15:00 | 15:00 (ověřit) |
-| Celodenní do 17:00 | jen úterý | jen čtvrtek | úterý (ověřit) |
+| Dopolední do | 13:00 | 13:00 | 13:00 |
+| Odpolední do | 15:00 | 15:00 | 15:00 |
+| Celodenní do 17:00 | jen úterý | jen čtvrtek | **každý den** |
 
-Dítě s celodenní docházkou se v ostatní dny počítá jako odpolední. Vše je v `src/scripts/skoly.js` (`DOCH_CASY`, `CELODEN`).
+Ve Vhaaji a Jaatě se dítě s celodenní docházkou v ostatní dny počítá jako odpolední. Vše je v `src/scripts/skoly.js` (`DOCH_CASY`, `CELODEN`).
 Čtvrtek v Jaatě vychází z podkladů k vyúčtování za tři měsíce, škola ho výslovně nepotvrdila.
 
 ### Náhrady
@@ -157,7 +157,6 @@ Vychází z průzkumu dnešního IS, neúplného. Oprav, prosím, co nesedí. U 
 
 | Téma | Dnešní IS | Prototyp |
 |---|---|---|
-| Délka lesní dopolední docházky | 8:00–13:00, **5 h** | do 13:30, **5,5 h**, mění to i výši náhrady |
 | Platnost náhrad | nastavení „počet dnů pro výpočet náhrad: **300**" | propadají **30. 6.** |
 | Plná třída | v den s plnou kapacitou nejde náhradu přidat | kapacita se u náhrad **nehlídá**, v ostré verzi musí |
 | Omluva po 20:00 | už jen „neomluveno" | stejně, „neomluveno"; rodič ho do 8:30 zadá sám i s důvodem |
@@ -264,8 +263,8 @@ Při každém nasazení připravit krátký popis, co je nového a co zmizelo.
 
 ### Na vedení
 
-1. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
-2. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené absenci, celodenní den Maaty.
+1. **Blokuje krok 3:** platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
+2. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené absenci.
 3. **Blokuje krok 5:** adresa kuchyně, kdo objednávku pošle, když chybí člověk, který ji posílá, a jestli kuchyň přijetí potvrzuje.
 4. Kdo zapisuje porce za Jaatu a Maatu a kdo spravuje kulturní fond v jednotlivých školkách?
 5. MiniMaata je v dnešním IS zvlášť, v prototypu není. Má mít vlastní třídu?
