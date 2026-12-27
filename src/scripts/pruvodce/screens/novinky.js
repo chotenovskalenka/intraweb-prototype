@@ -60,5 +60,5 @@ window.setNovImg=inp=>{if(inp.files&&inp.files[0]){novForm.img='var(--photo-5)';
 window.saveNov=()=>{const f=novForm;
   if(!f.t.trim()&&!f.full.trim()){showToast('Napiš text novinky');return;}
   NEWS.unshift({id:'nw'+Date.now(),t:f.t.trim()||f.full.trim().split('\n')[0].slice(0,80),full:f.full.trim()||f.t.trim(),
-    from:'Táňa',time:'10:00',date:'3. 6.',until:f.until||30,urgent:f.urgent,img:f.img||null,imgs:f.img?[f.img]:null});
+    from:ja().n,time:TEDCAS,date:'3. 6.',until:f.until||30,urgent:f.urgent,img:f.img||null,imgs:f.img?[f.img]:null});
   novForm=null;renderModalRoot();render();showToast('Novinka odeslána rodičům ✓');};
