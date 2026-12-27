@@ -895,7 +895,7 @@ select.pf-in{cursor:pointer}
 .bdg.n-nevznikla{color:var(--state-danger-ink);background:var(--state-danger-bg)}
 .bdg.om-po-deadlinu{color:var(--state-warn-ink);background:var(--state-warn-bg)}
 .dpcell.rng{background:var(--soft-primary);color:var(--color-primary-strong)}
-.modal .choices + .note-info{margin-top:var(--space-md)}
+.modal .choices + .note-info,.bulkbar .note-info{margin-top:var(--space-md)}
 .om-vic{display:block;min-height:44px;margin-top:6px;padding:0;background:none;border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-primary);cursor:pointer}
 .omdrow{font-size:var(--text-meta);color:var(--color-text);line-height:var(--leading-normal);margin-top:4px}
 .omdrow.ok{color:var(--color-primary)}
@@ -1048,6 +1048,7 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
   .doch-main>.switch{max-width:360px}
   /* editor dne / omluvení nemá být roztažený přes celý sloupec */
   .doch-main .choices,.doch-main .note,.doch-main .savebtn,.doch-main .selinfo{max-width:460px}
+  .doch-main .bulkbar .note,.doch-main .bulkbar .savebtn{max-width:none}
   .doch-main .daycard{max-width:520px}
 }
 .cal .h{font-size:var(--text-chip);color:var(--color-text-muted);text-align:center;padding:2px 0;font-weight:600}
@@ -2621,6 +2622,7 @@ window.openNovinka=id=>{overlay={type:'novinka',id};render();};
 <script>
 /* SCREEN: RODIC_DOCHAZKA */
 let bulkCode=null; // vybraný kód pro hromadné uložení (aplikuje se až tlačítkem Uložit)
+let bulkDuvod='', bulkPozn=''; // důvod a podrobnosti k hromadné omluvě
 let dayModal=null; // den otevřený v modalu docházky/omluvy (null = zavřeno)
 // Jen dnešek po termínu. Budoucí dny otevírá společné okno openDen (modals.js).
 function editor(d){const c=cur();
@@ -2651,6 +2653,10 @@ function bulkControls(){
   if(selSet.size){
     h+=`<div class="selinfo">Vybráno: ${selSet.size} ${plural(selSet.size)} – nastavit na:</div>`;
     h+=`<div class="choices">`+[['D','Dopolední'],['O','Odpolední'],['C','Celodenní'],['OM','Omluvit']].map(([k,l])=>{const abs=(k==='OM');return `<button class="${bulkCode===k?'on':''}${abs?' abs':''}" onclick="pickBulkCode('${k}')">${l}</button>`;}).join('')+`</div>`;
+    const dny=[...selSet].sort((a,b)=>a-b);
+    if(bulkCode==='OM')h+=`<div class="notelab">Důvod absence</div>${duvodSelect(bulkDuvod,'setBulkDuvod(this.value)')}`
+      +`<div class="notelab">Podrobnosti – nepovinné</div><textarea class="note" placeholder="Co mají průvodci vědět" oninput="setBulkPozn(this.value)">${escTa(bulkPozn)}</textarea>`;
+    if(bulkCode)h+=omInfo(cur(),dny,bulkCode);
     h+=`<button class="savebtn${bulkCode?'':' dis'}" ${bulkCode?'':'disabled'} onclick="saveBulk()">Uložit ${selSet.size} ${plural(selSet.size)}</button>`;
   }
   return h+'</div>';}
@@ -2726,11 +2732,30 @@ window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):s
 window.closeDayModal=()=>{dayModal=null;render();};
 window.stepWeek=dir=>{let w=weekStart+dir*7;if(w<1)w=1;if(w>29)w=29;weekStart=w;render();};
 window.stepMonth=dir=>{showToast('Prototyp pracuje jen s červnem 2026');};
-window.toggleBulk=()=>{bulk=!bulk;selSet.clear();bulkCode=null;sel=-1;render();};
-window.selectAll=()=>{const days=view==='tyden'?[1,2,3,4,5]:[...Array(30)].map((_,i)=>i+1);days.filter(d=>!isWE(d)&&editable(d)).forEach(d=>selSet.add(d));render();};
+window.toggleBulk=()=>{bulk=!bulk;bulkDuvod='';bulkPozn='';selSet.clear();bulkCode=null;sel=-1;render();};
+window.selectAll=()=>{const days=view==='tyden'?[0,1,2,3,4].map(i=>weekStart+i).filter(d=>d<=30):[...Array(30)].map((_,i)=>i+1);days.filter(d=>!isWE(d)&&editable(d)).forEach(d=>selSet.add(d));render();};
 window.clearSel=()=>{selSet.clear();bulkCode=null;render();};
 window.pickBulkCode=k=>{bulkCode=(bulkCode===k?null:k);render();};
-window.saveBulk=()=>{if(!bulkCode||!selSet.size)return;const n=selSet.size;selSet.forEach(d=>{cur().att[d]=bulkCode;});selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+') ✓');};
+window.setBulkDuvod=v=>{bulkDuvod=v;render();};
+window.setBulkPozn=v=>{bulkPozn=v;};
+/* Stejná pravidla jako okno jednoho dne: omluva potřebuje důvod, založí omluvenku a náhrady,
+   změna omluveného dne je zase odečte. Nesouvislý výběr = jedna omluvenka na každý úsek. */
+window.saveBulk=()=>{
+  if(!bulkCode||!selSet.size)return;
+  const c=cur(), dny=[...selSet].sort((a,b)=>a-b), n=dny.length;
+  if(bulkCode==='OM'){
+    if(!bulkDuvod){showToast('Vyberte důvod absence');return;}
+    const nove=dny.filter(d=>c.att[d]!=='OM');
+    if(!nove.length){showToast('Vybrané dny už jsou omluvené');return;}
+    const useky=[];
+    nove.forEach(d=>{const u=useky[useky.length-1];let p=d-1;while(p>0&&isWE(p))p--;
+      if(u&&u[u.length-1]===p)u.push(d);else useky.push([d]);});
+    const h=useky.reverse().reduce((s,u)=>s+zapisOmluvu(c,u,bulkDuvod,bulkPozn),0);
+    selSet.clear();bulkCode=null;bulkDuvod='';bulkPozn='';render();omToast(h);return;
+  }
+  dny.forEach(d=>{if(c.att[d]==='OM')zrusOmluvuDne(c,d);c.att[d]=bulkCode;});
+  selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+')');
+};
 window.draftCode=(d,k)=>{draft[d]={...(draft[d]||{}),code:k};render();};
 window.draftNote=(d,v)=>{draft[d]={...(draft[d]||{}),note:v};};
 window.draftDuvod=(d,v)=>{draft[d]={...(draft[d]||{}),duvod:v};render();};
@@ -3191,21 +3216,21 @@ function omGrid(){
 const omDen=d=>`${DOWFULL[wd(d)]} ${d}. 6.`;
 // náhrada, která vznikla omluvou konkrétního dne
 const nahradaDne=(c,d)=>c.nahrady.find(n=>n.den===d&&n.omId);
-// co se uložením stane s náhradami – jedna věta nad tlačítky
-function omDeadline(){
-  const c=cur(), {od,kod}=omDraft;
+// co se uložením stane s náhradami – jedna věta nad tlačítkem (okno dne i hromadné nastavení)
+function omInfo(c,days,kod){
   if(kod!=='OM'){
-    const n=c.att[od]==='OM'?nahradaDne(c,od):null;
-    return n&&n.h?`<div class="tile note-info"><div class="omdrow">Omluva se zruší a odečte se <b>${fmtHod(n.h)} náhrad</b>.</div></div>`:'';
+    const zr=days.filter(d=>c.att[d]==='OM').map(d=>nahradaDne(c,d)).filter(n=>n&&n.h);
+    return zr.length?`<div class="tile note-info"><div class="omdrow">${zr.length===1?'Omluva se zruší':'Omluvy se zruší'} a odečte se <b>${fmtHod(zr.reduce((s,n)=>s+n.h,0))} náhrad</b>.</div></div>`:'';
   }
-  const days=omDays(), timely=days.filter(beforeDeadline), late=days.filter(d=>!beforeDeadline(d));
-  if(!days.length)return '';
+  const nove=days.filter(d=>c.att[d]!=='OM'), timely=nove.filter(beforeDeadline), late=nove.filter(d=>!beforeDeadline(d));
+  if(!nove.length)return '';
   const hod=timely.reduce((s,d)=>s+hodinyNahrady(c,d),0);
   let h=`<div class="tile note-info">`;
   if(timely.length)h+=`<div class="omdrow ok">✓ Omlouváte včas (do 20:00 předchozího dne). Připíše se <b>${fmtHod(hod)} náhrad</b>.</div>`;
   if(late.length)h+=`<div class="omdrow bad">⚠ Omluva na ${late.map(d=>d+'. 6.').join(', ')} je po termínu (20:00 předchozího dne), <b>náhrada nevznikne</b>. Dítě je omluvené.</div>`;
   return h+`</div>`;
 }
+const omDeadline=()=>omInfo(cur(),omDraft.kod==='OM'?omDays():[omDraft.od],omDraft.kod);
 /* Docházka a omluva – JEDNO okno pro budoucí den, ať rodič přijde z přehledu, nebo z kalendáře
    v Docházce (designérka 27. 12. 2026). Otevře se nad tím, kde rodič právě je, a po uložení je
    nový stav rovnou vidět pod ním. Den se znovu nevybírá; více dní je volitelné rozbalení. */
@@ -3252,6 +3277,20 @@ function zrusOmluvuDne(c,d){
   nastav(om,casti[0]);
   if(casti[1])c.omluvenky.splice(c.omluvenky.indexOf(om),0,nastav({...om,id:uid()},casti[1]));
 }
+/* Zapíše omluvenku na souvislé dny (dosud neomluvené) včetně náhrad; vrací připsané hodiny.
+   Jediné místo, kde omluva vzniká – volá ho okno dne i hromadné nastavení v Docházce. */
+function zapisOmluvu(c,days,duvod,pozn){
+  const timely=days.filter(beforeDeadline), late=days.filter(d=>!beforeDeadline(d));
+  const om={id:uid(),od:days[0],do:days[days.length-1],duvod,pozn,
+    stav:beforeDeadline(days[0])?'vcas':'po-deadlinu',nahradaIds:[]};
+  // po termínu je dítě taky omluvené – liší se jen tím, že nevznikne náhrada
+  days.forEach(d=>{c.att[d]='OM';c.duvody[d]=duvod;if(pozn)c.notes[d]=pozn;});
+  timely.forEach(d=>{const n=nahFrom(juneDate(d),'dostupna',{den:d,omId:om.id,h:hodinyNahrady(c,d)});c.nahrady.push(n);om.nahradaIds.push(n.id);});
+  late.forEach(d=>{const n=nahFrom(juneDate(d),'nevznikla',{den:d,omId:om.id,exp:'–',expT:Infinity,h:0});c.nahrady.push(n);om.nahradaIds.push(n.id);});
+  c.omluvenky.unshift(om);
+  return timely.reduce((s,d)=>s+hodinyNahrady(c,d),0);
+}
+const omToast=h=>showToast(h?`Omluvenka odeslána. Připsáno ${fmtHod(h)} náhrad.`:'Omluvenka odeslána. Po termínu, náhrada nevznikla.');
 window.omSubmit=()=>{
   const c=cur(), {od,kod,duvod,pozn}=omDraft, byl=code(c,od);
   if(kod!=='OM'){
@@ -3267,18 +3306,8 @@ window.omSubmit=()=>{
     const om=omluvenkaProDen(c,od); if(om&&om.od===om.do){om.duvod=duvod;om.pozn=pozn;}
     if(!days.length){omModal=false;render();showToast('Omluvenka uložena');return;}
   }
-  const timely=days.filter(beforeDeadline), late=days.filter(d=>!beforeDeadline(d));
-  const om={id:uid(),od:days[0],do:days[days.length-1],duvod,pozn,
-    stav:beforeDeadline(days[0])?'vcas':'po-deadlinu',nahradaIds:[]};
-  // po termínu je dítě taky omluvené – liší se jen tím, že nevznikne náhrada
-  days.forEach(d=>{c.att[d]='OM';c.duvody[d]=duvod;if(pozn)c.notes[d]=pozn;});
-  timely.forEach(d=>{const n=nahFrom(juneDate(d),'dostupna',{den:d,omId:om.id,h:hodinyNahrady(c,d)});c.nahrady.push(n);om.nahradaIds.push(n.id);});
-  late.forEach(d=>{const n=nahFrom(juneDate(d),'nevznikla',{den:d,omId:om.id,exp:'–',expT:Infinity,h:0});c.nahrady.push(n);om.nahradaIds.push(n.id);});
-  const pripsano=timely.reduce((s,d)=>s+hodinyNahrady(c,d),0);
-  c.omluvenky.unshift(om);
-  omModal=false;render();
-  showToast(timely.length?`Omluvenka odeslána. Připsáno ${fmtHod(pripsano)} náhrad.`
-    :'Omluvenka odeslána. Po termínu, náhrada nevznikla.');
+  const pripsano=zapisOmluvu(c,days,duvod,pozn);
+  omModal=false;render();omToast(pripsano);
 };
 window.omCancel=id=>{
   const c=cur(), om=c.omluvenky.find(o=>o.id===id); if(!om)return;
