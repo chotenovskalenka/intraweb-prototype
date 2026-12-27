@@ -148,7 +148,7 @@ select.pf-in{cursor:pointer}
 .bdg.n-nevznikla{color:var(--state-danger-ink);background:var(--state-danger-bg)}
 .bdg.om-po-deadlinu{color:var(--state-warn-ink);background:var(--state-warn-bg)}
 .dpcell.rng{background:var(--soft-primary);color:var(--color-primary-strong)}
-.modal .choices + .note-info{margin-top:var(--space-md)}
+.modal .choices + .note-info,.bulkbar .note-info{margin-top:var(--space-md)}
 .om-vic{display:block;min-height:44px;margin-top:6px;padding:0;background:none;border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-primary);cursor:pointer}
 .omdrow{font-size:var(--text-meta);color:var(--color-text);line-height:var(--leading-normal);margin-top:4px}
 .omdrow.ok{color:var(--color-primary)}
@@ -301,6 +301,7 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
   .doch-main>.switch{max-width:360px}
   /* editor dne / omluvení nemá být roztažený přes celý sloupec */
   .doch-main .choices,.doch-main .note,.doch-main .savebtn,.doch-main .selinfo{max-width:460px}
+  .doch-main .bulkbar .note,.doch-main .bulkbar .savebtn{max-width:none}
   .doch-main .daycard{max-width:520px}
 }
 .cal .h{font-size:var(--text-chip);color:var(--color-text-muted);text-align:center;padding:2px 0;font-weight:600}

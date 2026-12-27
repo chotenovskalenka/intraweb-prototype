@@ -2557,4 +2557,7 @@ budoucí den má na přehledu „Upravit docházku".
   náhradu. Obě cesty teď ukládají stejně.
 - **Zrušení omluvy jednoho dne** (volba jiné docházky) odečte jeho náhradu, okno to řekne předem,
   a omluvenka se zkrátí nebo rozdělí.
-- **Zbývá:** „Nastavit více dní najednou" v Docházce omlouvá pořád bez důvodu, omluvenky i náhrady.
+- **Hromadné nastavení** („Nastavit více dní najednou") má stejná pravidla: omluva chce důvod,
+  založí omluvenku (jednu na každý souvislý úsek) a připíše náhrady; už omluvené dny přeskočí.
+  Omluva vzniká na jediném místě (`zapisOmluvu`).
+- **Opraveno:** „Vybrat všechny dny" v Týdnu vybíralo vždy 1.–5. 6., i při zobrazení jiného týdne.

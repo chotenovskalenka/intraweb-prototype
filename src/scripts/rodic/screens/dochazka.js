@@ -1,5 +1,6 @@
 /* SCREEN: RODIC_DOCHAZKA */
 let bulkCode=null; // vybraný kód pro hromadné uložení (aplikuje se až tlačítkem Uložit)
+let bulkDuvod='', bulkPozn=''; // důvod a podrobnosti k hromadné omluvě
 let dayModal=null; // den otevřený v modalu docházky/omluvy (null = zavřeno)
 // Jen dnešek po termínu. Budoucí dny otevírá společné okno openDen (modals.js).
 function editor(d){const c=cur();
@@ -30,6 +31,10 @@ function bulkControls(){
   if(selSet.size){
     h+=`<div class="selinfo">Vybráno: ${selSet.size} ${plural(selSet.size)} – nastavit na:</div>`;
     h+=`<div class="choices">`+[['D','Dopolední'],['O','Odpolední'],['C','Celodenní'],['OM','Omluvit']].map(([k,l])=>{const abs=(k==='OM');return `<button class="${bulkCode===k?'on':''}${abs?' abs':''}" onclick="pickBulkCode('${k}')">${l}</button>`;}).join('')+`</div>`;
+    const dny=[...selSet].sort((a,b)=>a-b);
+    if(bulkCode==='OM')h+=`<div class="notelab">Důvod absence</div>${duvodSelect(bulkDuvod,'setBulkDuvod(this.value)')}`
+      +`<div class="notelab">Podrobnosti – nepovinné</div><textarea class="note" placeholder="Co mají průvodci vědět" oninput="setBulkPozn(this.value)">${escTa(bulkPozn)}</textarea>`;
+    if(bulkCode)h+=omInfo(cur(),dny,bulkCode);
     h+=`<button class="savebtn${bulkCode?'':' dis'}" ${bulkCode?'':'disabled'} onclick="saveBulk()">Uložit ${selSet.size} ${plural(selSet.size)}</button>`;
   }
   return h+'</div>';}
@@ -105,11 +110,30 @@ window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):s
 window.closeDayModal=()=>{dayModal=null;render();};
 window.stepWeek=dir=>{let w=weekStart+dir*7;if(w<1)w=1;if(w>29)w=29;weekStart=w;render();};
 window.stepMonth=dir=>{showToast('Prototyp pracuje jen s červnem 2026');};
-window.toggleBulk=()=>{bulk=!bulk;selSet.clear();bulkCode=null;sel=-1;render();};
-window.selectAll=()=>{const days=view==='tyden'?[1,2,3,4,5]:[...Array(30)].map((_,i)=>i+1);days.filter(d=>!isWE(d)&&editable(d)).forEach(d=>selSet.add(d));render();};
+window.toggleBulk=()=>{bulk=!bulk;bulkDuvod='';bulkPozn='';selSet.clear();bulkCode=null;sel=-1;render();};
+window.selectAll=()=>{const days=view==='tyden'?[0,1,2,3,4].map(i=>weekStart+i).filter(d=>d<=30):[...Array(30)].map((_,i)=>i+1);days.filter(d=>!isWE(d)&&editable(d)).forEach(d=>selSet.add(d));render();};
 window.clearSel=()=>{selSet.clear();bulkCode=null;render();};
 window.pickBulkCode=k=>{bulkCode=(bulkCode===k?null:k);render();};
-window.saveBulk=()=>{if(!bulkCode||!selSet.size)return;const n=selSet.size;selSet.forEach(d=>{cur().att[d]=bulkCode;});selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+') ✓');};
+window.setBulkDuvod=v=>{bulkDuvod=v;render();};
+window.setBulkPozn=v=>{bulkPozn=v;};
+/* Stejná pravidla jako okno jednoho dne: omluva potřebuje důvod, založí omluvenku a náhrady,
+   změna omluveného dne je zase odečte. Nesouvislý výběr = jedna omluvenka na každý úsek. */
+window.saveBulk=()=>{
+  if(!bulkCode||!selSet.size)return;
+  const c=cur(), dny=[...selSet].sort((a,b)=>a-b), n=dny.length;
+  if(bulkCode==='OM'){
+    if(!bulkDuvod){showToast('Vyberte důvod absence');return;}
+    const nove=dny.filter(d=>c.att[d]!=='OM');
+    if(!nove.length){showToast('Vybrané dny už jsou omluvené');return;}
+    const useky=[];
+    nove.forEach(d=>{const u=useky[useky.length-1];let p=d-1;while(p>0&&isWE(p))p--;
+      if(u&&u[u.length-1]===p)u.push(d);else useky.push([d]);});
+    const h=useky.reverse().reduce((s,u)=>s+zapisOmluvu(c,u,bulkDuvod,bulkPozn),0);
+    selSet.clear();bulkCode=null;bulkDuvod='';bulkPozn='';render();omToast(h);return;
+  }
+  dny.forEach(d=>{if(c.att[d]==='OM')zrusOmluvuDne(c,d);c.att[d]=bulkCode;});
+  selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+')');
+};
 window.draftCode=(d,k)=>{draft[d]={...(draft[d]||{}),code:k};render();};
 window.draftNote=(d,v)=>{draft[d]={...(draft[d]||{}),note:v};};
 window.draftDuvod=(d,v)=>{draft[d]={...(draft[d]||{}),duvod:v};render();};
