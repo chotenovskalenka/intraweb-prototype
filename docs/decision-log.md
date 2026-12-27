@@ -2686,7 +2686,7 @@ Otázky pro vývojáře:
 1. Jde víc adres nad jednou databází na současném hostingu? Co se musí vyřešit předem (hosting, mail server)?
 2. Je adresa pro Jaatu volná, nebo by kolidovala s jejím stávajícím samostatným systémem?
 3. Rodič s dětmi ve dvou školkách: návrh je jedno přihlášení a vzhled podle vybraného dítěte. Jde to přes různé domény?
-4. Kam patří Kouzlo lesa, které vlastní vzhled nemá?
+4. ~~Kam patří Kouzlo lesa?~~ Má vlastní vstup mimo MaHaJa (viz níž). Jaká bude jeho adresa?
 
 ## Vedení: detail docházky školky (27. 12. 2026)
 
@@ -2704,3 +2704,27 @@ Otázky pro vývojáře:
 - **Maata:** příručka 2024/25 má dopolední do 13:00, zkrácený do 15:00, odpolední do 17:00 (do 17 jednou týdně). V prototypu 13:00 / 15:00 / 17:00 – ověřit pro 2025/26.
 - **Kouzlo lesa:** časy v podkladech nejsou, převzato z Vhaaji. Ve vedení je vždy poslední v pořadí.
 - Celodenní zůstává jen v úterý; detail docházky ve vedení proto ukazuje režim platný ten den, jako průvodci.
+
+## Kouzlo lesa: vlastní vstup (27. 12. 2026)
+
+- Designérka: Kouzlo lesa má svůj vstup, **nevidí MaHaJa**, vzhled má jako Maata. Školka se volí `?skolka=kouzlo`, i u vedení.
+- Vedení Kouzla lesa má jen svou školku. V prototypu se cizí data z appky odstraní; **v ostré verzi to musí hlídat server**, ne vzhled.
+- Lístky v menu jsou logo Maaty, Kouzlo lesa je proto v menu nemá. Vlastní logo a kontakty chybí. Lístky v záhlaví zůstaly jako součást vzhledu – ověřit, že to Maatě nevadí.
+- V přehledu MaHaJa Kouzlo lesa zůstává, vždy poslední. **K potvrzení:** má ho vedení MaHaJa vůbec vidět?
+
+## Přihlášení a více rolí (27. 12. 2026) – návrh
+
+Designérka: vymyslet přihlášení do MaHaJa pro člověka s více rolemi. Podklad z výzkumu: zapomenutá hesla, hesla typu jméno dítěte,
+e-maily z IS padající do spamu; průvodci pracovní e-mail nemají.
+
+1. **Bez hesla:** telefon nebo e-mail z matriky → jednorázový šestimístný kód (SMS nebo e-mail, platí 10 minut).
+2. **Jeden člověk = jeden účet**, rolí může mít víc. S jednou rolí jde rovnou do appky, s více rolemi se objeví „Kam chcete jít?".
+3. **Přepnout roli** je dole v menu každé appky, jen pro toho, kdo jich má víc. Nové přihlášení není potřeba.
+4. Přihlášení se pamatuje 30 dní (jako dnes), na společném zařízení se dá odškrtnout.
+5. Neznámý kontakt dostane stejnou odpověď jako špatný kód, aby se nedalo zjistit, kdo do školky patří.
+6. Kouzlo lesa má účty zvlášť.
+
+V prototypu: `src/prihlaseni.html` (`?skolka=`, bez ní MaHaJa; `?ucet=` = volba role), ukázkové účty v `src/scripts/ucty.js`. Nic se neposílá, platí kód 123456.
+
+Otázky pro vývojáře: cena a dodavatel SMS; omezení počtu pokusů; zda vedení (rodná čísla, platby) potřebuje druhé ověření; přihlášení napříč doménami školek.
+Otevřené pro designérku: má se příště otevřít rovnou naposledy použitá role?
