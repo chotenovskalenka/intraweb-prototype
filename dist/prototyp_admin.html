@@ -2362,16 +2362,17 @@ const NAHR_PRAVIDLA={
   maata:{typ:'balik',pololeti:.5,overeno:true,
     dopoledne:{2:44,3:66,4:100,5:110},celyDen:{2:60,3:90,4:120,5:150}},
 };
-/* Do kdy děti zůstávají (designérka 27. 12. 2026): Vhaaji a Jaata do 13:30 / 15:00 / 17:00.
-   Maata má podle příručky 2024/25 dopolední do 13:00 – ověřit. Kouzlo lesa v podkladech není, převzato z Vhaaji.
-   `h` = délka dne v hodinách, počítá se z ní náhrada. */
-const DOCH_CASY={zaklad:{D:'13:30',O:'15:00',C:'17:00',h:{D:5.5,O:7,C:9}},maata:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
+/* Do kdy děti zůstávají (designérka 27. 12. 2026): všude 13:00 / 15:00 / 17:00.
+   `h` = délka dne v hodinách od 8:00, počítá se z ní náhrada. Školka s jinými časy dostane vlastní záznam. */
+const DOCH_CASY={zaklad:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
 const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
-/* Celodenní docházka je jen jeden den v týdnu, jindy se dítě počítá jako odpolední. Vhaaji úterý (příručka),
-   Jaata čtvrtek (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek). Maata a Kouzlo
-   lesa v podkladech nejsou, převzato úterý – ověřit. Číslo = index dne v týdnu jako u wd(). */
-const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'}};
+/* Kdy je celodenní docházka; v ostatní dny se dítě počítá jako odpolední. Vhaaji úterý (příručka), Jaata čtvrtek
+   (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek), Maata každý den (designérka
+   27. 12. 2026). Kouzlo lesa v podkladech není, převzato úterý – ověřit. `den` = index dne v týdnu jako u wd(). */
+const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'},
+  maata:{kazdy:true,den:1,nazev:'úterý',kdy:'každý den',prid:'celodenní'}};
 const celoden=id=>CELODEN[id]||CELODEN.zaklad;
+const jeCeloden=(id,dow)=>!!celoden(id).kazdy||celoden(id).den===dow;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
@@ -2831,8 +2832,8 @@ const DNU_MES={5:31,6:30}, SVATKY={5:{1:'Svátek práce',8:'Den vítězství'},6
 const wdm=(m,d)=>m===6?wd(d):(d+3)%7;
 const poradiDne=(m,d)=>m===5?d:31+d, zPoradi=p=>p>31?[6,p-31]:[5,p];   // pořadí od 1. 5.
 const skolniDen=(m,d)=>wdm(m,d)<5&&!SVATKY[m][d], minule=(m,d)=>poradiDne(m,d)<=poradiDne(6,TODAYD);
-// režim platný ten den: celodenní jen v celodenní den školky (celoden v skoly.js), jinak odpolední – stejně jako u průvodců a rodičů
-const dochKod=(c,m,d)=>c.rezim==='C'&&wdm(m,d)!==celoden(c.skolka).den?'O':c.rezim;
+// režim platný ten den: celodenní jen v celodenní dny školky (jeCeloden v skoly.js), jinak odpolední – stejně jako u průvodců a rodičů
+const dochKod=(c,m,d)=>c.rezim==='C'&&!jeCeloden(c.skolka,wdm(m,d))?'O':c.rezim;
 
 /* Čerpání náhrad musí sedět s kalendářem i s režimem dítěte: dopolední si bere odpoledne do 15:00 nebo celodenní den
    do 17:00, odpolední jen celodenní den, celodenní už nemá co prodloužit (zbývá mu tábor). */
@@ -2843,15 +2844,15 @@ NAHRADY_DETI.forEach((c,i)=>{
   c.cerp.forEach((x,j)=>{if(x.typ==='tabor')return;
     if(c.rezim==='O')x.typ='utery';
     const [d,m,r]=x.datum.split('. ').map(Number), t=new Date(r,m-1,d);
-    let den=cd.den;if(x.typ!=='utery'){den=(i+j)%5;if(den===cd.den)den=(den+1)%5;}
+    let den=cd.den;if(cd.kazdy)den=(i+j)%5;else if(x.typ!=='utery'){den=(i+j)%5;if(den===cd.den)den=(den+1)%5;}
     t.setDate(t.getDate()-(t.getDay()+6)%7+den+(m===5&&d===12&&i%2?7:0));
     x.datum=`${t.getDate()}. ${t.getMonth()+1}. ${t.getFullYear()}`;
     x.popis=x.typ==='utery'?`${cd.prid} docházka do 17:00`:'odpoledne navíc (do 15:00)';});
   c.cerpanoH=c.cerp.reduce((n,x)=>n+x.h,0);
 });
-{ // jedna náhrada i v tomhle týdnu, ať je fialová vidět i v červnu (úterý 2. 6., Maata)
+{ // jedna náhrada i v tomhle týdnu, ať je fialová vidět i v červnu (2. 6., Maata)
   const c=NAHRADY_DETI.find(x=>x.skolka==='maata'&&x.rezim==='O'&&x.n!=='Sam');
-  if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'úterní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
+  if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'celodenní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
 }
 /* Květen: kdo který den chyběl. Včas omluvené dny vycházejí ze stejných hodin jako „Vznik" v Náhradách, takže obě
    sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Neomluvené dny náhradu nedávají. */
@@ -3013,9 +3014,10 @@ function dsHlavicka(){
 const dsK=(l,n,t,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${n}</div><div class="nh-s">${t}</div></div>`;
 const dsVelke=t=>t.replace(/^./,z=>z.toUpperCase());
 const dsSkolky=()=>SKOLKY.filter(s=>dsSkolka==='vse'||s.id===dsSkolka);
-// „Celodenní docházka je jen v úterý, v Jaatě ve čtvrtek" – podle toho, které školky jsou vidět
-const dsCeloden=()=>{const s=dsSkolky().map(x=>x.id), j=s.includes('jaata');
-  return `Celodenní docházka je jen ${j&&s.length===1?celoden('jaata').kdy:celoden().kdy+(j?`, v Jaatě ${celoden('jaata').kdy}`:'')}, ostatní dny jsou tyto děti zapsané jako odpolední.`;};
+// kdy je celodenní docházka, podle toho, které školky jsou vidět
+const celodenKdy=sk=>sk.length===1?celoden(sk[0].id).kdy:sk.map(s=>`${s.nazev} ${celoden(s.id).kdy}`).join(', ');
+const dsCeloden=()=>{const sk=dsSkolky();
+  return `Celodenní docházka${sk.length===1?' je':':'} ${celodenKdy(sk)}.`+(sk.every(s=>celoden(s.id).kazdy)?'':' V ostatní dny jsou tyto děti zapsané jako odpolední.');};
 function renderDochazkaA(){
   const h=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([id,l])=>
     `<button class="${dsSkolka===id?'on':''}" aria-pressed="${dsSkolka===id}" onclick="setDsSkolka('${id}')">${id==='vse'?l:skolkaZn(l)}</button>`).join('')+`</div>`;
@@ -3420,7 +3422,7 @@ function renderNahrady(){
         +`<td class="${z<0?'nh-minus':''}"><b>${fmtHod(z)} h</b></td>${nahled?`<td class="${d<0?'nh-minus':d>0?'nh-plus':''}">${d?(d>0?'+':'')+fmtHod(d)+' h':'–'}</td>`:''}</tr>`;}).join('')
     +`</tbody></table></div>`;
   h+=`<div class="nh-cards">`+list.map(c=>{const z=zbyva(c);return `<button class="acard" onclick="openNahrada('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${skolkaZn(c.skN)}</div><div class="ameta">${REZIM_LAB[c.rezim]}, připsáno ${fmtHod(pripsano(c))} h, čerpáno ${fmtHod(c.cerpanoH)} h</div></span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></button>`;}).join('')+`</div>`;
-  h+=`<div class="note2">Náhrada vzniká jen z absence omluvené do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo celodenní docházkou do 17:00 (${SKOLKY.some(s=>s.id==='jaata')?'v úterý, v Jaatě ve čtvrtek':'v úterý'}); děti s plnou docházkou mohou čerpat i 2 týdny příměstských táborů. Hodiny propadají ${NAHR_EXP}.</div>`;
+  h+=`<div class="note2">Náhrada vzniká jen z absence omluvené do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo celodenní docházkou do 17:00 (${celodenKdy(SKOLKY)}); děti s plnou docházkou mohou čerpat i 2 týdny příměstských táborů. Hodiny propadají ${NAHR_EXP}.</div>`;
   return h;
 }
 function renderNahradaDite(c){

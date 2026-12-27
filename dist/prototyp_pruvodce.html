@@ -2320,16 +2320,17 @@ const NAHR_PRAVIDLA={
   maata:{typ:'balik',pololeti:.5,overeno:true,
     dopoledne:{2:44,3:66,4:100,5:110},celyDen:{2:60,3:90,4:120,5:150}},
 };
-/* Do kdy děti zůstávají (designérka 27. 12. 2026): Vhaaji a Jaata do 13:30 / 15:00 / 17:00.
-   Maata má podle příručky 2024/25 dopolední do 13:00 – ověřit. Kouzlo lesa v podkladech není, převzato z Vhaaji.
-   `h` = délka dne v hodinách, počítá se z ní náhrada. */
-const DOCH_CASY={zaklad:{D:'13:30',O:'15:00',C:'17:00',h:{D:5.5,O:7,C:9}},maata:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
+/* Do kdy děti zůstávají (designérka 27. 12. 2026): všude 13:00 / 15:00 / 17:00.
+   `h` = délka dne v hodinách od 8:00, počítá se z ní náhrada. Školka s jinými časy dostane vlastní záznam. */
+const DOCH_CASY={zaklad:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
 const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
-/* Celodenní docházka je jen jeden den v týdnu, jindy se dítě počítá jako odpolední. Vhaaji úterý (příručka),
-   Jaata čtvrtek (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek). Maata a Kouzlo
-   lesa v podkladech nejsou, převzato úterý – ověřit. Číslo = index dne v týdnu jako u wd(). */
-const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'}};
+/* Kdy je celodenní docházka; v ostatní dny se dítě počítá jako odpolední. Vhaaji úterý (příručka), Jaata čtvrtek
+   (podklady k vyúčtování 6, 11 a 12/2026: všechny pobyty do 17:00 jsou ve čtvrtek), Maata každý den (designérka
+   27. 12. 2026). Kouzlo lesa v podkladech není, převzato úterý – ověřit. `den` = index dne v týdnu jako u wd(). */
+const CELODEN={zaklad:{den:1,nazev:'úterý',kdy:'v úterý',prid:'úterní'},jaata:{den:3,nazev:'čtvrtek',kdy:'ve čtvrtek',prid:'čtvrteční'},
+  maata:{kazdy:true,den:1,nazev:'úterý',kdy:'každý den',prid:'celodenní'}};
 const celoden=id=>CELODEN[id]||CELODEN.zaklad;
+const jeCeloden=(id,dow)=>!!celoden(id).kazdy||celoden(id).den===dow;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
@@ -2608,9 +2609,6 @@ function parentsFor(c){
 <script>
 /* DATA: PRUVODCE – seed data + čisté datové helpery sdílené více obrazovkami */
 function planCode(p){return p==='celodenní'?'C':p==='dopolední'?'D':'O';}
-// celodenní docházka je jen v úterý (index 1) – v ostatní dny platí odpolední
-function weekFor(i,plan){const b=planCode(plan),a=b==='C'?['O','C','O','O','O']:[b,b,b,b,b];
-  if(i%3===0)a[1]='C';if(i%5===0)a[0]='D';if(i%4===0)a[3]='';if(i%7===0)a[4]='';return a;}
 const LEZ=[0,2,3,6,8,11,14,18,21,24];
 // jména, docházka, narození, předškoláci a alergie jsou ve sdíleném deti-vhaaji.js
 const data=DETI_VHAAJI.map((c,i)=>({...c,status:'pritomen',att:{},lez:LEZ.includes(i),vek:2026-Number(c.nar.slice(-4))}));
@@ -2885,8 +2883,8 @@ const kratke=c=>c.sur?`${c.n} ${c.sur.charAt(0)}.`:c.n;
 const byAlpha=(a,b)=>a.c.n.localeCompare(b.c.n,'cs');
 
 const TODAYD=3;
-// celodenní docházka je jen jeden den v týdnu (podle školky, celoden v skoly.js) – jindy se dítě počítá jako odpolední
-const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':b;};
+// celodenní docházka je jen v celodenní dny školky (jeCeloden v skoly.js) – jindy se dítě počítá jako odpolední
+const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&!jeCeloden(SKOLA.id,wd(d))?'O':b;};
 function todayCode(c){if(c.status==='omluveno')return 'OM';if(!here(c))return '';return baseCode(c,TODAYD);}
 function getCode(c,d){if(d===TODAYD)return todayCode(c);if(Object.prototype.hasOwnProperty.call(c.att,d))return c.att[d];return isWE(d)?'':baseCode(c,d);}
 function presentCount(d){return data.filter(c=>{const k=getCode(c,d);return k&&k!=='OM';}).length;}
@@ -3365,7 +3363,7 @@ function renderPrehled(){
   const todays=GUIDESHIFT.map((g,i)=>({g,i})).filter(x=>serving(x.g.days[TODAY])).sort((a,b)=>minOf(a.g.days[TODAY])-minOf(b.g.days[TODAY]));
   const prvni=todays.length?minOf(todays[0].g.days[TODAY]):0;
   const usIdx=todays.some(x=>x.i===uspavaToday)?uspavaToday:(todays[0]?todays[0].i:-1);
-  const dlouhy=wd(TODAYD)===celoden(SKOLA.id).den;
+  const dlouhy=jeCeloden(SKOLA.id,wd(TODAYD));
 
   /* ── Docházka: počty jako skvrny ──
      Přítomni + Absence = všechny děti. Pod nimi „z přítomných": dopolední, odpolední
@@ -3511,14 +3509,14 @@ const inTab=(c,t)=>{
    Pořadí jako dlaždice na přehledu: přítomni, absence, pak rozpad přítomných a spáči na konci. */
 const TABS_BEZNY=[['rano','Přítomni'],['neprit','Absence'],['poobede','Dopolední'],['odpoledni','Odpolední'],['spi','Spí']];
 const TABS_SPEC=g=>[['skolka','Školka ráno'],['vyprava',g],['obed','Oběd'],['spi','Spí'],['neprit','Absence']];
-const TABS_BY=()=>mode==='bezny'?(wd(TODAYD)===celoden(SKOLA.id).den?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY):TABS_SPEC(mode==='pred'?'Předškoláci':'Lezci');
+const TABS_BY=()=>mode==='bezny'?(jeCeloden(SKOLA.id,wd(TODAYD))?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY):TABS_SPEC(mode==='pred'?'Předškoláci':'Lezci');
 const CTX={rano:['Kdo dnes přišel',''],
   skolka:['Ráno ve školce',''],
   vyprava:['Na výpravě',''],
   obed:['Oběd – všichni',''],
   spi:['Spáči v maringotce','Zaškrtnuté dítě je ve školce. Odškrtnutím ho zapíšeš jako absenci – zaškrtnutím ho vrátíš zpět.'],
   poobede:['Dopolední docházka',`Tyhle děti odcházejí po obědě (do ${dochCasy(SKOLA.id).D}).`],
-  celodenni:['Celodenní docházka',`${celoden(SKOLA.id).prid.replace(/^./,z=>z.toUpperCase())} dlouhý den – tyhle děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
+  celodenni:['Celodenní docházka',`${celoden(SKOLA.id).kazdy?'Tyhle':celoden(SKOLA.id).prid.replace(/^./,z=>z.toUpperCase())+' dlouhý den – tyhle'} děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
   odpoledni:['Odpolední docházka',`Tyhle děti zůstávají i odpoledne (do ${dochCasy(SKOLA.id).O}).`],
   neprit:['Absence','']};
 function counts(){const o={};TABS_BY().forEach(([k])=>o[k]=data.filter(c=>inTab(c,k)).length);o.pres=data.filter(here).length;return o;}
@@ -3610,7 +3608,7 @@ function inTabD(c,t,d){
   if(t==='spi')return (k==='O'||k==='C')&&!!c.spi;
   return pr;
 }
-const tabsDne=d=>d===TODAYD?TABS_BY():(wd(d)===celoden(SKOLA.id).den?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY);
+const tabsDne=d=>d===TODAYD?TABS_BY():(jeCeloden(SKOLA.id,wd(d))?[...TABS_BEZNY.slice(0,4),['celodenni','Celodenní'],TABS_BEZNY[4]]:TABS_BEZNY);
 /* Řádek dítěte je stejný každý den: zaškrtávátko, dítě, tečka vzkazu, jeden štítek režimu,
    šedý doplněk. Den, který role nesmí měnit, má zaškrtávátko neaktivní (stav je vidět, nejde
    klepnout). Dnešek rozbaluje řádek s úpravami, jiný den otevře volbu kódu (openCell). */
@@ -5198,8 +5196,8 @@ function renderMujProfil(){
    jídla porce bez alergenu. Jména jen tam, kde je kuchyň opravdu potřebuje: oběd
    k vyzvednutí a alergie na výdej (ten se tiskne na papír, u výdeje se do mobilu nekouká).
 
-   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:30
-   (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní v úterý do 17:00. */
+   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:00
+   (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní do 17:00. */
 // další pracovní den – na ten se objednává
 function kuchDalsiDen(){let z=TODAYD+1;while(isWE(z)&&z<30)z++;return z;}
 function porceDne(d){
