@@ -1,5 +1,5 @@
 /* MODALS: PRUVODCE – renderModalRoot + HTML modálů a jejich handlery */
-function d2date(day){return day?`2026-06-${String(day).padStart(2,'0')}`:'';}
+function d2date(day,o){o=o||AKCE_MESICE[AKCE_AKT];return day?`${o.key}-${String(day).padStart(2,'0')}`:'';}
 function renderModalRoot(){
   const r=document.getElementById('modalRoot');
   if(modal){r.innerHTML=akceModalHTML();return;}
@@ -40,7 +40,7 @@ function akceModalHTML(){
   return `<div class="modal-scrim" onclick="if(event.target===this)closeModal()"><div class="modal">
     <h3>${modal.id?'Upravit akci':'Nová akce'}</h3>
     <label class="pl">Název akce</label><input class="pin" value="${esc(modal.name)}" oninput="setMF('name',this.value)" placeholder="napiš název akce…">
-    <label class="pl">Datum (od – do)</label><div class="mrow2"><input class="pin" type="date" min="2026-06-01" max="2026-06-30" value="${d2date(modal.day)}" oninput="setMDate('day',this.value)"><input class="pin" type="date" min="2026-06-01" max="2026-06-30" value="${d2date(modal.dayEnd)}" oninput="setMDate('dayEnd',this.value)"></div>
+    <label class="pl">Datum (od – do)</label><div class="mrow2"><input class="pin" type="date" min="${d2date(1,akceO())}" max="${d2date(daysInMonth(akceO().y,akceO().m-1),akceO())}" value="${d2date(modal.day,akceO())}" oninput="setMDate('day',this.value)"><input class="pin" type="date" min="${d2date(1,akceO())}" max="${d2date(daysInMonth(akceO().y,akceO().m-1),akceO())}" value="${d2date(modal.dayEnd,akceO())}" oninput="setMDate('dayEnd',this.value)"></div>
     <label class="pl">Čas</label><input class="pin" value="${esc(modal.time)}" oninput="setMF('time',this.value)" placeholder="nepovinné, např. 15:30">
     <label class="pl">Místo</label><input class="pin" value="${esc(modal.place)}" oninput="setMF('place',this.value)" placeholder="nepovinné">
     <label class="pl">Cena z fondu (Kč/dítě)</label><input class="pin" type="number" min="0" value="${modal.paid||''}" oninput="setMF('paid',this.value)" placeholder="nepovinné – když je akce placená">
@@ -124,9 +124,14 @@ window.addFond=()=>{
   fondM=null;renderModalRoot();render();showToast('Strženo '+pocetDeti(idxs.length)+' ✓');
 };
 
+/* Akce se zakládá do měsíce, který je v Seznamu vylistovaný (minulé jsou jen ke čtení → běžící).
+   Mimo Seznam akcí (kalendář, přehled) jde vždycky o běžící měsíc. */
+const akceCil=()=>section==='akce'&&akceView==='seznam'&&akceM>AKCE_AKT?akceM:AKCE_AKT;
+const akceO=()=>AKCE_MESICE[modal&&modal.mi!=null?modal.mi:AKCE_AKT];
 window.openAkce=id=>{
-  if(id){const a=AKCE.find(x=>x.id===id);modal={id:a.id,name:a.name,day:a.day,dayEnd:a.dayEnd||'',time:a.time||'',place:a.place||'',note:a.note||'',paid:a.paid||''};}
-  else{modal={id:null,name:'',day:8,dayEnd:'',time:'',place:'',note:'',paid:''};}
+  const mi=akceCil();
+  if(id){const a=akceMesic(mi).find(x=>x.id===id);modal={mi,id:a.id,name:a.name,day:a.day,dayEnd:a.dayEnd||'',time:a.time||'',place:a.place||'',note:a.note||'',paid:a.paid||''};}
+  else{modal={mi,id:null,name:'',day:8,dayEnd:'',time:'',place:'',note:'',paid:''};}
   renderModalRoot();
 };
 window.closeModal=()=>{modal=null;renderModalRoot();};
@@ -134,12 +139,15 @@ window.setMF=(f,v)=>{modal[f]=v;};
 window.setMDate=(f,v)=>{modal[f]=v?Number(v.slice(8,10)):'';};
 window.saveAkce=()=>{
   if(!modal.name.trim()){showToast('Napiš název akce');return;}
-  const prev=modal.id?AKCE.find(x=>x.id===modal.id):null;
-  const a={id:modal.id||('a'+(uid++)),name:modal.name.trim(),day:Number(modal.day)||1,dayEnd:modal.dayEnd?Number(modal.dayEnd):null,time:(modal.time||'').trim(),place:(modal.place||'').trim(),note:(modal.note||'').trim(),paid:modal.paid?Number(modal.paid):0,done:prev?prev.done:false};
-  if(modal.id){const k=AKCE.findIndex(x=>x.id===modal.id);if(k>=0)AKCE[k]=a;}else{AKCE.push(a);}
+  if(!modal.day){showToast('Vyber datum akce');return;}
+  if(modal.dayEnd&&Number(modal.dayEnd)<Number(modal.day)){showToast('Konec akce je dřív než začátek');return;}
+  const kam=akceMesic(modal.mi!=null?modal.mi:AKCE_AKT);
+  const prev=modal.id?kam.find(x=>x.id===modal.id):null;
+  const a={id:modal.id||('a'+(uid++)),name:modal.name.trim(),day:Number(modal.day),dayEnd:modal.dayEnd?Number(modal.dayEnd):null,time:(modal.time||'').trim(),place:(modal.place||'').trim(),note:(modal.note||'').trim(),paid:modal.paid?Number(modal.paid):0,done:prev?prev.done:false};
+  if(modal.id){const k=kam.findIndex(x=>x.id===modal.id);if(k>=0)kam[k]=a;}else{kam.push(a);}
   modal=null;renderModalRoot();render();showToast('Uloženo ✓');
 };
-window.delAkce=()=>{AKCE=AKCE.filter(x=>x.id!==modal.id);modal=null;renderModalRoot();render();showToast('Akce smazána');};
+window.delAkce=()=>{const kam=akceMesic(modal.mi!=null?modal.mi:AKCE_AKT),k=kam.findIndex(x=>x.id===modal.id);if(k>=0)kam.splice(k,1);modal=null;renderModalRoot();render();showToast('Akce smazána');};
 // den bez směny (null) se otevírá jako Nepřijde – dřív naskočilo Přijde 7:30–16:00
 window.openShift=(gi,di)=>{const d=shiftTyden(shiftT)[gi].days[di];shiftM={gi,di,on:serving(d),s:d&&d.s?d.s:'07:30',e:d&&d.e?d.e:'16:00',reason:d&&d.off?d.off:''};renderModalRoot();};
 window.closeShift=()=>{shiftM=null;renderModalRoot();};
