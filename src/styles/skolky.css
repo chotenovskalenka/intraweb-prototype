@@ -73,7 +73,7 @@ html:is([data-skolka="jaata"],[data-skolka="maata"]){--surface-card:var(--color-
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen{overflow-x:clip}   /* roh nakloněné panenky nesmí roztáhnout stránku do strany */
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head) .scroll>.topbar{z-index:auto}
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .topbar:has(.c-head)>.kidsel{position:relative;z-index:3}
-html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 140px)}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 158px)}
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{width:auto;height:192px;top:14px;right:-8px;z-index:0;pointer-events:none;
   transform:rotate(var(--motiv-naklon));filter:drop-shadow(0 1px 1px rgba(70,48,20,.30)) drop-shadow(-3px 6px 7px rgba(70,48,20,.30))}
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .p-head .c-bird{height:192px;top:62px}
@@ -84,8 +84,8 @@ html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba
 @media (min-width:900px){
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen::before{height:330px;background-size:max(1400px,100%) auto;background-position:center -60px;
     --maska:linear-gradient(#000 70px,transparent 146px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
-  /* průvodci mají řádky hned pod nadpisem: nadpis nahoru, vlna končí výš */
-  html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head):not(:has(.p-head))::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
+  /* přehled má řádky hned pod nadpisem: vlna končí výš, ať leží na čisté béžové */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head)::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{height:286px;top:4px;right:22px}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
@@ -123,7 +123,7 @@ html[data-skolka="maata"] .c-head .c-lines{max-width:calc(100% - 158px)}
 /* Mezery u Jaaty a Maaty. Obrázky na kartách jsou menší a přesahují jen o kousek, nemusí se pro ně nechávat místo navíc,
    a tak jsou mezi kartami všude stejné mezery (20 px na počítači) a obsah začíná stejně daleko od nadpisu. */
 html[data-skolka="maata"] .brand-mark{width:40px;height:40px}
-html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile>.kresba-k.foto{top:-8px}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile .kresba-k.foto{top:-8px}
 html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile.has-kresba>.ch{padding-right:74px;min-height:0}
 html[data-skolka="maata"] .c-head .c-lines{margin:6px 0}
 @media (min-width:900px){
@@ -160,10 +160,19 @@ html[data-skolka="vhaaji"] .p-head .c-bird.foto{top:62px}
   html[data-skolka="vhaaji"] .c-head .c-lines{max-width:calc(100% - 90px)}
   html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}
 }
-/* Andělka se tlapkami drží horní hrany karty; karta jí nahoře dělá místo, ať nezakrývá tu předchozí */
-html[data-skolka="vhaaji"] .tile.newsbox.has-kresba{margin-top:78px}
-html[data-skolka="vhaaji"] .tile.newsbox.has-kresba>.ch{padding-right:0;min-height:0}
-html[data-skolka="vhaaji"] .tile>.kresba-k.p-novinky{width:84px!important;height:auto!important;margin:0!important;top:-86.5px;right:22px}
+/* Obrázky karet stojí na lince pod nadpisem, Andělka se jí drží tlapkami (designérka 27. 12. 2026). */
+html[data-skolka="vhaaji"] .tile.has-kresba>.ch{position:relative;min-height:0;padding:3px 92px 9px 0;margin-bottom:6px;border-bottom:1px solid var(--color-border)}
+html[data-skolka="vhaaji"] .tile.has-kresba>.ch .kresba-k{top:auto;right:4px;margin:0}
 @media (max-width:379px){   /* úzký mobil: klobouk nesmí zasahovat do data */
   html[data-skolka="vhaaji"] .c-head:not(.p-head) .c-bird.foto{top:48px;height:214px}
 }
+
+/* akvarel v hlavičce: skvrny mají vlastní okraje, nerozplývají se do šeda */
+html[data-skolka="vhaaji"] .screen::before{height:330px;opacity:.5;background:var(--hlavicka) right -150px top -20px/940px auto no-repeat;
+  -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+@media (min-width:900px){
+  html[data-skolka="vhaaji"] .screen::before{height:470px;background-position:right top;background-size:max(1340px,100%) auto}
+}
+/* první řádek karty: linku už má nadpis karty */
+html[data-skolka="vhaaji"] .tile.has-kresba>.ch+:is(.jid-chod,.mrow){border-top:none}
+html[data-skolka="vhaaji"] .t-tri.has-kresba>.ch{padding-right:58px}

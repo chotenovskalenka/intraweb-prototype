@@ -15,7 +15,7 @@ function renderPlan(){
   h+=`<div class="tile"><div class="ch">Téma měsíce: ${t.hodnota}</div>${t.full?`<div class="tval">${t.intro}</div>`:`<div class="note2">Hodnota měsíce: <b>${t.hodnota}</b>.</div>`}</div>`;
 
   if(t.full){
-    h+=`<div class="tile has-kresba">${kresba('basnicka','kresba-k')}<div class="ch">Písničky a básničky</div><div class="note2">Klepnutím na „Poslech" se přehraje na YouTube – můžete si je zazpívat i doma.</div>${PISNE_CERVEN.map(song).join('')}</div>`;
+    h+=`<div class="tile has-kresba"><div class="ch">${kresba('basnicka','kresba-k')}Písničky a básničky</div><div class="note2">Klepnutím na „Poslech" se přehraje na YouTube – můžete si je zazpívat i doma.</div>${PISNE_CERVEN.map(song).join('')}</div>`;
     h+=`</div><div class="pcol">`;
     h+=`<div class="tile"><div class="ch">Plakát z nástěnky</div><div class="note2">Tak, jak ho průvodci vyrábějí a věší ve školce. Klepnutím plakát zvětšíte nebo stáhnete.</div>`+TEMA_POSTERS.map((p,i)=>`<button class="poster-btn" onclick="openPoster(${i})" aria-label="Zvětšit plakát"><img class="tema-poster" src="${p}" alt="Tématický plán ${cap}" loading="lazy"><span class="poster-zoom">⤢</span></button>`).join('')+`</div>`;
   }else{

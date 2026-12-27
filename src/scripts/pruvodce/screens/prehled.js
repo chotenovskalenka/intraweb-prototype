@@ -114,7 +114,7 @@ function renderPrehled(){
      tři + „a další", pak kdo píše dnes. Bez štítků „rozepsáno N z 8" – „Chybí: …" řekne víc. */
   const nedopl=[];{let k=TR_DNES;for(let i=0;i<15;i++){k=trPredchozi(k);if(!k)break;const st=trStav(k).k;if(st==='rozepsano'||st==='chybi')nedopl.push(k);}}
   const vcera=trPredchozi(TR_DNES);
-  let blkTridnice=`<div class="tile has-kresba t-tri">${kresba('tridnice','kresba-k')}<div class="ch">Třídnici píše: <span class="ch-jm">${TR_ZAPISUJE[trInfo(TR_DNES).dow]}</span></div>`;   // kdo píše rovnou v nadpisu (designérka 28. 10. 2026)
+  let blkTridnice=`<div class="tile has-kresba t-tri"><div class="ch">${kresba('tridnice','kresba-k')}Třídnici píše: <span class="ch-jm">${TR_ZAPISUJE[trInfo(TR_DNES).dow]}</span></div>`;   // kdo píše rovnou v nadpisu (designérka 28. 10. 2026)
   if(nedopl.length){
     blkTridnice+=`<div class="tr-dash-cap">Chybí doplnit</div>`;
     nedopl.slice(0,3).forEach(k=>{const ch=trChybi(k);
@@ -126,7 +126,7 @@ function renderPrehled(){
 
   // básnička celá (do ranního kruhu), písnička jen prvním veršem – celá je v tématickém plánu
   const wk=TEMA.tydny[Math.floor((TODAYD-1)/7)];
-  let blkBasnicka=`<div class="tile has-kresba t-bas">${kresba('basnicka','kresba-k')}<div class="ch">Verše týdne</div>`;
+  let blkBasnicka=`<div class="tile has-kresba t-bas"><div class="ch">${kresba('basnicka','kresba-k')}Verše týdne</div>`;
   if(wk&&(wk.b||wk.p)){
     if(wk.b)blkBasnicka+=`<div class="pa-cap">Básnička</div><div class="c-basen">${wk.b}</div>`;
     if(wk.p){const vers=(wk.p.match(/^[^.!?]*?,[^,.!?]*/)||[wk.p])[0];
@@ -140,7 +140,7 @@ function renderPrehled(){
   let blkAkce='';
   {const akToday=[...AKCE].filter(a=>a.day<=TODAYD&&(a.dayEnd?a.dayEnd>=TODAYD:a.day===TODAYD)).sort((a,b)=>a.day-b.day);
    if(akToday.length){
-     blkAkce=`<div class="tile has-kresba t-akc">${kresba('akce','kresba-k')}<div class="ch">${akToday.some(a=>a.dayEnd)?'Probíhá':'Akce'}</div>`;
+     blkAkce=`<div class="tile has-kresba t-akc"><div class="ch">${kresba('akce','kresba-k')}${akToday.some(a=>a.dayEnd)?'Probíhá':'Akce'}</div>`;
      akToday.forEach(a=>{const m=[a.time,a.place].filter(Boolean).join(', ');blkAkce+=`<button class="acard" onclick="openAkceDetail('${a.id}')"><span class="adate">${dayLbl(a)}</span><span style="flex:1"><span class="aname">${esc(a.name)}</span>${m?`<div class="ameta">${esc(m)}</div>`:''}</span></button>`;});
      blkAkce+=`<button class="cardlink" onclick="go('akce')">Všechny akce<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
    }}
@@ -149,13 +149,13 @@ function renderPrehled(){
   let blkJidlo='';
   {const den=jidelnicekDen(TODAYD,6);
    if(den&&den.some(it=>it[1])){
-     blkJidlo=`<div class="tile has-kresba t-jid">${kresba('jidlo','kresba-k')}<div class="ch">K jídlu</div>${den.map(it=>jidChodHTML(it,false)).join('')}`
+     blkJidlo=`<div class="tile has-kresba t-jid"><div class="ch">${kresba('jidlo','kresba-k')}K jídlu</div>${den.map(it=>jidChodHTML(it,false)).join('')}`
        +`<button class="cardlink" onclick="go('jidelnicek')">Celý jídelníček<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
    }}
 
   // „dnes" je jen v hlavičce u data – v nadpisech karet se opakovalo (designérka 28. 10. 2026)
   // průvodci dnes podle příchodu; kdo otevírá (první vlna) a kdo uspává, drobně pod jménem
-  let blkPruvodci=`<div class="tile has-kresba t-pru">${kresba('sestava','kresba-k')}<div class="ch">Sestava</div>`;
+  let blkPruvodci=`<div class="tile has-kresba t-pru"><div class="ch">${kresba('sestava','kresba-k')}Sestava</div>`;
   if(todays.length){
     // role pod jménem drobně, čas vpravo vždy na jednom řádku – v úzkém sloupci se „(otevírá)" a ☾ lámaly do času
     todays.forEach(x=>{const d=x.g.days[TODAY], role=[minOf(d)===prvni?'otevírá':'',x.i===usIdx?'uspává':''].filter(Boolean).join(', ');

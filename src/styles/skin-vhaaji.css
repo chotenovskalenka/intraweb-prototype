@@ -49,7 +49,7 @@ body{font-family:var(--font-sans)}
 /* kresba v hlavičce karty: vpravo nahoře, přesahuje do rohu karty (dekorace, aria-hidden) */
 .tile.has-kresba{position:relative}
 .tile.has-kresba>.ch{padding-right:84px}
-.tile>.kresba-k{position:absolute;top:-10px;right:10px;width:80px;height:80px;pointer-events:none}
+.tile .kresba-k{position:absolute;top:-10px;right:10px;width:80px;height:80px;pointer-events:none}
 
 /* ---------- Hlavička přehledu ---------- */
 .dash-head.c-head{position:relative;display:block;margin:0 0 14px;padding:6px 0 4px}
@@ -535,31 +535,43 @@ button.chk.ro{cursor:default}
   margin:16px -18px -16px;padding:14px 18px;border:none;border-top:1px solid var(--color-border);
   border-radius:0 0 var(--radius-card) var(--radius-card);background:none;text-align:left}
 .dash3 .tile>.cardlink:hover{background:var(--wash-primary)}
-/* listování dny hned u data */
-.p-head .dh-nav{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px;border-radius:var(--radius-full);
-  background:var(--surface-card);box-shadow:var(--shadow-card);position:relative;z-index:2}
+/* datum je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář; šipky listují po dnech (27. 12. 2026) */
+.p-head .dh-nav{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.dh-datum{font:inherit;color:inherit;background:none;border:none;padding:4px 0;min-height:44px;text-align:left;white-space:nowrap;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--color-primary)}
+.dh-datum:hover,.dh-datum[aria-expanded="true"]{text-decoration-thickness:3px}
+.dh-sipky{display:inline-flex;border-radius:var(--radius-full);background:var(--surface-card);box-shadow:var(--shadow-card)}
 .p-head .dh-step{min-width:44px;min-height:44px;border:none;background:none;border-radius:var(--radius-full);font:inherit;
-  font-size:var(--text-body);color:var(--color-primary-strong);cursor:pointer}
-.p-head .dh-step-dnes{padding:0 14px;font-weight:600}
+  font-size:var(--text-title);color:var(--color-primary-strong);cursor:pointer}
 .p-head .dh-step:hover{background:var(--wash-primary)}
-/* šipky jsou vlevo, kalendář zarovnaný doprava vyjížděl na mobilu mimo obrazovku */
+.dh-zpet{font:inherit;font-weight:600;color:var(--color-primary-strong);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;position:relative}
+.dh-zpet::after{content:"";position:absolute;inset:-12px -8px}   /* dotyková plocha 44 px */
 .p-head .daypicker{left:0;right:auto}
 @media (max-width:899px){
+  /* nahoře menu a dítě, pod tím datum se šipkami, pak řádky dne */
   .topbar:has(.p-head){grid-template-columns:auto minmax(0,1fr) auto}
   .topbar:has(.p-head)>.kidsel{grid-column:3;grid-row:1}
-  .p-head .dh-nav{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:12px}
+  .p-head .dh-nav{grid-column:1/-1;grid-row:2;justify-self:start;margin-top:10px}
+  .p-head .c-lines{grid-row:3;margin-top:8px}
+  .p-head .dh-rok{display:none}
   .p-head .c-bird{top:64px}
 }
 @media (min-width:900px){
-  /* datum, pod ním listování dny a přepínač dětí v jednom řádku, pod tím řádky dne */
-  .topbar:has(.p-head){display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:12px;align-items:center}
+  /* datum, šipky a přepínač dětí v jednom řádku, pod tím řádky dne */
+  .topbar:has(.p-head){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
   .topbar:has(.p-head)>.dashhead,.topbar:has(.p-head) .p-head{display:contents}
   .topbar:has(.p-head)>.ttl,.topbar:has(.p-head)>.burger{display:none}
-  .p-head .dh-t{grid-column:1/-1;grid-row:1;margin:0}
-  .p-head .dh-nav{grid-column:1;grid-row:2}
-  .topbar:has(.p-head)>.kidsel{grid-column:2;grid-row:2;margin:10px 0 0}
-  .p-head .c-lines{grid-column:1/-1;grid-row:3;margin-top:14px}
+  .p-head .dh-nav{grid-column:1;grid-row:1;gap:18px}
+  .p-head .dh-step{min-width:52px;min-height:52px}
+  .topbar:has(.p-head)>.kidsel{grid-column:2;grid-row:1;justify-self:start;margin:0}
+  .p-head .c-lines{grid-column:1/-1;grid-row:2;margin-top:14px}
 }
+@media (min-width:900px) and (max-width:1099px){   /* užší okno: dítě pod datem, ať nezakrývá postavu vpravo */
+  .p-head .dh-rok{display:none}
+  .topbar:has(.p-head)>.kidsel{grid-column:1;grid-row:2;margin-top:8px}
+  .p-head .c-lines{grid-row:3;margin-top:10px}
+}
+@media (max-width:379px){.p-head .dh-nav{gap:6px}.p-head .dh-step{min-width:36px}}   /* úzký mobil: dlouhé datum a šipky vedle postavy */
 /* faktura po splatnosti: věta, ne verzálky (jako popisky na přehledu průvodců) */
 .neuhr .tlab{text-transform:none;letter-spacing:0;font-size:var(--text-body);font-weight:600}
 /* skrytý popisek pro čtečky (rodičovská appka nemá .vh ze screens-pruvodce.css) */
