@@ -895,6 +895,8 @@ select.pf-in{cursor:pointer}
 .bdg.n-nevznikla{color:var(--state-danger-ink);background:var(--state-danger-bg)}
 .bdg.om-po-deadlinu{color:var(--state-warn-ink);background:var(--state-warn-bg)}
 .dpcell.rng{background:var(--soft-primary);color:var(--color-primary-strong)}
+.om-kdy{font-size:var(--text-body);color:var(--color-text)}
+.om-vic{min-height:44px;padding:0;background:none;border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-primary);cursor:pointer}
 .omdrow{font-size:var(--text-meta);color:var(--color-text);line-height:var(--leading-normal);margin-top:4px}
 .omdrow.ok{color:var(--color-primary)}
 .omdrow.bad{color:var(--color-accent-ink)}
@@ -3180,34 +3182,39 @@ window.ucetSaveHeslo=()=>{
 
 /* --- OMLUVENKA (Flow 2) --- overlay řízený stavem omDraft */
 let omDraft=null;
-const omDays=()=>{const a=[];for(let d=omDraft.od;d<=omDraft.do;d++)if(!isWE(d))a.push(d);return a;};
-function omGrid(which){
+// už omluvené dny v rozsahu se přeskočí – jinak by se jim náhrada připsala podruhé
+const omDays=()=>{const a=[];for(let d=omDraft.od;d<=omDraft.do;d++)if(!isWE(d)&&cur().att[d]!=='OM')a.push(d);return a;};
+// kalendář „do kdy" – začátek je daný dnem, ze kterého rodič přišel
+function omGrid(){
   let h=`<div class="dpcal">`;['P','Ú','S','Č','P','S','N'].forEach(x=>h+=`<div class="dph">${x}</div>`);
   for(let d=1;d<=30;d++){
-    if(isWE(d)||d<=NOW.d){h+=`<div class="dpcell we">${d}</div>`;continue;}
-    const sel=omDraft[which]===d, rng=d>=omDraft.od&&d<=omDraft.do;
-    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}${d===TODAY?' today':''}" onclick="omPick('${which}',${d})">${d}</div>`;
+    if(isWE(d)||d<omDraft.od){h+=`<div class="dpcell we">${d}</div>`;continue;}
+    const sel=omDraft.do===d, rng=d>=omDraft.od&&d<=omDraft.do;
+    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}" onclick="omPick(${d})">${d}</div>`;
   }
   return h+`</div>`;
 }
+const omDen=d=>`${DOWFULL[wd(d)]} ${d}. 6.`;
 function omDeadline(){
   const days=omDays(), timely=days.filter(beforeDeadline), late=days.filter(d=>!beforeDeadline(d));
   const c=cur(), hod=timely.reduce((s,d)=>s+hodinyNahrady(c,d),0);
-  let h=`<div class="tile note-info"><div class="tlab" style="color:var(--color-primary);margin-bottom:5px">Než odešlete</div>`;
-  h+=`<div class="omdrow">Omluvit lze do <b>20:00 předchozího dne</b>.</div>`;
-  if(timely.length)h+=`<div class="omdrow ok">✓ Připíše se <b>${fmtHod(hod)} náhrad</b> – 20 % z ${timely.length} včas omluven${timely.length===1?'ého dne':'ých dní'}.</div>`;
-  if(late.length)h+=`<div class="omdrow bad">⚠ Omluva na ${late.map(d=>d+'. 6.').join(', ')} je po deadlinu – <b>náhrada nevznikne</b>. Dítě je omluvené.</div>`;
+  let h=`<div class="tile note-info">`;
+  if(timely.length)h+=`<div class="omdrow ok">✓ Omlouváte včas (do 20:00 předchozího dne). Připíše se <b>${fmtHod(hod)} náhrad</b>.</div>`;
+  if(late.length)h+=`<div class="omdrow bad">⚠ Omluva na ${late.map(d=>d+'. 6.').join(', ')} je po termínu (20:00 předchozího dne), <b>náhrada nevznikne</b>. Dítě je omluvené.</div>`;
   return h+`</div>`;
 }
 /* Omluvenka jako modal nad tím, kde rodič právě je. Dřív to byl overlay přes celý obsah –
    respondenti po odeslání nevěděli, kde skončili. Uložením se modal zavře a nový stav je
-   rovnou vidět pod ním (na dashboardu i v sekci Docházka). */
+   rovnou vidět pod ním (na dashboardu i v sekci Docházka).
+   Den se znovu nevybírá – rodič přišel z konkrétního dne, takže jen zadá důvod a potvrdí
+   (designérka 27. 12. 2026). Více dní najednou je volitelné rozbalení, vybírá se jen konec. */
 function renderOmluvenka(){
   const c=cur();
   let h=`<div class="modal-scrim" onclick="if(event.target===this)closeOmluvenka()"><div class="modal modal-wide">`;
-  h+=`<h3>Omluvit ${c.ak}</h3><div class="abs-sub">Vyberte dny, kdy ${c.n} nebude ve školce</div>`;
-  h+=`<div class="notelab">Od</div>${omGrid('od')}`;
-  h+=`<div class="notelab">Do</div>${omGrid('do')}`;
+  const vic=omDraft.vic, kdy=omDraft.do>omDraft.od?`${omDen(omDraft.od)} – ${omDen(omDraft.do)}`:omDen(omDraft.od);
+  h+=`<h3>Omluvit ${c.ak}</h3><div class="om-kdy">${kdy.charAt(0).toUpperCase()+kdy.slice(1)}</div>`;
+  h+=`<button class="om-vic" onclick="omVic()" aria-expanded="${vic}">${vic?'Omluvit jen jeden den':'Omluvit i další dny'}</button>`;
+  if(vic)h+=`<div class="notelab">Do kdy (včetně)</div>${omGrid()}`;
   // povinný výběr z číselníku (DUVODY); bez předvolby, ať se neodešle „Nemoc" omylem
   h+=`<div class="notelab">Důvod</div>${duvodSelect(omDraft.duvod,'omReason(this.value)')}`;
   h+=`<div class="notelab">Poznámka pro průvodce – nepovinné</div>`;
@@ -3218,9 +3225,10 @@ function renderOmluvenka(){
 }
 /* Volitelný prefill dne (z dashboardu). Bez argumentu předvyplní nejbližší omluvitelný den. */
 window.openOmluvenka=day=>{let t;if(day>NOW.d&&day<=30&&!isWE(day)){t=day;}else{t=NOW.d+1;while(t<=30&&isWE(t))t++;}
-  omDraft={od:t,do:t,duvod:'',pozn:''};omModal=true;render();};
+  omDraft={od:t,do:t,duvod:'',pozn:'',vic:false};omModal=true;render();};
 window.closeOmluvenka=()=>{omModal=false;render();};
-window.omPick=(which,d)=>{omDraft[which]=d;if(which==='od'&&omDraft.do<d)omDraft.do=d;if(which==='do'&&d<omDraft.od)omDraft.od=d;render();};
+window.omPick=d=>{omDraft.do=Math.max(d,omDraft.od);render();};
+window.omVic=()=>{omDraft.vic=!omDraft.vic;if(!omDraft.vic)omDraft.do=omDraft.od;render();};
 window.omReason=k=>{omDraft.duvod=k;render();};
 window.omNote=v=>{omDraft.pozn=v;};
 window.omSubmit=()=>{
@@ -3244,7 +3252,9 @@ window.omSubmit=()=>{
 window.omCancel=id=>{
   const c=cur(), om=c.omluvenky.find(o=>o.id===id); if(!om)return;
   om.stav='zrusena';
-  for(let d=om.od;d<=om.do;d++){if(c.att[d]==='OM')delete c.att[d];}
+  // jen dny, které založila tahle omluvenka; den z jiné omluvenky uvnitř rozsahu zůstává
+  const jeji=c.nahrady.filter(n=>(om.nahradaIds||[]).includes(n.id)&&n.den).map(n=>n.den);
+  for(let d=om.od;d<=om.do;d++){if(c.att[d]==='OM'&&(!jeji.length||jeji.includes(d)))delete c.att[d];}
   c.nahrady=c.nahrady.filter(n=>!(om.nahradaIds||[]).includes(n.id));
   render();showToast('Omluvenka zrušena. Její hodiny náhrad jsou odečtené.');
 };
