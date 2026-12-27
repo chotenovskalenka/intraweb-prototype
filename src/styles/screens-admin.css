@@ -366,3 +366,6 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
   .nh-bar .nh-pr{margin-left:0}
 }
 @media print{.li-tile{break-inside:auto!important}.va-panel,.nh-sum,.dtab-wrap{box-shadow:none}}
+/* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
+@media (min-width:900px) and (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
+@media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:11px 9px}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 9px}}
