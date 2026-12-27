@@ -2561,3 +2561,13 @@ budoucí den má na přehledu „Upravit docházku".
   založí omluvenku (jednu na každý souvislý úsek) a připíše náhrady; už omluvené dny přeskočí.
   Omluva vzniká na jediném místě (`zapisOmluvu`).
 - **Opraveno:** „Vybrat všechny dny" v Týdnu vybíralo vždy 1.–5. 6., i při zobrazení jiného týdne.
+
+## Průchod celým prototypem před předáním (27. 12. 2026)
+
+Nálezy a otevřené otázky: [testovani/nalezy-pruchod.md](testovani/nalezy-pruchod.md). Jasné chyby
+opraveny, pravidla provozu a vzhled čekají na designérku. Co se tím změnilo pro další práci:
+
+- **Dnešní absence** má u rodiče jediné okno (`openAbsDnes`), i z Docházky; starý editor dne zmizel.
+- **Dnešní stav dítěte** u průvodců se mění jen přes `nastavStav` (ruší ruční omluvenku, nechá rodičovskou).
+- **Akce** se ukládají do měsíce vylistovaného v Seznamu (`modal.mi`).
+- **`esc()`** ošetřuje i `<`. Text od uživatele se nikdy nevypisuje bez `esc`/`escTa`.
