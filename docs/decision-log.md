@@ -2665,3 +2665,24 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - Značka v menu jsou tři skvrny v barvách školek, název „Intraweb školek". Obojí je návrh, není to logo.
 - **Přehled vedení:** nahoře panel se sloupcem na školku (docházka dnes i obsazená místa, dřív dvě karty), pod ním tři karty k řešení s odkazem v patě.
 - Ostatní sekce vedení zatím dostaly jen písmo a barvy, rozložení a „·" se upraví po odsouhlasení přehledu.
+
+## Otevřené: na jaké adrese intraweb poběží (27. 12. 2026)
+
+**Stav: návrh, nerozhodnuto. Proveditelnost musí potvrdit vývojář.** Dnes všichni používají `intraweb.maata.cz`,
+i rodiče z ostatních školek. Návrh: víc adres nad jednou databází, vzhled školky určí adresa (v prototypu `?skolka=`).
+
+| Kdo | Adresa (návrh) | Vzhled |
+|---|---|---|
+| Rodiče a průvodci Vhaaji | `intraweb.vhaaji.cz` | Vhaaji |
+| Rodiče a průvodci Jaaty | `intraweb.jaata.cz` | Jaata |
+| Rodiče a průvodci Maaty | `intraweb.maata.cz` (zůstává) | Maata |
+| Vedení a kuchyň | `intraweb.maata.cz` (zůstává) | společný, podle role po přihlášení |
+
+Důvod: rodič je na adrese své školky, staré odkazy platí dál a nekupuje se nová doména.
+
+Otázky pro vývojáře:
+
+1. Jde víc adres nad jednou databází na současném hostingu? Co se musí vyřešit předem (hosting, mail server)?
+2. Je adresa pro Jaatu volná, nebo by kolidovala s jejím stávajícím samostatným intrawebem?
+3. Rodič s dětmi ve dvou školkách: návrh je jedno přihlášení a vzhled podle vybraného dítěte. Jde to přes různé domény?
+4. Kam patří Kouzlo lesa, které vlastní vzhled nemá?
