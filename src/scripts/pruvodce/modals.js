@@ -29,11 +29,12 @@ function cellModalHTML(){
   // („nepřišlo" = nevyřešená absence; uzavřít ji s důvodem jde v detailu dítěte v Docházce)
   const opts=today?[['pritomen','Přítomen'],['omluveno','Omluveno'],['neomluveno','Nepřišlo']]
     :[['C','Celodenní'],['D','Dopolední'],['O','Odpolední'],['OM','Omluveno'],['','Nepřítomen']];
-  const cur=today?c.status:getCode(c,d);
+  const cur=cellM.oml?(today?'omluveno':'OM'):today?c.status:getCode(c,d);
   return `<div class="modal-scrim" onclick="if(event.target===this)closeCell()"><div class="modal">
     <h3>Docházka – ${c.n}</h3><div class="pl" style="margin-top:-2px">${DOW[wd(d)]} ${d}. 6.${today?' (dnes)':''}</div>${d<TODAYD?'<div class="note2 note-info" style="padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--edge-primary)">Zpětná oprava uzavřeného dne – vidí ji vedení.</div>':''}
     <div class="pchips">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" onclick="setCell('${o[0]}')">${o[1]}</button>`).join('')}</div>
-    <div class="mbtns"><button class="btn-ghost" onclick="closeCell()">Zavřít</button></div>
+    ${cellM.oml?`<label class="pl" for="cell-duv">Důvod absence</label><select class="pin" id="cell-duv" onchange="cellM.duvod=this.value">${duvodVolby(cellM.duvod)}</select>`:''}
+    <div class="mbtns"><button class="btn-ghost" onclick="closeCell()">Zavřít</button>${cellM.oml?'<button class="btn-primary" onclick="saveCellOml()">Uložit omluvu</button>':''}</div>
   </div></div>`;
 }
 function akceModalHTML(){
@@ -160,9 +161,19 @@ window.saveShift=()=>{const m=shiftM;
 window.openAkceDetail=id=>{detailA=id;renderModalRoot();};
 window.closeAkceDetail=()=>{detailA=null;renderModalRoot();};
 window.editFromDetail=()=>{const id=detailA;detailA=null;openAkce(id);};
-window.openCell=(ci,d)=>{if(!denEditovatelny(d))return;cellM={ci,d};renderModalRoot();};
+window.openCell=(ci,d)=>{if(!denEditovatelny(d))return;
+  // omluvený den se otevře i s důvodem; omluvu od rodiče vedoucí nepřepisuje
+  const c=data[ci],dnes=d===TODAYD,o=dnes?c.guideExcuse&&{duvod:c.guideExcuse.reason}:omluvaDne(c,d);
+  cellM={ci,d,oml:dnes?c.status==='omluveno'&&!c.parentExcuse:getCode(c,d)==='OM',duvod:o?o.duvod:''};renderModalRoot();};
 window.closeCell=()=>{cellM=null;renderModalRoot();};
-window.setCell=code=>{const d=cellM.d;if(d===TODAYD)nastavStav(data[cellM.ci],code);else data[cellM.ci].att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
+window.saveCellOml=()=>{const {ci,d,duvod}=cellM,c=data[ci];
+  if(!duvod){showToast('Vyber důvod absence');return;}
+  cellM=null;renderModalRoot();
+  if(d===TODAYD){setGuideReason(ci,duvod);return;}
+  c.att[d]='OM';(c.omluvy=c.omluvy||{})[d]={duvod,kdo:ja().n};render();showToast('Docházka uložena ✓');};
+window.setCell=code=>{const d=cellM.d,c=data[cellM.ci];
+  if(code==='OM'||(code==='omluveno'&&!c.parentExcuse)){cellM.oml=true;renderModalRoot();return;}
+  if(d===TODAYD)nastavStav(c,code);else c.att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
 
 /* --- P4: nový seznam dětí (kroužek, výjezd, …) --- název + zaškrtnutí dětí. */
 let seznamM=null;
