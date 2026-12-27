@@ -2642,3 +2642,7 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - Linoryty na ostatních kartách zůstaly.
 - **Dubánek zdraví a mění se podle ročního období** (designérka, týž den). Loutka zůstala originál, jen má v úpravě obrázku
   ohnutou ruku nahoru. Vygenerované jsou pouze doplňky: věnečky na čepici a zimní šála. Náhled: `?obdobi=jaro|leto|podzim|zima`.
+- **Obrázky karet ve stejném stylu jako Andělka** (designérka, týž den): vodovky místo linorytů, stojí na lince pod nadpisem.
+  Andělka zůstává jen u novinek. Obrázky jsou vygenerované, linoryty zůstaly v `kresby.js` (odrážky v hlavičce).
+- **Akvarel v hlavičce** je originál z vhaaji.cz v plném rozlišení s viditelnými okraji skvrn, dřív rozmazaný výřez.
+- **Datum u rodičů je podtržený nadpis, který otevře kalendář.** Pilulka „dnes" opakovala totéž, zrušena. Platí pro všechny školky.
