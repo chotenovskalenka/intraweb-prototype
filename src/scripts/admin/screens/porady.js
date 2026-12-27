@@ -102,19 +102,19 @@ function renderPoForm(){
   const f=newZ;
   let h=`<button class="back" onclick="poCancel()">‹ Zpět na seznam</button>`;
   h+=`<div class="tile">`
-    +`<div class="field"><div class="l">Název zápisu</div><input class="pin" id="nzNazev" value="${esc(f.nazev)}" placeholder="Např. Provozní porada – červen"></div>`;
+    +`<div class="field"><div class="l">Název zápisu</div><input class="pin" id="nzNazev" oninput="nzStav()" value="${esc(f.nazev)}" placeholder="Např. Provozní porada – červen"></div>`;
   h+=`<div class="field"><div class="l">Typ</div><div class="pchips">`
     +`<button class="${f.typ==='porada'?'on':''}" onclick="poFType('porada')">Porada</button>`
     +`<button class="${f.typ==='evaluace'?'on':''}" onclick="poFType('evaluace')">Evaluace</button></div></div>`;
   h+=`<div class="field"><div class="l">Školka</div><div class="pchips">`
     +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${s.nazev}</button>`).join('')+`</div></div>`;
-  h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
+  h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" oninput="nzStav()" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
   h+=`<div class="field"><div class="l">Štítky</div><div class="pchips">`
     +STITKY.map(t=>`<button class="${f.stitky.indexOf(t)>=0?'on':''}" onclick="poFStitek('${t}')">${t}</button>`).join('')+`</div></div>`;
   const ok=f.nazev.trim()&&f.text.trim();
   h+=`<div class="mbtns"><button class="btn-ghost" onclick="poCancel()">Zrušit</button>`
-    +(ok?`<button class="btn-primary" onclick="poSave()">Uložit zápis</button>`:`<button class="btn-primary" disabled>Uložit zápis</button>`)+`</div>`;
-  if(!ok)h+=`<div class="note2">Vyplňte název a text zápisu.</div>`;
+    +`<button class="btn-primary" id="nzUloz" onclick="poSave()" ${ok?'':'disabled'}>Uložit zápis</button></div>`;
+  h+=`<div class="note2" id="nzHint" ${ok?'hidden':''}>Vyplňte název a text zápisu.</div>`;
   h+=`</div>`;
   return h;
 }
@@ -133,6 +133,9 @@ window.poToggleStitek=(zid,i,t)=>{const o=ZAPISY.find(z=>z.id===zid).odstavce[i]
 // nový zápis
 window.poNewZ=()=>{newZ={nazev:'',typ:'porada',skolka:SKOLKY[0].nazev,text:'',stitky:[]};poNew=true;render();};
 function nzSync(){const n=document.getElementById('nzNazev'),t=document.getElementById('nzText');if(newZ){if(n)newZ.nazev=n.value;if(t)newZ.text=t.value;}}
+// při psaní se nepřekresluje (utekl by kurzor), jen se odemkne tlačítko
+window.nzStav=()=>{nzSync();const ok=!!(newZ.nazev.trim()&&newZ.text.trim());
+  document.getElementById('nzUloz').disabled=!ok;document.getElementById('nzHint').hidden=ok;};
 window.poFType=v=>{nzSync();newZ.typ=v;render();};
 window.poFSkolka=v=>{nzSync();newZ.skolka=v;render();};
 window.poFStitek=t=>{nzSync();const k=newZ.stitky.indexOf(t);if(k>=0)newZ.stitky.splice(k,1);else newZ.stitky.push(t);render();};

@@ -51,7 +51,7 @@ function renderAkForm(){
   let h=`<button class="back" onclick="akCancel()">‹ Zpět na seznam</button>`;
   h+=`<div class="tile">`;
   h+=`<div class="field"><div class="l">Text novinky</div>`
-    +`<textarea class="pta" id="akText" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
+    +`<textarea class="pta" id="akText" oninput="akStav()" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
   // důležité
   h+=`<div class="field"><div class="l">Označení</div><div class="pchips">`
     +`<button class="${f.urgent?'on':''}" onclick="akToggleUrgent()">Důležité (urgentní)</button></div></div>`;
@@ -79,11 +79,9 @@ function renderAkForm(){
   h+=`<div class="mbtns">`;
   h+=`<button class="btn-ghost" onclick="akSaveDraft()">Uložit koncept</button>`;
   const canSend=ok&&textOk;
-  h+=canSend
-    ? `<button class="btn-primary" onclick="akSend()">Odeslat</button>`
-    : `<button class="btn-primary" disabled>Odeslat</button>`;
+  h+=`<button class="btn-primary" id="akOdeslat" onclick="akSend()" ${canSend?'':'disabled'}>Odeslat</button>`;
   h+=`</div>`;
-  if(ok&&!textOk)h+=`<div class="ak-warn" style="margin-top:8px">Doplňte text novinky.</div>`;
+  if(ok)h+=`<div class="ak-warn" id="akHint" style="margin-top:8px" ${textOk?'hidden':''}>Doplňte text novinky.</div>`;
   h+=`</div>`;
   return h;
 }
@@ -91,6 +89,9 @@ function renderAkForm(){
 // před každou akcí, která překreslí, uložíme rozepsaný text (render zničí textarea)
 function akSyncText(){const el=document.getElementById('akText');if(el&&formA)formA.text=el.value;}
 
+// při psaní se nepřekresluje (utekl by kurzor), jen se odemkne tlačítko
+window.akStav=()=>{akSyncText();const t=!!formA.text.trim(),h=document.getElementById('akHint');
+  document.getElementById('akOdeslat').disabled=!(t&&hasRecip(formA.recip));if(h)h.hidden=t;};
 window.akNew=()=>{formA={text:'',urgent:false,recip:{}};akEditId=null;akView='new';render();};
 window.akEdit=id=>{const a=AKTUALITY.find(x=>x.id===id);formA={text:a.text,urgent:a.urgent,recip:JSON.parse(JSON.stringify(a.recip||{}))};akEditId=id;akView='new';render();};
 window.akCancel=()=>{akView='list';formA=null;akEditId=null;render();};
