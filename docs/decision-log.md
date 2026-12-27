@@ -2662,19 +2662,20 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - Písmo, karty, tlačítka a krémová jsou stejné jako u školek, hlavní barva je **břidlicová**. Bez akvarelu, postav a obrázků.
 - **Školka = barevná tečka a název** (`skolkaZn`): Vhaaji zelená, Jaata růžová z loga (její zelená by splývala s Vhaaji),
   Maata oranžová, Kouzlo lesa šedá, protože vlastní vzhled nemá. Barva nikdy nestojí sama. Domluvená byla malá loga; tečka je místo nich, protože detailní logo by v řádku bylo příliš drobné (úsudek, nevyzkoušeno, k potvrzení).
-- Značka v menu jsou tři skvrny v barvách školek, název „Intraweb školek". Obojí je návrh, není to logo.
+- Značka v menu jsou tři skvrny v barvách školek, název „IS MaHaJa" (Maata, Háj, Jaata; nápad designérky, zatím na zkoušku). V aplikaci psát „IS", ne „intraweb". Skvrny jsou návrh, není to logo.
 - **Přehled vedení:** nahoře panel se sloupcem na školku (docházka dnes i obsazená místa, dřív dvě karty), pod ním tři karty k řešení s odkazem v patě.
-- Ostatní sekce vedení zatím dostaly jen písmo a barvy, rozložení a „·" se upraví po odsouhlasení přehledu.
+- **Ostatní sekce vedení převedené** (týž den): čtyři součty jsou jeden panel, přepínače pohledů, měsíc a akce jsou v hlavičce vedle nadpisu.
+  Novinky, porady a výpisy jsou jedna karta s řádky místo karty na každou položku. Dlouhé řady záložek (typ, období) nahradil výběr. Bez „·".
 
-## Otevřené: na jaké adrese intraweb poběží (27. 12. 2026)
+## Otevřené: na jaké adrese IS poběží (27. 12. 2026)
 
 **Stav: návrh, nerozhodnuto. Proveditelnost musí potvrdit vývojář.** Dnes všichni používají `intraweb.maata.cz`,
 i rodiče z ostatních školek. Návrh: víc adres nad jednou databází, vzhled školky určí adresa (v prototypu `?skolka=`).
 
 | Kdo | Adresa (návrh) | Vzhled |
 |---|---|---|
-| Rodiče a průvodci Vhaaji | `intraweb.vhaaji.cz` | Vhaaji |
-| Rodiče a průvodci Jaaty | `intraweb.jaata.cz` | Jaata |
+| Rodiče a průvodci Vhaaji | `is.vhaaji.cz` | Vhaaji |
+| Rodiče a průvodci Jaaty | `is.jaata.cz` | Jaata |
 | Rodiče a průvodci Maaty | `intraweb.maata.cz` (zůstává) | Maata |
 | Vedení a kuchyň | `intraweb.maata.cz` (zůstává) | společný, podle role po přihlášení |
 
@@ -2683,6 +2684,6 @@ Důvod: rodič je na adrese své školky, staré odkazy platí dál a nekupuje s
 Otázky pro vývojáře:
 
 1. Jde víc adres nad jednou databází na současném hostingu? Co se musí vyřešit předem (hosting, mail server)?
-2. Je adresa pro Jaatu volná, nebo by kolidovala s jejím stávajícím samostatným intrawebem?
+2. Je adresa pro Jaatu volná, nebo by kolidovala s jejím stávajícím samostatným systémem?
 3. Rodič s dětmi ve dvou školkách: návrh je jedno přihlášení a vzhled podle vybraného dítěte. Jde to přes různé domény?
 4. Kam patří Kouzlo lesa, které vlastní vzhled nemá?
