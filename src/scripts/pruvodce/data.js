@@ -121,14 +121,13 @@ let RYTMUS=[
 const PROGOPTS=['Rytmika','Putování','Pohyb','Tvorba','Hrátky s pohádkou'];
 let uid=100;
 let AKCE=[
-  {id:'a1',name:'Škola v přírodě',day:1,dayEnd:5,time:'',place:'Ktová pod Troskami',note:''},
   {id:'a2',name:'Výjezd předškoláků',day:14,dayEnd:16,time:'',place:'Bukovina',note:'Vícedenní výjezd',paid:350},
   {id:'a3',name:'Dědečkovský den',day:19,dayEnd:null,time:'dopoledne',place:'',note:''},
   {id:'a8',name:'Divadlo v lese',day:11,dayEnd:null,time:'10:00',place:'',note:'',paid:120},
   {id:'a9',name:'Výlet předškoláků – horolezení',day:4,dayEnd:null,time:'8:00–8:30',place:'Jungle Sport park, Letňany',note:'Výlet předškoláků je 1. čtvrtek v měsíci. Sraz na místě, na oběd zpět',paid:0},
   {id:'a4',name:'Zahradní slavnost v Jaatě',day:23,dayEnd:null,time:'',place:'Jaata',note:''},
   {id:'a5',name:'Svatojánský jarmark – rozloučení s předškoláky',day:23,dayEnd:null,time:'15:30',place:'s Jaatou a Maatou',note:''},
-  {id:'a6',name:'Narozeninová párty',day:26,dayEnd:null,time:'',place:'',note:'Emil, Miky Š., Vincent, Maty, Karin, David'},
+  {id:'a6',name:'Narozeninová párty',day:26,dayEnd:null,time:'',place:'',note:'Tonička, Tobiáš'},
   {id:'a7',name:'Konec řádného provozu',day:30,dayEnd:null,time:'',place:'',note:'docházka do 15h'},
 ];
 

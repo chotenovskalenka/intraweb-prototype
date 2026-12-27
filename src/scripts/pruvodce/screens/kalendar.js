@@ -5,7 +5,7 @@ function akceOnDay(d){return AKCE.filter(a=>d>=a.day&&d<=(a.dayEnd||a.day));}
 /* Události dne = kalendář školky + akce z Plánu. Stejnou akci ze dvou zdrojů (např. výlet
    předškoláků) spojíme podle názvu, ať se v kalendáři nekreslí dvakrát. */
 function kalUdalosti(d,jeCerven){
-  const zKal=jeCerven?(EVMAP[d]||[]):[];
+  const zKal=jeCerven?(EVMAP[d]||[]).map(e=>{const a=akceOnDay(d).find(x=>x.name===e.t);return a?{...e,id:a.id}:e;}):[];
   const zAkci=jeCerven?akceOnDay(d).filter(a=>!zKal.some(e=>e.t===a.name)).map(a=>({t:a.name,type:'akce',id:a.id})):[];
   return [...zKal,...zAkci];
 }

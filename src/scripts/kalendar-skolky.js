@@ -8,9 +8,9 @@ const EVMAP={
   11:[{t:'Předškolácký den',type:'rozvrh'},{t:'Narozeniny – Tobiáš',type:'naro',vek:5}],
   13:[{t:'Brigáda na zahradě',type:'akce'}],
   18:[{t:'Kroužek Živly se Shaunem (14:00)',type:'rozvrh'}],
-  20:[{t:'Tatínkovský den',type:'akce'}],
+  19:[{t:'Dědečkovský den',type:'akce'}],
+  23:[{t:'Zahradní slavnost v Jaatě',type:'akce'},{t:'Společné focení tříd',type:'akce'}],
   24:[{t:'Výprava do lesa',type:'akce'}],
-  27:[{t:'Společné focení tříd',type:'akce'}],
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
 const TYPELAB={akce:'akce',naro:'narozeniny',rozvrh:'rozvrh',org:'organizace'};
