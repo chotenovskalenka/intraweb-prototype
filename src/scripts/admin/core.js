@@ -23,8 +23,9 @@ const RENDER={prehled:renderPrehled,aktuality:renderAktuality,porady:renderPorad
 
 function renderSidebar(){
   const el=document.getElementById('sidebar');
-  el.innerHTML=`<div class="sb-brand"><img class="brand-mark" src="${VHAAJI_LOGO}" alt=""><span class="brand-txt">IS Vhaaji</span></div>`
-    +`<div class="sb-nav">`+SECTIONS.map(s=>`<button class="sb-item ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')+`</div>`;
+  el.innerHTML=`<div class="sb-brand">${skolaZnacka()}</div>`
+    +`<div class="sb-nav">`+SECTIONS.map(s=>`<button class="sb-item ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')+`</div>`
+    +`<div class="sb-foot">Vedení<small>všechny školky</small></div>`;
 }
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.
@@ -36,7 +37,7 @@ const TOPACT={
   deti:`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
 };
 function render(){
-  document.getElementById('ttl').textContent=TITLES[section];
+  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
   document.getElementById('topact').innerHTML=TOPACT[section]||'';
   renderSidebar();
   document.getElementById('content').innerHTML=RENDER[section]();
