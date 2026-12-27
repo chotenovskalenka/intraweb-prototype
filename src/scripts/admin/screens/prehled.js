@@ -27,7 +27,7 @@ function renderPrehled(){
   const suma=kResi.reduce((s,p)=>s+(p.castka-(p.uhrazeno||0)),0);
   h+=`<div class="tile"><div class="ch">Platby k řešení</div><div class="dl-big">${kResi.length}<span>celkem ${kc(suma)} Kč</span></div>`;
   kResi.slice(0,4).forEach(p=>{const st=PLATBASTAVY[p.stav];
-    h+=`<div class="va-row"><div><b>${p.dite}</b><small>${skolkaZn(p.skolka)}</small><small>${p.obdobi.replace(' · ',', ').replace(/, (.)/,(_,x)=>', '+x.toLowerCase())}</small></div>`
+    h+=`<div class="va-row"><div><b>${p.dite}</b><small>${skolkaZn(p.skolka)}</small><small>${p.obdobi}</small></div>`
       +`<div class="va-pr"><b>${kc(p.castka-(p.uhrazeno||0))} Kč</b><span class="bdg ${st.cls}">${st.lab}</span></div></div>`;});
   h+=vaPata('Všechny platby k řešení','goPlatbyKResi()')+`</div>`;
 

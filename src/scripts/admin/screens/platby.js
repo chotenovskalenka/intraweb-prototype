@@ -27,30 +27,33 @@ const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f
 function plKResiHlava(){
   const v=platbyKResi().filter(f=>plSkolka==='vse'||f.skolkaId===plSkolka), n=st=>v.filter(f=>f.stav===st).length;
   const k=(l,num,s,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${num}</div><div class="nh-s">${s}</div></div>`;
-  return `<div class="vhead-row"><div class="vhead">K řešení ve všech měsících</div><div class="vhead-act"><button class="btn-ghost" onclick="plPoMesicich()">Zobrazit po měsících</button></div></div>`
-    +`<div class="nh-sum">`+k('Celkem',kc(v.reduce((s,f)=>s+kZaplate(f),0))+' Kč',`${v.length} faktur`)
+  return `<div class="nh-sum">`+k('Celkem ve všech měsících',kc(v.reduce((s,f)=>s+kZaplate(f),0))+' Kč',`${v.length} faktur`)
     +k('Po splatnosti',n('po-splatnosti'),'lze poslat upomínku',n('po-splatnosti')?'nh-minus':'')
     +k('Částečně uhrazené',n('castecne'),'lze poslat upomínku')+k('Čeká na spárování',n('ceka'),'platba na účtu je, jen není přiřazená')+`</div>`;
 }
+// hlavička sekce: dva pohledy (po měsících / vše k řešení), měsíc a export
+function plHlavicka(){
+  const i=FAKT_MESICE_A.findIndex(x=>x.key===plMesic);
+  return `<div class="switch"><button class="${plKResi?'':'on'}" aria-pressed="${!plKResi}" onclick="plPoMesicich()">Po měsících</button><button class="${plKResi?'on':''}" aria-pressed="${plKResi}" onclick="goPlatbyKResi()">K řešení (${platbyKResi().length})</button></div>`
+    +(plKResi?'':`<div class="dnav"><button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${plMes().lab}</span>`
+      +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div>`)
+    +`<button class="btn-ghost" onclick="exportPlatby()">Stáhnout pro účetní</button>`;
+}
 function renderPlatby(){
-  const m=plMes(), mesic=FAKTURY.filter(f=>f.mesic===plMesic&&(plSkolka==='vse'||f.skolkaId===plSkolka));
+  const mesic=FAKTURY.filter(f=>f.mesic===plMesic&&(plSkolka==='vse'||f.skolkaId===plSkolka));
   const sum=a=>a.reduce((s,f)=>s+f.castka,0);
   const uhr=mesic.filter(f=>f.stav==='uhrazeno'), kZ=mesic.filter(f=>kZaplate(f)>0), poSpl=mesic.filter(f=>f.stav==='po-splatnosti');
-  const i=FAKT_MESICE_A.findIndex(x=>x.key===plMesic);
   let h='';
   if(plKResi)h=plKResiHlava();
   else{
-  h=`<div class="vhead-row"><div class="vhead">Faktury</div><div class="vhead-act"><button class="btn-ghost" onclick="goPlatbyKResi()">Všechny k řešení (${platbyKResi().length})</button><div class="dnav">`
-    +`<button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${m.lab}</span>`
-    +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div></div></div>`;
-  h+=`<div class="nh-sum">`
+  h=`<div class="nh-sum">`
     +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur, vystaveno ${plTermin(mesic,'vyst')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Uhrazeno</div><div class="nh-n">${kc(sum(uhr))} Kč</div><div class="nh-s">${uhr.length} faktur</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur, splatnost ${plTermin(mesic,'spl')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Po splatnosti</div><div class="nh-n ${poSpl.length?'nh-minus':''}">${poSpl.length}</div><div class="nh-s">${poSpl.length?'poslat upomínku':'nic po splatnosti'}</div></div>`
     +`</div>`;
   // vystavení – dvě akce jako v dnešním intrawebu, ale s náhledem dřív, než se něco stane
-  h+=`<div class="tile pl-akce"><div class="ch">Vystavit</div><div class="pl-akce-r">`
+  h+=`<div class="tile pl-akce"><div class="ch">Vystavit faktury</div><div class="pl-akce-r">`
     +(STRAVNE_KVETEN_VYST?`<span class="pl-hotovo">✓ Stravné za květen vystaveno</span>`:`<button class="btn-primary" onclick="plNahledStravne()">Vystavit stravné za květen</button>`)
     +`<button class="btn-ghost" onclick="showToast('Školné na červenec se vystaví 27. 6. – v prototypu jen náhled')">Vystavit školné na červenec</button>`
     +`</div>`;
@@ -59,7 +62,7 @@ function renderPlatby(){
   }
   // filtry
   h+=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([k,l])=>
-      `<button class="${plSkolka===k?'on':''}" onclick="setPl('plSkolka','${k}')" aria-pressed="${plSkolka===k}">${l}</button>`).join('')+`</div>`;
+      `<button class="${plSkolka===k?'on':''}" onclick="setPl('plSkolka','${k}')" aria-pressed="${plSkolka===k}">${skolkaZn(l)}</button>`).join('')+`</div>`;
   h+=`<div class="nh-bar"><input class="search" placeholder="Najít dítě…" value="${esc(plQuery)}" oninput="onPlSearch(this.value)">`
     +`<label class="nh-pr">Druh <select class="pin" onchange="setPl('plDruh',this.value)">${[['vse','Vše'],['skolne','Školné'],['stravne','Stravné']].map(([k,l])=>`<option value="${k}"${plDruh===k?' selected':''}>${l}</option>`).join('')}</select></label>`
     +`<label class="nh-pr">Stav <select class="pin" onchange="setPl('plStav',this.value)">${[['vse','Vše'],['k-reseni','K úhradě'],...Object.entries(PLATBASTAVY).map(([k,v])=>[k,v.lab])].filter(([k])=>!plKResi||['vse','po-splatnosti','castecne','ceka'].includes(k)).map(([k,l])=>`<option value="${k}"${plStav===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
@@ -74,12 +77,12 @@ function renderPlatby(){
   h+=`<div class="dtab-wrap"><table class="dtab pl-tab"><thead><tr><th class="pl-ck"><span><input type="checkbox" ${vse?'checked':''} onchange="plVybratVse(this.checked)" aria-label="Vybrat vše"></span></th>`
     +['Dítě','Školka','Období','Částka','K úhradě','Splatnost','Stav'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
     +list.map(f=>{const st=PLATBASTAVY[f.stav];return `<tr onclick="plTog('${f.id}')" ${KLAV}><td class="pl-ck"><input type="checkbox" tabindex="-1" ${plSel.has(f.id)?'checked':''} onclick="event.stopPropagation();plTog('${f.id}')" aria-label="Vybrat ${f.dite}"></td>`
-      +`<td class="nm">${f.dite}</td><td>${f.skolka}</td><td>${f.obdobi}</td><td>${kc(f.castka)} Kč</td>`
+      +`<td class="nm">${f.dite}</td><td>${skolkaZn(f.skolka)}</td><td>${f.obdobi}</td><td>${kc(f.castka)} Kč</td>`
       +`<td>${kZaplate(f)?`<b>${kc(kZaplate(f))} Kč</b>`:'<span class="dt-no">–</span>'}</td>`
-      +`<td>${f.spl}${f.poDnu?` <span class="dt-no">· ${f.poDnu} dní po</span>`:''}</td>`
-      +`<td><span class="bdg ${st.cls}">${st.lab}</span>${f.upominka?` <span class="dt-no">· upomínka ${f.upominka}</span>`:''}${f.rucne?' <span class="dt-no">· spárováno ručně</span>':''}</td></tr>`;}).join('')
+      +`<td>${f.spl}${f.poDnu?`<small>${f.poDnu} dní po splatnosti</small>`:''}</td>`
+      +`<td><span class="bdg ${st.cls}">${st.lab}</span>${f.upominka?`<small>upomínka ${f.upominka}</small>`:''}${f.rucne?'<small>spárováno ručně</small>':''}</td></tr>`;}).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+list.map(f=>{const st=PLATBASTAVY[f.stav];return `<button class="acard" onclick="plTog('${f.id}')"><span class="pl-ckm">${plSel.has(f.id)?'☑':'☐'}</span><span style="flex:1"><span class="aname">${f.dite}</span><div class="ameta">${f.skolka} · ${f.obdobi} · ${kc(f.castka)} Kč</div></span><span class="bdg ${st.cls}">${st.lab}</span></button>`;}).join('')+`</div>`;
+  h+=`<div class="nh-cards">`+list.map(f=>{const st=PLATBASTAVY[f.stav];return `<button class="acard" onclick="plTog('${f.id}')"><span class="pl-ckm">${plSel.has(f.id)?'☑':'☐'}</span><span style="flex:1"><span class="aname">${f.dite}</span><div class="ameta">${skolkaZn(f.skolka)}</div><div class="ameta">${f.obdobi}, ${kc(f.castka)} Kč${f.upominka?`, upomínka ${f.upominka}`:''}</div></span><span class="bdg ${st.cls}">${st.lab}</span></button>`;}).join('')+`</div>`;
   h+=`<div class="note2">Párování plateb s bankou zatím neběží – stav „čeká na spárování" znamená, že platba na účtu je, ale nikdo ji nepřiřadil. Fakturační modul (editor, číselné řady, účty) je mimo prototyp.</div>`;
   return h;
 }
@@ -97,7 +100,7 @@ window.plUpominka=()=>{const v=plVybrane().filter(lzeUpominat);
 window.plUhrazeno=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
   if(!v.length){showToast('Vybrané faktury už jsou uhrazené');return;}
   v.forEach(f=>{f.stav='uhrazeno';f.uhrazeno=0;f.poDnu=0;f.rucne=true;});plSel.clear();render();
-  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'} · spárováno ručně`);};
+  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'}, spárováno ručně`);};
 /* Stravné za květen z docházky – náhled napřed, jak to chtěla Radka: kolik faktur, a děti
    s poznámkou „odchod před obědem", u kterých se oběd účtovat nemá. */
 window.plNahledStravne=()=>{
@@ -110,11 +113,11 @@ window.plNahledStravne=()=>{
   render();};
 window.plVystavitStravne=()=>{
   let id=FAKTURY.length;NAHRADY_DETI.forEach((c,i)=>{const dny=14+(i*7)%8, sk=SKOLKY.find(s=>s.id===c.skolka).nazev;
-    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné · Květen 2026 (${dny} dní)`,
+    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné, květen 2026 (${dny} dní)`,
       castka:dny*STRAVNE_DEN[c.rezim],stav:'neuhrazeno',uhrazeno:0,poDnu:0,vyst:'3. 6. 2026',spl:'17. 6. 2026',odeslano:true});});
   STRAVNE_KVETEN_VYST=true;plNahled=null;plMesic='2026-05';plDruh='stravne';render();
   showToast(`Vystaveno a odesláno ${NAHRADY_DETI.length} faktur stravného za květen`);};
 window.exportPlatby=()=>{const l=plList();
   stahniCSV(`platby-${plKResi?'k-reseni':plMesic}.csv`,['Dítě','Školka','Druh','Období','Částka (Kč)','K úhradě (Kč)','Splatnost','Stav'],
     l.map(f=>[f.dite,f.skolka,f.druh==='skolne'?'školné':'stravné',f.obdobi,f.castka,kZaplate(f),f.spl,PLATBASTAVY[f.stav].lab]));
-  showToast('Staženo pro účetní · '+l.length+' faktur');};
+  showToast(`Staženo pro účetní (${l.length} faktur)`);};

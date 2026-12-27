@@ -30,15 +30,17 @@ function renderSidebar(){
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.
 const TOPACT={
-  aktuality:`<button class="btn-primary" onclick="akNew()">+ Nová novinka</button>`,
-  porady:`<button class="btn-primary no-print" onclick="poNewZ()">+ Nový zápis</button>`,
-  nahrady:`<button class="btn-ghost" onclick="exportNahrady()">Stáhnout CSV</button>`,
-  platby:`<button class="btn-ghost" onclick="exportPlatby()">Stáhnout pro účetní</button>`,
-  deti:`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
+  aktuality:()=>akView==='new'?'':`<button class="btn-primary" onclick="akNew()">+ Nová novinka</button>`,
+  porady:()=>poHlavicka(),
+  tridnice:()=>traHlavicka(),
+  nahrady:()=>nhOpen?'':`<button class="btn-ghost" onclick="exportNahrady()">Stáhnout CSV</button>`,
+  platby:()=>plHlavicka(),
+  deti:()=>mtOpen?'':`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
 };
 function render(){
-  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
-  document.getElementById('topact').innerHTML=TOPACT[section]||'';
+  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026'
+    :section==='aktuality'&&akView==='new'?(akEditId?'Upravit novinku':'Nová novinka'):section==='porady'&&poNew?'Nový zápis':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
+  document.getElementById('topact').innerHTML=TOPACT[section]?TOPACT[section]():'';
   renderSidebar();
   document.getElementById('content').innerHTML=RENDER[section]();
 }

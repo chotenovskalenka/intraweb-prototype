@@ -196,11 +196,11 @@ let traView='vyplneni', traWeek=TRA_TYDNY.length-1, traDetail=null, traSk='vse',
 
 function renderTridniceA(){
   if(traDetail)return traRenderDetail();
-  let h=`<div class="switch no-print">`
-    +`<button class="${traView==='vyplneni'?'on':''}" onclick="traGo('vyplneni')">Vyplnění</button>`
-    +`<button class="${traView==='evaluace'?'on':''}" onclick="traGo('evaluace')">Evaluace za období</button></div>`;
-  return h+(traView==='evaluace'?traRenderEvaluace():traRenderVyplneni());
+  return traView==='evaluace'?traRenderEvaluace():traRenderVyplneni();
 }
+// hlavička sekce: přepínač pohledů; v detailu týdne nic, tam vede zpět šipka
+const traHlavicka=()=>traDetail?'':`<div class="switch"><button class="${traView==='vyplneni'?'on':''}" aria-pressed="${traView==='vyplneni'}" onclick="traGo('vyplneni')">Vyplnění</button>`
+  +`<button class="${traView==='evaluace'?'on':''}" aria-pressed="${traView==='evaluace'}" onclick="traGo('evaluace')">Evaluace za období</button></div>`;
 
 /* ---- Vyplnění: týden × školky ---- */
 function traRenderVyplneni(){
@@ -209,17 +209,17 @@ function traRenderVyplneni(){
   const chybi=rows.reduce((n,r)=>n+r.dny.filter(d=>traProbehl(d)&&d.n===0).length,0);
   const rozp=rows.reduce((n,r)=>n+r.dny.filter(d=>traProbehl(d)&&d.n>0&&d.n<TRA_POVINNE).length,0);
   let h=`<div class="tra-head"><div class="dnav"><button onclick="traStep(-1)" ${wi<=0?'disabled':''} aria-label="Předchozí týden">‹</button>`
-    +`<span>${w.label}${w.aktualni?'<i class="dn-cur"> · tento týden</i>':''}</span>`
+    +`<span>${w.label}${w.aktualni?'<i class="dn-cur"> (tento týden)</i>':''}</span>`
     +`<button onclick="traStep(1)" ${wi>=TRA_TYDNY.length-1?'disabled':''} aria-label="Další týden">›</button></div>`
     // skok na měsíc – rok má přes 40 týdnů
     +`<select class="pin tra-mesic" aria-label="Přejít na měsíc" onchange="traMesic(+this.value)">`
     +TRA_OBDOBI.slice(1).map(([ym,l])=>`<option value="${ym}"${ym===w.obdobi?' selected':''}>${l}</option>`).join('')+`</select>`
-    +`<div class="tra-sum">${chybi||rozp?`Proběhlé dny: <b>${chybi}</b> ${chybi===1?'chybí':'chybí'} · <b>${rozp}</b> ${rozp===1?'rozepsaný':'rozepsané'}`:'Všechny proběhlé dny jsou zapsané.'}</div></div>`;
+    +`<div class="tra-sum">${chybi||rozp?`Proběhlé dny: <b>${chybi}</b> chybí, <b>${rozp}</b> ${rozp===1?'rozepsaný':'rozepsané'}`:'Všechny proběhlé dny jsou zapsané.'}</div></div>`;
   h+=`<div class="tile tra-wrap"><table class="tra-tab"><thead><tr><th scope="col">Školka</th>`
     +rows[0].dny.map(d=>`<th scope="col">${traDenLbl(d)}</th>`).join('')+`<th scope="col">Uzavření týdne</th><th scope="col">K dětem</th><th aria-hidden="true"></th></tr></thead><tbody>`;
   rows.forEach((r,si)=>{
     const sPoz=traPoznamky(r,si,wi).length;
-    h+=`<tr class="tra-row" onclick="traOpen('${r.sk.id}')"><th scope="row"><button class="tra-sk" onclick="event.stopPropagation();traOpen('${r.sk.id}')">${r.sk.nazev}</button></th>`
+    h+=`<tr class="tra-row" onclick="traOpen('${r.sk.id}')"><th scope="row"><button class="tra-sk" onclick="event.stopPropagation();traOpen('${r.sk.id}')">${skolkaZn(r.sk.nazev)}</button></th>`
       +r.dny.map(d=>{const s=traStav(d);return `<td><span class="bdg st-${s.cls}">${s.lab}</span></td>`;}).join('')
       +`<td>${r.uzavreni?'<span class="bdg st-ok">napsáno</span>':r.uzavreniChybi?'<span class="bdg st-danger">chybí</span>':'<span class="bdg st-muted">po pátku</span>'}</td>`
       // kolik dětí má tento týden poznámku – obsah je v detailu, tady jen pokrytí
@@ -234,10 +234,9 @@ function traRenderVyplneni(){
 /* ---- Detail: týden jedné školky (dny vedle sebe, jako v tabulce) ---- */
 function traRenderDetail(){
   const r=traTyden(traDetail,traWeek), dny=r.dny;
-  let h=`<button class="back no-print" onclick="traZpet()">‹ Zpět na přehled</button>`;
-  h+=`<div class="vypis-head"><div class="vh-t">Třídnice ${r.sk.nazev} · ${r.w.label}</div>`
-    +`<div class="vh-s">Téma týdne: <b>${esc(r.tema)}</b> · pohádka týdne: ${esc(r.pohadka)}</div></div>`;
-  h+=`<button class="btn-s primary no-print" style="margin-bottom:12px" onclick="window.print()">Tisk týdne (pro inspekci / PDF)</button>`;
+  let h=`<button class="back no-print" onclick="traZpet()">← Zpět na třídnice</button>`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Třídnice ${r.sk.nazev}, ${r.w.label}</div>`
+    +`<div class="vh-s">Téma týdne: <b>${esc(r.tema)}</b>. Pohádka týdne: <b>${esc(r.pohadka)}</b></div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk týdne pro inspekci (PDF)</button></div>`;
   h+=`<div class="tile tra-wrap"><table class="tra-tab tra-det"><thead><tr><th scope="col"></th>`
     +dny.map(d=>{const s=traStav(d);return `<th scope="col">${traDenLbl(d)}<span class="bdg st-${s.cls} no-print">${s.lab}</span></th>`;}).join('')+`</tr></thead><tbody>`;
   h+=`<tr><th scope="row">Píše</th>${dny.map(d=>`<td>${d.zav?`<span class="tra-gap">${d.zav}</span>`:d.n===null?'':d.pise}</td>`).join('')}</tr>`;
@@ -254,8 +253,8 @@ function traRenderDetail(){
   h+=`<div class="tile tra-int no-print"><div class="tra-int-h"><span class="ch">Poznámky k dětem</span>`
     +`<span class="tra-int-s">Jen interně – do tisku pro inspekci nejdou. Píšou je průvodci v zápisu dne.</span></div>`;
   h+=poz.length?`<div class="tra-sum" style="margin-bottom:6px">Poznámka u <b>${poz.length} z ${obsazeno(r.sk)}</b> dětí</div>`
-    +poz.map(({c,pozn})=>`<div class="tra-kd"><div class="tra-kd-n">${esc(c.n+' '+c.sur)}${r.sk.tridy.length>1&&c.trida?` <span class="tra-kd-t">· ${esc(c.trida)}</span>`:''}</div>`
-      +pozn.map(p=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(p.den)}</span><span class="odst-tx">${esc(p.t)} <span class="tra-kd-t">· ${esc(p.kdo)}</span></span></div>`).join('')+`</div>`).join('')
+    +poz.map(({c,pozn})=>`<div class="tra-kd"><div class="tra-kd-n">${esc(c.n+' '+c.sur)}${r.sk.tridy.length>1&&c.trida?` <span class="tra-kd-t">(${esc(c.trida)})</span>`:''}</div>`
+      +pozn.map(p=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(p.den)}</span><span class="odst-tx">${esc(p.t)} <span class="tra-kd-t">(${esc(p.kdo)})</span></span></div>`).join('')+`</div>`).join('')
     :`<div class="empty" style="text-align:left;padding:4px 0">K dětem tento týden nic.</div>`;
   h+=`</div>`;
   return h;
@@ -266,21 +265,20 @@ function traRenderEvaluace(){
   const sks=SKOLKY.filter(s=>traSk==='vse'||s.id===traSk);
   const tydny=TRA_TYDNY.map((w,i)=>({w,i})).filter(x=>traOb==='vse'||x.w.obdobi===traOb).reverse();
   let h=`<div class="filters no-print">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])]
-    .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${l}</button>`).join('')+`</div>`;
-  h+=`<div class="filters no-print">`+TRA_OBDOBI.map(([k,l])=>`<button class="${traOb===k?'on':''}" onclick="traFiltr('ob','${k}')">${l}</button>`).join('')+`</div>`;
+    .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${skolkaZn(l)}</button>`).join('')+`</div>`;
+  h+=`<div class="nh-bar no-print"><label class="nh-pr">Období <select class="pin" onchange="traFiltr('ob',this.value)">${TRA_OBDOBI.map(([k,l])=>`<option value="${k}"${traOb===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
   const obLab=TRA_OBDOBI.find(o=>o[0]===traOb)[1];
-  h+=`<div class="vypis-head"><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab} · převzato z třídnic</div></div>`;
-  h+=`<button class="btn-s primary no-print" style="margin-bottom:12px" onclick="window.print()">Exportovat výpis (tisk / PDF)</button>`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
   tydny.forEach(({w,i})=>sks.forEach(s=>{
     const r=traTyden(s.id,i), ev=r.dny.filter(d=>d.pole.evaluace);
     if(!ev.length&&!r.uzavreni&&!r.uzavreniChybi)return;
-    h+=`<div class="tile vy-item"><div class="ak-top"><span class="za-sk">${s.nazev}</span><span class="ak-date">${w.label}</span></div>`
-      +`<div class="vy-nz">Uzavření týdne</div>`
+    h+=`<div class="li-r"><div class="li-a">${skolkaZn(s.nazev)}<span class="ak-date">${w.label}</span></div>`
+      +`<div class="li-b"><div class="li-t">Uzavření týdne</div>`
       +(r.uzavreni?`<div class="odst-tx">${esc(r.uzavreni)}</div>`:`<div class="odst-tx tra-gap">${r.uzavreniChybi?'Chybí.':'Týden ještě běží.'}</div>`);
     if(ev.length)h+=`<div class="tra-ev">`+ev.map(d=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(d)}</span><span class="odst-tx">${esc(d.pole.evaluace)}</span></div>`).join('')+`</div>`;
-    h+=`<button class="vy-link no-print" onclick="traOpen('${s.id}',${i})">→ celý týden</button></div>`;
+    h+=`</div><div class="li-c no-print"><button class="btn-s" onclick="traOpen('${s.id}',${i})">Celý týden</button></div></div>`;
   }));
-  return h;
+  return h+`</div>`;
 }
 
 window.traGo=v=>{traView=v;traDetail=null;render();};

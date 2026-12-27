@@ -288,3 +288,81 @@
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
   .content-wrap .vhead-row>.vhead+.vhead-act{width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:480px){.va-panel{grid-template-columns:minmax(0,1fr)}.va-sk{border-left:none}.va-sk+.va-sk{border-top:1px solid var(--color-border)}}
+
+/* ===== Společný vzhled: ostatní sekce vedení (27. 12. 2026) ===== */
+/* hlavička: přepínač pohledů, listování a akce vedle nadpisu */
+#topact{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+#topact .switch{margin:0;padding:4px;background:var(--surface-card);box-shadow:var(--shadow-card)}
+#topact .switch button{flex:none;min-height:44px;padding:0 18px;white-space:nowrap}
+#topact .dnav{padding:4px;border:none;background:var(--surface-card);box-shadow:var(--shadow-card)}
+#topact .dnav span{min-width:112px;text-align:center}
+#topact>.btn-primary,#topact>.btn-ghost{flex:none;width:auto;min-height:48px;padding:0 20px}
+/* čtyři součty = jeden panel jako na přehledu */
+.nh-sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);margin-bottom:20px}
+.nh-sum .tile{background:none;box-shadow:none;border-radius:0;border-left:1px solid var(--color-border)}
+.nh-sum .tile:first-child{border-left:none}
+.nh-l{font-size:var(--text-small)}
+.nh-n{font-weight:700;color:var(--color-text)}
+.pl-akce{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:20px}
+.pl-akce .ch{margin:0}
+.pl-akce .btn-primary,.pl-akce .btn-ghost{flex:none;width:auto;padding:0 20px;min-height:44px}
+.pl-akce .pl-nahled{flex-basis:100%;margin-top:4px}
+.nh-bar .nh-pr~.nh-pr{margin-left:0}
+.filters .skz::before{width:9px;height:9px}
+.nh-bar>.nh-pr:only-child{margin-left:2px}
+.dtab .skz+small{padding-left:19px}
+/* tabulky na kartě, druhá informace na druhém řádku buňky */
+.dtab-wrap{background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.dtab-wrap .dtab{background:none}
+.dtab small{display:block;margin-top:2px;font-size:var(--text-note);color:var(--color-text-muted)}
+.dtab input[type=checkbox],.nh-chk input{accent-color:var(--color-primary);width:18px;height:18px}
+.nh-cards{background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:4px 16px}
+.nh-cards .acard{background:none;border:none;border-top:1px solid var(--color-border);border-radius:0;margin:0;padding:12px 0;align-items:center}
+.nh-cards .acard:first-child{border-top:none}
+/* seznamy: jedna karta s řádky (stav a datum | obsah | akce) místo karty na každou položku */
+.li-tile{padding:4px 18px}
+.li-r{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:6px 24px;align-items:start;width:100%;padding:16px 0;border:none;border-top:1px solid var(--color-border);background:none;text-align:left;font:inherit;color:var(--color-text);break-inside:avoid}
+.li-r:first-child{border-top:none}
+button.li-r{cursor:pointer}
+button.li-r:hover .li-t{text-decoration:underline;text-underline-offset:3px}
+.li-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--text-small)}
+.li-a .ak-date{flex-basis:100%;margin:0}
+.li-b{min-width:0}
+.li-t{display:block;font-family:var(--font-serif);font-weight:500;font-size:var(--text-heading);line-height:var(--leading-snug);margin-bottom:4px}
+.li-c{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:var(--text-small)}
+.li-b .ak-rec{margin-top:6px}.li-b .za-tags{display:block;margin-top:6px}
+.li-c .ak-hint{max-width:170px;text-align:right}
+button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
+.btn-s{min-height:44px;border-radius:var(--radius-full);background:none;padding:0 18px;white-space:nowrap}
+.btn-s.primary{background:var(--color-primary-strong)}
+.za-nz,.vh-t{color:var(--color-text)}
+.odst:first-of-type{margin-top:16px}
+.vypis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:4px 2px 14px}
+.vypis-head .btn-ghost{flex:none;width:auto;min-height:44px;padding:0 20px}
+.vh-s{font-size:var(--text-small)}
+/* formuláře: čitelná šířka, popisky větou */
+.va-form{max-width:760px;padding:22px 24px}
+.va-form .field{margin-bottom:18px}
+.va-form .field>.l{font-size:var(--text-small);font-weight:600;letter-spacing:0;text-transform:none;color:var(--color-text);margin-bottom:8px}
+.va-form .pta{min-height:120px}
+.va-form .pchips button{min-height:40px;padding:6px 14px}
+.va-form .pchips .on .rec-fam{color:inherit}
+.rec-nm{display:flex;align-items:center;gap:8px;color:var(--color-text)}
+/* třídnice: popisky větou, ne verzálkami */
+.tra-tab thead th,.tra-det tbody th{text-transform:none;letter-spacing:0;font-size:var(--text-small);font-weight:500}
+.tra-sk{color:var(--color-text);min-height:44px}
+.tra-row td,.tra-row th{vertical-align:middle}
+@media (max-width:899px){.nh-sum{grid-template-columns:1fr 1fr}.nh-sum .tile:nth-child(odd){border-left:none}.nh-sum .tile:nth-child(n+3){border-top:1px solid var(--color-border)}}
+@media (max-width:1000px){.nh-n{font-size:var(--text-title)}}
+@media (max-width:1100px){.topbar-a{flex-wrap:wrap}.topbar-a .ttl-a{flex:1 0 auto}}
+@media (max-width:720px){
+  #topact{justify-content:flex-start}
+  .li-r,button.li-r{grid-template-columns:minmax(0,1fr)}
+  .li-a .ak-date{flex-basis:auto;margin-left:auto}
+  .li-c,button.li-r .li-c{flex-direction:row;align-items:center;justify-content:space-between}
+  .li-c .ak-hint{max-width:none;text-align:left}
+  .va-form{padding:18px 16px}
+  .nh-bar .search{flex:1 1 100%}
+  .nh-bar .nh-pr{margin-left:0}
+}
+@media print{.li-tile{break-inside:auto!important}.va-panel,.nh-sum,.dtab-wrap{box-shadow:none}}

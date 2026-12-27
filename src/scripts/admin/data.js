@@ -226,10 +226,10 @@ let FAKTURY=(()=>{
     else if(mi===2)st=r<.9?'uhrazeno':r<.96?'po-splatnosti':'castecne';
     else st=r<.97?'uhrazeno':'po-splatnosti';
     const castka=SKOLNE[c.skolka][c.rezim];
-    out.push({...zaklad,id:'f'+(++id),druh:'skolne',obdobi:'Školné · '+m.lab,castka,stav:st,uhrazeno:st==='castecne'?Math.round(castka/2/100)*100:0,poDnu:st==='po-splatnosti'?m.poDnu:0});
+    out.push({...zaklad,id:'f'+(++id),druh:'skolne',obdobi:'Školné, '+m.lab.toLowerCase(),castka,stav:st,uhrazeno:st==='castecne'?Math.round(castka/2/100)*100:0,poDnu:st==='po-splatnosti'?m.poDnu:0});
     // stravné za uplynulý měsíc (březen–duben; za květen se teprve vystavuje)
     if(mi<2){const dny=12+Math.floor(rnd()*9), s2=dny*STRAVNE_DEN[c.rezim], r2=rnd();
-      out.push({...zaklad,id:'f'+(++id),druh:'stravne',obdobi:`Stravné · ${m.lab} (${dny} dní)`,castka:s2,stav:r2<.96?'uhrazeno':r2<.99?'preplatek':'po-splatnosti',uhrazeno:0,poDnu:r2>=.99?m.poDnu:0});}
+      out.push({...zaklad,id:'f'+(++id),druh:'stravne',obdobi:`Stravné, ${m.lab.toLowerCase()} (${dny} dní)`,castka:s2,stav:r2<.96?'uhrazeno':r2<.99?'preplatek':'po-splatnosti',uhrazeno:0,poDnu:r2>=.99?m.poDnu:0});}
   }));
   // stavy, které znají ostatní appky a dřívější přehled
   const set=(dite,mesic,druh,ch)=>{const f=out.find(x=>x.dite===dite&&x.mesic===mesic&&x.druh===druh);if(f)Object.assign(f,ch);};

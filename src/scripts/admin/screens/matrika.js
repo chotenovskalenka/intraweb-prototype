@@ -19,20 +19,20 @@ function renderMatrika(){
     +`<div class="tile nh-k"><div class="nh-l">Neúplná matrika</div><div class="nh-n ${nekompl.length?'nh-minus':''}">${nekompl.length}</div><div class="nh-s">${nekompl.length?'chybí údaje pro výkaz':'vše vyplněno'}</div></div>`
     +`</div>`;
   h+=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([k,l])=>
-      `<button class="${mtSkolka===k?'on':''}" onclick="mtSkolka='${k}';render()" aria-pressed="${mtSkolka===k}">${l} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
+      `<button class="${mtSkolka===k?'on':''}" onclick="mtSkolka='${k}';render()" aria-pressed="${mtSkolka===k}">${skolkaZn(l)} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
   h+=`<div class="nh-bar"><input class="search" placeholder="Najít dítě…" value="${esc(mtQuery)}" oninput="onMtSearch(this.value)">`
     +[['mtPre','Předškoláci',mtPre],['mtAl','Alergici',mtAl],['mtNekompl','Neúplná matrika',mtNekompl]].map(([k,l,on])=>
       `<label class="nh-chk"><input type="checkbox" ${on?'checked':''} onchange="setMt('${k}',this.checked)"> ${l}</label>`).join('')
     +(nekompl.length?`<button class="btn-ghost mt-pozvat" onclick="mtPozvat()">Pozvat rodiče k doplnění (${nekompl.filter(c=>!mtPozvano.has(c.id)).length})</button>`:'')+`</div>`;
   const list=mtList();
   if(!list.length)return h+`<div class="empty">Nikdo neodpovídá filtru.</div>`;
-  h+=`<div class="dtab-wrap"><table class="dtab mt-tab"><thead><tr>`+['Dítě','Školka · třída','Narozen','Docházka','Předškolák','Alergie','Matrika'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
-    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td>`
+  h+=`<div class="dtab-wrap"><table class="dtab mt-tab"><thead><tr>`+['Dítě','Školka a třída','Narozen','Docházka','Předškolák','Alergie','Matrika'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
+    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${skolkaZn(c.skN)}${c.trida!==c.skN?`<small>${c.trida}</small>`:''}</td>`
       +`<td>${c.narozen}</td><td>${REZIM_LAB[c.rezim]}</td><td>${c.predskolak?'<span class="bdg ok">ano</span>':'<span class="dt-no">–</span>'}</td>`
       +`<td>${c.alergie?`<span class="mt-al">${c.alergie}</span>`:'<span class="dt-no">–</span>'}</td>`
-      +`<td>${ch.length?`<span class="bdg part">chybí: ${ch.join(', ')}</span>${mtPozvano.has(c.id)?' <span class="dt-no">· pozváno</span>':''}`:'<span class="bdg ok">kompletní</span>'}</td></tr>`;}).join('')
+      +`<td>${ch.length?`<span class="bdg part">chybí: ${ch.join(', ')}</span>${mtPozvano.has(c.id)?'<small>pozváno k doplnění</small>':''}`:'<span class="bdg ok">kompletní</span>'}</td></tr>`;}).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+list.map(c=>{const ch=matrikaChybi(c);return `<button class="acard" onclick="openMt('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${c.skN} · ${c.narozen}${c.predskolak?' · předškolák':''}${c.alergie?' · '+c.alergie:''}</div></span>${ch.length?'<span class="bdg part">chybí údaje</span>':''}</button>`;}).join('')+`</div>`;
+  h+=`<div class="nh-cards">`+list.map(c=>{const ch=matrikaChybi(c);return `<button class="acard" onclick="openMt('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${skolkaZn(c.skN)}</div><div class="ameta">${c.narozen}${c.predskolak?', předškolák':''}${c.alergie?`, alergie: ${c.alergie}`:''}</div></span>${ch.length?'<span class="bdg part">chybí údaje</span>':''}</button>`;}).join('')+`</div>`;
   h+=`<div class="note2">Export pro MŠMT stáhne výkaz za vybrané školky (v ostrém provozu ZIP po školkách k 30. 9.). Děti s neúplnou matrikou ve výkazu chybět nesmí – proto je jde přímo odsud pozvat k doplnění.</div>`;
   return h;
 }
@@ -40,7 +40,7 @@ function renderMatrikaDite(c){
   const ch=matrikaChybi(c), z=pripsanoPlatne(c)-c.cerpanoH, dluh=FAKTURY.filter(f=>f.ditId===c.id).reduce((s,f)=>s+kZaplate(f),0);
   const row=(k,v)=>`<div class="np"><span>${k}</span><b>${v||'<span class="nh-minus">chybí</span>'}</b></div>`;
   let h=`<button class="back" onclick="mtOpen=null;render()">← Zpět na děti</button>`;
-  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${c.skN}${c.trida!==c.skN?' · '+c.trida:''} · ${REZIM_LAB[c.rezim]} docházka${c.predskolak?' · předškolák':''}</div></div>`
+  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka${c.predskolak?', předškolák':''}</div></div>`
     +`<div>${ch.length?`<span class="bdg part">chybí ${ch.length} ${ch.length===1?'údaj':'údaje'}</span>`:'<span class="bdg ok">matrika kompletní</span>'}</div></div>`;
   h+=`<div class="nh-2">`;
   h+=`<div class="tile"><div class="ch">Kmenová data</div>${row('Narozen',c.narozen)}${row('Rodné číslo',c.rc)}${row('Bydliště',c.adresa)}${row('Pojišťovna',c.pojistovna)}${row('Alergie',c.alergie||'žádné')}</div>`;
@@ -61,11 +61,11 @@ window.openMt=id=>{mtOpen=id;render();window.scrollTo(0,0);};
    rodině objevil formulář jen s chybějícími poli; tady se jen eviduje, že pozvánka odešla. */
 window.mtPozvat=id=>{const cil=id?[NAHRADY_DETI.find(c=>c.id===id)]:NAHRADY_DETI.filter(c=>(mtSkolka==='vse'||c.skolka===mtSkolka)&&matrikaChybi(c).length);
   cil.forEach(c=>mtPozvano.add(c.id));render();
-  showToast(`Pozvánka odeslána ${cil.length} ${cil.length===1?'rodině':'rodinám'} · v aplikaci jim přijde formulář jen s chybějícími údaji`);};
+  showToast(`Pozvánka odeslána ${cil.length} ${cil.length===1?'rodině':'rodinám'}. V aplikaci jim přijde formulář jen s chybějícími údaji`);};
 window.exportMsmt=()=>{const l=mtList();
   stahniCSV('vykaz-msmt-2025-26.csv',['Příjmení','Jméno','Datum narození','Rodné číslo','Bydliště','Školka','Třída','Druh docházky','Předškolák','Zdravotní pojišťovna'],
     l.map(c=>[c.sur,c.n,c.narozen,c.rc,c.adresa,c.skN,c.trida,REZIM_LAB[c.rezim],c.predskolak?'ano':'ne',c.pojistovna]));
   const nk=l.filter(c=>matrikaChybi(c).length).length;
-  showToast(`Výkaz stažen · ${l.length} dětí${nk?` · ${nk} s neúplnými údaji`:''}`);};
+  showToast(`Výkaz stažen (${l.length} dětí${nk?`, ${nk} s neúplnými údaji`:''})`);};
 window.goPlatbyDite=id=>{const c=NAHRADY_DETI.find(x=>x.id===id),dl=FAKTURY.filter(f=>f.ditId===id&&kZaplate(f)>0);
   plQuery=c.n+' '+c.sur;plSkolka='vse';plDruh='vse';plStav=dl.length?'k-reseni':'vse';if(dl.length)plMesic=dl[dl.length-1].mesic;go('platby');};

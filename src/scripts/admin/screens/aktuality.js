@@ -14,22 +14,22 @@ function renderAkList(){
   // pořadí: koncepty a naplánované nahoře, pak odeslané, pak archivované
   const order={koncept:0,naplanovana:1,odeslana:2,archivovana:3};
   const items=AKTUALITY.slice().sort((a,b)=>order[a.stav]-order[b.stav]);
+  h+=`<div class="tile li-tile">`;
   items.forEach(a=>{
     const st=AKSTAV[a.stav];
-    h+=`<div class="tile ak-item">`;
-    h+=`<div class="ak-top"><span class="bdg ${st.cls}">${st.lab}</span>`
+    h+=`<div class="li-r"><div class="li-a"><span class="bdg ${st.cls}">${st.lab}</span>`
       +(a.urgent?`<span class="bdg al">Důležité</span>`:``)
       +(a.datum?`<span class="ak-date">${a.datum}</span>`:``)+`</div>`;
-    h+=`<div class="ak-txt">${escTa(a.text)||'<span class="ak-empty">(bez textu)</span>'}</div>`;
+    h+=`<div class="li-b"><div class="ak-txt">${escTa(a.text)||'<span class="ak-empty">(bez textu)</span>'}</div>`;
     // příjemci
     const rec=recipText(a.recip);
     if(rec.length){
-      h+=`<div class="ak-rec"><span class="ak-rlab">Příjemci:</span> ${rec.map(escTa).join(' · ')}</div>`;
+      h+=`<div class="ak-rec"><span class="ak-rlab">Příjemci:</span> ${rec.map(escTa).join(', ')}</div>`;
     }else if(a.stav==='koncept'){
       h+=`<div class="ak-rec ak-norec">Bez určených příjemců – před odesláním je nutné je vybrat.</div>`;
     }
     // akce dle stavu
-    h+=`<div class="ak-acts">`;
+    h+=`</div><div class="li-c">`;
     if(a.stav==='koncept'){
       h+=`<button class="btn-s" onclick="akEdit('${a.id}')">Upravit</button>`;
       h+=hasRecip(a.recip)
@@ -42,24 +42,25 @@ function renderAkList(){
     }
     h+=`</div></div>`;
   });
+  h+=`</div>`;
   return h;
 }
 
 function renderAkForm(){
   const f=formA, recip=f.recip;
   const rec=recipText(recip), ok=hasRecip(recip), textOk=f.text.trim().length>0;
-  let h=`<button class="back" onclick="akCancel()">‹ Zpět na seznam</button>`;
-  h+=`<div class="tile">`;
+  let h=`<button class="back" onclick="akCancel()">← Zpět na novinky</button>`;
+  h+=`<div class="tile va-form">`;
   h+=`<div class="field"><div class="l">Text novinky</div>`
     +`<textarea class="pta" id="akText" oninput="akStav()" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
   // důležité
   h+=`<div class="field"><div class="l">Označení</div><div class="pchips">`
     +`<button class="${f.urgent?'on':''}" onclick="akToggleUrgent()">Důležité (urgentní)</button></div></div>`;
   // příjemci – povinné
-  h+=`<div class="field"><div class="l">Příjemci · povinné</div>`;
+  h+=`<div class="field"><div class="l">Příjemci (povinné)</div>`;
   SKOLKY.forEach(s=>{
     const r=recip[s.id]||{all:false,tridy:[]};
-    h+=`<div class="rec-sk"><div class="rec-nm">${s.nazev} <span class="rec-fam">${obsazeno(s)} rodin</span></div><div class="pchips">`;
+    h+=`<div class="rec-sk"><div class="rec-nm">${skolkaZn(s.nazev)} <span class="rec-fam">${obsazeno(s)} rodin</span></div><div class="pchips">`;
     h+=`<button class="${r.all?'on':''}" onclick="akToggleAll('${s.id}')">Celá školka</button>`;
     // u školky s jedinou skupinou by chip třídy jen dubloval „Celá školka"
     if(s.tridy.length>1)s.tridy.forEach(t=>{
