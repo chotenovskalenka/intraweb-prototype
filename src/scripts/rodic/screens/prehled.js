@@ -115,7 +115,7 @@ function renderDashboard(){
   return h;
 }
 /* Hlavička přehledu ve vzhledu C (jako u průvodců, 6. 11. 2026): velké datum, pod ním řádky dne
-   s kreslenou odrážkou a sezónní ptáček. Rodič navíc listuje dny: šipky jsou vedle data,
+   s kreslenou odrážkou a sezónní ptáček. Rodič navíc listuje dny: šipky jsou kolem data,
    přepínač dětí na stejném řádku. Řádky: program dne a akce dne – docházka, spaní
    a jídlo jsou hned pod tím v kartách, v hlavičce by se opakovaly. */
 function renderDashHead(){
@@ -127,9 +127,8 @@ function renderDashHead(){
   if(ev)radky.push(`${esc(ev.title)}${ev.time?` (${esc(ev.time)})`:''}`);
   /* datum je nadpis i výběr dne: podtržené, klepnutím se rozbalí kalendář (designérka 27. 12. 2026) */
   if(!today)radky.push(`<button class="dh-zpet" onclick="pickDashDay(${TODAY})">Zpět na dnešek</button>`);
-  return `<div class="dash-head c-head p-head"><div class="dh-nav"><h1 class="dh-t"><button class="dh-datum" onclick="toggleDashPicker(event)" aria-expanded="${dashPickerOpen}" title="Vybrat den">${den.charAt(0).toUpperCase()+den.slice(1)} ${dashDay}. 6.<span class="dh-rok"> 2026</span></button></h1>`
-    +`<span class="dh-sipky"><button class="dh-step" onclick="stepDay(-1)" aria-label="Předchozí den">‹</button>`
-    +`<button class="dh-step" onclick="stepDay(1)" aria-label="Další den">›</button></span>`
+  return `<div class="dash-head c-head p-head"><div class="dh-nav"><button class="dh-step" onclick="stepDay(-1)" aria-label="Předchozí den">‹</button><h1 class="dh-t"><button class="dh-datum" onclick="toggleDashPicker(event)" aria-expanded="${dashPickerOpen}" title="Vybrat den">${den.charAt(0).toUpperCase()+den.slice(1)} ${dashDay}. 6.<span class="dh-rok"> 2026</span></button></h1>`
+    +`<button class="dh-step" onclick="stepDay(1)" aria-label="Další den">›</button>`
     +(dashPickerOpen?renderDayPicker():'')+`</div>`
     +`<ul class="c-lines">${radky.map((r,i)=>`<li>${kresbaOdrazka(i)}<span>${r}</span></li>`).join('')}</ul>`
     +kresbaPtacek(6,'c-bird')+`</div>`;

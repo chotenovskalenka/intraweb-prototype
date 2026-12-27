@@ -535,23 +535,24 @@ button.chk.ro{cursor:default}
   margin:16px -18px -16px;padding:14px 18px;border:none;border-top:1px solid var(--color-border);
   border-radius:0 0 var(--radius-card) var(--radius-card);background:none;text-align:left}
 .dash3 .tile>.cardlink:hover{background:var(--wash-primary)}
-/* datum je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář; šipky listují po dnech (27. 12. 2026) */
-.p-head .dh-nav{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+/* datum je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář; šipky po stranách listují po dnech (27. 12. 2026).
+   Nadpis má pevnou nejmenší šířku, aby šipka › při listování neuhýbala. */
+.p-head .dh-t{min-width:146px;text-align:center}
+.p-head .dh-nav{display:flex;align-items:center;gap:0;margin-left:-14px;position:relative;z-index:2}
 .dh-datum{font:inherit;color:inherit;background:none;border:none;padding:4px 0;min-height:44px;text-align:left;white-space:nowrap;cursor:pointer;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--color-primary)}
 .dh-datum:hover,.dh-datum[aria-expanded="true"]{text-decoration-thickness:3px}
-.dh-sipky{display:inline-flex;border-radius:var(--radius-full);background:var(--surface-card);box-shadow:var(--shadow-card)}
-.p-head .dh-step{min-width:44px;min-height:44px;border:none;background:none;border-radius:var(--radius-full);font:inherit;
-  font-size:var(--text-title);color:var(--color-primary-strong);cursor:pointer}
+.p-head .dh-step{flex:none;width:40px;height:44px;min-width:0;padding:0 0 4px;border:none;background:none;border-radius:var(--radius-full);
+  font:400 26px/1 var(--font-sans);color:var(--color-primary-strong);cursor:pointer}
 .p-head .dh-step:hover{background:var(--wash-primary)}
 .dh-zpet{font:inherit;font-weight:600;color:var(--color-primary-strong);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;position:relative}
 .dh-zpet::after{content:"";position:absolute;inset:-12px -8px}   /* dotyková plocha 44 px */
-.p-head .daypicker{left:0;right:auto}
+.p-head .daypicker{left:14px;right:auto}
 @media (max-width:899px){
   /* nahoře menu a dítě, pod tím datum se šipkami, pak řádky dne */
   .topbar:has(.p-head){grid-template-columns:auto minmax(0,1fr) auto}
   .topbar:has(.p-head)>.kidsel{grid-column:3;grid-row:1}
-  .p-head .dh-nav{grid-column:1/-1;grid-row:2;justify-self:start;margin-top:10px}
+  .p-head .dh-nav{grid-column:1/-1;grid-row:2;justify-self:start;margin-top:4px}
   .p-head .c-lines{grid-row:3;margin-top:8px}
   .p-head .dh-rok{display:none}
   .p-head .c-bird{top:64px}
@@ -561,17 +562,16 @@ button.chk.ro{cursor:default}
   .topbar:has(.p-head){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
   .topbar:has(.p-head)>.dashhead,.topbar:has(.p-head) .p-head{display:contents}
   .topbar:has(.p-head)>.ttl,.topbar:has(.p-head)>.burger{display:none}
-  .p-head .dh-nav{grid-column:1;grid-row:1;gap:18px}
-  .p-head .dh-step{min-width:52px;min-height:52px}
+  .p-head .dh-nav{grid-column:1;grid-row:1}
+  .p-head .dh-t{min-width:280px}
+  .p-head .dh-step{width:44px;font-size:30px}
   .topbar:has(.p-head)>.kidsel{grid-column:2;grid-row:1;justify-self:start;margin:0}
   .p-head .c-lines{grid-column:1/-1;grid-row:2;margin-top:14px}
 }
-@media (min-width:900px) and (max-width:1099px){   /* užší okno: dítě pod datem, ať nezakrývá postavu vpravo */
+@media (min-width:900px) and (max-width:1099px){   /* užší okno: datum bez roku, ať výběr dítěte nezakrývá postavu vpravo */
   .p-head .dh-rok{display:none}
-  .topbar:has(.p-head)>.kidsel{grid-column:1;grid-row:2;margin-top:8px}
-  .p-head .c-lines{grid-row:3;margin-top:10px}
+  .p-head .dh-t{min-width:204px}
 }
-@media (max-width:379px){.p-head .dh-nav{gap:6px}.p-head .dh-step{min-width:36px}}   /* úzký mobil: dlouhé datum a šipky vedle postavy */
 /* faktura po splatnosti: věta, ne verzálky (jako popisky na přehledu průvodců) */
 .neuhr .tlab{text-transform:none;letter-spacing:0;font-size:var(--text-body);font-weight:600}
 /* skrytý popisek pro čtečky (rodičovská appka nemá .vh ze screens-pruvodce.css) */

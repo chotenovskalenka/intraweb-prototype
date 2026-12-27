@@ -87,7 +87,7 @@ html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba
   /* přehled má řádky hned pod nadpisem: vlna končí výš, ať leží na čisté béžové */
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head)::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{height:286px;top:4px;right:22px}
-  html:is([data-skolka="jaata"],[data-skolka="maata"]) .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .scroll>.topbar:has(.c-head){min-height:118px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba{width:26px;height:26px;margin-top:-1px}
 }
@@ -130,8 +130,8 @@ html[data-skolka="maata"] .c-head .c-lines{margin:6px 0}
   html[data-skolka="maata"] .c-head .c-lines{margin:14px 0 0}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) #content>.dash-row{margin-bottom:20px}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .dash3 .tile,html:is([data-skolka="jaata"],[data-skolka="maata"]) #content>.neuhr{margin-bottom:20px}
-  html[data-skolka="maata"] .scroll>.topbar:has(.c-head):not(:has(.p-head)){min-height:124px}
-  html[data-skolka="maata"] .c-head:not(.p-head) .c-bird{height:214px;top:2px}
+  html[data-skolka="maata"] .scroll>.topbar:has(.c-head){min-height:118px}
+  html[data-skolka="maata"] .c-head .c-bird{height:214px;top:2px}
 }
 @media (min-width:1240px){
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .dash-c{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr)}   /* jídlo je nejdelší, v širším sloupci nenatahuje ostatní karty */
@@ -156,9 +156,9 @@ html[data-skolka="vhaaji"] .c-head .c-bird.foto{width:auto;height:236px;top:20px
   filter:drop-shadow(0 8px 12px rgba(46,34,22,.22))}
 html[data-skolka="vhaaji"] .p-head .c-bird.foto{top:62px}
 @media (min-width:900px){
-  html[data-skolka="vhaaji"] .c-head .c-bird.foto,html[data-skolka="vhaaji"] .p-head .c-bird.foto{height:400px;top:10px;right:34px}
+  html[data-skolka="vhaaji"] .c-head .c-bird.foto,html[data-skolka="vhaaji"] .p-head .c-bird.foto{height:330px;top:6px;right:34px}
   html[data-skolka="vhaaji"] .c-head .c-lines{max-width:calc(100% - 90px)}
-  html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}
+  html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){min-height:118px;align-content:start;align-items:flex-start}
 }
 /* Obrázky karet stojí na lince pod nadpisem, Andělka se jí drží tlapkami (designérka 27. 12. 2026). */
 html[data-skolka="vhaaji"] .tile.has-kresba>.ch{position:relative;min-height:0;padding:3px 92px 9px 0;margin-bottom:6px;border-bottom:1px solid var(--color-border)}
