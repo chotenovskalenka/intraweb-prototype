@@ -292,17 +292,18 @@ const matrikaChybi=c=>MATRIKA_POLE.filter(([k])=>Array.isArray(c[k])?!c[k].lengt
 
 /* Docházka po dnech – červen (1.–3. 6. a omluvy předem); květen se odvozuje níž. Zapisuje se jen, kdo chybí; ostatní jsou ve školce. Z téhož seznamu
    se počítají i čísla na přehledu. Vhaaji sedí s průvodcovskou appkou (dnes 21 z 25, 4 průvodci), ostatní počty
-   s přehledem kuchyně (KUCH_SKOLKY). Omluva po 20:00 předchozího dne = bez náhrady.
-   [jméno, stav om/ne, důvod, kdy a kdo omluvil, včas] */
+   s přehledem kuchyně (KUCH_SKOLKY). Po 20:00 předchozího dne = neomluveno (ne) s důvodem;
+   ne bez důvodu = zapsala vedoucí a důvod školka nezná.
+   [jméno, stav om/ne, důvod, kdy a kdo nahlásil] */
 const DOCH_CHYBI={
-  vhaaji:{1:[],2:[['Eliška Dvořáková','om','nemoc','rodič, 2. 6. v 6:50',false]],
-    3:[['Vilém Růžička','ne'],['Róza Veselá','om','nemoc','rodič, dnes v 6:40',false],['Tonička Procházková','om','rodinné důvody','rodič, dnes v 7:15',false],['Linda Kolářová','om','nemoc','Táňa, dnes v 9:10',false]],
-    11:[['Eliška Dvořáková','om','rodinné důvody','rodič předem',true]]},
-  jaata:{1:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],2:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],
-    3:[['Kryštof Růžička','om','rodinné důvody','rodič, 1. 6. v 20:30',true],['Ida Doležalová','om','nemoc','rodič, dnes v 7:20',false]]},
-  kouzlo:{1:[['Quido Dvořák','om','nemoc','rodič, 31. 5. v 17:40',true]],2:[],
-    3:[['Lukáš Pospíšil','ne'],['Pavla Hájková','om','nemoc','rodič, 2. 6. v 18:10',true]]},
-  maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30',true]],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15',true]]},
+  vhaaji:{1:[],2:[['Eliška Dvořáková','ne','nemoc','rodič, 2. 6. v 6:50']],
+    3:[['Vilém Růžička','ne','','Táňa, dnes v 8:50'],['Róza Veselá','ne','nemoc','rodič, dnes v 6:40'],['Tonička Procházková','om','rodinné důvody','rodič, 2. 6. v 18:20'],['Linda Kolářová','ne','nemoc','Táňa, dnes v 9:10']],
+    11:[['Eliška Dvořáková','om','rodinné důvody','rodič předem']]},
+  jaata:{1:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05']],2:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05']],
+    3:[['Kryštof Růžička','om','rodinné důvody','rodič, 1. 6. v 20:30'],['Ida Doležalová','ne','nemoc','rodič, dnes v 7:20']]},
+  kouzlo:{1:[['Quido Dvořák','om','nemoc','rodič, 31. 5. v 17:40']],2:[],
+    3:[['Lukáš Pospíšil','ne','','průvodce, dnes v 8:45'],['Pavla Hájková','om','nemoc','rodič, 2. 6. v 18:10']]},
+  maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30']],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15']]},
 };
 const DOCH_PRUVODCI={vhaaji:{1:['Táňa','Darča','Míša'],2:['Táňa','Gabča'],3:['Táňa','Darča','Honza','Míša']},jaata:2,kouzlo:2,maata:3};   // jména máme jen ve Vhaaji
 /* Kalendář docházky: květen a červen 2026. Den v týdnu jako u wd() (0 = pondělí), 1. 5. byl pátek. */
@@ -333,7 +334,7 @@ NAHRADY_DETI.forEach((c,i)=>{
   if(c){c.cerp.unshift({datum:'2. 6. 2026',typ:'utery',h:2,popis:'úterní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'});c.cerpanoH+=2;}
 }
 /* Květen: kdo který den chyběl. Včas omluvené dny vycházejí ze stejných hodin jako „Vznik" v Náhradách, takže obě
-   sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Pozdní omluvy a neomluvené dny náhradu nedávají. */
+   sekce sedí; co se do května nevejde (nejvýš 5 dní), patří do dřívějšího měsíce. Neomluvené dny náhradu nedávají. */
 {
   const KV=Array.from({length:31},(_,i)=>i+1).filter(d=>skolniDen(5,d)), DUV=['nemoc','rodinné důvody','nemoc','nemoc','jiné'], porad={};
   NAHRADY_DETI.forEach((c,i)=>{
@@ -348,11 +349,11 @@ NAHRADY_DETI.forEach((c,i)=>{
       if(!n)c.vznik=c.vznik.filter(x=>x!==v);
       dny=volne.slice(od,od+n);
     }
-    dny.forEach(d=>{const o=el?d:dny[0];c.kveten[d]={stav:'om',duvod:DUV[i%5],kdy:`rodič, ${o-1}. 5. v 1${7+i%3}:${10+i%5*10}`,vcas:true};});
+    dny.forEach(d=>{const o=el?d:dny[0];c.kveten[d]={stav:'om',duvod:DUV[i%5],kdy:`rodič, ${o-1}. 5. v 1${7+i%3}:${10+i%5*10}`};});
     if(el)return;
     const jen=x=>{const z=volne.filter(d=>!c.kveten[d]);return z[x%z.length];};
-    if(k%6===2){const d=jen(i*5+4);c.kveten[d]={stav:'om',duvod:'nemoc',kdy:`rodič, ${d}. 5. v 6:50`,vcas:false};}
-    if(k%12===8)c.kveten[jen(i*3+7)]={stav:'ne'};
+    if(k%6===2){const d=jen(i*5+4);c.kveten[d]={stav:'ne',duvod:'nemoc',kdy:`rodič, ${d}. 5. v 6:50`};}
+    if(k%12===8){const d=jen(i*3+7);c.kveten[d]={stav:'ne',duvod:'',kdy:`průvodce, ${d}. 5. v 8:45`};};
     if(k===5)c.bezObeda=[jen(i*4+2)];   // poznámka v docházce „odchod před obědem"
   });
 }
@@ -361,16 +362,16 @@ NAHRADY_DETI.forEach((c,i)=>{
 function denDitete(c,m,d){
   if(!skolniDen(m,d))return {stav:'volno'};
   const plan=dochKod(c,m,d), r=m===6&&(DOCH_CHYBI[c.skolka][d]||[]).find(x=>x[0]===c.n+' '+c.sur);
-  const ch=m===5?c.kveten[d]:r&&{stav:r[1],duvod:r[2],kdy:r[3],vcas:r[4]};
+  const ch=m===5?c.kveten[d]:r&&{stav:r[1],duvod:r[2],kdy:r[3]};
   if(ch)return {kod:plan,plan,...ch};
   const nah=[...c.cerp,...(c.naplan||[])].find(x=>x.typ!=='tabor'&&x.datum===`${d}. ${m}. 2026`);
   return {stav:minule(m,d)?'ok':'plan',plan,kod:nah?(nah.typ==='utery'?'C':'O'):plan,nah:nah&&nah.h,bezObeda:m===5&&c.bezObeda.includes(d)};
 }
 /* Součet za dny, které už byly. Stravné = snědená jídla: oběd ne při odchodu před ním, odpolední svačina jen nad dopolední docházku. */
 function soucetDnu(c,dny){
-  const s={dny:0,om:0,pozde:0,ne:0,nah:0,nahH:0,obedy:0,kc:0};
+  const s={dny:0,om:0,ne:0,nah:0,nahH:0,obedy:0,kc:0};
   dny.forEach(([m,d])=>{if(!minule(m,d))return;const x=denDitete(c,m,d);
-    if(x.stav==='om'){s.om++;if(!x.vcas)s.pozde++;}
+    if(x.stav==='om')s.om++;
     if(x.stav==='ne')s.ne++;
     if(x.stav!=='ok')return;
     s.dny++;if(x.nah){s.nah++;s.nahH+=x.nah;}
@@ -383,7 +384,7 @@ function dochazkaDne(sk,d,m=6){
   const deti=NAHRADY_DETI.filter(c=>c.skolka===sk).map(c=>({c,...denDitete(c,m,d)}))
     .sort((a,b)=>poradi[a.stav]-poradi[b.stav]||(a.c.sur+a.c.n).localeCompare(b.c.sur+b.c.n,'cs'));
   const n=s=>deti.filter(x=>x.stav===s).length, pr=DOCH_PRUVODCI[sk], sm=pr[1]&&pr[m===6?d:d%3+1];   // květen: směny se opakují
-  return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:sm?sm.length:pr,jmena:sm||[]};
+  return {deti,pritomno:n('ok'),omluveno:n('om'),neomluveno:n('ne'),pruvodci:sm?sm.length:pr,jmena:sm||[]};
 }
 
 /* Kouzlo lesa a MaHaJa o sobě nevědí (designérka 27. 12. 2026): data druhé strany se z appky odstraní, ne jen schovají. */

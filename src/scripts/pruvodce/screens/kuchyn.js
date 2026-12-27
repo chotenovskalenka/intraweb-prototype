@@ -13,7 +13,7 @@ function porceDne(d){
   const jedi=data.filter(c=>{const x=k(c);return x&&x!=='OM';});
   const odp=jedi.filter(c=>k(c)!=='D');
   // omluvené dítě, jehož rodič si oběd vyzvedne – porce navíc (jen dnes, zítřek se neví)
-  const vyzv=d===TODAYD?data.filter(c=>c.status==='omluveno'&&((c.parentExcuse&&c.parentExcuse.obed)||(c.guideExcuse&&c.guideExcuse.obed))):[];
+  const vyzv=d===TODAYD?data.filter(c=>!here(c)&&((c.parentExcuse&&c.parentExcuse.obed)||(c.guideExcuse&&c.guideExcuse.obed))):[];
   return {jedi,odp,vyzv,dop:jedi.length,obed:jedi.length+vyzv.length,odpN:odp.length};
 }
 const JIDLA_KUCHYNE=[['Dopolední svačina','dop'],['Oběd','obed'],['Odpolední svačina','odp']];
@@ -32,8 +32,8 @@ function alergieSouhrn(deti){
 // Vhaaji živě z docházky; tvar stejný jako u KUCH_SKOLKY, aby šly všechny školky do jedné tabulky
 function kuchynVhaaji(){
   const p=porceDne(TODAYD);
-  // včerejší objednávka = plán na dnešek po deadlinu (bez dnešních ranních omluv)
-  const objednano=data.filter(c=>{const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
+  // včerejší objednávka = plán na dnešek po deadlinu (včas omluvené děti v ní nejsou, ranní hlášení se už nestihlo)
+  const objednano=data.filter(c=>{if(c.parentExcuse&&c.parentExcuse.vcas)return false;const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
   const z=kuchDalsiDen();
   const pz=porceDne(z);
   return {nazev:'Vhaaji',zive:true,zapsano:data.length,objednano,dop:p.dop,obed:p.obed,odp:p.odpN,vyzv:p.vyzv.length,
@@ -165,7 +165,7 @@ function renderKuchSkolku(){
   h+=`<div class="dcol"><div class="tile"><div class="ch">Oběd k vyzvednutí</div>`
     +(p&&p.vyzv.length?p.vyzv.map(c=>`<div class="np"><span>${kratke(c)}</span><b>1 porce</b></div>`).join('')
       :`<div class="empty-l">Dnes si nikdo oběd nevyzvedává.</div>`)
-    +`<div class="note2" style="margin-top:var(--space-sm)">Rodič omluveného dítěte si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
+    +`<div class="note2" style="margin-top:var(--space-sm)">Rodič dítěte, které nepřišlo, si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
   const al=p?p.jedi.filter(c=>c.alergie).sort((a,b)=>a.n.localeCompare(b.n,'cs')):[];
   h+=`<div class="dcol"><div class="tile"><div class="ch">Alergie na výdej (dnes ve školce)</div>`
     +(p?(al.length?al.map(c=>`<div class="np"><span>${kratke(c)}</span><b class="kuch-al">${c.alergie}</b></div>`).join('')

@@ -8,11 +8,13 @@ const LEZ=[0,2,3,6,8,11,14,18,21,24];
 const data=DETI_VHAAJI.map((c,i)=>({...c,status:'pritomen',att:{},lez:LEZ.includes(i),vek:2026-Number(c.nar.slice(-4))}));
 // demo odchylky docházky na konkrétní dny
 data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[2]='OM'; data[3].att[11]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
-// dnes nepřítomné děti – 2 s rodičovskou omluvenkou (čas + důvod), 1 neomluvená
-data[5].status='omluveno'; data[5].parentExcuse={time:'6:40',reason:'nemoc',obed:false,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
-data[1].status='omluveno'; data[1].parentExcuse={time:'7:15',reason:'rodinné důvody',obed:true,pozn:''};
+/* Dnešní stavy (designérka 27. 12. 2026): omluveno = rodič do 20:00 předchozího dne; neomluveno = později, s důvodem
+   (do 8:30 nahlásí rodič, potom zapíše vedoucí průvodce).
+   Mezistav „nevyřešeno" není: dokud vedoucí docházku nezmění, platí ta naplánovaná. */
+data[5].status='neomluveno'; data[5].parentExcuse={vcas:false,time:'6:40',reason:'nemoc',obed:true,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
+data[1].status='omluveno'; data[1].parentExcuse={vcas:true,time:'včera 18:20',reason:'rodinné důvody',obed:false,pozn:''};
 /* Simulované „teď" průvodcovské appky. Záměrně JINÉ než v rodičovské (7:40): tady musí být po
-   8:30, aby šlo ukázat, jak vedoucí uzavírá absenci, kterou rodič už nahlásit nemohl.
+   8:30, aby šlo ukázat, jak vedoucí zapisuje absenci, kterou rodič už nahlásit nemohl.
    Appky spolu data nesdílejí, takže se to nepotká. Žádný Date.now(). */
 const TEDCAS='10:00';
 /* Číselník důvodů absence je společný s rodičovskou appkou (tam DUVODY v rodic/data.js);
@@ -20,19 +22,17 @@ const TEDCAS='10:00';
 const DUVODY_P=[['nemoc','Nemoc'],['rodinné důvody','Rodinné důvody'],['dovolená','Dovolená'],['jiné','Jiné']];
 
 /* Po 8:30 (začátek programu) už rodič absenci nenahlásí – zapíše ji ručně vedoucí průvodce
-   a je to vždy „omluveno bez náhrady". Odlišeno od rodičovské omluvenky: jiný autor, jiný
-   důsledek. `neomluveno` zůstává pro dítě, které nepřišlo a zatím to nikdo nezapsal. */
-data[20].status='omluveno'; data[20].guideExcuse={by:'Táňa',time:'9:10',reason:'nemoc',obed:false,pozn:'Volala maminka, má teplotu.'};
-data[15].status='neomluveno';
+   jako „neomluveno"; důvod doplní, když ho zná. */
+data[20].status='neomluveno'; data[20].guideExcuse={by:'Táňa',time:'9:10',reason:'nemoc',obed:false,pozn:'Volala maminka, má teplotu.'};
+data[15].status='neomluveno'; data[15].guideExcuse={by:'Táňa',time:'8:50',reason:'',obed:false,pozn:''};
 // zobrazení propsané omluvenky (jen text; žádná logika ani sdílení dat mezi appkami)
-function parentExcuseLine(c){return c.parentExcuse?'omluveno rodičem':'';}
 /* Detail omluvenky pod jménem – stejný tvar jako v soupisu docházky: důvod tučně, za ním
    text od rodiče a čas odeslání. Obálka jen když rodič opravdu něco napsal. */
 function guideExcuseDetail(c){
   const e=c.guideExcuse; if(!e)return '';
-  const d=(e.reason||'').replace(/^./,m=>m.toUpperCase());
+  const d=(e.reason||'důvod neznáme').replace(/^./,m=>m.toUpperCase());
   return `<b>${d}${e.pozn?':':''}</b>`+(e.pozn?` ${esc(e.pozn)}`:'')
-    +` <span class="rn-cas">zapsala ${esc(e.by)} ${e.time}</span> <span class="rn-bez">bez náhrady</span>`;
+    +` <span class="rn-cas">zapsala ${esc(e.by)} ${e.time}</span>`;
 }
 function parentExcuseDetail(c){
   const e=c.parentExcuse; if(!e)return '';
@@ -279,7 +279,7 @@ const byAlpha=(a,b)=>a.c.n.localeCompare(b.c.n,'cs');
 const TODAYD=3;
 // celodenní docházka je jen jeden den v týdnu (podle školky, celoden v skoly.js) – jindy se dítě počítá jako odpolední
 const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':b;};
-function todayCode(c){if(c.status==='omluveno')return 'OM';if(c.status==='neomluveno')return '';return baseCode(c,TODAYD);}
+function todayCode(c){if(c.status==='omluveno')return 'OM';if(!here(c))return '';return baseCode(c,TODAYD);}
 function getCode(c,d){if(d===TODAYD)return todayCode(c);if(Object.prototype.hasOwnProperty.call(c.att,d))return c.att[d];return isWE(d)?'':baseCode(c,d);}
 function presentCount(d){return data.filter(c=>{const k=getCode(c,d);return k&&k!=='OM';}).length;}
 

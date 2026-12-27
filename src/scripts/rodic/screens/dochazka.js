@@ -16,7 +16,7 @@ function bulkControls(){
   return h+'</div>';}
 // Dnešek má stejná pravidla jako přehled: do 8:30 nahlásí rodič, potom zapisuje vedoucí průvodce.
 function renderDen(){
-  const c=cur(), kod=code(c,TODAY), absent=kod==='OM'||kod==='NE';
+  const c=cur(), kod=code(c,TODAY), absent=jeAbs(kod);
   const dt=`<div class="dt"><span class="wd">Středa 3. června</span>${chip(kod)}</div>`;
   if(absent||poZacatkuProgramu())return `<div class="daycard">${dt}${absent?'':`<div class="small">${PO830}</div>`}</div>`;
   return `<button class="daycard daycard-btn" onclick="pick(${TODAY})">${dt}<div class="dm-open">Nahlásit dnešní absenci ›</div></button>`;}
@@ -104,7 +104,7 @@ window.saveBulk=()=>{
   const c=cur(), dny=[...selSet].sort((a,b)=>a-b), n=dny.length;
   if(bulkCode==='OM'){
     if(!bulkDuvod){showToast('Vyberte důvod absence');return;}
-    const nove=dny.filter(d=>c.att[d]!=='OM');
+    const nove=dny.filter(d=>!jeAbs(c.att[d]));
     if(!nove.length){showToast('Vybrané dny už jsou omluvené');return;}
     const useky=[];
     nove.forEach(d=>{const u=useky[useky.length-1];let p=d-1;while(p>0&&isWE(p))p--;
@@ -112,6 +112,6 @@ window.saveBulk=()=>{
     const h=useky.reverse().map(u=>zapisOmluvu(c,u,bulkDuvod,bulkPozn)).reduce((s,x)=>({vcas:s.vcas+x.vcas,h:s.h+x.h}),{vcas:0,h:0});
     selSet.clear();bulkCode=null;bulkDuvod='';bulkPozn='';render();omToast(h);return;
   }
-  dny.forEach(d=>{if(c.att[d]==='OM')zrusOmluvuDne(c,d);c.att[d]=bulkCode;});
+  dny.forEach(d=>{if(jeAbs(c.att[d]))zrusOmluvuDne(c,d);c.att[d]=bulkCode;});
   selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+')');
 };

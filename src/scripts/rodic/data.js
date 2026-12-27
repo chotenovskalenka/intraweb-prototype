@@ -6,7 +6,7 @@ const ORDER=['D','O','C','OM','NE'];
    smí rodič nahlásit dnešní absenci sám; potom ji zapisuje vedoucí průvodce (viz decision-log). */
 const NOW={d:3,h:7,m:40};
 /* Po 8:30 (začátek programu) už rodič dnešní absenci nenahlásí – zapíše ji vedoucí průvodce,
-   vždy jako omluveno bez náhrady (decision-log 10. 9. 2026). */
+   vždy jako neomluveno s důvodem (designérka 27. 12. 2026). */
 const poZacatkuProgramu=()=>NOW.h*60+(NOW.m||0)>=8*60+30;
 const beforeDeadline=d=>d>NOW.d+1||(d===NOW.d+1&&NOW.h<20);  // omluvit lze do 20:00 předchozího dne (dle reálného intrawebu)
 let _uid=1000; const uid=()=>'x'+(++_uid);
@@ -20,7 +20,7 @@ function nahFrom(origin,stav,extra){
     exp:fmtD(exp),expT:+exp,puvod:'omluva '+origin.getDate()+'. '+(origin.getMonth()+1)+'.'},extra||{});
 }
 const NAHLAB={dostupna:'Dostupná',naplanovana:'Naplánovaná',vyuzita:'Využitá',expirovana:'Expirovaná',nevznikla:'Nevznikla'};
-const OMLAB={vcas:'Včas',['po-deadlinu']:'Po termínu',zrusena:'Zrušena'};
+const OMLAB={vcas:'Včas',['po-deadlinu']:'Neomluveno',zrusena:'Zrušena'};
 /* Číselník důvodů absence. Výběr je povinný (rozhodnutí 10. 9. 2026) – proto má „jiné"
    zůstat: vynucený výběr bez únikové kategorie vyrábí nepravdivá data, ne lepší. */
 const DUVODY=[['nemoc','Nemoc'],['rodinné důvody','Rodinné důvody'],['dovolená','Dovolená'],['jiné','Jiné']];
@@ -70,7 +70,7 @@ function genFaktury(cvar,cena,unpaid){
 const fondCerpano=c=>c.fondlog.reduce((s,x)=>s+x[2],0);
 
 const children=[
-  {n:'Eliška',sur:'Dvořáková',ak:'Elišku',dat:'Elišce',base:'O',spi:true,att:{2:'OM',11:'OM'},notes:{11:'rodinná oslava'},
+  {n:'Eliška',sur:'Dvořáková',ak:'Elišku',dat:'Elišce',base:'O',spi:true,att:{2:'NE',11:'OM'},notes:{11:'rodinná oslava'},
     wa:'https://chat.whatsapp.com/D8pQz1cVsX0Bm4Kr7NyT2A',
     fond:{rocni:2000},
     fondlog:[['Divadelní představení','říjen 2025',250],['Výlet do ZOO','listopad 2025',350],['Výtvarný materiál','leden 2026',200]],
@@ -246,8 +246,10 @@ const editable=d=>d>TODAY;
 
 // celodenní docházka je jen jeden den v týdnu (celoden v skoly.js) – v ostatní dny platí odpolední
 const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':c.base);
-/* Omluvenka pokrývající daný den (kvůli rozlišení „včas" vs „po termínu" – kód docházky
-   je v obou případech OM, liší se jen důsledek: náhrada vznikla / nevznikla). */
+/* Do 20:00 předchozího dne OM (omluveno, vznikne náhrada), potom NE (neomluveno s důvodem, bez náhrady). */
+const jeAbs=k=>k==='OM'||k==='NE';
+const absKod=d=>beforeDeadline(d)?'OM':'NE';
+// omluvenka nebo pozdní hlášení, které pokrývá daný den
 const omluvenkaProDen=(c,d)=>(c.omluvenky||[]).find(o=>o.stav!=='zrusena'&&d>=o.od&&d<=o.do);
 const chip=cd=>`<span class="chip" style="background:${CODES[cd][2]};color:${CODES[cd][1]}">${CODES[cd][0]}</span>`;
 const cur=()=>children[ci];

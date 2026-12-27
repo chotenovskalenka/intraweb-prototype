@@ -372,12 +372,6 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:var(--space-lg)}
 /* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
 @media (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
 @media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:var(--space-md) var(--space-sm)}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 var(--space-sm)}}
-/* vysvětlivka u ikonky „i"; dotyková plocha 44 px přes ::before, bublina se drží ve sloupci školky */
-.va-r:has(.va-tip){position:relative}
-.va-tip button{position:relative;width:18px;height:18px;margin-left:var(--space-sm);padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:var(--state-warn-ink);font:600 11px/1 var(--font-sans);vertical-align:1px;cursor:help}
-.va-tip button::before{content:"";position:absolute;inset:-14px}
-.va-tip-t{position:absolute;left:0;top:calc(100% + 6px);z-index:10;width:max-content;max-width:min(260px,100%);padding:var(--space-md-tight) var(--space-md);border-radius:var(--radius-md);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-note);line-height:var(--leading-normal);opacity:0;visibility:hidden;transition:opacity .12s}
-.va-tip button:is(:hover,:focus)+.va-tip-t,.va-tip-t:hover{opacity:1;visibility:visible}
 /* pata sloupce školky na přehledu: odkaz na detail docházky */
 .va-sk .cardlink{display:flex;justify-content:space-between;width:calc(100% + 2*var(--space-lg));min-height:48px;margin:auto calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg));padding:var(--space-md) var(--space-lg);border:none;border-top:1px solid var(--color-border);border-radius:0;background:none}
 .va-sk .cardlink:hover{background:var(--wash-primary);text-decoration:none}

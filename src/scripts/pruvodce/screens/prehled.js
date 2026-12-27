@@ -89,20 +89,15 @@ function renderPrehled(){
      blkZpravy+=`</div><button class="cardlink" onclick="go('vzkazy')">Všechny vzkazy<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
    }}
 
-  /* Kdo dnes nepřijde – nevyřešené (neomluveno) nahoře, omluvené pod nimi.
-     Červená jen u toho, kde má průvodce jednat. */
+  /* Kdo dnes nepřijde: omluveno (včas), nebo neomluveno, a důvod, pokud ho známe. */
   const absent=data.filter(x=>x.status!=='pritomen');
-  const otevrene=x=>!x.parentExcuse&&!x.guideExcuse&&x.status!=='omluveno';
-  absent.sort((a,b)=>otevrene(b)-otevrene(a));
   let blkNeprijde=`<div class="tile"><div class="ch">Nepřijdou</div><div class="dash-scroll">`;
   if(absent.length){
     absent.forEach(x=>{
-      // z pohledu průvodce: kdo o absenci ví; „zatím bez omluvy" zní jako úkol (zjistit), ne jako přestupek
-      const r=x.parentExcuse?'omluva od rodiče':x.guideExcuse?'omluva zapsaná vedoucí':(x.status==='omluveno'?'omluva zapsaná v docházce':'zatím bez omluvy');
       const e=x.parentExcuse||x.guideExcuse;
-      const det=e?`<b>${(e.reason||'').replace(/^./,m=>m.toUpperCase())}</b>`+(e.pozn?`: ${esc(e.pozn)}`:'')
+      const det=e?`<b>${(e.reason||'důvod neznáme').replace(/^./,m=>m.toUpperCase())}</b>`+(e.pozn?`: ${esc(e.pozn)}`:'')
         +(x.guideExcuse?` (${esc(e.by)} ${e.time})`:` (${e.time})`):'';   // náhrady řeší vedení a rodiče, ne průvodce
-      blkNeprijde+=`<button class="prehl-abs" onclick="goDochTab('neprit')">${avatar(x,24)}<span class="pa-nm">${kratke(x)}</span><span class="pa-r${otevrene(x)?'':' ok'}">${r}</span>`
+      blkNeprijde+=`<button class="prehl-abs" onclick="goDochTab('neprit')">${avatar(x,24)}<span class="pa-nm">${kratke(x)}</span><span class="pa-r ok">${x.status}</span>`
         +(det?`<span class="pa-pozn">${det}</span>`:'')+`</button>`;
     });
   }else{

@@ -6,16 +6,14 @@
    porady (mají vlastní sekci) z přehledu vypadly.
    Kostra jako u průvodců a rodičů (27. 12. 2026): nahoře panel, sloupec = školka, pod ním karty k řešení. */
 const vaPata=(lab,onclick)=>`<button class="cardlink" onclick="${onclick}">${lab}<span class="cl-sip" aria-hidden="true">→</span></button>`;
-// vysvětlivka u ikonky: ukáže se po najetí, na dotyk i z klávesnice (Esc ji zavře)
-const vaTip=(id,text)=>`<span class="va-tip"><button type="button" aria-label="Co znamená nevyřešeno" aria-describedby="tip-${id}" onkeydown="if(event.key==='Escape')this.blur()">i</button><span class="va-tip-t" role="tooltip" id="tip-${id}">${text}</span></span>`;
 function renderPrehled(){
-  // (a) dnes ve školkách; nevyřešená absence je úkol pro vedoucí, obsazenost = místa ve školce
+  // (a) dnes ve školkách, obsazenost = místa ve školce
   let h=`<div class="va-panel">`;
   SKOLKY.forEach(s=>{const d=dochazkaDne(s.id,TODAYD),obs=obsazeno(s),full=obs>=s.kapacita;
     h+=`<div class="va-sk"><div class="ch">${skolkaZn(s.nazev)}</div>`
       +`<div class="va-num">${d.pritomno}<span>z ${obs} dětí dnes</span></div>`
       +`<div class="va-r">${d.omluveno} omluveno</div>`
-      +`<div class="va-r">${d.nevyreseno?`<b class="ds-warn">${d.nevyreseno} nevyřešeno</b>${vaTip(s.id,'Dítě nepřišlo a nikdo ho neomluvil. Uzavírá to vedoucí průvodce jako omluveno bez náhrady.')}`:'vše vyřešeno'}</div>`
+      +`<div class="va-r">${d.neomluveno} neomluveno</div>`
       +`<div class="va-r">${d.pruvodci} průvodci</div>`
       +`<div class="va-kap"><div class="cap-top"><span>Obsazená místa</span><b class="${full?'ds-warn':''}">${obs} z ${s.kapacita}${full?' (plno)':''}</b></div>`
       +`<div class="cap-bar"><span class="cap-fill skz-${s.id}" style="width:${Math.min(100,Math.round(obs/s.kapacita*100))}%"></span></div>`

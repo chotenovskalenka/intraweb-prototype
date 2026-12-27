@@ -146,7 +146,7 @@ select.pf-in{cursor:pointer}
 .bdg.n-vyuzita{color:var(--state-neutral-ink);background:var(--state-neutral-bg)}
 .bdg.n-expirovana,.bdg.om-zrusena{color:var(--state-muted-ink);background:var(--state-muted-bg)}
 .bdg.n-nevznikla{color:var(--state-danger-ink);background:var(--state-danger-bg)}
-.bdg.om-po-deadlinu{color:var(--state-warn-ink);background:var(--state-warn-bg)}
+.bdg.om-po-deadlinu{color:var(--state-danger-ink);background:var(--state-danger-bg)}
 .dpcell.rng{background:var(--soft-primary);color:var(--color-primary-strong)}
 .modal .choices + .note-info,.bulkbar .note-info{margin-top:var(--space-md)}
 .om-vic{display:block;min-height:44px;margin-top:var(--space-sm-tight);padding:0;background:none;border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-primary);cursor:pointer}

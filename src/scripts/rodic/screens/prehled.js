@@ -7,7 +7,7 @@ const VDEN=['v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v s
 const DOWFULL=['pondělí','úterý','středa','čtvrtek','pátek','sobota','neděle'];
 function renderDashboard(){
   const c=cur(), td=code(c,dashDay), unpaid=c.faktury.filter(f=>!f.paid), ev=EVENTS[dashDay], menu=jidelnicekDen(dashDay);
-  const today=dashDay===TODAY, absent=(td==='OM'||td==='NE');
+  const today=dashDay===TODAY, absent=jeAbs(td);
   // Hlavička (avatar + jméno/datum + listování ‹ ▾ ›) se vykresluje do topbaru na úroveň přepínače dětí
   // → renderDashHead() volané z renderHead(). Tady začínáme rovnou fakturou.
   let h='';
@@ -29,7 +29,7 @@ function renderDashboard(){
   if(!absent){const us=guides.find(g=>g.uspava);
     blkDochazka+=`<div class="doch-sleep">${c.spi?`☾ Spinká${us?`, uspává <b>${us.n}</b>`:''}`:'Nespinká'}</div>`;}
   // U omluveného dne je pro rodiče podstatný důsledek, ne jen kód: vznikla náhrada, nebo ne?
-  // (Testování ukázalo, že „Neomluveno" u pozdní omluvenky čte rodič jako obvinění.)
+  // Stav „Neomluveno" u pozdního hlášení určila školka (27. 12. 2026), proto vedle něj stojí proč: „Po termínu".
   if(absent){const om=omluvenkaProDen(c,dashDay);
     if(om)blkDochazka+=`<div class="doch-nasl">${om.stav==='po-deadlinu'
       ?`<b>Po termínu</b> – ${jeBalik?'den nejde nahradit':'bez náhrady'}`
@@ -38,8 +38,8 @@ function renderDashboard(){
   if(c.obed&&c.obed[dashDay]!==undefined&&absent)blkDochazka+=`<div class="doch-sleep">Oběd: ${c.obed[dashDay]?'vyzvednete si':'propadá'}</div>`;
   if(today&&!absent)blkDochazka+=poZacatkuProgramu()
     ?`<div class="abs-po830">Program už začal (8:30) – dnešní absenci zapíše vedoucí průvodce. Zavolejte prosím do školky, nebo pošlete průvodcům informaci níže.</div>`
-    :`<button class="omluvbtn" onclick="openAbsDnes()">Nahlásit dnešní absenci</button><div class="doch-note">Dnešní absenci lze nahlásit do 8:30, kdy začíná program.</div>`;
-  else if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<button class="omluvbtn" onclick="openOmluvenka(${dashDay})">Omluvit na ${DOW[wd(dashDay)]} ${dashDay}. 6.</button>`;
+    :`<button class="omluvbtn" onclick="openAbsDnes()">Nahlásit dnešní absenci</button><div class="doch-note">Omluvit šlo do včerejších 20:00. Do 8:30 můžete nahlásit, že ${c.n} nepřijde, den bude neomluvený.</div>`;
+  else if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<button class="omluvbtn" onclick="openOmluvenka(${dashDay})">${absKod(dashDay)==='OM'?'Omluvit':'Nahlásit absenci'} na ${DOW[wd(dashDay)]} ${dashDay}. 6.</button>`;
   else if(!today&&!editable(dashDay))blkDochazka+=`<div class="edlock">Proběhlý den – jen ke čtení</div>`;
   if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<div class="doch-note">V okně můžete i změnit docházku nebo omluvit více dní.</div>`;
   if(!today&&editable(dashDay)&&absent)blkDochazka+=`<button class="omluvbtn ghost" onclick="openDen(${dashDay})">Upravit docházku</button>`;
