@@ -1866,6 +1866,84 @@ html[data-skolka="spolecna"] .tile.has-kresba>.ch{padding-right:0;min-height:0}
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
   .content-wrap .vhead-row>.vhead+.vhead-act{width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:480px){.va-panel{grid-template-columns:minmax(0,1fr)}.va-sk{border-left:none}.va-sk+.va-sk{border-top:1px solid var(--color-border)}}
+
+/* ===== Společný vzhled: ostatní sekce vedení (27. 12. 2026) ===== */
+/* hlavička: přepínač pohledů, listování a akce vedle nadpisu */
+#topact{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+#topact .switch{margin:0;padding:4px;background:var(--surface-card);box-shadow:var(--shadow-card)}
+#topact .switch button{flex:none;min-height:44px;padding:0 18px;white-space:nowrap}
+#topact .dnav{padding:4px;border:none;background:var(--surface-card);box-shadow:var(--shadow-card)}
+#topact .dnav span{min-width:112px;text-align:center}
+#topact>.btn-primary,#topact>.btn-ghost{flex:none;width:auto;min-height:48px;padding:0 20px}
+/* čtyři součty = jeden panel jako na přehledu */
+.nh-sum{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);margin-bottom:20px}
+.nh-sum .tile{background:none;box-shadow:none;border-radius:0;border-left:1px solid var(--color-border)}
+.nh-sum .tile:first-child{border-left:none}
+.nh-l{font-size:var(--text-small)}
+.nh-n{font-weight:700;color:var(--color-text)}
+.pl-akce{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:20px}
+.pl-akce .ch{margin:0}
+.pl-akce .btn-primary,.pl-akce .btn-ghost{flex:none;width:auto;padding:0 20px;min-height:44px}
+.pl-akce .pl-nahled{flex-basis:100%;margin-top:4px}
+.nh-bar .nh-pr~.nh-pr{margin-left:0}
+.filters .skz::before{width:9px;height:9px}
+.nh-bar>.nh-pr:only-child{margin-left:2px}
+.dtab .skz+small{padding-left:19px}
+/* tabulky na kartě, druhá informace na druhém řádku buňky */
+.dtab-wrap{background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.dtab-wrap .dtab{background:none}
+.dtab small{display:block;margin-top:2px;font-size:var(--text-note);color:var(--color-text-muted)}
+.dtab input[type=checkbox],.nh-chk input{accent-color:var(--color-primary);width:18px;height:18px}
+.nh-cards{background:var(--surface-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:4px 16px}
+.nh-cards .acard{background:none;border:none;border-top:1px solid var(--color-border);border-radius:0;margin:0;padding:12px 0;align-items:center}
+.nh-cards .acard:first-child{border-top:none}
+/* seznamy: jedna karta s řádky (stav a datum | obsah | akce) místo karty na každou položku */
+.li-tile{padding:4px 18px}
+.li-r{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:6px 24px;align-items:start;width:100%;padding:16px 0;border:none;border-top:1px solid var(--color-border);background:none;text-align:left;font:inherit;color:var(--color-text);break-inside:avoid}
+.li-r:first-child{border-top:none}
+button.li-r{cursor:pointer}
+button.li-r:hover .li-t{text-decoration:underline;text-underline-offset:3px}
+.li-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--text-small)}
+.li-a .ak-date{flex-basis:100%;margin:0}
+.li-b{min-width:0}
+.li-t{display:block;font-family:var(--font-serif);font-weight:500;font-size:var(--text-heading);line-height:var(--leading-snug);margin-bottom:4px}
+.li-c{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:var(--text-small)}
+.li-b .ak-rec{margin-top:6px}.li-b .za-tags{display:block;margin-top:6px}
+.li-c .ak-hint{max-width:170px;text-align:right}
+button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
+.btn-s{min-height:44px;border-radius:var(--radius-full);background:none;padding:0 18px;white-space:nowrap}
+.btn-s.primary{background:var(--color-primary-strong)}
+.za-nz,.vh-t{color:var(--color-text)}
+.odst:first-of-type{margin-top:16px}
+.vypis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:4px 2px 14px}
+.vypis-head .btn-ghost{flex:none;width:auto;min-height:44px;padding:0 20px}
+.vh-s{font-size:var(--text-small)}
+/* formuláře: čitelná šířka, popisky větou */
+.va-form{max-width:760px;padding:22px 24px}
+.va-form .field{margin-bottom:18px}
+.va-form .field>.l{font-size:var(--text-small);font-weight:600;letter-spacing:0;text-transform:none;color:var(--color-text);margin-bottom:8px}
+.va-form .pta{min-height:120px}
+.va-form .pchips button{min-height:40px;padding:6px 14px}
+.va-form .pchips .on .rec-fam{color:inherit}
+.rec-nm{display:flex;align-items:center;gap:8px;color:var(--color-text)}
+/* třídnice: popisky větou, ne verzálkami */
+.tra-tab thead th,.tra-det tbody th{text-transform:none;letter-spacing:0;font-size:var(--text-small);font-weight:500}
+.tra-sk{color:var(--color-text);min-height:44px}
+.tra-row td,.tra-row th{vertical-align:middle}
+@media (max-width:899px){.nh-sum{grid-template-columns:1fr 1fr}.nh-sum .tile:nth-child(odd){border-left:none}.nh-sum .tile:nth-child(n+3){border-top:1px solid var(--color-border)}}
+@media (max-width:1000px){.nh-n{font-size:var(--text-title)}}
+@media (max-width:1100px){.topbar-a{flex-wrap:wrap}.topbar-a .ttl-a{flex:1 0 auto}}
+@media (max-width:720px){
+  #topact{justify-content:flex-start}
+  .li-r,button.li-r{grid-template-columns:minmax(0,1fr)}
+  .li-a .ak-date{flex-basis:auto;margin-left:auto}
+  .li-c,button.li-r .li-c{flex-direction:row;align-items:center;justify-content:space-between}
+  .li-c .ak-hint{max-width:none;text-align:left}
+  .va-form{padding:18px 16px}
+  .nh-bar .search{flex:1 1 100%}
+  .nh-bar .nh-pr{margin-left:0}
+}
+@media print{.li-tile{break-inside:auto!important}.va-panel,.nh-sum,.dtab-wrap{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1874,15 +1952,15 @@ html[data-skolka="spolecna"] .tile.has-kresba>.ch{padding-right:0;min-height:0}
   <div class="main">
     <div class="topbar-a"><span class="ttl-a" id="ttl">Přehled</span><span id="topact"></span></div>
     <div class="content-wrap"><div id="content"></div></div>
-    <footer class="appfoot"><span><span class="is-nazev">Intraweb školek</span> (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
+    <footer class="appfoot"><span><span class="is-nazev">IS MaHaJa</span> (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
   </div>
 </div>
 <div class="sos-scrim" id="sosScrim" onclick="closeSos()"><div class="modal sos-modal" role="dialog" aria-modal="true" aria-label="Nahlásit chybu na IS" onclick="event.stopPropagation()">
   <h3>Nahlásit chybu na IS</h3>
   <p class="sos-p">Něco v systému nefunguje nebo se chová divně? Napište nám – čím konkrétnější popis (co se dělalo a co se stalo), tím rychleji to opravíme.</p>
-  <div class="sos-row"><span>E-mail podpory</span><a href="mailto:podpora-is@vhaaji.cz?subject=Chyba v intrawebu školek">podpora-is@vhaaji.cz</a></div>
+  <div class="sos-row"><span>E-mail podpory</span><a href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS MaHaJa">podpora-is@vhaaji.cz</a></div>
   <div class="sos-row"><span>Telefon (Po–Pá 9–15 h)</span><a href="tel:+420720999000">+420 720 999 000</a></div>
-  <div class="mbtns"><button class="btn-ghost" onclick="closeSos()">Zavřít</button><a class="btn-primary" href="mailto:podpora-is@vhaaji.cz?subject=Chyba v intrawebu školek">Napsat e-mail</a></div>
+  <div class="mbtns"><button class="btn-ghost" onclick="closeSos()">Zavřít</button><a class="btn-primary" href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS MaHaJa">Napsat e-mail</a></div>
 </div></div>
 <div id="toast" class="toast"></div>
 
@@ -2132,7 +2210,7 @@ const MAATA_LISTKY='<svg xmlns="http://www.w3.org/2000/svg" class="brand-mark" v
 /* tři skvrny = tři školky (barvy --sk-* v tokens.css); značka společného vzhledu, není to logo */
 const SPOLECNA_ZNACKA='<svg xmlns="http://www.w3.org/2000/svg" class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#2B7059" d="M23.6 4.2c6.1-.5 10.6 3.6 10.9 9.300.3 6-3.900 10.400-10 10.700-6.200.3-10.800-3.700-11-9.500-.2-5.900 3.900-10 10.100-10.500z"/><path fill="#BE3F84" d="M13.100 23.800c5.900-.7 10.400 3.200 11 8.900.6 5.900-3.400 10.500-9.300 11.100-6.100.6-10.900-3-11.500-8.900-.6-5.700 3.700-10.400 9.800-11.100z"/><path fill="#FAA626" d="M34.400 23.300c5.900-.1 10.200 4.200 10.200 9.900 0 6-4.300 10.200-10.200 10.200-6.100 0-10.500-4-10.500-9.800 0-5.900 4.400-10.200 10.500-10.300z"/></svg>';
 const SKOLY={
-  spolecna:{id:'spolecna',nazev:'všechny školky',is:'Intraweb školek',plny:'Intraweb školek',znacka:SPOLECNA_ZNACKA,bezKreseb:true,kontakt:{}},
+  spolecna:{id:'spolecna',nazev:'všechny školky',is:'IS MaHaJa',plny:'IS MaHaJa',znacka:SPOLECNA_ZNACKA,bezKreseb:true,kontakt:{}},
   vhaaji:{id:'vhaaji',nazev:'Vhaaji',is:'IS Vhaaji',plny:'Lesní školka Vhaaji',logo:VHAAJI_LOGO,
     /* v hlavičce zdraví Dubánek, dřevěná loutka školky (originál z podkladů se zvednutou rukou, podle ročního období má jiný věneček), na kartě novinek se linky drží kočička Andělka.
        Obrázky karet jsou vodovky (vygenerované). Poslední dvě čísla: výška na kartě a přesah pod linku v px. (designérka 27. 12. 2026) */
@@ -2533,10 +2611,10 @@ let FAKTURY=(()=>{
     else if(mi===2)st=r<.9?'uhrazeno':r<.96?'po-splatnosti':'castecne';
     else st=r<.97?'uhrazeno':'po-splatnosti';
     const castka=SKOLNE[c.skolka][c.rezim];
-    out.push({...zaklad,id:'f'+(++id),druh:'skolne',obdobi:'Školné · '+m.lab,castka,stav:st,uhrazeno:st==='castecne'?Math.round(castka/2/100)*100:0,poDnu:st==='po-splatnosti'?m.poDnu:0});
+    out.push({...zaklad,id:'f'+(++id),druh:'skolne',obdobi:'Školné, '+m.lab.toLowerCase(),castka,stav:st,uhrazeno:st==='castecne'?Math.round(castka/2/100)*100:0,poDnu:st==='po-splatnosti'?m.poDnu:0});
     // stravné za uplynulý měsíc (březen–duben; za květen se teprve vystavuje)
     if(mi<2){const dny=12+Math.floor(rnd()*9), s2=dny*STRAVNE_DEN[c.rezim], r2=rnd();
-      out.push({...zaklad,id:'f'+(++id),druh:'stravne',obdobi:`Stravné · ${m.lab} (${dny} dní)`,castka:s2,stav:r2<.96?'uhrazeno':r2<.99?'preplatek':'po-splatnosti',uhrazeno:0,poDnu:r2>=.99?m.poDnu:0});}
+      out.push({...zaklad,id:'f'+(++id),druh:'stravne',obdobi:`Stravné, ${m.lab.toLowerCase()} (${dny} dní)`,castka:s2,stav:r2<.96?'uhrazeno':r2<.99?'preplatek':'po-splatnosti',uhrazeno:0,poDnu:r2>=.99?m.poDnu:0});}
   }));
   // stavy, které znají ostatní appky a dřívější přehled
   const set=(dite,mesic,druh,ch)=>{const f=out.find(x=>x.dite===dite&&x.mesic===mesic&&x.druh===druh);if(f)Object.assign(f,ch);};
@@ -2628,7 +2706,7 @@ function renderPrehled(){
   const suma=kResi.reduce((s,p)=>s+(p.castka-(p.uhrazeno||0)),0);
   h+=`<div class="tile"><div class="ch">Platby k řešení</div><div class="dl-big">${kResi.length}<span>celkem ${kc(suma)} Kč</span></div>`;
   kResi.slice(0,4).forEach(p=>{const st=PLATBASTAVY[p.stav];
-    h+=`<div class="va-row"><div><b>${p.dite}</b><small>${skolkaZn(p.skolka)}</small><small>${p.obdobi.replace(' · ',', ').replace(/, (.)/,(_,x)=>', '+x.toLowerCase())}</small></div>`
+    h+=`<div class="va-row"><div><b>${p.dite}</b><small>${skolkaZn(p.skolka)}</small><small>${p.obdobi}</small></div>`
       +`<div class="va-pr"><b>${kc(p.castka-(p.uhrazeno||0))} Kč</b><span class="bdg ${st.cls}">${st.lab}</span></div></div>`;});
   h+=vaPata('Všechny platby k řešení','goPlatbyKResi()')+`</div>`;
 
@@ -2675,22 +2753,22 @@ function renderAkList(){
   // pořadí: koncepty a naplánované nahoře, pak odeslané, pak archivované
   const order={koncept:0,naplanovana:1,odeslana:2,archivovana:3};
   const items=AKTUALITY.slice().sort((a,b)=>order[a.stav]-order[b.stav]);
+  h+=`<div class="tile li-tile">`;
   items.forEach(a=>{
     const st=AKSTAV[a.stav];
-    h+=`<div class="tile ak-item">`;
-    h+=`<div class="ak-top"><span class="bdg ${st.cls}">${st.lab}</span>`
+    h+=`<div class="li-r"><div class="li-a"><span class="bdg ${st.cls}">${st.lab}</span>`
       +(a.urgent?`<span class="bdg al">Důležité</span>`:``)
       +(a.datum?`<span class="ak-date">${a.datum}</span>`:``)+`</div>`;
-    h+=`<div class="ak-txt">${escTa(a.text)||'<span class="ak-empty">(bez textu)</span>'}</div>`;
+    h+=`<div class="li-b"><div class="ak-txt">${escTa(a.text)||'<span class="ak-empty">(bez textu)</span>'}</div>`;
     // příjemci
     const rec=recipText(a.recip);
     if(rec.length){
-      h+=`<div class="ak-rec"><span class="ak-rlab">Příjemci:</span> ${rec.map(escTa).join(' · ')}</div>`;
+      h+=`<div class="ak-rec"><span class="ak-rlab">Příjemci:</span> ${rec.map(escTa).join(', ')}</div>`;
     }else if(a.stav==='koncept'){
       h+=`<div class="ak-rec ak-norec">Bez určených příjemců – před odesláním je nutné je vybrat.</div>`;
     }
     // akce dle stavu
-    h+=`<div class="ak-acts">`;
+    h+=`</div><div class="li-c">`;
     if(a.stav==='koncept'){
       h+=`<button class="btn-s" onclick="akEdit('${a.id}')">Upravit</button>`;
       h+=hasRecip(a.recip)
@@ -2703,24 +2781,25 @@ function renderAkList(){
     }
     h+=`</div></div>`;
   });
+  h+=`</div>`;
   return h;
 }
 
 function renderAkForm(){
   const f=formA, recip=f.recip;
   const rec=recipText(recip), ok=hasRecip(recip), textOk=f.text.trim().length>0;
-  let h=`<button class="back" onclick="akCancel()">‹ Zpět na seznam</button>`;
-  h+=`<div class="tile">`;
+  let h=`<button class="back" onclick="akCancel()">← Zpět na novinky</button>`;
+  h+=`<div class="tile va-form">`;
   h+=`<div class="field"><div class="l">Text novinky</div>`
     +`<textarea class="pta" id="akText" oninput="akStav()" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
   // důležité
   h+=`<div class="field"><div class="l">Označení</div><div class="pchips">`
     +`<button class="${f.urgent?'on':''}" onclick="akToggleUrgent()">Důležité (urgentní)</button></div></div>`;
   // příjemci – povinné
-  h+=`<div class="field"><div class="l">Příjemci · povinné</div>`;
+  h+=`<div class="field"><div class="l">Příjemci (povinné)</div>`;
   SKOLKY.forEach(s=>{
     const r=recip[s.id]||{all:false,tridy:[]};
-    h+=`<div class="rec-sk"><div class="rec-nm">${s.nazev} <span class="rec-fam">${obsazeno(s)} rodin</span></div><div class="pchips">`;
+    h+=`<div class="rec-sk"><div class="rec-nm">${skolkaZn(s.nazev)} <span class="rec-fam">${obsazeno(s)} rodin</span></div><div class="pchips">`;
     h+=`<button class="${r.all?'on':''}" onclick="akToggleAll('${s.id}')">Celá školka</button>`;
     // u školky s jedinou skupinou by chip třídy jen dubloval „Celá školka"
     if(s.tridy.length>1)s.tridy.forEach(t=>{
@@ -2793,12 +2872,12 @@ let newZ=null;         // {nazev,typ,skolka,text,stitky:[]}
 function renderPorady(){
   if(poNew)return renderPoForm();
   if(poOpen)return renderPoDetail();
-  let h=`<div class="switch">`
-    +`<button class="${poView==='zapisy'?'on':''}" onclick="poGo('zapisy')">Zápisy</button>`
-    +`<button class="${poView==='vypis'?'on':''}" onclick="poGo('vypis')">Výpis podle štítku</button></div>`;
-  h+=poView==='vypis'?renderPoVypis():renderPoList();
-  return h;
+  return poView==='vypis'?renderPoVypis():renderPoList();
 }
+// hlavička sekce: přepínač pohledů a nový zápis; ve formuláři a detailu nic, tam vede zpět šipka
+const poHlavicka=()=>poNew||poOpen?'':`<div class="switch"><button class="${poView==='zapisy'?'on':''}" aria-pressed="${poView==='zapisy'}" onclick="poGo('zapisy')">Zápisy</button>`
+  +`<button class="${poView==='vypis'?'on':''}" aria-pressed="${poView==='vypis'}" onclick="poGo('vypis')">Výpis podle štítku</button></div><button class="btn-primary" onclick="poNewZ()">+ Nový zápis</button>`;
+const poVyber=(v,cur,opts,l)=>`<label class="nh-pr">${l} <select class="pin" onchange="poFilter('${v}',this.value)">${opts.map(([k,t])=>`<option value="${k}"${cur===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
 
 /* ---- seznam zápisů ---- */
 function renderPoList(){
@@ -2806,31 +2885,30 @@ function renderPoList(){
   // filtry
   h+=`<div class="filters no-print">`
     +chip('fSkolka','vse','Všechny školky',fSkolka)
-    +SKOLKY.map(s=>chip('fSkolka',s.nazev,s.nazev,fSkolka)).join('')
+    +SKOLKY.map(s=>chip('fSkolka',s.nazev,skolkaZn(s.nazev),fSkolka)).join('')
     +`</div>`;
-  h+=`<div class="filters no-print">`
-    +chip('fTyp','vse','Vše',fTyp)+chip('fTyp','porada','Porady',fTyp)+chip('fTyp','evaluace','Evaluace',fTyp)
-    +`</div>`;
+  h+=`<div class="nh-bar no-print">`+poVyber('fTyp',fTyp,[['vse','Vše'],['porada','Porady'],['evaluace','Evaluace']],'Typ')+`</div>`;
   const list=ZAPISY.slice().sort((a,b)=>b.dt-a.dt)
     .filter(z=>(fSkolka==='vse'||z.skolka===fSkolka)&&(fTyp==='vse'||z.typ===fTyp));
   if(!list.length)h+=`<div class="tile"><div class="ph-d">Žádné zápisy pro zvolený filtr.</div></div>`;
+  if(list.length)h+=`<div class="tile li-tile">`;
   list.forEach(z=>{
     const tags=[...new Set(z.odstavce.flatMap(o=>o.stitky))];
-    h+=`<button class="tile za-item" onclick="poShow('${z.id}')">`
-      +`<div class="ak-top"><span class="por-typ ${z.typ}">${z.typ}</span><span class="za-sk">${z.skolka}</span><span class="ak-date">${z.datum}</span></div>`
-      +`<div class="za-nz">${escTa(z.nazev)}</div>`
-      +`<div class="za-tags">${tags.map(t=>`<span class="stitek">${t}</span>`).join('')}</div>`
-      +`</button>`;
+    h+=`<button class="li-r" onclick="poShow('${z.id}')">`
+      +`<span class="li-a"><span class="por-typ ${z.typ}">${z.typ}</span><span class="ak-date">${z.datum}</span></span>`
+      +`<span class="li-b"><span class="li-t">${escTa(z.nazev)}</span><span class="za-tags">${tags.map(t=>`<span class="stitek">${t}</span>`).join('')}</span></span>`
+      +`<span class="li-c">${skolkaZn(z.skolka)}<span class="li-sip" aria-hidden="true">→</span></span></button>`;
   });
+  if(list.length)h+=`</div>`;
   return h;
 }
 
 /* ---- detail zápisu ---- */
 function renderPoDetail(){
   const z=ZAPISY.find(x=>x.id===poOpen);
-  let h=`<button class="back no-print" onclick="poBack()">‹ Zpět na seznam</button>`;
+  let h=`<button class="back no-print" onclick="poBack()">← Zpět na zápisy</button>`;
   h+=`<div class="tile">`
-    +`<div class="ak-top"><span class="por-typ ${z.typ}">${z.typ}</span><span class="za-sk">${z.skolka}</span><span class="ak-date">${z.datum}</span></div>`
+    +`<div class="ak-top"><span class="por-typ ${z.typ}">${z.typ}</span><span class="za-sk">${skolkaZn(z.skolka)}</span><span class="ak-date">${z.datum}</span></div>`
     +`<div class="za-nz za-nz-lg">${escTa(z.nazev)}</div>`
     +`<div class="za-ucast">Účastníci: ${z.ucastnici.join(', ')}</div>`;
   z.odstavce.forEach((o,i)=>{
@@ -2858,37 +2936,37 @@ function renderPoVypis(){
   });
   let h=`<div class="filters no-print">`
     +STITKY.map(t=>chip('vStitek',t,t,vStitek)).join('')+`</div>`;
-  h+=`<div class="filters no-print">`
-    +OBDOBI.map(o=>chip('vObdobi',o.k,o.label,vObdobi)).join('')+`</div>`;
+  h+=`<div class="nh-bar no-print">`+poVyber('vObdobi',vObdobi,OBDOBI.map(o=>[o.k,o.label]),'Období')+`</div>`;
   // hlavička výpisu (užitečná i na papíře)
-  h+=`<div class="vypis-head"><div class="vh-t">Výpis zápisů – štítek „${vStitek}"</div>`
-    +`<div class="vh-s">${ob.label} · ${hits.length} ${hits.length===1?'odstavec':(hits.length>=2&&hits.length<=4?'odstavce':'odstavců')}</div></div>`;
-  h+=`<button class="btn-s primary no-print" style="margin-bottom:12px" onclick="window.print()">Exportovat výpis (tisk / PDF)</button>`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Výpis zápisů – štítek „${vStitek}"</div>`
+    +`<div class="vh-s">${ob.label}, ${hits.length} ${hits.length===1?'odstavec':(hits.length>=2&&hits.length<=4?'odstavce':'odstavců')}</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div>`;
   if(!hits.length){
     h+=`<div class="tile"><div class="ph-d">Pro tento štítek a období nejsou žádné odstavce.</div></div>`;
     return h;
   }
+  h+=`<div class="tile li-tile">`;
   hits.forEach(({z,o})=>{
-    h+=`<div class="tile vy-item"><div class="ak-top"><span class="por-typ ${z.typ}">${z.typ}</span><span class="za-sk">${z.skolka}</span><span class="ak-date">${z.datum}</span></div>`
-      +`<div class="vy-nz">${escTa(z.nazev)}</div>`
+    h+=`<div class="li-r"><div class="li-a"><span class="por-typ ${z.typ}">${z.typ}</span><span class="ak-date">${z.datum}</span></div>`
+      +`<div class="li-b"><div class="li-t">${escTa(z.nazev)}</div>`
       +`<div class="odst-tx">${escTa(o.text)}</div>`
       +`<div class="za-tags">${o.stitky.map(t=>`<span class="stitek ${t===vStitek?'hi':''}">${t}</span>`).join('')}</div>`
-      +`<button class="vy-link no-print" onclick="poShow('${z.id}')">→ celý zápis</button></div>`;
+      +`</div><div class="li-c">${skolkaZn(z.skolka)}<button class="btn-s no-print" onclick="poShow('${z.id}')">Celý zápis</button></div></div>`;
   });
+  h+=`</div>`;
   return h;
 }
 
 /* ---- nový zápis (minimální: titulek + text + štítky) ---- */
 function renderPoForm(){
   const f=newZ;
-  let h=`<button class="back" onclick="poCancel()">‹ Zpět na seznam</button>`;
-  h+=`<div class="tile">`
+  let h=`<button class="back" onclick="poCancel()">← Zpět na zápisy</button>`;
+  h+=`<div class="tile va-form">`
     +`<div class="field"><div class="l">Název zápisu</div><input class="pin" id="nzNazev" oninput="nzStav()" value="${esc(f.nazev)}" placeholder="Např. Provozní porada – červen"></div>`;
   h+=`<div class="field"><div class="l">Typ</div><div class="pchips">`
     +`<button class="${f.typ==='porada'?'on':''}" onclick="poFType('porada')">Porada</button>`
     +`<button class="${f.typ==='evaluace'?'on':''}" onclick="poFType('evaluace')">Evaluace</button></div></div>`;
   h+=`<div class="field"><div class="l">Školka</div><div class="pchips">`
-    +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${s.nazev}</button>`).join('')+`</div></div>`;
+    +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${skolkaZn(s.nazev)}</button>`).join('')+`</div></div>`;
   h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" oninput="nzStav()" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
   h+=`<div class="field"><div class="l">Štítky</div><div class="pchips">`
     +STITKY.map(t=>`<button class="${f.stitky.indexOf(t)>=0?'on':''}" onclick="poFStitek('${t}')">${t}</button>`).join('')+`</div></div>`;
@@ -2978,7 +3056,7 @@ function renderNahrady(){
     +`</div>`;
   // filtry: školka (záložky) + dva přepínače + hledání + náhled pravidla
   h+=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([k,l])=>
-      `<button class="${nhSkolka===k?'on':''}" onclick="setNhSkolka('${k}')" aria-pressed="${nhSkolka===k}">${l} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
+      `<button class="${nhSkolka===k?'on':''}" onclick="setNhSkolka('${k}')" aria-pressed="${nhSkolka===k}">${skolkaZn(l)} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
   h+=`<div class="nh-bar"><input class="search" placeholder="Najít dítě…" value="${esc(nhQuery)}" oninput="onNhSearch(this.value)">`
     +`<label class="nh-chk"><input type="checkbox" ${nhJenMinus?'checked':''} onchange="nhJenMinus=this.checked;render()"> Jen v záporu</label>`
     +`<label class="nh-chk"><input type="checkbox" ${nhJenBez?'checked':''} onchange="nhJenBez=this.checked;render()"> Jen bez čerpání</label>`
@@ -2989,22 +3067,22 @@ function renderNahrady(){
   if(!list.length)return h+`<div class="empty">Nikdo neodpovídá filtru.</div>`;
   const col=(k,l)=>{const on=nhSort===k;return `<th class="${on?'srt':''}" aria-sort="${on?(nhDir>0?'ascending':'descending'):'none'}"><button onclick="setNhSort('${k}')">${l}<span class="arw">${on?(nhDir>0?'▲':'▼'):'⇅'}</span></button></th>`;};
   // desktop: tabulka; mobil: karty (admin je desktop-first, ale na telefonu se nesmí rozpadnout)
-  h+=`<div class="dtab-wrap"><table class="dtab nh-tab"><thead><tr>${col('dite','Dítě')}${col('skolka','Školka · třída')}<th><span>Docházka</span></th><th><span>Pravidlo</span></th>`
+  h+=`<div class="dtab-wrap"><table class="dtab nh-tab"><thead><tr>${col('dite','Dítě')}${col('skolka','Školka a třída')}<th><span>Docházka</span></th><th><span>Pravidlo</span></th>`
     +`<th><span>Omluveno</span></th>${col('pripsano','Připsáno')}${col('cerpano','Čerpáno')}${col('zbyva','Zbývá')}${nahled?'<th><span>Změna</span></th>':''}</tr></thead><tbody>`
     +list.map(c=>{const pr=nhPravidlo(c),z=zbyva(c),d=pripsano(c)-pripsanoPlatne(c);
-      return `<tr onclick="openNahrada('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
+      return `<tr onclick="openNahrada('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${skolkaZn(c.skN)}${c.trida!==c.skN?`<small>${c.trida}</small>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
         +`<td>${pravidloKr(pr,c)}${!nahled&&!NAHR_PRAVIDLA[c.skolka].overeno?' <span class="bdg part" title="Pravidlo této školky není v podkladech – převzato z Vhaaji">ověřit</span>':''}</td>`
         +`<td>${fmtHod(c.omluvenoH)} h</td><td>${fmtHod(pripsano(c))} h</td><td>${fmtHod(c.cerpanoH)} h</td>`
         +`<td class="${z<0?'nh-minus':''}"><b>${fmtHod(z)} h</b></td>${nahled?`<td class="${d<0?'nh-minus':d>0?'nh-plus':''}">${d?(d>0?'+':'')+fmtHod(d)+' h':'–'}</td>`:''}</tr>`;}).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+list.map(c=>{const z=zbyva(c);return `<button class="acard" onclick="openNahrada('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${c.skN} · ${REZIM_LAB[c.rezim]} · připsáno ${fmtHod(pripsano(c))} h · čerpáno ${fmtHod(c.cerpanoH)} h</div></span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></button>`;}).join('')+`</div>`;
+  h+=`<div class="nh-cards">`+list.map(c=>{const z=zbyva(c);return `<button class="acard" onclick="openNahrada('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${skolkaZn(c.skN)}</div><div class="ameta">${REZIM_LAB[c.rezim]}, připsáno ${fmtHod(pripsano(c))} h, čerpáno ${fmtHod(c.cerpanoH)} h</div></span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></button>`;}).join('')+`</div>`;
   h+=`<div class="note2">Náhrada vzniká jen z absence omluvené do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo úterní docházkou do 17:00; děti s plnou docházkou mohou čerpat i 2 týdny příměstských táborů. Hodiny propadají ${NAHR_EXP}.</div>`;
   return h;
 }
 function renderNahradaDite(c){
   const pr=NAHR_PRAVIDLA[c.skolka], z=pripsanoPlatne(c)-c.cerpanoH;
   let h=`<button class="back" onclick="closeNahrada()">← Zpět na náhrady</button>`;
-  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${c.skN}${c.trida!==c.skN?' · '+c.trida:''} · ${REZIM_LAB[c.rezim]} docházka (${REZIM_H[c.rezim]} h denně)</div></div>`
+  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka (${REZIM_H[c.rezim]} h denně)</div></div>`
     +`<div class="nh-dz"><span>Zbývá</span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></div></div>`;
   // výpočet napsaný slovy – ať se dá zkontrolovat proti Radčině tabulce
   h+=`<div class="tile"><div class="ch">Jak se to spočítalo</div>`
@@ -3012,15 +3090,15 @@ function renderNahradaDite(c){
     +`<div class="np"><span>Omluveno do 20:00 předchozího dne</span><b>${fmtHod(c.omluvenoH)} h</b></div>`
     +`<div class="np"><span>Připsáno</span><b>${fmtHod(pripsanoPlatne(c))} h</b></div>`
     +`<div class="np"><span>Čerpáno</span><b>− ${fmtHod(c.cerpanoH)} h</b></div>`
-    +`<div class="np vyk-suma"><span>Zbývá · propadne ${NAHR_EXP}</span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></div>`
+    +`<div class="np vyk-suma"><span>Zbývá (propadne ${NAHR_EXP})</span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></div>`
     +(z<0?`<div class="nh-varov">Dítě vyčerpalo o ${fmtHod(-z)} h víc, než mělo nárok.${c.cerp.some(x=>x.typ==='tabor')?' Většinu spotřeboval příměstský tábor.':''}</div>`:'')
     +`</div>`;
   h+=`<div class="nh-2">`;
-  h+=`<div class="tile"><div class="ch">Vznik · z omluvených absencí</div>`
-    +c.vznik.map(v=>`<div class="np"><span>${v.mes} <span class="dt-no">· omluveno ${fmtHod(v.omluvenoH)} h</span></span><b>${pr.typ==='procento'?'+ '+fmtHod(v.omluvenoH*pr.p)+' h':'<span class="dt-no">–</span>'}</b></div>`).join('')
+  h+=`<div class="tile"><div class="ch">Vznik z omluvených absencí</div>`
+    +c.vznik.map(v=>`<div class="np"><span>${v.mes} <span class="dt-no">(omluveno ${fmtHod(v.omluvenoH)} h)</span></span><b>${pr.typ==='procento'?'+ '+fmtHod(v.omluvenoH*pr.p)+' h':'<span class="dt-no">–</span>'}</b></div>`).join('')
     +(pr.typ==='balik'?`<div class="note2" style="margin-top:6px">Maata má pevný roční balík ${rocniH(pr,c)} h – omluvy ho nezvyšují, jen se evidují.</div>`:'')+`</div>`;
   h+=`<div class="tile"><div class="ch">Čerpání</div>`
-    +(c.cerp.length?c.cerp.map(x=>`<div class="np"><span>${x.datum} · ${x.popis}<span class="nh-kdo">zadal(a) ${x.kdo}${x.obs?` · obsazenost třídy ${x.obs}`:''}</span></span><b>− ${fmtHod(x.h)} h</b></div>`).join('')
+    +(c.cerp.length?c.cerp.map(x=>`<div class="np"><span>${x.datum}: ${x.popis}<span class="nh-kdo">zadal(a) ${x.kdo}${x.obs?`, obsazenost třídy ${x.obs}`:''}</span></span><b>− ${fmtHod(x.h)} h</b></div>`).join('')
       :`<div class="empty-l">Za celý rok nic nevyčerpáno.</div>`)+`</div>`;
   h+=`</div>`;
   return h;
@@ -3034,7 +3112,7 @@ window.closeNahrada=()=>{nhOpen=null;render();};
 window.exportNahrady=()=>{
   stahniCSV('nahrady-2025-26.csv',['Jméno','Školka','Třída','Docházka','Pravidlo','Omluveno (h)','Připsáno (h)','Čerpáno (h)','Zbývá (h)'],
     nhList().map(c=>[c.n+' '+c.sur,c.skN,c.trida,REZIM_LAB[c.rezim],pravidloTxt(nhPravidlo(c),c),fmtHod(c.omluvenoH),fmtHod(pripsano(c)),fmtHod(c.cerpanoH),fmtHod(zbyva(c))]));
-  showToast('Staženo · '+nhList().length+' dětí');};
+  showToast(`Staženo (${nhList().length} dětí)`);};
 </script>
 <script>
 /* SCREEN: ADMIN_PLATBY – faktury napříč školkami (draft-admin 4.2).
@@ -3066,30 +3144,33 @@ const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f
 function plKResiHlava(){
   const v=platbyKResi().filter(f=>plSkolka==='vse'||f.skolkaId===plSkolka), n=st=>v.filter(f=>f.stav===st).length;
   const k=(l,num,s,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${num}</div><div class="nh-s">${s}</div></div>`;
-  return `<div class="vhead-row"><div class="vhead">K řešení ve všech měsících</div><div class="vhead-act"><button class="btn-ghost" onclick="plPoMesicich()">Zobrazit po měsících</button></div></div>`
-    +`<div class="nh-sum">`+k('Celkem',kc(v.reduce((s,f)=>s+kZaplate(f),0))+' Kč',`${v.length} faktur`)
+  return `<div class="nh-sum">`+k('Celkem ve všech měsících',kc(v.reduce((s,f)=>s+kZaplate(f),0))+' Kč',`${v.length} faktur`)
     +k('Po splatnosti',n('po-splatnosti'),'lze poslat upomínku',n('po-splatnosti')?'nh-minus':'')
     +k('Částečně uhrazené',n('castecne'),'lze poslat upomínku')+k('Čeká na spárování',n('ceka'),'platba na účtu je, jen není přiřazená')+`</div>`;
 }
+// hlavička sekce: dva pohledy (po měsících / vše k řešení), měsíc a export
+function plHlavicka(){
+  const i=FAKT_MESICE_A.findIndex(x=>x.key===plMesic);
+  return `<div class="switch"><button class="${plKResi?'':'on'}" aria-pressed="${!plKResi}" onclick="plPoMesicich()">Po měsících</button><button class="${plKResi?'on':''}" aria-pressed="${plKResi}" onclick="goPlatbyKResi()">K řešení (${platbyKResi().length})</button></div>`
+    +(plKResi?'':`<div class="dnav"><button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${plMes().lab}</span>`
+      +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div>`)
+    +`<button class="btn-ghost" onclick="exportPlatby()">Stáhnout pro účetní</button>`;
+}
 function renderPlatby(){
-  const m=plMes(), mesic=FAKTURY.filter(f=>f.mesic===plMesic&&(plSkolka==='vse'||f.skolkaId===plSkolka));
+  const mesic=FAKTURY.filter(f=>f.mesic===plMesic&&(plSkolka==='vse'||f.skolkaId===plSkolka));
   const sum=a=>a.reduce((s,f)=>s+f.castka,0);
   const uhr=mesic.filter(f=>f.stav==='uhrazeno'), kZ=mesic.filter(f=>kZaplate(f)>0), poSpl=mesic.filter(f=>f.stav==='po-splatnosti');
-  const i=FAKT_MESICE_A.findIndex(x=>x.key===plMesic);
   let h='';
   if(plKResi)h=plKResiHlava();
   else{
-  h=`<div class="vhead-row"><div class="vhead">Faktury</div><div class="vhead-act"><button class="btn-ghost" onclick="goPlatbyKResi()">Všechny k řešení (${platbyKResi().length})</button><div class="dnav">`
-    +`<button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${m.lab}</span>`
-    +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div></div></div>`;
-  h+=`<div class="nh-sum">`
+  h=`<div class="nh-sum">`
     +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur, vystaveno ${plTermin(mesic,'vyst')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Uhrazeno</div><div class="nh-n">${kc(sum(uhr))} Kč</div><div class="nh-s">${uhr.length} faktur</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur, splatnost ${plTermin(mesic,'spl')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Po splatnosti</div><div class="nh-n ${poSpl.length?'nh-minus':''}">${poSpl.length}</div><div class="nh-s">${poSpl.length?'poslat upomínku':'nic po splatnosti'}</div></div>`
     +`</div>`;
   // vystavení – dvě akce jako v dnešním intrawebu, ale s náhledem dřív, než se něco stane
-  h+=`<div class="tile pl-akce"><div class="ch">Vystavit</div><div class="pl-akce-r">`
+  h+=`<div class="tile pl-akce"><div class="ch">Vystavit faktury</div><div class="pl-akce-r">`
     +(STRAVNE_KVETEN_VYST?`<span class="pl-hotovo">✓ Stravné za květen vystaveno</span>`:`<button class="btn-primary" onclick="plNahledStravne()">Vystavit stravné za květen</button>`)
     +`<button class="btn-ghost" onclick="showToast('Školné na červenec se vystaví 27. 6. – v prototypu jen náhled')">Vystavit školné na červenec</button>`
     +`</div>`;
@@ -3098,7 +3179,7 @@ function renderPlatby(){
   }
   // filtry
   h+=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([k,l])=>
-      `<button class="${plSkolka===k?'on':''}" onclick="setPl('plSkolka','${k}')" aria-pressed="${plSkolka===k}">${l}</button>`).join('')+`</div>`;
+      `<button class="${plSkolka===k?'on':''}" onclick="setPl('plSkolka','${k}')" aria-pressed="${plSkolka===k}">${skolkaZn(l)}</button>`).join('')+`</div>`;
   h+=`<div class="nh-bar"><input class="search" placeholder="Najít dítě…" value="${esc(plQuery)}" oninput="onPlSearch(this.value)">`
     +`<label class="nh-pr">Druh <select class="pin" onchange="setPl('plDruh',this.value)">${[['vse','Vše'],['skolne','Školné'],['stravne','Stravné']].map(([k,l])=>`<option value="${k}"${plDruh===k?' selected':''}>${l}</option>`).join('')}</select></label>`
     +`<label class="nh-pr">Stav <select class="pin" onchange="setPl('plStav',this.value)">${[['vse','Vše'],['k-reseni','K úhradě'],...Object.entries(PLATBASTAVY).map(([k,v])=>[k,v.lab])].filter(([k])=>!plKResi||['vse','po-splatnosti','castecne','ceka'].includes(k)).map(([k,l])=>`<option value="${k}"${plStav===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
@@ -3113,12 +3194,12 @@ function renderPlatby(){
   h+=`<div class="dtab-wrap"><table class="dtab pl-tab"><thead><tr><th class="pl-ck"><span><input type="checkbox" ${vse?'checked':''} onchange="plVybratVse(this.checked)" aria-label="Vybrat vše"></span></th>`
     +['Dítě','Školka','Období','Částka','K úhradě','Splatnost','Stav'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
     +list.map(f=>{const st=PLATBASTAVY[f.stav];return `<tr onclick="plTog('${f.id}')" ${KLAV}><td class="pl-ck"><input type="checkbox" tabindex="-1" ${plSel.has(f.id)?'checked':''} onclick="event.stopPropagation();plTog('${f.id}')" aria-label="Vybrat ${f.dite}"></td>`
-      +`<td class="nm">${f.dite}</td><td>${f.skolka}</td><td>${f.obdobi}</td><td>${kc(f.castka)} Kč</td>`
+      +`<td class="nm">${f.dite}</td><td>${skolkaZn(f.skolka)}</td><td>${f.obdobi}</td><td>${kc(f.castka)} Kč</td>`
       +`<td>${kZaplate(f)?`<b>${kc(kZaplate(f))} Kč</b>`:'<span class="dt-no">–</span>'}</td>`
-      +`<td>${f.spl}${f.poDnu?` <span class="dt-no">· ${f.poDnu} dní po</span>`:''}</td>`
-      +`<td><span class="bdg ${st.cls}">${st.lab}</span>${f.upominka?` <span class="dt-no">· upomínka ${f.upominka}</span>`:''}${f.rucne?' <span class="dt-no">· spárováno ručně</span>':''}</td></tr>`;}).join('')
+      +`<td>${f.spl}${f.poDnu?`<small>${f.poDnu} dní po splatnosti</small>`:''}</td>`
+      +`<td><span class="bdg ${st.cls}">${st.lab}</span>${f.upominka?`<small>upomínka ${f.upominka}</small>`:''}${f.rucne?'<small>spárováno ručně</small>':''}</td></tr>`;}).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+list.map(f=>{const st=PLATBASTAVY[f.stav];return `<button class="acard" onclick="plTog('${f.id}')"><span class="pl-ckm">${plSel.has(f.id)?'☑':'☐'}</span><span style="flex:1"><span class="aname">${f.dite}</span><div class="ameta">${f.skolka} · ${f.obdobi} · ${kc(f.castka)} Kč</div></span><span class="bdg ${st.cls}">${st.lab}</span></button>`;}).join('')+`</div>`;
+  h+=`<div class="nh-cards">`+list.map(f=>{const st=PLATBASTAVY[f.stav];return `<button class="acard" onclick="plTog('${f.id}')"><span class="pl-ckm">${plSel.has(f.id)?'☑':'☐'}</span><span style="flex:1"><span class="aname">${f.dite}</span><div class="ameta">${skolkaZn(f.skolka)}</div><div class="ameta">${f.obdobi}, ${kc(f.castka)} Kč${f.upominka?`, upomínka ${f.upominka}`:''}</div></span><span class="bdg ${st.cls}">${st.lab}</span></button>`;}).join('')+`</div>`;
   h+=`<div class="note2">Párování plateb s bankou zatím neběží – stav „čeká na spárování" znamená, že platba na účtu je, ale nikdo ji nepřiřadil. Fakturační modul (editor, číselné řady, účty) je mimo prototyp.</div>`;
   return h;
 }
@@ -3136,7 +3217,7 @@ window.plUpominka=()=>{const v=plVybrane().filter(lzeUpominat);
 window.plUhrazeno=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
   if(!v.length){showToast('Vybrané faktury už jsou uhrazené');return;}
   v.forEach(f=>{f.stav='uhrazeno';f.uhrazeno=0;f.poDnu=0;f.rucne=true;});plSel.clear();render();
-  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'} · spárováno ručně`);};
+  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'}, spárováno ručně`);};
 /* Stravné za květen z docházky – náhled napřed, jak to chtěla Radka: kolik faktur, a děti
    s poznámkou „odchod před obědem", u kterých se oběd účtovat nemá. */
 window.plNahledStravne=()=>{
@@ -3149,14 +3230,14 @@ window.plNahledStravne=()=>{
   render();};
 window.plVystavitStravne=()=>{
   let id=FAKTURY.length;NAHRADY_DETI.forEach((c,i)=>{const dny=14+(i*7)%8, sk=SKOLKY.find(s=>s.id===c.skolka).nazev;
-    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné · Květen 2026 (${dny} dní)`,
+    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné, květen 2026 (${dny} dní)`,
       castka:dny*STRAVNE_DEN[c.rezim],stav:'neuhrazeno',uhrazeno:0,poDnu:0,vyst:'3. 6. 2026',spl:'17. 6. 2026',odeslano:true});});
   STRAVNE_KVETEN_VYST=true;plNahled=null;plMesic='2026-05';plDruh='stravne';render();
   showToast(`Vystaveno a odesláno ${NAHRADY_DETI.length} faktur stravného za květen`);};
 window.exportPlatby=()=>{const l=plList();
   stahniCSV(`platby-${plKResi?'k-reseni':plMesic}.csv`,['Dítě','Školka','Druh','Období','Částka (Kč)','K úhradě (Kč)','Splatnost','Stav'],
     l.map(f=>[f.dite,f.skolka,f.druh==='skolne'?'školné':'stravné',f.obdobi,f.castka,kZaplate(f),f.spl,PLATBASTAVY[f.stav].lab]));
-  showToast('Staženo pro účetní · '+l.length+' faktur');};
+  showToast(`Staženo pro účetní (${l.length} faktur)`);};
 </script>
 <script>
 /* SCREEN: ADMIN_MATRIKA – děti napříč školkami, kompletnost matriky, export pro MŠMT.
@@ -3180,20 +3261,20 @@ function renderMatrika(){
     +`<div class="tile nh-k"><div class="nh-l">Neúplná matrika</div><div class="nh-n ${nekompl.length?'nh-minus':''}">${nekompl.length}</div><div class="nh-s">${nekompl.length?'chybí údaje pro výkaz':'vše vyplněno'}</div></div>`
     +`</div>`;
   h+=`<div class="filters">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])].map(([k,l])=>
-      `<button class="${mtSkolka===k?'on':''}" onclick="mtSkolka='${k}';render()" aria-pressed="${mtSkolka===k}">${l} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
+      `<button class="${mtSkolka===k?'on':''}" onclick="mtSkolka='${k}';render()" aria-pressed="${mtSkolka===k}">${skolkaZn(l)} <span class="cnt">${NAHRADY_DETI.filter(c=>k==='vse'||c.skolka===k).length}</span></button>`).join('')+`</div>`;
   h+=`<div class="nh-bar"><input class="search" placeholder="Najít dítě…" value="${esc(mtQuery)}" oninput="onMtSearch(this.value)">`
     +[['mtPre','Předškoláci',mtPre],['mtAl','Alergici',mtAl],['mtNekompl','Neúplná matrika',mtNekompl]].map(([k,l,on])=>
       `<label class="nh-chk"><input type="checkbox" ${on?'checked':''} onchange="setMt('${k}',this.checked)"> ${l}</label>`).join('')
     +(nekompl.length?`<button class="btn-ghost mt-pozvat" onclick="mtPozvat()">Pozvat rodiče k doplnění (${nekompl.filter(c=>!mtPozvano.has(c.id)).length})</button>`:'')+`</div>`;
   const list=mtList();
   if(!list.length)return h+`<div class="empty">Nikdo neodpovídá filtru.</div>`;
-  h+=`<div class="dtab-wrap"><table class="dtab mt-tab"><thead><tr>`+['Dítě','Školka · třída','Narozen','Docházka','Předškolák','Alergie','Matrika'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
-    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td>`
+  h+=`<div class="dtab-wrap"><table class="dtab mt-tab"><thead><tr>`+['Dítě','Školka a třída','Narozen','Docházka','Předškolák','Alergie','Matrika'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
+    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${skolkaZn(c.skN)}${c.trida!==c.skN?`<small>${c.trida}</small>`:''}</td>`
       +`<td>${c.narozen}</td><td>${REZIM_LAB[c.rezim]}</td><td>${c.predskolak?'<span class="bdg ok">ano</span>':'<span class="dt-no">–</span>'}</td>`
       +`<td>${c.alergie?`<span class="mt-al">${c.alergie}</span>`:'<span class="dt-no">–</span>'}</td>`
-      +`<td>${ch.length?`<span class="bdg part">chybí: ${ch.join(', ')}</span>${mtPozvano.has(c.id)?' <span class="dt-no">· pozváno</span>':''}`:'<span class="bdg ok">kompletní</span>'}</td></tr>`;}).join('')
+      +`<td>${ch.length?`<span class="bdg part">chybí: ${ch.join(', ')}</span>${mtPozvano.has(c.id)?'<small>pozváno k doplnění</small>':''}`:'<span class="bdg ok">kompletní</span>'}</td></tr>`;}).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+list.map(c=>{const ch=matrikaChybi(c);return `<button class="acard" onclick="openMt('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${c.skN} · ${c.narozen}${c.predskolak?' · předškolák':''}${c.alergie?' · '+c.alergie:''}</div></span>${ch.length?'<span class="bdg part">chybí údaje</span>':''}</button>`;}).join('')+`</div>`;
+  h+=`<div class="nh-cards">`+list.map(c=>{const ch=matrikaChybi(c);return `<button class="acard" onclick="openMt('${c.id}')"><span style="flex:1"><span class="aname">${c.n} ${c.sur}</span><div class="ameta">${skolkaZn(c.skN)}</div><div class="ameta">${c.narozen}${c.predskolak?', předškolák':''}${c.alergie?`, alergie: ${c.alergie}`:''}</div></span>${ch.length?'<span class="bdg part">chybí údaje</span>':''}</button>`;}).join('')+`</div>`;
   h+=`<div class="note2">Export pro MŠMT stáhne výkaz za vybrané školky (v ostrém provozu ZIP po školkách k 30. 9.). Děti s neúplnou matrikou ve výkazu chybět nesmí – proto je jde přímo odsud pozvat k doplnění.</div>`;
   return h;
 }
@@ -3201,7 +3282,7 @@ function renderMatrikaDite(c){
   const ch=matrikaChybi(c), z=pripsanoPlatne(c)-c.cerpanoH, dluh=FAKTURY.filter(f=>f.ditId===c.id).reduce((s,f)=>s+kZaplate(f),0);
   const row=(k,v)=>`<div class="np"><span>${k}</span><b>${v||'<span class="nh-minus">chybí</span>'}</b></div>`;
   let h=`<button class="back" onclick="mtOpen=null;render()">← Zpět na děti</button>`;
-  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${c.skN}${c.trida!==c.skN?' · '+c.trida:''} · ${REZIM_LAB[c.rezim]} docházka${c.predskolak?' · předškolák':''}</div></div>`
+  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka${c.predskolak?', předškolák':''}</div></div>`
     +`<div>${ch.length?`<span class="bdg part">chybí ${ch.length} ${ch.length===1?'údaj':'údaje'}</span>`:'<span class="bdg ok">matrika kompletní</span>'}</div></div>`;
   h+=`<div class="nh-2">`;
   h+=`<div class="tile"><div class="ch">Kmenová data</div>${row('Narozen',c.narozen)}${row('Rodné číslo',c.rc)}${row('Bydliště',c.adresa)}${row('Pojišťovna',c.pojistovna)}${row('Alergie',c.alergie||'žádné')}</div>`;
@@ -3222,12 +3303,12 @@ window.openMt=id=>{mtOpen=id;render();window.scrollTo(0,0);};
    rodině objevil formulář jen s chybějícími poli; tady se jen eviduje, že pozvánka odešla. */
 window.mtPozvat=id=>{const cil=id?[NAHRADY_DETI.find(c=>c.id===id)]:NAHRADY_DETI.filter(c=>(mtSkolka==='vse'||c.skolka===mtSkolka)&&matrikaChybi(c).length);
   cil.forEach(c=>mtPozvano.add(c.id));render();
-  showToast(`Pozvánka odeslána ${cil.length} ${cil.length===1?'rodině':'rodinám'} · v aplikaci jim přijde formulář jen s chybějícími údaji`);};
+  showToast(`Pozvánka odeslána ${cil.length} ${cil.length===1?'rodině':'rodinám'}. V aplikaci jim přijde formulář jen s chybějícími údaji`);};
 window.exportMsmt=()=>{const l=mtList();
   stahniCSV('vykaz-msmt-2025-26.csv',['Příjmení','Jméno','Datum narození','Rodné číslo','Bydliště','Školka','Třída','Druh docházky','Předškolák','Zdravotní pojišťovna'],
     l.map(c=>[c.sur,c.n,c.narozen,c.rc,c.adresa,c.skN,c.trida,REZIM_LAB[c.rezim],c.predskolak?'ano':'ne',c.pojistovna]));
   const nk=l.filter(c=>matrikaChybi(c).length).length;
-  showToast(`Výkaz stažen · ${l.length} dětí${nk?` · ${nk} s neúplnými údaji`:''}`);};
+  showToast(`Výkaz stažen (${l.length} dětí${nk?`, ${nk} s neúplnými údaji`:''})`);};
 window.goPlatbyDite=id=>{const c=NAHRADY_DETI.find(x=>x.id===id),dl=FAKTURY.filter(f=>f.ditId===id&&kZaplate(f)>0);
   plQuery=c.n+' '+c.sur;plSkolka='vse';plDruh='vse';plStav=dl.length?'k-reseni':'vse';if(dl.length)plMesic=dl[dl.length-1].mesic;go('platby');};
 </script>
@@ -3430,11 +3511,11 @@ let traView='vyplneni', traWeek=TRA_TYDNY.length-1, traDetail=null, traSk='vse',
 
 function renderTridniceA(){
   if(traDetail)return traRenderDetail();
-  let h=`<div class="switch no-print">`
-    +`<button class="${traView==='vyplneni'?'on':''}" onclick="traGo('vyplneni')">Vyplnění</button>`
-    +`<button class="${traView==='evaluace'?'on':''}" onclick="traGo('evaluace')">Evaluace za období</button></div>`;
-  return h+(traView==='evaluace'?traRenderEvaluace():traRenderVyplneni());
+  return traView==='evaluace'?traRenderEvaluace():traRenderVyplneni();
 }
+// hlavička sekce: přepínač pohledů; v detailu týdne nic, tam vede zpět šipka
+const traHlavicka=()=>traDetail?'':`<div class="switch"><button class="${traView==='vyplneni'?'on':''}" aria-pressed="${traView==='vyplneni'}" onclick="traGo('vyplneni')">Vyplnění</button>`
+  +`<button class="${traView==='evaluace'?'on':''}" aria-pressed="${traView==='evaluace'}" onclick="traGo('evaluace')">Evaluace za období</button></div>`;
 
 /* ---- Vyplnění: týden × školky ---- */
 function traRenderVyplneni(){
@@ -3443,17 +3524,17 @@ function traRenderVyplneni(){
   const chybi=rows.reduce((n,r)=>n+r.dny.filter(d=>traProbehl(d)&&d.n===0).length,0);
   const rozp=rows.reduce((n,r)=>n+r.dny.filter(d=>traProbehl(d)&&d.n>0&&d.n<TRA_POVINNE).length,0);
   let h=`<div class="tra-head"><div class="dnav"><button onclick="traStep(-1)" ${wi<=0?'disabled':''} aria-label="Předchozí týden">‹</button>`
-    +`<span>${w.label}${w.aktualni?'<i class="dn-cur"> · tento týden</i>':''}</span>`
+    +`<span>${w.label}${w.aktualni?'<i class="dn-cur"> (tento týden)</i>':''}</span>`
     +`<button onclick="traStep(1)" ${wi>=TRA_TYDNY.length-1?'disabled':''} aria-label="Další týden">›</button></div>`
     // skok na měsíc – rok má přes 40 týdnů
     +`<select class="pin tra-mesic" aria-label="Přejít na měsíc" onchange="traMesic(+this.value)">`
     +TRA_OBDOBI.slice(1).map(([ym,l])=>`<option value="${ym}"${ym===w.obdobi?' selected':''}>${l}</option>`).join('')+`</select>`
-    +`<div class="tra-sum">${chybi||rozp?`Proběhlé dny: <b>${chybi}</b> ${chybi===1?'chybí':'chybí'} · <b>${rozp}</b> ${rozp===1?'rozepsaný':'rozepsané'}`:'Všechny proběhlé dny jsou zapsané.'}</div></div>`;
+    +`<div class="tra-sum">${chybi||rozp?`Proběhlé dny: <b>${chybi}</b> chybí, <b>${rozp}</b> ${rozp===1?'rozepsaný':'rozepsané'}`:'Všechny proběhlé dny jsou zapsané.'}</div></div>`;
   h+=`<div class="tile tra-wrap"><table class="tra-tab"><thead><tr><th scope="col">Školka</th>`
     +rows[0].dny.map(d=>`<th scope="col">${traDenLbl(d)}</th>`).join('')+`<th scope="col">Uzavření týdne</th><th scope="col">K dětem</th><th aria-hidden="true"></th></tr></thead><tbody>`;
   rows.forEach((r,si)=>{
     const sPoz=traPoznamky(r,si,wi).length;
-    h+=`<tr class="tra-row" onclick="traOpen('${r.sk.id}')"><th scope="row"><button class="tra-sk" onclick="event.stopPropagation();traOpen('${r.sk.id}')">${r.sk.nazev}</button></th>`
+    h+=`<tr class="tra-row" onclick="traOpen('${r.sk.id}')"><th scope="row"><button class="tra-sk" onclick="event.stopPropagation();traOpen('${r.sk.id}')">${skolkaZn(r.sk.nazev)}</button></th>`
       +r.dny.map(d=>{const s=traStav(d);return `<td><span class="bdg st-${s.cls}">${s.lab}</span></td>`;}).join('')
       +`<td>${r.uzavreni?'<span class="bdg st-ok">napsáno</span>':r.uzavreniChybi?'<span class="bdg st-danger">chybí</span>':'<span class="bdg st-muted">po pátku</span>'}</td>`
       // kolik dětí má tento týden poznámku – obsah je v detailu, tady jen pokrytí
@@ -3468,10 +3549,9 @@ function traRenderVyplneni(){
 /* ---- Detail: týden jedné školky (dny vedle sebe, jako v tabulce) ---- */
 function traRenderDetail(){
   const r=traTyden(traDetail,traWeek), dny=r.dny;
-  let h=`<button class="back no-print" onclick="traZpet()">‹ Zpět na přehled</button>`;
-  h+=`<div class="vypis-head"><div class="vh-t">Třídnice ${r.sk.nazev} · ${r.w.label}</div>`
-    +`<div class="vh-s">Téma týdne: <b>${esc(r.tema)}</b> · pohádka týdne: ${esc(r.pohadka)}</div></div>`;
-  h+=`<button class="btn-s primary no-print" style="margin-bottom:12px" onclick="window.print()">Tisk týdne (pro inspekci / PDF)</button>`;
+  let h=`<button class="back no-print" onclick="traZpet()">← Zpět na třídnice</button>`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Třídnice ${r.sk.nazev}, ${r.w.label}</div>`
+    +`<div class="vh-s">Téma týdne: <b>${esc(r.tema)}</b>. Pohádka týdne: <b>${esc(r.pohadka)}</b></div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk týdne pro inspekci (PDF)</button></div>`;
   h+=`<div class="tile tra-wrap"><table class="tra-tab tra-det"><thead><tr><th scope="col"></th>`
     +dny.map(d=>{const s=traStav(d);return `<th scope="col">${traDenLbl(d)}<span class="bdg st-${s.cls} no-print">${s.lab}</span></th>`;}).join('')+`</tr></thead><tbody>`;
   h+=`<tr><th scope="row">Píše</th>${dny.map(d=>`<td>${d.zav?`<span class="tra-gap">${d.zav}</span>`:d.n===null?'':d.pise}</td>`).join('')}</tr>`;
@@ -3488,8 +3568,8 @@ function traRenderDetail(){
   h+=`<div class="tile tra-int no-print"><div class="tra-int-h"><span class="ch">Poznámky k dětem</span>`
     +`<span class="tra-int-s">Jen interně – do tisku pro inspekci nejdou. Píšou je průvodci v zápisu dne.</span></div>`;
   h+=poz.length?`<div class="tra-sum" style="margin-bottom:6px">Poznámka u <b>${poz.length} z ${obsazeno(r.sk)}</b> dětí</div>`
-    +poz.map(({c,pozn})=>`<div class="tra-kd"><div class="tra-kd-n">${esc(c.n+' '+c.sur)}${r.sk.tridy.length>1&&c.trida?` <span class="tra-kd-t">· ${esc(c.trida)}</span>`:''}</div>`
-      +pozn.map(p=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(p.den)}</span><span class="odst-tx">${esc(p.t)} <span class="tra-kd-t">· ${esc(p.kdo)}</span></span></div>`).join('')+`</div>`).join('')
+    +poz.map(({c,pozn})=>`<div class="tra-kd"><div class="tra-kd-n">${esc(c.n+' '+c.sur)}${r.sk.tridy.length>1&&c.trida?` <span class="tra-kd-t">(${esc(c.trida)})</span>`:''}</div>`
+      +pozn.map(p=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(p.den)}</span><span class="odst-tx">${esc(p.t)} <span class="tra-kd-t">(${esc(p.kdo)})</span></span></div>`).join('')+`</div>`).join('')
     :`<div class="empty" style="text-align:left;padding:4px 0">K dětem tento týden nic.</div>`;
   h+=`</div>`;
   return h;
@@ -3500,21 +3580,20 @@ function traRenderEvaluace(){
   const sks=SKOLKY.filter(s=>traSk==='vse'||s.id===traSk);
   const tydny=TRA_TYDNY.map((w,i)=>({w,i})).filter(x=>traOb==='vse'||x.w.obdobi===traOb).reverse();
   let h=`<div class="filters no-print">`+[['vse','Všechny školky'],...SKOLKY.map(s=>[s.id,s.nazev])]
-    .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${l}</button>`).join('')+`</div>`;
-  h+=`<div class="filters no-print">`+TRA_OBDOBI.map(([k,l])=>`<button class="${traOb===k?'on':''}" onclick="traFiltr('ob','${k}')">${l}</button>`).join('')+`</div>`;
+    .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${skolkaZn(l)}</button>`).join('')+`</div>`;
+  h+=`<div class="nh-bar no-print"><label class="nh-pr">Období <select class="pin" onchange="traFiltr('ob',this.value)">${TRA_OBDOBI.map(([k,l])=>`<option value="${k}"${traOb===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
   const obLab=TRA_OBDOBI.find(o=>o[0]===traOb)[1];
-  h+=`<div class="vypis-head"><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab} · převzato z třídnic</div></div>`;
-  h+=`<button class="btn-s primary no-print" style="margin-bottom:12px" onclick="window.print()">Exportovat výpis (tisk / PDF)</button>`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
   tydny.forEach(({w,i})=>sks.forEach(s=>{
     const r=traTyden(s.id,i), ev=r.dny.filter(d=>d.pole.evaluace);
     if(!ev.length&&!r.uzavreni&&!r.uzavreniChybi)return;
-    h+=`<div class="tile vy-item"><div class="ak-top"><span class="za-sk">${s.nazev}</span><span class="ak-date">${w.label}</span></div>`
-      +`<div class="vy-nz">Uzavření týdne</div>`
+    h+=`<div class="li-r"><div class="li-a">${skolkaZn(s.nazev)}<span class="ak-date">${w.label}</span></div>`
+      +`<div class="li-b"><div class="li-t">Uzavření týdne</div>`
       +(r.uzavreni?`<div class="odst-tx">${esc(r.uzavreni)}</div>`:`<div class="odst-tx tra-gap">${r.uzavreniChybi?'Chybí.':'Týden ještě běží.'}</div>`);
     if(ev.length)h+=`<div class="tra-ev">`+ev.map(d=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(d)}</span><span class="odst-tx">${esc(d.pole.evaluace)}</span></div>`).join('')+`</div>`;
-    h+=`<button class="vy-link no-print" onclick="traOpen('${s.id}',${i})">→ celý týden</button></div>`;
+    h+=`</div><div class="li-c no-print"><button class="btn-s" onclick="traOpen('${s.id}',${i})">Celý týden</button></div></div>`;
   }));
-  return h;
+  return h+`</div>`;
 }
 
 window.traGo=v=>{traView=v;traDetail=null;render();};
@@ -3557,15 +3636,17 @@ function renderSidebar(){
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.
 const TOPACT={
-  aktuality:`<button class="btn-primary" onclick="akNew()">+ Nová novinka</button>`,
-  porady:`<button class="btn-primary no-print" onclick="poNewZ()">+ Nový zápis</button>`,
-  nahrady:`<button class="btn-ghost" onclick="exportNahrady()">Stáhnout CSV</button>`,
-  platby:`<button class="btn-ghost" onclick="exportPlatby()">Stáhnout pro účetní</button>`,
-  deti:`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
+  aktuality:()=>akView==='new'?'':`<button class="btn-primary" onclick="akNew()">+ Nová novinka</button>`,
+  porady:()=>poHlavicka(),
+  tridnice:()=>traHlavicka(),
+  nahrady:()=>nhOpen?'':`<button class="btn-ghost" onclick="exportNahrady()">Stáhnout CSV</button>`,
+  platby:()=>plHlavicka(),
+  deti:()=>mtOpen?'':`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
 };
 function render(){
-  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
-  document.getElementById('topact').innerHTML=TOPACT[section]||'';
+  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026'
+    :section==='aktuality'&&akView==='new'?(akEditId?'Upravit novinku':'Nová novinka'):section==='porady'&&poNew?'Nový zápis':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
+  document.getElementById('topact').innerHTML=TOPACT[section]?TOPACT[section]():'';
   renderSidebar();
   document.getElementById('content').innerHTML=RENDER[section]();
 }
