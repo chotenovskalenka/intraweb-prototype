@@ -1,16 +1,16 @@
-/* PŘIHLÁŠENÍ – telefon nebo e-mail a heslo (designérka 27. 12. 2026: heslo, ne kód). Po přihlášení jde člověk s jednou rolí
-   rovnou do appky, kdo jich má víc, vybere si na stránce „Kam chcete jít?". Zapomenuté heslo = odkaz do e-mailu.
-   Vzhled podle školky (?skolka=), bez ní společný MaHaJa. ?ucet= otevře rovnou volbu role (Přepnout roli v menu).
+/* PŘIHLÁŠENÍ – telefon nebo e-mail a heslo (designérka 27. 12. 2026: heslo, ne kód). Po přihlášení jde člověk
+   rovnou do appky podle své nejvyšší funkce (pořadí ROLE_PORADI v ucty.js), na jinou se přepne v menu. Zapomenuté heslo = odkaz do e-mailu.
+   Vzhled podle školky (?skolka=), bez ní společný MaHaJa.
    Nic se neposílá ani neukládá, v prototypu platí heslo „ukazka". */
 const HESLO_UKAZKA='ukazka';
-let krok=UCET?'role':'prihlaseni', kontakt='', heslo='', videt=false, chyba='', ucet=UCET?UCET_ID:null;
+let krok='prihlaseni', kontakt='', heslo='', videt=false, chyba='';
 const cisla=t=>t.replace(/\D/g,'').replace(/^(00)?420(?=\d{9}$)/,'');
 const jeMail=t=>/^\S+@\S+\.\S+$/.test(t.trim());
 // Kouzlo lesa má účty zvlášť: kdo je v MaHaJa, tady účet nemá, a naopak
 const zdeUcty=()=>Object.entries(UCTY).filter(([,u])=>(u.sit==='kouzlo')===(SKOLA.id==='kouzlo'));
 const najdi=t=>(zdeUcty().find(([,u])=>jeMail(t)?u.mail===t.trim().toLowerCase():u.tel===cisla(t))||[])[0]||null;
 const fmtTel=t=>cisla(t).replace(/(\d{3})(?=\d)/g,'$1 ');
-const vstup=id=>{const u=UCTY[id];if(u.role.length===1)location.href=urlRole(id,u.role[0]);else{krok='role';render();}};
+const vstup=id=>{location.href=urlRole(id,UCTY[id].role[0])+'&nove=1';};
 const chybaHtml=()=>chyba?`<p class="pr-chyba" id="prChyba" role="alert">${chyba}</p>`:'';
 
 function kPrihlaseni(){
@@ -32,20 +32,13 @@ function kZapomenute(){
 function kPoslano(){
   return `<h1>Podívejte se do e-mailu</h1><p class="pr-p">Pokud adresu <b>${esc(kontakt.trim())}</b> známe, za chvíli tam přijde odkaz na nové heslo. Když ho nevidíte, zkuste i spam.</p>
     <button class="btn-primary btn-block" onclick="naKrok('prihlaseni')">Zpět na přihlášení</button>`;}
-const ROLE_IKONA={rodic:'profil',hospodarka:'fond',vedeni:'prehled',vedouci:'pruvodci',pruvodce:'pruvodci',kuchyn:'jidelnicek'}   /* klíče z icons.js */;
-function kRole(){
-  const u=UCTY[ucet];
-  return `<h1>Kam chcete jít?</h1><p class="pr-p">${u.jmeno}, máte víc rolí. Mezi nimi můžete kdykoli přejít dole v menu.</p>
-    <div class="pr-role">`+u.role.map(r=>{const kde=r[2]==='spolecna'?'všechny školky':SKOLY[r[2]].nazev;
-      return `<a href="${esc(urlRole(ucet,r))}"><span class="ic" aria-hidden="true">${icon(ROLE_IKONA[r[0]])||''}</span><span class="pr-rn"><b>${r[1]}</b><small>${r[2]==='spolecna'?kde:skolkaZn(kde)}${r[3]?`<span>${r[3]}</span>`:''}</small></span><span aria-hidden="true">→</span></a>`;}).join('')
-    +`</div><p class="pr-dal"><button class="pr-odkaz" onclick="odhlasit()">Odhlásit se</button></p>`;}
 function kUkazka(){
   return krok!=='prihlaseni'?'':`<aside class="pr-ukazka"><b>Jen v prototypu</b><p>Heslo je ${HESLO_UKAZKA}. Vyzkoušejte přihlášení jako:</p>`
     +zdeUcty().map(([id,u])=>`<button class="btn-ghost" onclick="kontakt='${fmtTel(u.tel)}';heslo=HESLO_UKAZKA;prihlasit()">${u.jmeno} (${u.role.length===1?'jedna role':u.role.length+' role'})</button>`).join('')+`</aside>`;}
 
 function render(zaostrit){
   document.getElementById('prihl').innerHTML=(SKOLA.predmety?`<div class="pr-obr">${predmet('ptacek_leto','')}</div>`:'')
-    +`<section class="pr-karta"><div class="pr-zn">${skolaZnacka()}</div>${{prihlaseni:kPrihlaseni,zapomenute:kZapomenute,poslano:kPoslano,role:kRole}[krok]()}</section>${kUkazka()}`;
+    +`<section class="pr-karta"><div class="pr-zn">${skolaZnacka()}</div>${{prihlaseni:kPrihlaseni,zapomenute:kZapomenute,poslano:kPoslano}[krok]()}</section>${kUkazka()}`;
   const el=zaostrit&&document.getElementById(zaostrit);if(el){el.focus();if(el.type!=='email')el.setSelectionRange(el.value.length,el.value.length);}
 }
 window.naKrok=k=>{krok=k;chyba='';heslo='';videt=false;render('prK');};
@@ -54,7 +47,7 @@ window.prihlasit=e=>{if(e)e.preventDefault();
   if(!kontakt.trim()||!heslo){chyba=!kontakt.trim()?'Vyplňte telefon nebo e-mail.':'Vyplňte heslo.';return render(!kontakt.trim()?'prK':'prH');}
   const id=najdi(kontakt);
   if(!id||heslo!==HESLO_UKAZKA){chyba='Přihlašovací údaje nesedí. Zkontrolujte je, nebo si nastavte nové heslo.';heslo='';return render('prH');}
-  chyba='';ucet=id;vstup(id);};
+  vstup(id);};
 window.poslatOdkaz=e=>{e.preventDefault();kontakt=document.getElementById('prK').value;
   if(!jeMail(kontakt)){chyba='Tohle nevypadá jako e-mail.';return render('prK');}
   chyba='';krok='poslano';render();};
