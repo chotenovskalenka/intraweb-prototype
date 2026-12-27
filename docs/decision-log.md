@@ -2654,4 +2654,4 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
   Dítě dnes | vzkazy oběma směry | program, pod ním průvodci s narozeninami | básnička | jídlo, dole novinky | kalendář.
   Kalendář ukazuje na počítači pět akcí a odkaz na celý, dřív celý měsíc. Pořadí na mobilu se nezměnilo.
 - **Rozcestník podle školek** (designérka, týž den: ukázat design vývojáři). Karta školky = její pozadí a postava, rodič, vedoucí průvodce, design systém.
-  Ostatní role a vedení jsou v řádku pod kartami. Obrázky jsou zmenšené kopie z appky, vložené přímo v `index.html`.
+  Na kartě jsou všechny role školky (rodič, vedoucí, průvodce, hospodářka), kuchyň a vedení mají společnou kartu pod nimi. Obrázky jsou zmenšené kopie z appky, vložené přímo v `index.html`.
