@@ -1554,18 +1554,18 @@ button.chk.ro{cursor:default}
   border-radius:0 0 var(--radius-card) var(--radius-card);background:none;text-align:left}
 .dash3 .tile>.cardlink:hover{background:var(--wash-primary)}
 /* datum je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář; šipky po stranách listují po dnech (27. 12. 2026).
-   Nadpis má pevnou nejmenší šířku, aby šipka › při listování neuhýbala. */
-.p-head .dh-t{min-width:146px;text-align:center}
+   Šipky jsou těsně u data. Celek má nejmenší šířku, aby výběr dítěte při listování neuhýbal. */
 .p-head .dh-nav{display:flex;align-items:center;gap:0;margin-left:-14px;position:relative;z-index:2}
 .dh-datum{font:inherit;color:inherit;background:none;border:none;padding:4px 0;min-height:44px;text-align:left;white-space:nowrap;cursor:pointer;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--color-primary)}
 .dh-datum:hover,.dh-datum[aria-expanded="true"]{text-decoration-thickness:3px}
-.p-head .dh-step{flex:none;width:40px;height:44px;min-width:0;padding:0 0 4px;border:none;background:none;border-radius:var(--radius-full);
+.p-head .dh-step{flex:none;width:32px;height:44px;min-width:0;padding:0 8px 4px 0;text-align:right;border:none;background:none;
   font:400 26px/1 var(--font-sans);color:var(--color-primary-strong);cursor:pointer}
-.p-head .dh-step:hover{background:var(--wash-primary)}
+.p-head .dh-t+.dh-step{flex:1 0 44px;padding:0 0 4px 8px;text-align:left}   /* plocha pro klepnutí sahá až k výběru dítěte */
+.p-head .dh-step:hover{color:var(--color-primary)}
 .dh-zpet{font:inherit;font-weight:600;color:var(--color-primary-strong);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;position:relative}
 .dh-zpet::after{content:"";position:absolute;inset:-12px -8px}   /* dotyková plocha 44 px */
-.p-head .daypicker{left:14px;right:auto}
+.p-head .daypicker{left:32px;right:auto}
 @media (max-width:899px){
   /* nahoře menu a dítě, pod tím datum se šipkami, pak řádky dne */
   .topbar:has(.p-head){grid-template-columns:auto minmax(0,1fr) auto}
@@ -1580,15 +1580,14 @@ button.chk.ro{cursor:default}
   .topbar:has(.p-head){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
   .topbar:has(.p-head)>.dashhead,.topbar:has(.p-head) .p-head{display:contents}
   .topbar:has(.p-head)>.ttl,.topbar:has(.p-head)>.burger{display:none}
-  .p-head .dh-nav{grid-column:1;grid-row:1}
-  .p-head .dh-t{min-width:280px}
+  .p-head .dh-nav{grid-column:1;grid-row:1;min-width:364px;margin-left:-26px}
   .p-head .dh-step{width:44px;font-size:30px}
   .topbar:has(.p-head)>.kidsel{grid-column:2;grid-row:1;justify-self:start;margin:0}
   .p-head .c-lines{grid-column:1/-1;grid-row:2;margin-top:14px}
 }
 @media (min-width:900px) and (max-width:1099px){   /* užší okno: datum bez roku, ať výběr dítěte nezakrývá postavu vpravo */
   .p-head .dh-rok{display:none}
-  .p-head .dh-t{min-width:204px}
+  .p-head .dh-nav{min-width:290px}
 }
 /* faktura po splatnosti: věta, ne verzálky (jako popisky na přehledu průvodců) */
 .neuhr .tlab{text-transform:none;letter-spacing:0;font-size:var(--text-body);font-weight:600}
@@ -1740,7 +1739,7 @@ html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head)::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{height:286px;top:4px;right:22px}
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .scroll>.topbar:has(.c-head){min-height:118px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
-  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:calc(100% - 70px);column-gap:24px}   /* lišta sama nechává vpravo místo na kresbu */
   html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba{width:26px;height:26px;margin-top:-1px}
 }
 /* na vlně by drobný zelený popisek neměl dost kontrastu */
@@ -1809,8 +1808,8 @@ html[data-skolka="vhaaji"] .c-head .c-bird.foto{width:auto;height:236px;top:20px
 html[data-skolka="vhaaji"] .p-head .c-bird.foto{top:62px}
 @media (min-width:900px){
   html[data-skolka="vhaaji"] .c-head .c-bird.foto,html[data-skolka="vhaaji"] .p-head .c-bird.foto{height:330px;top:6px;right:34px}
-  html[data-skolka="vhaaji"] .c-head .c-lines{max-width:calc(100% - 90px)}
-  html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){min-height:118px;align-content:start;align-items:flex-start}
+  html[data-skolka="vhaaji"] .c-head .c-lines{max-width:none;column-gap:20px}   /* lišta sama nechává vpravo místo na Dubánka */
+  html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){padding-right:165px;min-height:118px;align-content:start;align-items:flex-start}
 }
 /* Obrázky karet stojí na lince pod nadpisem, Andělka se jí drží tlapkami (designérka 27. 12. 2026). */
 html[data-skolka="vhaaji"] .tile.has-kresba>.ch{position:relative;min-height:0;padding:3px 92px 9px 0;margin-bottom:6px;border-bottom:1px solid var(--color-border)}
@@ -1828,6 +1827,8 @@ html[data-skolka="vhaaji"] .screen::before{height:330px;opacity:.5;background:va
 /* první řádek karty: linku už má nadpis karty */
 html[data-skolka="vhaaji"] .tile.has-kresba>.ch+:is(.jid-chod,.mrow){border-top:none}
 html[data-skolka="vhaaji"] .t-tri.has-kresba>.ch{padding-right:58px}
+/* široké okno: řádky dne u Jaaty a Maaty na jeden řádek, k obrázku je dost místa */
+@media (min-width:1400px){html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:none}}
 </style>
 <style>
 /* Stránka „Design systém" – jen rozvržení přehledu. Vzhled ukázek dodávají styly appek. */
