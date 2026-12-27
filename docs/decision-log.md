@@ -2728,3 +2728,8 @@ V prototypu: `src/prihlaseni.html` (`?skolka=`, bez ní MaHaJa; `?ucet=` = volba
 
 Otázky pro vývojáře: pravidla pro bezpečné heslo (dnes i jméno dítěte); obnova hesla pro lidi bez e-mailu; omezení počtu pokusů; zda vedení (rodná čísla, platby) potřebuje druhé ověření; přihlášení napříč doménami školek.
 Návrh: dokud přihlášení trvá, otevře se rovnou naposledy použitá role; volba se ukáže jen po novém přihlášení. V prototypu to vidět není.
+
+## Role „Hospodářka" se jmenuje „Kulturní fond" (27. 12. 2026)
+
+- Designérka: přejmenovat. Platí pro volbu role, menu, profil i rozcestník. Klíč v kódu a odkazu zůstává `hospodarka`, práva se nemění
+  (fond, údaje dětí, zápis docházky, jídelníček).
