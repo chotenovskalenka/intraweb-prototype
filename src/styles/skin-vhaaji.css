@@ -588,3 +588,12 @@ button.chk.ro{cursor:default}
   #content>.zona>.zona-h{column-span:all}
   #content>.zona>.tile{break-inside:avoid;margin-bottom:20px}
 }
+/* Užší okno počítače (menší notebook, okno na půl obrazovky): vedle menu zbývá málo místa. Tři a čtyři sloupce by se
+   překrývaly, proto dva; Nepřijdou je pod nimi přes celou šířku. */
+@media (min-width:900px) and (max-width:1239px){
+  #content>.dash-row{flex-wrap:wrap}
+  #content>.dash-row>.tile{flex:1 1 40%}
+  #content>.dash-row>.tile:nth-child(3){flex-basis:100%;border-left:none;border-top:1px solid var(--color-border)}
+  #content>.dash-row>.tile:nth-child(3) .dash-scroll{flex:none;height:auto;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+  .dash-c{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"pru bas" "akc bas" "tri jid";grid-template-rows:auto auto auto}
+}
