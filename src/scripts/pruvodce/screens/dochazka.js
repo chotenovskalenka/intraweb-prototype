@@ -78,7 +78,7 @@ function editPanel(c,i){
     h+=`<div class="field"><div class="l">Uzavřít jako omluveno bez náhrady</div>`
       +`<select class="pin" onchange="setGuideReason(${i},this.value)">`
       +duvodVolby(cur)+`</select>`
-      +`<textarea class="pta" style="margin-top:8px" placeholder="Co ti rodič řekl (nepovinné)" oninput="setGuidePozn(${i},this.value)">${c.guideExcuse?esc(c.guideExcuse.pozn||''):''}</textarea></div>`;
+      +`<textarea class="pta" style="margin-top:var(--space-sm)" placeholder="Co ti rodič řekl (nepovinné)" oninput="setGuidePozn(${i},this.value)">${c.guideExcuse?esc(c.guideExcuse.pozn||''):''}</textarea></div>`;
   }
   if(c.guideExcuse)h+=`<div class="field"><div class="l">Omluveno vedoucí – po 8:30, bez náhrady</div><div class="pnote">${guideExcuseDetail(c)}</div></div>`;
   if(c.parentExcuse)h+=`<div class="field"><div class="l">Omluvenka od rodiče</div><div class="pnote">${c.parentExcuse.reason} (${c.parentExcuse.time})${c.parentExcuse.pozn?`<div class="pn-pozn">${esc(c.parentExcuse.pozn)}</div>`:''}</div></div>`;

@@ -94,10 +94,15 @@
   /* Škála mezer (4.7). Pravidla použití viz design-system.md „Mezery".
      Před zavedením škály žilo v CSS 27 různých px hodnot pro margin/padding/gap –
      proto se pořád zapomínalo na odsazení a psalo se inline. Nové mezery ber odsud. */
+  --space-2xs:2px;   /* mezi řádkem a jeho popiskem */
   --space-xs:4px;    /* uvnitř řádku, mezi ikonou a textem */
+  --space-sm-tight:6px;   /* -tight = těsnější půlkrok před stupněm téhož jména (husté řádky, štítky) */
   --space-sm:8px;    /* mezi řádky uvnitř karty */
+  --space-md-tight:10px;
   --space-md:12px;   /* mezi kartami; nad tlačítkem v kartě */
+  --space-lg-tight:14px;
   --space-lg:16px;   /* hlavička → obsah */
+  --space-xl-tight:20px;  /* mezi kartami na počítači */
   --space-xl:24px;   /* mezi sekcemi stránky */
   --space-2xl:32px;  /* velké předěly, patička */
   --space-3xl:48px;  /* spodní vzduch stránky */

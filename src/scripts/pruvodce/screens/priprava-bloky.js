@@ -33,13 +33,13 @@ function ibVerse(){
   const w=TEMA.tydny[Math.floor((TODAYD-1)/7)]||{};
   return `<div class="tile"><div class="ch">Tento týden</div>`
     +(w.b?`<div class="tlab">Básnička</div><div class="tval">${w.b}</div>`:'')
-    +(w.p?`<div class="tlab" style="margin-top:10px">Písnička</div><div class="tval">${w.p}</div>`:'')
+    +(w.p?`<div class="tlab" style="margin-top:var(--space-md-tight)">Písnička</div><div class="tval">${w.p}</div>`:'')
     +(!w.b&&!w.p?`<div class="note2">Básnička ani písnička zatím nejsou.</div>`:'')
-    +`<button class="btn-ghost" style="margin-top:12px" onclick="showToast('V prototypu jen náhled')">Upravit verše</button></div>`;
+    +`<button class="btn-ghost" style="margin-top:var(--space-md)" onclick="showToast('V prototypu jen náhled')">Upravit verše</button></div>`;
 }
 function ibRodice(){
   return `<div class="tile"><div class="ch">Rodiče vidí</div><div class="tlab">Hodnota měsíce</div><div class="tval">${TEMA.hodnota||'–'}</div>`
-    +(TEMA.intro?`<div class="tval" style="margin-top:8px">${TEMA.intro}</div>`:'')+`</div>`;
+    +(TEMA.intro?`<div class="tval" style="margin-top:var(--space-sm)">${TEMA.intro}</div>`:'')+`</div>`;
 }
 // činnost z nabídky bloku jako zaškrtávátko – co jsme letos s dětmi zkusili
 const ibCinnost=(b,k)=>{const on=b.hotovo.includes(k);
@@ -54,7 +54,7 @@ function ppvA(){
     +`<div class="ib-akce"><button class="btn-ghost" onclick="showToast('V prototypu jen náhled')">Upravit blok</button><button class="btn-ghost" onclick="ibUkoncit()">Ukončit a začít další</button></div></div>`;
   h+=`<div class="tile"><div class="ch">Nabídka činností<span class="c-badge">${ibPocet(b)}</span></div>`
     +`<div class="tlab">Letos jsme ještě nezkusili</div>`+idx.filter(k=>!b.hotovo.includes(k)).map(k=>ibCinnost(b,k)).join('')
-    +`<div class="tlab" style="margin-top:12px">Už jsme zkusili</div>`+idx.filter(k=>b.hotovo.includes(k)).map(k=>ibCinnost(b,k)).join('')+`</div>`;
+    +`<div class="tlab" style="margin-top:var(--space-md)">Už jsme zkusili</div>`+idx.filter(k=>b.hotovo.includes(k)).map(k=>ibCinnost(b,k)).join('')+`</div>`;
   h+=`</div><div class="ib-side">${ibVerse()}${ibRodice()}`;
   h+=`<div class="tile"><div class="ch">Další na řadě</div><div class="ib-napad"><b>${d.nazev}</b></div><div class="note2">Hodnoty ${d.hodnoty.join(', ')}. Podle ŠVP ${d.dotace}.</div></div>`;
   h+=`</div></div>`;
@@ -71,7 +71,7 @@ function ppvB(){
     const stav=x.id===IB_BEZI?'<span class="bdg st-ok">právě běží</span>':`<span class="bdg st-muted">letos: ${x.letos}</span>`;
     const ks=x.nabidka.map((_,k)=>k).filter(k=>!jen||!x.hotovo.includes(k));
     return `<div class="tile ib-karta"><div class="ib-k-top">${stav}</div><div class="ch">${x.nazev}</div>${ibChips(x)}`
-      +`<div class="tlab" style="margin-top:12px">${jen?`Nevyzkoušené (${ks.length})`:`Nabídka (${ibPocet(x)} letos)`}</div>`
+      +`<div class="tlab" style="margin-top:var(--space-md)">${jen?`Nevyzkoušené (${ks.length})`:`Nabídka (${ibPocet(x)} letos)`}</div>`
       +(ks.length?ks.map(k=>ibCinnost(x,k)).join(''):`<div class="note2">Všechno jsme letos zkusili.</div>`)+`</div>`;
   }).join('')+`</div>`;
   h+=`<div class="ib-b-dole">${ibVerse()}${ibRodice()}</div></div>`;

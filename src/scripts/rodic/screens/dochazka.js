@@ -39,7 +39,7 @@ function nahRow(n){
 function renderBalik(c){
   const celkem=balik(c), cerp=balikCerpano(c);
   return `<div class="tile"><div class="ch">Bonusové hodiny</div><div class="nahbig">${fmtHod(celkem-cerp)}</div>`
-    +`<div class="nahsub2" style="margin-top:2px">zbývá z ${fmtHod(celkem)} na školní rok 2025/26</div>`
+    +`<div class="nahsub2" style="margin-top:var(--space-2xs)">zbývá z ${fmtHod(celkem)} na školní rok 2025/26</div>`
     +`<div class="nahsub2">Počet hodin vychází z délky docházky, omluvy ho nemění. Nahradit můžete den omluvený do 20:00 předchozího dne. Polovinu hodin je potřeba vyčerpat v 1. pololetí, zbytek do 30. 6. Termín si domluvte předem se školkou.</div>`
     +`<div class="notelab">Vyčerpáno ${fmtHod(cerp)}</div>`
     +c.balikCerp.map(([kdy,co,h])=>`<div class="nahrow"><div class="nahL"><div class="naho">${co[0].toUpperCase()+co.slice(1)}</div><div class="nahv">${kdy}</div></div><b class="nah-h">− ${fmtHod(h)}</b></div>`).join('')+`</div>`;
@@ -48,7 +48,7 @@ function renderNahrady(c){
   if(jeBalik)return renderBalik(c);
   const av=dostupne(c), pl=naplanovano(c);
   let h=`<div class="tile"><div class="ch">Dostupné náhrady</div><div class="nahbig">${fmtHod(av)}</div>`;
-  if(pl)h+=`<div class="nahsub2" style="margin-top:2px">+ ${fmtHod(pl)} naplánováno (${c.nahrady.filter(n=>n.stav==='naplanovana').map(n=>n.plan).join(', ')})</div>`;
+  if(pl)h+=`<div class="nahsub2" style="margin-top:var(--space-2xs)">+ ${fmtHod(pl)} naplánováno (${c.nahrady.filter(n=>n.stav==='naplanovana').map(n=>n.plan).join(', ')})</div>`;
   // pravidlo školky slovy, aby rodič věděl, z čeho čísla jsou
   h+=`<div class="nahsub2">Náhrada je ${Math.round(NAHR.p*100)} % omluvené docházky – za každý den omluvený do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo ${celoden(SKOLA.id).prid} docházkou do 17:00; s plnou docházkou i na příměstský tábor. Propadá 30. 6.</div>`;
   const avail=c.nahrady.filter(n=>n.stav==='dostupna');

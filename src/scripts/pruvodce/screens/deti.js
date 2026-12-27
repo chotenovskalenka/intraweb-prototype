@@ -74,7 +74,7 @@ function renderDite(i){
        PLANY.map(o=>`<button class="${c.plan===o?'on':''}" onclick="setDitePlan(${i},'${o}')">${o}</button>`).join('')+`</div>`+
        `<label class="pl">Alergie</label><input class="pin" value="${esc(c.alergie||'')}" oninput="setDiteF(${i},'alergie',this.value)" placeholder="žádné">`+
        `<label class="pl">Narozeniny</label><input class="pin" value="${esc(c.nar)}" oninput="setDiteF(${i},'nar',this.value)" placeholder="D. M. RRRR">`+
-       `<div class="np" style="margin-top:9px"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</button></div>`+
+       `<div class="np" style="margin-top:var(--space-sm)"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</button></div>`+
        `<button class="btn-primary btn-block" style="margin-top:var(--space-md)" onclick="showToast('Uloženo ✓')">Uložit údaje</button>`;
   }else{
     h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
@@ -115,7 +115,7 @@ function renderDite(i){
   const zRozh=rz.map((r,k)=>[r,k]).filter(([r])=>r.interni||!r.domluva).map(([r,k])=>`<div class="rozh"><div class="rozh-top"><span class="rozhd">${r.typ} (${r.date})</span>${upr(k)}</div>${esc(r.interni||'')}${r.domluva?'':`<div class="rozh-chybi">Domluva s rodiči zatím chybí – rodič z konzultace nic nevidí.</div>`}</div>`);
   const zPozn=tp.map(p=>`<div class="rozh"><div class="rozhd">${esc(p.kdo)} (${p.date})</div>${esc(p.text)}</div>`);
   h+=`<div class="tile"><div class="ch">Poznámky týmu</div>`+([...zPozn,...zRozh].join('')||`<div class="empty-l">Zatím žádné poznámky.</div>`)
-    +`<label class="pl" style="margin-top:10px">Nová poznámka</label><textarea class="pta" id="tym-new" placeholder="upřímně – jen pro kolegy"></textarea>`
+    +`<label class="pl" style="margin-top:var(--space-md-tight)">Nová poznámka</label><textarea class="pta" id="tym-new" placeholder="upřímně – jen pro kolegy"></textarea>`
     +`<button class="btn-ghost btn-block" style="margin-top:var(--space-sm)" onclick="addTymPozn(${i})">Uložit poznámku</button></div>`;
   /* Poznámky z třídnice za celý školní rok – jako „Listy dětí" v sešitu Jaaty, podklad
      k pohovorům. Na rozdíl od Poznámek týmu (spolupráce s rodinou) jsou to denní pozorování
@@ -140,7 +140,7 @@ function renderDite(i){
   const re=rozhEdit!=null?rz[rozhEdit]:null;
   h+=`<div class="tile" id="rozh-form"><div class="ch">${re?`Upravit záznam: ${re.typ} (${re.date})`:'Nový záznam z konzultace'}</div>`
     +`<label class="pl">Co jste s rodiči domluvili <span class="vis vis-r">uvidí rodiče</span></label><textarea class="pta" id="rozh-dom" placeholder="shrnutí a doporučení na doma – můžeš doplnit později">${re?esc(re.domluva):''}</textarea>`
-    +`<label class="pl" style="margin-top:10px">Interní poznámka <span class="vis vis-t">jen tým</span></label><textarea class="pta" id="rozh-int" placeholder="co rodiče číst nemají">${re?esc(re.interni):''}</textarea>`
+    +`<label class="pl" style="margin-top:var(--space-md-tight)">Interní poznámka <span class="vis vis-t">jen tým</span></label><textarea class="pta" id="rozh-int" placeholder="co rodiče číst nemají">${re?esc(re.interni):''}</textarea>`
     +`<button class="btn-primary btn-block" style="margin-top:var(--space-sm)" onclick="addRozhovor(${i})">${re?'Uložit změny':'Uložit záznam'}</button>`
     +(re?`<button class="btn-ghost btn-block" style="margin-top:var(--space-xs)" onclick="zrusUpravuRozh()">Zrušit úpravy</button>`:'')+`</div>`;
   return h;

@@ -43,7 +43,7 @@ function renderNovinka(){
   if(n.img)h+=photoBox('nd-hero',n.img);
   h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}`;
   h+=`<h1 class="nd-t">${n.t}</h1>`;
-  h+=`<div class="newsmeta" style="margin-top:4px">${n.date}</div>`;
+  h+=`<div class="newsmeta" style="margin-top:var(--space-xs)">${n.date}</div>`;
   h+=`<div class="nd-body">`+(n.full||'').split('\n\n').map(p=>`<p class="nd-p">${p}</p>`).join('')+`</div>`;
   if(n.imgs&&n.imgs.length)h+=`<div class="nd-gal"><div class="ch">Fotky</div><div class="gal">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div></div>`;
   return h+`</div>`;

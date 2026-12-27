@@ -82,7 +82,7 @@ function renderAkForm(){
   const canSend=ok&&textOk;
   h+=`<button class="btn-primary" id="akOdeslat" onclick="akSend()" ${canSend?'':'disabled'}>Odeslat</button>`;
   h+=`</div>`;
-  if(ok)h+=`<div class="ak-warn" id="akHint" style="margin-top:8px" ${textOk?'hidden':''}>Doplňte text novinky.</div>`;
+  if(ok)h+=`<div class="ak-warn" id="akHint" style="margin-top:var(--space-sm)" ${textOk?'hidden':''}>Doplňte text novinky.</div>`;
   h+=`</div>`;
   return h;
 }

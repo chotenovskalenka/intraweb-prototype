@@ -77,7 +77,7 @@ function renderDashboard(){
 
   // Průvodci dnes (mobil: 4.)
   let blkPruvodci=`<div class="tile has-kresba t-pru"><div class="ch">${kresba('sestava','kresba-k')}Průvodci dnes</div><div class="glist">`+GUIDES_TODAY.map(i=>{const g=guides[i];return `<button class="grow" onclick="go('kontakty')">${avatar(g,30)}<span class="grow-n">${g.n}${g.uspava?' <span class="moon">☾</span>':''}</span><span class="grow-h">${g.h||''}</span></button>`;}).join('')+`</div>`;
-  if(guides.some(g=>g.uspava))blkPruvodci+=`<div class="doch-note" style="margin-top:8px">☾ = dnes uspává</div>`;
+  if(guides.some(g=>g.uspava))blkPruvodci+=`<div class="doch-note" style="margin-top:var(--space-sm)">☾ = dnes uspává</div>`;
   blkPruvodci+=`</div>`;
 
   // Básnička a písnička týdne (mobil: 5.)

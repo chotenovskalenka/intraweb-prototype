@@ -106,7 +106,7 @@ function renderPrehled(){
         +(det?`<span class="pa-pozn">${det}</span>`:'')+`</button>`;
     });
   }else{
-    blkNeprijde+=`<div class="empty" style="padding:6px">Dorazí všichni. Všichni jsme ${SKOLA.nazev}.</div>`;
+    blkNeprijde+=`<div class="empty" style="padding:var(--space-sm-tight)">Dorazí všichni. Všichni jsme ${SKOLA.nazev}.</div>`;
   }
   blkNeprijde+=`</div></div>`;
 
@@ -130,9 +130,9 @@ function renderPrehled(){
   if(wk&&(wk.b||wk.p)){
     if(wk.b)blkBasnicka+=`<div class="pa-cap">Básnička</div><div class="c-basen">${wk.b}</div>`;
     if(wk.p){const vers=(wk.p.match(/^[^.!?]*?,[^,.!?]*/)||[wk.p])[0];
-      blkBasnicka+=`<div class="pa-cap" style="margin-top:8px">Písnička</div><div class="c-basen">${vers}${vers.length<wk.p.length?'…':''}</div>`;}
+      blkBasnicka+=`<div class="pa-cap" style="margin-top:var(--space-sm)">Písnička</div><div class="c-basen">${vers}${vers.length<wk.p.length?'…':''}</div>`;}
   }else{
-    blkBasnicka+=`<div class="empty" style="padding:6px 0 0;text-align:left;font-style:normal">Pro tento týden zatím nevyplněno.</div>`;
+    blkBasnicka+=`<div class="empty" style="padding:var(--space-sm-tight) 0 0;text-align:left;font-style:normal">Pro tento týden zatím nevyplněno.</div>`;
   }
   blkBasnicka+=`<button class="cardlink" onclick="go('priprava')">Celý plán týdne<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
@@ -160,7 +160,7 @@ function renderPrehled(){
     // role pod jménem drobně, čas vpravo vždy na jednom řádku – v úzkém sloupci se „(otevírá)" a ☾ lámaly do času
     todays.forEach(x=>{const d=x.g.days[TODAY], role=[minOf(d)===prvni?'otevírá':'',x.i===usIdx?'uspává':''].filter(Boolean).join(', ');
       blkPruvodci+=`<div class="np"><span class="np-n">${x.g.n}${role?`<span class="np-r">${role}</span>`:''}</span><b>${fmt(d.s)}–${fmt(d.e)}</b></div>`;});
-  }else{blkPruvodci+=`<div class="empty" style="padding:6px">Nikdo není v sestavě.</div>`;}
+  }else{blkPruvodci+=`<div class="empty" style="padding:var(--space-sm-tight)">Nikdo není v sestavě.</div>`;}
   blkPruvodci+=`<button class="cardlink" onclick="go('pruvodci')">Celý rozpis<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
   /* Ranní trojice: na mobilu tři karty pod sebou, na desktopu jedna plocha přes celou šířku

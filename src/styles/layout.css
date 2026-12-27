@@ -1,18 +1,18 @@
 .phone{width:100%;background:var(--color-bg)}
 .screen{background:var(--color-bg);min-height:100vh}
-.scroll{padding:14px 16px 30px;min-height:100vh;display:flex;flex-direction:column}
+.scroll{padding:var(--space-lg-tight) var(--space-lg) 30px;min-height:100vh;display:flex;flex-direction:column}
 .scroll>#content{flex:1}
-.topbar{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.topbar{display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-md)}
 /* Otvírák menu: tři linky + popisek „Menu". Samotný glyf ☰ respondenti přehlíželi,
    proto je pod ním slovo; prostřední linka je kratší (viz design systém). */
 .burger{min-width:44px;min-height:44px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
-  border:none;background:none;cursor:pointer;padding:2px 4px;margin-left:-4px;font-family:var(--font-sans)}
-.burger-ic{display:flex;flex-direction:column;gap:4px;width:22px}
+  border:none;background:none;cursor:pointer;padding:var(--space-2xs) var(--space-xs);margin-left:calc(-1 * var(--space-xs));font-family:var(--font-sans)}
+.burger-ic{display:flex;flex-direction:column;gap:var(--space-xs);width:22px}
 .burger-ic i{display:block;height:2.5px;border-radius:2px;background:var(--color-primary-strong)}
 .burger-ic i:nth-child(2){width:62%}
 .burger-lb{font-size:var(--text-micro);font-weight:700;color:var(--color-primary-strong);line-height:1}
 .ttl{font-family:var(--font-serif);font-size:var(--text-title);color:var(--color-primary-strong)}
-.role{font-size:var(--text-micro);font-weight:500;color:var(--color-primary);background:var(--soft-primary);border:1px solid var(--edge-primary);padding:5px 10px;border-radius:var(--radius-full);white-space:nowrap;font-family:var(--font-sans);cursor:pointer}
+.role{font-size:var(--text-micro);font-weight:500;color:var(--color-primary);background:var(--soft-primary);border:1px solid var(--edge-primary);padding:var(--space-xs) var(--space-md-tight);border-radius:var(--radius-full);white-space:nowrap;font-family:var(--font-sans);cursor:pointer}
 /* Štítek je zároveň přepínač role → dotykový cíl 44 px přes ::before, aby vizuál zůstal
    drobný (stejný trik jako u .chk v docházce). */
 .role{position:relative}
@@ -20,22 +20,22 @@
 /* průvodce bez práv hospodářky – štítek zešedne, aby bylo poznat, proč nejde editovat */
 .role.role-ro{color:var(--color-text-muted);background:var(--color-surface-2);border-color:var(--color-border-strong)}
 .scrim{position:fixed;inset:0;background:rgba(31,42,46,.42);z-index:5;display:none}.scrim.on{display:block}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:76%;max-width:300px;background:var(--color-surface);z-index:6;transform:translateX(-101%);transition:.22s;padding:20px 0 14px;box-shadow:6px 0 28px rgba(0,0,0,.16);overflow-y:auto;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:76%;max-width:300px;background:var(--color-surface);z-index:6;transform:translateX(-101%);transition:.22s;padding:var(--space-xl-tight) 0 var(--space-lg-tight);box-shadow:6px 0 28px rgba(0,0,0,.16);overflow-y:auto;display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.dh{display:flex;align-items:center;gap:10px;font-family:var(--font-serif);font-size:var(--text-heading);font-weight:700;color:var(--color-primary-strong);padding:0 20px 14px;border-bottom:1px solid var(--color-border);margin-bottom:8px}
+.dh{display:flex;align-items:center;gap:var(--space-md-tight);font-family:var(--font-serif);font-size:var(--text-heading);font-weight:700;color:var(--color-primary-strong);padding:0 var(--space-xl-tight) var(--space-lg-tight);border-bottom:1px solid var(--color-border);margin-bottom:var(--space-sm)}
 .dh .brand-mark{width:32px;height:32px;flex:none;object-fit:contain}
 /* Zavření menu. Klepnutí vedle draweru ho zavře taky, ale nic to neříká – proto viditelný ✕.
    Na desktopu je sidebar stálý, tam tlačítko nedává smysl (skrývá se s celým drawerem). */
 .dclose{margin-left:auto;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
-  border:none;background:none;font-size:var(--text-title);line-height:1;color:var(--color-text);cursor:pointer;margin-right:-10px}
+  border:none;background:none;font-size:var(--text-title);line-height:1;color:var(--color-text);cursor:pointer;margin-right:calc(-1 * var(--space-md-tight))}
 .dh small{display:block;font-family:var(--font-sans);font-size:var(--text-micro);color:var(--color-text-muted);font-weight:400}
-.ditem{display:flex;align-items:center;gap:11px;min-height:44px;padding:12px 20px;font-size:var(--text-action);color:var(--color-text);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:var(--font-sans)}
+.ditem{display:flex;align-items:center;gap:var(--space-md);min-height:44px;padding:var(--space-md) var(--space-xl-tight);font-size:var(--text-action);color:var(--color-text);cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:var(--font-sans)}
 .ditem.on{background:var(--soft-primary);color:var(--color-primary);font-weight:600}
 .ditem .ic{width:18px;text-align:center;opacity:.7}
-.dfoot{margin-top:auto;padding-top:8px;border-top:1px solid var(--color-border)}
+.dfoot{margin-top:auto;padding-top:var(--space-sm);border-top:1px solid var(--color-border)}
 .dfoot-acc{display:flex;flex-direction:column;line-height:var(--leading-snug)}
 .dfoot-acc small{font-weight:400;color:var(--color-text-muted);font-size:var(--text-micro)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-body);font-weight:600;padding:11px 20px;border-radius:var(--radius-full);opacity:0;pointer-events:none;transition:.22s;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-body);font-weight:600;padding:var(--space-md) var(--space-xl-tight);border-radius:var(--radius-full);opacity:0;pointer-events:none;transition:.22s;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Desktop (≥900px): responzivní shell – trvalý levý sidebar + obsah, který plyne
@@ -46,15 +46,15 @@
   .screen{display:flex;align-items:flex-start}
   /* drawer = trvalý sidebar v toku (ne fixed overlay) */
   .drawer{position:sticky;top:0;left:auto;bottom:auto;transform:none;width:250px;max-width:250px;
-    flex:none;height:100vh;border-radius:0;box-shadow:none;border-right:1px solid var(--color-border);z-index:1;padding:24px 0 16px}
+    flex:none;height:100vh;border-radius:0;box-shadow:none;border-right:1px solid var(--color-border);z-index:1;padding:var(--space-xl) 0 var(--space-lg)}
   .scrim{display:none!important}
   .burger{display:none}
   .dclose{display:none}   /* sidebar je tu stálý – není co zavírat */
-  .scroll{flex:1;min-width:0;max-width:1060px;margin:0 auto;padding:26px 36px 48px}
-  .topbar{margin-bottom:20px}
+  .scroll{flex:1;min-width:0;max-width:1060px;margin:0 auto;padding:var(--space-xl) 36px var(--space-3xl)}
+  .topbar{margin-bottom:var(--space-xl-tight)}
   /* obsah do dvou vyvážených sloupců (fokus, ne rozsyp) */
-  #content{column-count:2;column-gap:24px}
-  #content > *{break-inside:avoid;margin-bottom:20px}
+  #content{column-count:2;column-gap:var(--space-xl)}
+  #content > *{break-inside:avoid;margin-bottom:var(--space-xl-tight)}
   /* karty na desktopu dostanou jemný stín pro definici (na krémovém pozadí jinak splývají) */
   #content > .tile,#content > .newsitem,#content > .newsbox,.dash3 .tile{box-shadow:0 1px 3px rgba(31,42,46,.06)}
   /* prvky přes celou šířku (přehledové hlavičky, akce, sekce, seznamy docházky) */
@@ -65,5 +65,5 @@
   /* široké seznamy/tabulky (docházka apod.) – jeden sloupec, ne masonry rozdělení */
   /* .tlab jako přímý potomek #content = nadpis sekce (ne popisek uvnitř karty) → přes celou šířku */
   #content > .search,#content > .weekbox,#content > .rosterbox,#content > .ctxhead,#content > .tabs,
-  #content > .tlab,#content > .dite-head{column-span:all;margin-bottom:12px}
+  #content > .tlab,#content > .dite-head{column-span:all;margin-bottom:var(--space-md)}
 }

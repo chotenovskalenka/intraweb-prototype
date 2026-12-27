@@ -109,12 +109,12 @@ function temaBlock(){
   } else {
     h+=`<div class="empty" style="margin:0">Pro ${o.label.toLowerCase()} zatím není nahraný plakát na nástěnku.</div>`;
   }
-  if(!ro)h+=`<label class="addbtn" style="display:block;text-align:center;margin-top:9px">+ Nahrát ${plakaty.length?'nový ':''}plán (PDF/JPG/PNG)<input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="setTemaFile(this)"></label>`;
+  if(!ro)h+=`<label class="addbtn" style="display:block;text-align:center;margin-top:var(--space-sm)">+ Nahrát ${plakaty.length?'nový ':''}plán (PDF/JPG/PNG)<input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="setTemaFile(this)"></label>`;
   h+=`</div></div><div class="tema-text">`;
   // téma měsíce
   h+=`<div class="tile"><div class="ch">Téma měsíce</div>`;
   if(ro){
-    h+=`<div class="tlab">Hodnota měsíce</div><div class="tval">${t.hodnota||'–'}</div>`+(t.intro?`<div class="tval" style="margin-top:8px">${t.intro}</div>`:'');
+    h+=`<div class="tlab">Hodnota měsíce</div><div class="tval">${t.hodnota||'–'}</div>`+(t.intro?`<div class="tval" style="margin-top:var(--space-sm)">${t.intro}</div>`:'');
   }else{
     h+=`<label class="pl">Hodnota měsíce</label><input class="pin" value="${esc(t.hodnota)}" oninput="setTemaH(this.value)" placeholder="např. nadšení">`+
       `<label class="pl">Text pro rodiče</label><textarea class="pta" oninput="setTemaIntro(this.value)" placeholder="čím měsíc žijeme – pár vět…">${escTa(t.intro||'')}</textarea>`+
@@ -126,7 +126,7 @@ function temaBlock(){
     h+=`<div class="tile"><div class="ch">${i+1}. týden</div>`;
     if(ro){
       h+=(w.b?`<div class="tlab">Básnička</div><div class="tval">${w.b}</div>`:'')+
-         (w.p?`<div class="tlab" style="margin-top:8px">Písnička</div><div class="tval">${w.p}</div>`:'')+
+         (w.p?`<div class="tlab" style="margin-top:var(--space-sm)">Písnička</div><div class="tval">${w.p}</div>`:'')+
          ((!w.b&&!w.p)?`<div class="note2">–</div>`:'');
     }else{
       h+=`<label class="pl">Básnička</label><textarea class="pta" oninput="setTemaB(${i},this.value)" placeholder="text básničky…">${escTa(w.b)}</textarea>`+

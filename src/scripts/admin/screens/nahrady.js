@@ -89,7 +89,7 @@ function renderNahradaDite(c){
   h+=`<div class="nh-2">`;
   h+=`<div class="tile"><div class="ch">Vznik z omluvených absencí</div>`
     +c.vznik.map(v=>`<div class="np"><span>${v.mes} <span class="dt-no">(omluveno ${fmtHod(v.omluvenoH)} h)</span></span><b>${pr.typ==='procento'?'+ '+fmtHod(v.omluvenoH*pr.p)+' h':'<span class="dt-no">–</span>'}</b></div>`).join('')
-    +(pr.typ==='balik'?`<div class="note2" style="margin-top:6px">Maata má pevný roční balík ${rocniH(pr,c)} h – omluvy ho nezvyšují, jen se evidují.</div>`:'')+`</div>`;
+    +(pr.typ==='balik'?`<div class="note2" style="margin-top:var(--space-sm-tight)">Maata má pevný roční balík ${rocniH(pr,c)} h – omluvy ho nezvyšují, jen se evidují.</div>`:'')+`</div>`;
   h+=`<div class="tile"><div class="ch">Čerpání</div>`
     +(c.cerp.length?c.cerp.map(x=>`<div class="np"><span>${x.datum}: ${x.popis}<span class="nh-kdo">zadal(a) ${x.kdo}${x.obs?`, obsazenost třídy ${x.obs}`:''}</span></span><b>− ${fmtHod(x.h)} h</b></div>`).join('')
       :`<div class="empty-l">Za celý rok nic nevyčerpáno.</div>`)+`</div>`;

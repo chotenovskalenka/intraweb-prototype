@@ -30,7 +30,7 @@ function pickerHTML(pool,sel,group,fnGroup,fnTog,query,fnQuery){
   return h;
 }
 function souhrnHTML(n,castka,popisek,akce){
-  return `<div class="tile" style="margin-top:11px"><div class="np"><span>Vybráno dětí</span><b>${n}</b></div>`+
+  return `<div class="tile" style="margin-top:var(--space-md)"><div class="np"><span>Vybráno dětí</span><b>${n}</b></div>`+
     `<div class="np"><span>${popisek}</span><b>${(n*castka).toLocaleString('cs-CZ')} Kč</b></div></div>`+akce;
 }
 function spanDay(a){let d=a.day;const end=a.dayEnd||a.day;while(d<=end&&isWE(d))d++;return d;}
@@ -41,7 +41,7 @@ function renderFond(){
   const paidAkce=[...AKCE].filter(a=>a.paid>0).sort((a,b)=>a.day-b.day);
   let h=`<div class="doch">`;
   h+=`<div class="vhead">Placené akce</div>`;
-  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${esc(a.name)}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:6px 10px">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
+  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${esc(a.name)}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:var(--space-sm-tight) var(--space-md-tight)">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
   // „+ Přidat čerpání" je v topbaru (core.js) – stejně jako „+ Nová akce" a „+ Nová novinka"
   h+=`<div class="vhead">Zůstatky dětí</div>`;
   const list=fondList();
@@ -89,7 +89,7 @@ function renderOdecet(){
   let h=`<div class="doch"><button class="back" onclick="cancelOdecet()">← Zpět na fond</button>`;
   h+=`<div class="tile"><div class="ch">Odečet po akci</div><div class="aname" style="font-size:var(--text-title)">${esc(a.name)}</div>`+
     `<div class="ameta">${dayLbl(a)}, ${a.paid} Kč/dítě</div>`+
-    `<div class="np" style="border-top:1px solid var(--color-border);margin-top:8px;padding-top:9px"><span>Přítomných ${d}. 6.</span><b>${present.length}</b></div></div>`;
+    `<div class="np" style="border-top:1px solid var(--color-border);margin-top:var(--space-sm);padding-top:var(--space-sm)"><span>Přítomných ${d}. 6.</span><b>${present.length}</b></div></div>`;
   h+=pickerHTML(present,odecet.sel,odecet.group,'setOdGroup','togOdChild',odQuery,'onOdSearch');
   h+=souhrnHTML(odecet.sel.size,a.paid,'Strhne se celkem',
     `<button class="btn-primary tema-save" onclick="confirmOdecet()">Strhnout z fondu</button>`);

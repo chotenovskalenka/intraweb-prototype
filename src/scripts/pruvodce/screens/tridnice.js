@@ -127,7 +127,7 @@ function trRenderKDetem(d){
   let h=`<div class="zona zona-int tr-kdetem" id="tr-kdetem"><div class="zona-h"><span class="zona-t">K dětem</span>`
     +`<span class="zona-s">Jen pro tým – rodiče to nevidí a do tisku třídnice to nejde.</span></div><div class="tile">`;
   h+=poz.length?poz.map(trRenderPozn).join('')
-    :`<div class="empty" style="padding:4px 0 8px;text-align:left">K tomuhle dni zatím žádná poznámka.</div>`;
+    :`<div class="empty" style="padding:var(--space-xs) 0 var(--space-sm);text-align:left">K tomuhle dni zatím žádná poznámka.</div>`;
   if(trNoteForm){
     const deti=data.map((c,i)=>({c,i})).sort(byAlpha);
     h+=`<div class="tr-kd-form"><label class="pl" for="trn-dite">Dítě</label>`
@@ -230,7 +230,7 @@ function trRenderTyden(){
   h+=`<div class="tile"><div class="tr-fh"><label class="ch" for="trt-uz">Uzavření týdne</label><span class="tr-kdo" id="trk-uz">${trKdyLbl(u)}</span></div>`
     +(konec||u
       ? `<textarea class="pta" id="trt-uz" placeholder="Co se za týden povedlo, co příště jinak, na co se připravit dřív." oninput="trSetUz(this.value)">${escTa(u?u.t:'')}</textarea>`
-      : `<div class="empty" style="padding:6px 0 0;text-align:left">Píše se po posledním dni týdne.</div>`)
+      : `<div class="empty" style="padding:var(--space-sm-tight) 0 0;text-align:left">Píše se po posledním dni týdne.</div>`)
     +`</div>`;
   // úkoly – v Jaatě sloupec „Je třeba zařídit + kdo to udělá"
   const lidi=[...guides,...ZAZEMI].map(g=>g.n);
@@ -246,7 +246,7 @@ function trRenderTyden(){
     +`<select class="pin" id="tru-k" aria-label="Kdo to udělá">${lidi.map(n=>`<option${n===ja().n?' selected':''}>${n}</option>`).join('')}</select>`
     +`<button class="btn-ghost" onclick="trUkolAdd()">Přidat</button></div>`;
   h+=otevrene.length?otevrene.map(ukolHTML).join('')
-    :`<div class="empty" style="padding:8px 0 4px;text-align:left">${hotove.length?'Všechno je zařízené.':'Zatím nic.'}</div>`;
+    :`<div class="empty" style="padding:var(--space-sm) 0 var(--space-xs);text-align:left">${hotove.length?'Všechno je zařízené.':'Zatím nic.'}</div>`;
   if(hotove.length){
     h+=`<button class="tr-hotove-h" onclick="trHotoveToggle()" aria-expanded="${trHotoveOtevrene}">Hotovo (${hotove.length}) <span aria-hidden="true">${trHotoveOtevrene?'⌃':'›'}</span></button>`;
     if(trHotoveOtevrene)h+=hotove.map(ukolHTML).join('');

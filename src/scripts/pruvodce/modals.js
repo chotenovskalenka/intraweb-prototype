@@ -31,7 +31,7 @@ function cellModalHTML(){
     :[['C','Celodenní'],['D','Dopolední'],['O','Odpolední'],['OM','Omluveno'],['','Nepřítomen']];
   const cur=cellM.oml?(today?'omluveno':'OM'):today?c.status:getCode(c,d);
   return `<div class="modal-scrim" onclick="if(event.target===this)closeCell()"><div class="modal">
-    <h3>Docházka – ${c.n}</h3><div class="pl" style="margin-top:-2px">${DOW[wd(d)]} ${d}. 6.${today?' (dnes)':''}</div>${d<TODAYD?'<div class="note2 note-info" style="padding:8px 11px;border-radius:var(--radius-sm);border:1px solid var(--edge-primary)">Zpětná oprava uzavřeného dne – vidí ji vedení.</div>':''}
+    <h3>Docházka – ${c.n}</h3><div class="pl" style="margin-top:calc(-1 * var(--space-2xs))">${DOW[wd(d)]} ${d}. 6.${today?' (dnes)':''}</div>${d<TODAYD?'<div class="note2 note-info" style="padding:var(--space-sm) var(--space-md);border-radius:var(--radius-sm);border:1px solid var(--edge-primary)">Zpětná oprava uzavřeného dne – vidí ji vedení.</div>':''}
     <div class="pchips">${opts.map(o=>`<button class="${cur===o[0]?'on':''}" onclick="setCell('${o[0]}')">${o[1]}</button>`).join('')}</div>
     ${cellM.oml?`<label class="pl" for="cell-duv">Důvod absence</label><select class="pin" id="cell-duv" onchange="cellM.duvod=this.value">${duvodVolby(cellM.duvod)}</select>`:''}
     <div class="mbtns"><button class="btn-ghost" onclick="closeCell()">Zavřít</button>${cellM.oml?'<button class="btn-primary" onclick="saveCellOml()">Uložit omluvu</button>':''}</div>
@@ -53,8 +53,8 @@ function akceModalHTML(){
 function shiftModalHTML(){
   const m=shiftM,g=shiftTyden(shiftT)[m.gi];
   return `<div class="modal-scrim" onclick="if(event.target===this)closeShift()"><div class="modal">
-    <h3>${g.n}</h3><div class="pl" style="margin-top:-2px">${DOW[m.di]} ${SHIFT_TYDNY[shiftT].od+m.di}. ${SHIFT_TYDNY[shiftT].m}.</div>
-    <div class="mini" style="margin-bottom:6px"><button class="${m.on?'on':''}" onclick="setShiftOn(true)">Přijde</button><button class="${!m.on?'on':''}" onclick="setShiftOn(false)">Nepřijde</button></div>
+    <h3>${g.n}</h3><div class="pl" style="margin-top:calc(-1 * var(--space-2xs))">${DOW[m.di]} ${SHIFT_TYDNY[shiftT].od+m.di}. ${SHIFT_TYDNY[shiftT].m}.</div>
+    <div class="mini" style="margin-bottom:var(--space-sm-tight)"><button class="${m.on?'on':''}" onclick="setShiftOn(true)">Přijde</button><button class="${!m.on?'on':''}" onclick="setShiftOn(false)">Nepřijde</button></div>
     ${m.on?`<label class="pl">Příchod</label><input class="pin" type="time" value="${m.s}" oninput="setShiftF('s',this.value)"><label class="pl">Odchod</label><input class="pin" type="time" value="${m.e}" oninput="setShiftF('e',this.value)">`
     :`<label class="pl">Důvod (nepovinné)</label><select class="selin" style="width:100%" onchange="setShiftF('reason',this.value)"><option value="">–</option>${OFFREASONS.map(o=>`<option value="${o}" ${m.reason===o?'selected':''}>${o}</option>`).join('')}</select>`}
     <div class="mbtns"><button class="btn-ghost" onclick="closeShift()">Zrušit</button><button class="btn-primary" onclick="saveShift()">Uložit</button></div>
@@ -183,7 +183,7 @@ function seznamModalHTML(){
   return `<div class="modal-scrim" onclick="if(event.target===this)closeSeznam()"><div class="modal">
     <h3>Nový seznam dětí</h3>
     <label class="pl">Název</label><input class="pin" id="sez-nazev" value="${esc(m.nazev)}" placeholder="např. Tanečky, výjezd do ZOO" oninput="seznamM.nazev=this.value">
-    <label class="pl" style="margin-top:10px">Děti <span class="cnt">${m.deti.size}</span></label>
+    <label class="pl" style="margin-top:var(--space-md-tight)">Děti <span class="cnt">${m.deti.size}</span></label>
     <div class="rosterbox sez-box">${rows}</div>
     <div class="mbtns"><button class="btn-ghost" onclick="closeSeznam()">Zrušit</button><button class="btn-primary" onclick="ulozSeznam()">Uložit seznam</button></div>
   </div></div>`;
@@ -211,8 +211,8 @@ function vzkazModalHTML(){
   return `<div class="modal-scrim" onclick="if(event.target===this)closeVzkaz()"><div class="modal">
     <h3>Vzkaz rodičům${c&&m.pevne?` – ${kratke(c)}`:''}</h3><div class="abs-sub">Uvidí ho jen rodiče tohoto dítěte, na přehledu v aplikaci.</div>
     ${vyber}
-    <label class="pl" style="margin-top:10px">Na který den</label><input class="pin" type="date" value="${vzISO(m.den)}" min="${vzISO(TODAYD)}" max="${vzISO(30)}" onchange="vzkazDen(this.value)">
-    <label class="pl" style="margin-top:10px">Vzkaz</label><textarea class="pta" id="vzk-text" placeholder="např. zítra prosíme holínky a náhradní ponožky" oninput="vzkazM.text=this.value">${esc(m.text)}</textarea>
+    <label class="pl" style="margin-top:var(--space-md-tight)">Na který den</label><input class="pin" type="date" value="${vzISO(m.den)}" min="${vzISO(TODAYD)}" max="${vzISO(30)}" onchange="vzkazDen(this.value)">
+    <label class="pl" style="margin-top:var(--space-md-tight)">Vzkaz</label><textarea class="pta" id="vzk-text" placeholder="např. zítra prosíme holínky a náhradní ponožky" oninput="vzkazM.text=this.value">${esc(m.text)}</textarea>
     <div class="mbtns"><button class="btn-ghost" onclick="closeVzkaz()">Zrušit</button><button class="btn-primary" onclick="ulozVzkaz()">Odeslat rodičům</button></div>
   </div></div>`;
 }

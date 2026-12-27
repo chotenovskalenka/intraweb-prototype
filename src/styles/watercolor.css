@@ -9,7 +9,7 @@
 .drawer{padding-top:0}
 .drawer .dh{
   background:linear-gradient(var(--wc-veil-1),var(--wc-veil-2)),var(--wc-brand) center/cover no-repeat;
-  padding:18px 20px;border-bottom:none;margin-bottom:10px;
+  padding:var(--space-lg) var(--space-xl-tight);border-bottom:none;margin-bottom:var(--space-md-tight);
 }
 .drawer .brand-mark{width:56px;height:56px}
 .drawer .brand-txt{color:#141414;font-size:var(--text-display);font-weight:800;line-height:var(--leading-tight)}
@@ -17,7 +17,7 @@
 .sidebar{padding-top:0}
 .sidebar .sb-brand{
   background:linear-gradient(var(--wc-veil-1),var(--wc-veil-2)),var(--wc-brand) center/cover no-repeat;
-  padding:18px 22px;border-bottom:none;margin-bottom:10px;
+  padding:var(--space-lg) var(--space-xl);border-bottom:none;margin-bottom:var(--space-md-tight);
 }
 .sidebar .brand-mark{width:56px;height:56px}
 .sidebar .brand-txt{color:#141414;font-size:var(--text-display);font-weight:800;line-height:var(--leading-tight)}

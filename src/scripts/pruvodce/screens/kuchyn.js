@@ -128,7 +128,7 @@ function renderKuchyn(){
   h+=`<div class="kuch-tabwrap"><table class="dtab kuch-tab"><thead><tr><th><span>Školka</span></th><th><span>Dop. svačina</span></th><th><span>Oběd</span></th><th><span>Objednáno</span></th><th><span>Navíc</span></th><th><span>Odp. svačina</span></th><th><span>Alergie dnes</span></th><th></th></tr></thead><tbody>`
     +sk.map(s=>`<tr><td>${kuchSkolkaBtn(s)}</td><td>${bunka(s,0,`${s.dop}${kuchAuto(s,'dop')}`)}</td><td>${bunka(s,1,`<b>${s.obed}</b>${s.vyzv?` <span class="dt-no">(${s.vyzv} k vyzv.)</span>`:''}${kuchAuto(s,'obed')}`)}</td><td>${s.objednano}</td><td>${navic(s)?`<b class="kuch-navic">${navic(s)}</b>`:'<span class="dt-no">–</span>'}</td><td>${bunka(s,2,`${s.odp}${kuchAuto(s,'odp')}`)}</td><td class="kuch-al">${algTxt(s.alergie)}</td>${kuchUpravuje('dnes',s)?`<td>${kuchAkce()}</td>`:`<td class="kuch-td">${kuchTlacitko('dnes',s)}</td>`}</tr>`).join('')
     +`</tbody></table></div>`;
-  h+=`<div class="note2" style="margin-top:8px">„Navíc" = obědy objednané včera, které dnes nikdo nesní – dítě ráno nedorazilo. Svačiny chystá každá školka sama podle aktuálního čísla, proto u nich nic navíc nevzniká. Klepnutím na školku zobrazíš, co se vaří a kdo má alergii.</div></div>`;
+  h+=`<div class="note2" style="margin-top:var(--space-sm)">„Navíc" = obědy objednané včera, které dnes nikdo nesní – dítě ráno nedorazilo. Svačiny chystá každá školka sama podle aktuálního čísla, proto u nich nic navíc nevzniká. Klepnutím na školku zobrazíš, co se vaří a kdo má alergii.</div></div>`;
 
   // ── zítřek: jen stav, počty a mail kuchyni mají vlastní sekci (objednavka.js) ──
   const ks=objCelkem(sk);
@@ -165,14 +165,14 @@ function renderKuchSkolku(){
   h+=`<div class="dcol"><div class="tile"><div class="ch">Oběd k vyzvednutí</div>`
     +(p&&p.vyzv.length?p.vyzv.map(c=>`<div class="np"><span>${kratke(c)}</span><b>1 porce</b></div>`).join('')
       :`<div class="empty-l">Dnes si nikdo oběd nevyzvedává.</div>`)
-    +`<div class="note2" style="margin-top:8px">Rodič omluveného dítěte si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
+    +`<div class="note2" style="margin-top:var(--space-sm)">Rodič omluveného dítěte si může oběd vyzvednout – odpoledne propadá.</div></div></div>`;
   const al=p?p.jedi.filter(c=>c.alergie).sort((a,b)=>a.n.localeCompare(b.n,'cs')):[];
   h+=`<div class="dcol"><div class="tile"><div class="ch">Alergie na výdej (dnes ve školce)</div>`
     +(p?(al.length?al.map(c=>`<div class="np"><span>${kratke(c)}</span><b class="kuch-al">${c.alergie}</b></div>`).join('')
         :`<div class="empty-l">Dnes žádné dítě s alergií.</div>`)
       +`<button class="btn-ghost btn-block" style="margin-top:var(--space-sm)" onclick="alergiePDF(true)">Vytisknout na výdej (PDF)</button>`
       :s.alergie.map(([n,c])=>`<div class="np"><span class="kuch-al">${n}</span><b>${c} ${detiPl(c)}</b></div>`).join('')
-        +`<div class="note2" style="margin-top:8px">Jména dětí má v prototypu jen Vhaaji.</div>`)
+        +`<div class="note2" style="margin-top:var(--space-sm)">Jména dětí má v prototypu jen Vhaaji.</div>`)
     +`</div></div>`;
   return h+`</div></div>`;
 }

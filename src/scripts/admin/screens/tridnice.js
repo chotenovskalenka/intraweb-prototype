@@ -247,15 +247,15 @@ function traRenderDetail(){
   h+=`</tbody></table></div>`;
   h+=`<div class="tile"><div class="ch">Uzavření týdne</div>`
     +(r.uzavreni?`<div class="tval">${esc(r.uzavreni)}</div>`
-      :`<div class="empty" style="text-align:left;padding:4px 0">${r.uzavreniChybi?'Uzavření týdne chybí.':'Píše se po posledním dni týdne.'}</div>`)+`</div>`;
+      :`<div class="empty" style="text-align:left;padding:var(--space-xs) 0">${r.uzavreniChybi?'Uzavření týdne chybí.':'Píše se po posledním dni týdne.'}</div>`)+`</div>`;
   // poznámky k dětem – interní blok, v tisku pro inspekci chybí celý (no-print)
   const si=SKOLKY.findIndex(s=>s.id===traDetail), poz=traPoznamky(r,si,traWeek);
   h+=`<div class="tile tra-int no-print"><div class="tra-int-h"><span class="ch">Poznámky k dětem</span>`
     +`<span class="tra-int-s">Jen interně – do tisku pro inspekci nejdou. Píšou je průvodci v zápisu dne.</span></div>`;
-  h+=poz.length?`<div class="tra-sum" style="margin-bottom:6px">Poznámka u <b>${poz.length} z ${obsazeno(r.sk)}</b> dětí</div>`
+  h+=poz.length?`<div class="tra-sum" style="margin-bottom:var(--space-sm-tight)">Poznámka u <b>${poz.length} z ${obsazeno(r.sk)}</b> dětí</div>`
     +poz.map(({c,pozn})=>`<div class="tra-kd"><div class="tra-kd-n">${esc(c.n+' '+c.sur)}${r.sk.tridy.length>1&&c.trida?` <span class="tra-kd-t">(${esc(c.trida)})</span>`:''}</div>`
       +pozn.map(p=>`<div class="tra-ev-r"><span class="tra-ev-d">${traDenLbl(p.den)}</span><span class="odst-tx">${esc(p.t)} <span class="tra-kd-t">(${esc(p.kdo)})</span></span></div>`).join('')+`</div>`).join('')
-    :`<div class="empty" style="text-align:left;padding:4px 0">K dětem tento týden nic.</div>`;
+    :`<div class="empty" style="text-align:left;padding:var(--space-xs) 0">K dětem tento týden nic.</div>`;
   h+=`</div>`;
   return h;
 }

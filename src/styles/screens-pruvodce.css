@@ -1,27 +1,27 @@
 .specbar{background:var(--wash-accent);border:1px solid var(--edge-accent);border-radius:var(--radius-lg);padding:var(--space-md) var(--space-lg);margin-bottom:var(--space-md)}
-.spectit{font-size:var(--text-micro);text-transform:uppercase;letter-spacing:.04em;color:var(--color-accent-ink);font-weight:600;margin-bottom:6px}
-.specnums{display:flex;gap:16px;font-size:var(--text-small);color:var(--color-text)}.specnums b{font-family:var(--font-serif);font-size:var(--text-title);color:var(--color-primary-strong);margin-right:4px}
-.temanav{display:flex;gap:6px;margin-bottom:10px}
-.temanav button{flex:1;min-height:44px;border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-meta);font-weight:500;color:var(--color-text-muted);padding:10px 4px;border-radius:var(--radius-md);cursor:pointer}
+.spectit{font-size:var(--text-micro);text-transform:uppercase;letter-spacing:.04em;color:var(--color-accent-ink);font-weight:600;margin-bottom:var(--space-sm-tight)}
+.specnums{display:flex;gap:var(--space-lg);font-size:var(--text-small);color:var(--color-text)}.specnums b{font-family:var(--font-serif);font-size:var(--text-title);color:var(--color-primary-strong);margin-right:var(--space-xs)}
+.temanav{display:flex;gap:var(--space-sm-tight);margin-bottom:var(--space-md-tight)}
+.temanav button{flex:1;min-height:44px;border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-meta);font-weight:500;color:var(--color-text-muted);padding:var(--space-md-tight) var(--space-xs);border-radius:var(--radius-md);cursor:pointer}
 .temanav button.on{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
-.frow{display:flex;gap:11px;align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:11px 13px;margin-bottom:7px}
-.odbtn{flex-shrink:0;min-height:44px;background:var(--color-primary);color:var(--color-on-primary);border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;padding:8px 15px;border-radius:var(--radius-sm);cursor:pointer}
+.frow{display:flex;gap:var(--space-md);align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-md) var(--space-md);margin-bottom:var(--space-sm)}
+.odbtn{flex-shrink:0;min-height:44px;background:var(--color-primary);color:var(--color-on-primary);border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;padding:var(--space-sm) var(--space-lg);border-radius:var(--radius-sm);cursor:pointer}
 /* Storno čerpání je oprava, ne hlavní akce – .ghostred z components.css tu prohrávalo
    pořadím souborů, proto explicitně. */
 .odbtn.ghostred{background:transparent;border:1px solid var(--edge-danger);color:var(--color-danger);font-weight:500}
-.gchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.gchip{display:flex;align-items:center;gap:7px;border:1px solid var(--color-border-strong);background:var(--color-surface-2);border-radius:var(--radius-full);padding:5px 13px 5px 5px;font-size:var(--text-small);font-weight:500}
-.rozh{font-size:var(--text-small);line-height:var(--leading-normal);padding:8px 0;border-top:1px solid var(--color-border);color:var(--color-text)}.rozh:first-of-type{border-top:none}
-.rozhd{font-size:var(--text-micro);color:var(--color-primary);font-weight:600;margin-bottom:2px}
+.gchips{display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-xs)}
+.gchip{display:flex;align-items:center;gap:var(--space-sm);border:1px solid var(--color-border-strong);background:var(--color-surface-2);border-radius:var(--radius-full);padding:var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);font-size:var(--text-small);font-weight:500}
+.rozh{font-size:var(--text-small);line-height:var(--leading-normal);padding:var(--space-sm) 0;border-top:1px solid var(--color-border);color:var(--color-text)}.rozh:first-of-type{border-top:none}
+.rozhd{font-size:var(--text-micro);color:var(--color-primary);font-weight:600;margin-bottom:var(--space-2xs)}
 /* Docházka – desktop layout ve stylu Přehledu (hlavička + dva panely), ať to není roztáhlý mobil */
-.doch-head .dh-t{margin:0 0 12px}
-.doch-head .btn-primary{flex:0 0 auto;padding:12px 20px}
-.doch-mealsfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--color-border)}
+.doch-head .dh-t{margin:0 0 var(--space-md)}
+.doch-head .btn-primary{flex:0 0 auto;padding:var(--space-md) var(--space-xl-tight)}
+.doch-mealsfoot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md-tight);flex-wrap:wrap;margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--color-border)}
 .doch-info .np{font-size:var(--text-small)}
-.doch-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:0}
+.doch-counts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);overflow:visible;padding:0}
 .doch-counts .tab{flex:none}
 /* legenda kódů (týden) měla nulu dole a lepila se na hledání */
-.doch>.legend{margin-bottom:8px}
+.doch>.legend{margin-bottom:var(--space-sm)}
 .dn-cur{font-style:normal}
 /* Týdenní rytmus jako rozvrh (jen desktop – na mobilu zůstává stoh řádků, .ryt* jsou tam
    průhledné obaly). Sekce se vysazuje z masonry #content, aby týden byl v jedné řadě. */
@@ -42,47 +42,47 @@
   .tema-arch>.tile{margin-bottom:0}
   .tema-save{width:auto;min-width:280px;margin-top:var(--space-lg)}
   #content > .doch{column-span:all;margin-bottom:0}
-  .doch-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .doch-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg);flex-wrap:wrap;margin-bottom:var(--space-lg)}
   .doch-head .dh-t{margin:0}
   .doch-head .switch{width:auto;margin:0;flex:0 0 auto}
-  .doch-den{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;align-items:start}
-  .doch-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+  .doch-den{display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--space-xl);align-items:start}
+  .doch-side{display:flex;flex-direction:column;gap:var(--space-lg-tight);position:sticky;top:20px}
   .doch-side>.stepper,.doch-side>.tabs,.doch-side>.tile,.doch-side>.specbar{margin-bottom:0}
   .doch-main{min-width:0}
   /* dnešek: počty jako vodorovná řada (stejně široké dlaždice) nad seznamem na plnou šířku */
-  .doch-today>.doch-counts{display:flex;gap:12px;margin-bottom:18px}
+  .doch-today>.doch-counts{display:flex;gap:var(--space-md);margin-bottom:var(--space-lg)}
   .doch-today>.doch-counts .tab{flex:1}
-  .doch-main>.search{margin-bottom:12px}
+  .doch-main>.search{margin-bottom:var(--space-md)}
   .doch-main .rosterbox{max-height:none}
 }
 /* Akční tlačítko v topbaru (Novinky, Plán) – přisazené doprava. Šířku už řeší základ
    .btn-primary (dle obsahu), tady jen zarovnání a o něco nižší profil. */
-.dashhead>.btn-primary{margin-left:auto;padding:11px 20px}
+.dashhead>.btn-primary{margin-left:auto;padding:var(--space-md) var(--space-xl-tight)}
 /* „+" u loňské akce – signalizuje, že klik založí letošní akci (ne otevře detail té loňské) */
 .aplus{flex-shrink:0;align-self:center;font-size:var(--text-title);line-height:1;color:var(--color-primary);font-family:var(--font-serif)}
 /* Kulturní fond: zůstatky dětí i placené akce ve dvou sloupcích (jinak dlouhý úzký sloupec a spousta prázdna) */
-.fond-big{font-family:var(--font-serif);font-size:var(--text-number-lg);font-weight:700;line-height:var(--leading-tight);margin-top:4px}
+.fond-big{font-family:var(--font-serif);font-size:var(--text-number-lg);font-weight:700;line-height:var(--leading-tight);margin-top:var(--space-xs)}
 @media (min-width:900px){
   /* tři krátká pole ručního čerpání vedle sebe – přes celou šířku působila jako formulář na román */
   .fond-form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-md);align-items:end}
-  .fond-akce{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fond-akce{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)}
   .fond-akce .frow{margin-bottom:0}
-  .fond-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
-  .fond-detail{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .fond-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-xl)}
+  .fond-detail{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl-tight);align-items:start}
 }
 /* Přehled (dashboard) */
-.prehl-abs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;min-height:44px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:9px 0;cursor:pointer;font-family:var(--font-sans)}
+.prehl-abs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);min-height:44px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:var(--space-sm) 0;cursor:pointer;font-family:var(--font-sans)}
 .prehl-abs .pa-nm{font-size:var(--text-body);font-weight:500;color:var(--color-text)}
 .prehl-abs .pa-r{margin-left:auto;font-size:var(--text-note);color:var(--color-danger);text-align:right;max-width:52%;line-height:var(--leading-snug)}
-.pa-cap{font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:2px}
+.pa-cap{font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:var(--space-2xs)}
 /* Jídelníček – jména dětí s alergií místo čísel alergenů. Svačinářku zajímá, koho se to týká,
    ne číslo z vyhlášky. Vlastní řádek pod názvem jídla: vedle textu si chip u pěti jmen (mléko)
    ukousl 40 % šířky a název jídla se rozpadl na pět řádků. width:fit-content = pozadí objímá
    jména, nedělá z nich přes celou šířku těžký pruh. */
-.jid-alerg{display:block;width:fit-content;margin-top:5px;font-size:var(--text-chip);font-weight:600;color:var(--color-danger);background:var(--wash-danger);border-radius:var(--radius-xs);padding:3px 8px;line-height:var(--leading-snug)}
+.jid-alerg{display:block;width:fit-content;margin-top:var(--space-xs);font-size:var(--text-chip);font-weight:600;color:var(--color-danger);background:var(--wash-danger);border-radius:var(--radius-xs);padding:var(--space-xs) var(--space-sm);line-height:var(--leading-snug)}
 /* Zadávání jídelníčku: název jídla a jeho alergeny pod popiskem chodu. */
 .jid-edit{margin-bottom:var(--space-md)}
-.jid-edit .pin{margin-top:4px;min-height:44px}
+.jid-edit .pin{margin-top:var(--space-xs);min-height:44px}
 .jid-edit .jid-alg{max-width:260px}
 /* Čas odeslání u informace od rodiče – tichý, ale podstatný (ráno v 6:55 vs. v 9:30). */
 .zp-cas{flex-shrink:0;font-size:var(--text-note);color:var(--color-text-hint)}
@@ -91,30 +91,30 @@
 .dash-counts{display:grid;grid-template-columns:1fr 1fr}
 .dash-counts .tab{flex:none}
 /* Spinkání pod počty docházky – řádek, ne dlaždice (jiná osa než docházkový stav). */
-.dash-spi{display:block;width:100%;min-height:44px;margin-top:10px;padding:10px 0 0;text-align:left;
+.dash-spi{display:block;width:100%;min-height:44px;margin-top:var(--space-md-tight);padding:var(--space-md-tight) 0 0;text-align:left;
   background:none;border:none;border-top:1px solid var(--color-border);
   font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text-muted);cursor:pointer}
 .dash-spi b{color:var(--color-text)}
 /* Poznámka z omluvenky pod jménem – celá šířka řádku, tlumeně: červená drží stav
    (omluveno / bez omluvy), text je upřesnění, ne další varování. */
-.pa-pozn{flex:0 0 100%;margin-top:2px;font-size:var(--text-note);color:var(--color-text-muted);
+.pa-pozn{flex:0 0 100%;margin-top:var(--space-2xs);font-size:var(--text-note);color:var(--color-text-muted);
   line-height:var(--leading-normal);text-align:left}
 /* P1 – profil dítěte ve dvou zónách: „Vidí rodiče" / „Jen pro tým". Zóna je vlastní plocha
    s nadpisem a jednou větou, co znamená; interní zóna je podbarvená okrovou, aby se nedala
    splést, ani když průvodce jen scrolluje. Barvy výhradně z tokenů. */
 .zona{margin:var(--space-lg) 0 var(--space-md)}
-.zona-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 2px var(--space-sm)}
+.zona-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-xs) var(--space-md-tight);margin:0 var(--space-2xs) var(--space-sm)}
 .zona-t{font-family:var(--font-serif);font-size:var(--text-heading);font-weight:600;color:var(--color-primary-strong)}
 .zona-s{font-size:var(--text-note);color:var(--color-text-muted)}
 .zona-int{background:var(--wash-accent);border:1px dashed var(--edge-accent);border-radius:var(--radius-lg);padding:var(--space-md)}
 .zona-int .zona-t{color:var(--color-accent-ink)}
 .zona-int .tile:last-child{margin-bottom:0}
-.zrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--color-border)}
+.zrow{display:flex;align-items:center;gap:var(--space-sm);border-top:1px solid var(--color-border)}
 .zrow:first-of-type{border-top:none}
 .zrow .doc-dl{border-top:none;flex:1;min-width:0}
-.zsdil{flex-shrink:0;min-height:44px;padding:0 4px;background:none;border:none;font-family:var(--font-sans);
+.zsdil{flex-shrink:0;min-height:44px;padding:0 var(--space-xs);background:none;border:none;font-family:var(--font-sans);
   font-size:var(--text-note);font-weight:600;color:var(--color-primary);cursor:pointer;white-space:nowrap}
-.vis{display:inline-block;margin-left:6px;font-size:var(--text-chip);font-weight:600;border-radius:var(--radius-xs);padding:2px 6px;vertical-align:1px}
+.vis{display:inline-block;margin-left:var(--space-sm-tight);font-size:var(--text-chip);font-weight:600;border-radius:var(--radius-xs);padding:var(--space-2xs) var(--space-sm-tight);vertical-align:1px}
 .vis-r{color:var(--state-brand-ink);background:var(--state-brand-bg)}
 .vis-t{color:var(--state-warn-ink);background:var(--state-warn-bg)}
 @media (min-width:900px){
@@ -124,61 +124,61 @@
   .zona>.tile{margin-bottom:0}
 }
 /* záznam z konzultace: hlavička (datum) + „Upravit" na jednom řádku */
-.rozh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
-.rozh-top .zsdil{margin:-12px 0}   /* dotykový cíl zůstává 44 px, řádek se nenafoukne */
-.rozh-chybi{margin-top:4px;font-size:var(--text-note);color:var(--state-warn-ink)}
+.rozh-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-2xs)}
+.rozh-top .zsdil{margin:calc(-1 * var(--space-md)) 0}   /* dotykový cíl zůstává 44 px, řádek se nenafoukne */
+.rozh-chybi{margin-top:var(--space-xs);font-size:var(--text-note);color:var(--state-warn-ink)}
 .jid-kdo{border-top:none}
-.jid-den .ch .bdg{margin-left:6px;vertical-align:middle}
+.jid-den .ch .bdg{margin-left:var(--space-sm-tight);vertical-align:middle}
 }
 @media (min-width:900px){
   /* karty stejně vysoké (designérka 28. 10. 2026) – řádky mřížky mají výšku nejvyšší karty; mřížka je na týden */
-  .jid-tyden{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch;margin-bottom:16px}
+  .jid-tyden{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));grid-auto-rows:1fr;gap:var(--space-xl-tight);align-items:stretch;margin-bottom:var(--space-lg)}
   .jid-tyden>.tile{margin:0}
 }
 /* P4 – seznamy dětí. „+ Nový seznam" sedí na konci řady filtrů, ale nesmí vypadat jako filtr:
    bez podtržení, barvou akce. */
 .filters .filters-add{color:var(--color-primary);font-weight:600;border-bottom-color:transparent}
-.dsez{display:flex;align-items:center;gap:10px;margin:0 0 var(--space-sm)}
+.dsez{display:flex;align-items:center;gap:var(--space-md-tight);margin:0 0 var(--space-sm)}
 .dsez .pl{margin:0;flex-shrink:0}
 .dsez .pin{max-width:260px}
-.sez-box{max-height:46vh;overflow-y:auto;margin-top:4px}
+.sez-box{max-height:46vh;overflow-y:auto;margin-top:var(--space-xs)}
 /* Rozpis služeb – den bez služby a nepřítomnost s důvodem (P6). */
 .sh-off{display:inline-block;font-size:var(--text-chip);color:var(--state-muted-ink);line-height:1.2}
-.sh-duvod{font-weight:600;color:var(--state-warn-ink);background:var(--state-warn-bg);border-radius:var(--radius-xs);padding:2px 5px}
+.sh-duvod{font-weight:600;color:var(--state-warn-ink);background:var(--state-warn-bg);border-radius:var(--radius-xs);padding:var(--space-2xs) var(--space-xs)}
 /* Můj profil – výkaz hodin: plán tlumeně, součet odpracovaného s předělem. */
 .vyk-plan{color:var(--color-text-muted);font-weight:500}
 /* Kuchyň – tři jídla dne jako ranní řada (stejný rámec jako u průvodce), velké číslo porcí. */
-.kuch-num{font-family:var(--font-serif);font-size:var(--text-number-lg);font-weight:600;line-height:var(--leading-tight);color:var(--color-primary-strong);margin:2px 0 6px}
-.kuch-num span{font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;color:var(--color-text-muted);margin-left:6px}
-.kuch-sub{font-size:var(--text-note);color:var(--color-text-muted);margin:-4px 0 6px}
-.kuch-jidlo{font-size:var(--text-small);line-height:var(--leading-normal);color:var(--color-text);padding:4px 0;border-top:1px solid var(--color-border)}
+.kuch-num{font-family:var(--font-serif);font-size:var(--text-number-lg);font-weight:600;line-height:var(--leading-tight);color:var(--color-primary-strong);margin:var(--space-2xs) 0 var(--space-sm-tight)}
+.kuch-num span{font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;color:var(--color-text-muted);margin-left:var(--space-sm-tight)}
+.kuch-sub{font-size:var(--text-note);color:var(--color-text-muted);margin:calc(-1 * var(--space-xs)) 0 var(--space-sm-tight)}
+.kuch-jidlo{font-size:var(--text-small);line-height:var(--leading-normal);color:var(--color-text);padding:var(--space-xs) 0;border-top:1px solid var(--color-border)}
 .kuch-nic{color:var(--color-text-muted)}
-.kuch-alg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.kuch-alg{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-sm-tight)}
 .kuch-alg .jid-alerg{margin-top:0}
 .kuch-al{color:var(--color-danger);font-weight:600}
 .kuch-dole{margin-bottom:var(--space-md)}
 /* Kuchyň napříč školkami */
-.kuch-sekce{font-family:var(--font-serif);font-size:var(--text-heading);font-weight:600;color:var(--color-primary-strong);margin:var(--space-lg) 2px var(--space-sm)}
+.kuch-sekce{font-family:var(--font-serif);font-size:var(--text-heading);font-weight:600;color:var(--color-primary-strong);margin:var(--space-lg) var(--space-2xs) var(--space-sm)}
 .kuch-sekce:first-child{margin-top:0}
 .kuch-navic{color:var(--state-warn-ink);font-weight:600}
 /* ruční úprava porcí: každá školka svůj řádek; původní počet z docházky pod číslem */
-.kuch-btn{width:auto;min-height:44px;padding:0 6px;white-space:nowrap}
+.kuch-btn{width:auto;min-height:44px;padding:0 var(--space-sm-tight);white-space:nowrap}
 .kuch .np b{text-align:right}
 .kuch-tab .pin{width:72px;min-height:44px;margin:0}
 .kuch-tab .dt-no{white-space:nowrap}
 .kuch-tab .kuch-td{text-align:right}
 .kuch-tab .kuch-akce{margin:0}
-.kuch-tab .kuch-akce .btn-primary,.kuch-tab .kuch-akce .btn-ghost{padding:0 14px}
+.kuch-tab .kuch-akce .btn-primary,.kuch-tab .kuch-akce .btn-ghost{padding:0 var(--space-lg-tight)}
 .kuch-upr{display:block;white-space:nowrap;font-size:var(--text-note);font-weight:500;color:var(--state-warn-ink)}
 .kuch-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);max-width:480px;margin-top:var(--space-sm)}
-.kf-h{display:block;font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:4px;white-space:nowrap}
+.kf-h{display:block;font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:var(--space-xs);white-space:nowrap}
 .kuch-form .pin{min-height:44px;width:100%;margin:0}
-.kuch-form .kuch-upr{margin-top:2px;color:var(--color-text-muted)}
+.kuch-form .kuch-upr{margin-top:var(--space-2xs);color:var(--color-text-muted)}
 .kuch-akce{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-md) 0 var(--space-sm)}
-.kuch-akce button{width:auto;min-height:44px;padding:0 20px}
-.kuch-akce .zsdil{padding:0 4px}
+.kuch-akce button{width:auto;min-height:44px;padding:0 var(--space-xl-tight)}
+.kuch-akce .zsdil{padding:0 var(--space-xs)}
 /* „Hotovo" za školku + souhrn nahoře */
-.kuch-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap;font-size:var(--text-small)}
+.kuch-check{display:inline-flex;align-items:center;gap:var(--space-sm);min-height:44px;cursor:pointer;white-space:nowrap;font-size:var(--text-small)}
 .kuch-check input{width:20px;height:20px;margin:0;accent-color:var(--color-primary)}
 .kuch-check.on{color:var(--state-ok-ink);font-weight:600}
 .kuch-stav{margin:0 0 var(--space-sm);font-size:var(--text-body)}
@@ -186,30 +186,30 @@
 .kuch-stav.warn{color:var(--state-warn-ink);font-weight:600}
 /* Objednávka: vlevo počty, vpravo náhled mailu kuchyni */
 .obj .kuch-stav{margin:0 0 var(--space-md)}
-.obj-diety{padding-bottom:4px;font-size:var(--text-note);color:var(--color-danger);font-weight:500}
+.obj-diety{padding-bottom:var(--space-xs);font-size:var(--text-note);color:var(--color-danger);font-weight:500}
 .obj-mail{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-md);font-size:var(--text-small)}
 .obj-r{display:flex;padding-bottom:var(--space-sm);margin-bottom:var(--space-sm);border-bottom:1px solid var(--color-border)}
 .obj-r span{flex:0 0 72px;color:var(--color-text-muted)}
 .obj-det{border-top:1px solid var(--color-border)}
-.obj-det summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);min-height:44px;padding:8px 0;cursor:pointer;list-style:none}
+.obj-det summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);min-height:44px;padding:var(--space-sm) 0;cursor:pointer;list-style:none}
 .obj-det summary::-webkit-details-marker{display:none}
 .obj-det summary>b{white-space:nowrap}
-.obj-det summary>b::after{content:'▾';margin-left:8px;color:var(--color-text-muted)}
+.obj-det summary>b::after{content:'▾';margin-left:var(--space-sm);color:var(--color-text-muted)}
 .obj-det[open] summary>b::after{content:'▴'}
 .obj-det small{display:block;font-size:var(--text-note);color:var(--color-text-muted)}
 .obj-det .obj-text{padding-bottom:var(--space-md);font-size:var(--text-small)}
 .obj-text{white-space:pre-line;line-height:var(--leading-normal)}
 /* název školky vede na její podstránku */
-.kuch-sk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:none;font:inherit;font-weight:600;color:var(--color-text);cursor:pointer}
+.kuch-sk{display:inline-flex;align-items:center;gap:var(--space-sm-tight);min-height:44px;padding:0;background:none;border:none;font:inherit;font-weight:600;color:var(--color-text);cursor:pointer}
 .kuch-sk .ks-sip{color:var(--color-primary)}
 .kk-akce{display:flex;align-items:center;gap:var(--space-md)}
 .kuch-tabwrap{overflow-x:auto;min-width:0}
 .kuch-tab{display:none}
-.kuch-karta{padding:8px 0;border-top:1px solid var(--color-border)}
+.kuch-karta{padding:var(--space-sm) 0;border-top:1px solid var(--color-border)}
 .kuch-karta:first-child{border-top:none}
-.kk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.kk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-2xs)}
 @media (min-width:900px){
-  .obj{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl-tight);align-items:start}
   .obj .tile{margin:0}
   .obj-hist{grid-column:1/-1}
   #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
@@ -222,58 +222,58 @@
 
 /* Třídnice – denní zápis. Pole jsou dlaždice s popiskem a podpisem „kdo a kdy doplnil";
    na desktopu dvě pole vedle sebe, ať se den dá přehlédnout bez dlouhého scrollu. */
-.tr-meta-r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.tr-meta-r{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md-tight);margin-bottom:var(--space-xs)}
 .tr-meta-r .tlab{margin:0}
 .tr-inl{background:none;border:none;padding:0;font:inherit;color:var(--color-primary);font-weight:600;text-decoration:underline;cursor:pointer}
-.tr-fh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.tr-fh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md-tight);flex-wrap:wrap;margin-bottom:var(--space-sm)}
 .tr-fh .tlab,.tr-fh .ch{margin:0}
 .tr-kdo{font-size:var(--text-note);color:var(--color-text-hint)}
 .tr-vol{text-transform:none;letter-spacing:0;color:var(--color-text-hint)}
-.tr-den{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:9px 0;cursor:pointer;font-family:var(--font-sans)}
+.tr-den{display:flex;align-items:center;gap:var(--space-md-tight);width:100%;min-height:44px;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:var(--space-sm) 0;cursor:pointer;font-family:var(--font-sans)}
 .tr-den:first-of-type{border-top:none}
 .tr-den:disabled{cursor:default}
 .tr-den-d{min-width:72px;font-size:var(--text-body);font-weight:500;color:var(--color-text)}
-.tr-den-m{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tr-den-m{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-sm)}
 .tr-chybi{font-size:var(--text-note);color:var(--color-text-muted)}
 .tr-arr{color:var(--color-primary);font-weight:600}
-.tr-ukol{display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--color-border)}
+.tr-ukol{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-top:1px solid var(--color-border)}
 .tr-ukol:first-of-type{border-top:none}
 .tr-ukol-t{flex:1;font-size:var(--text-body);color:var(--color-text);line-height:var(--leading-snug)}
 .tr-ukol.done .tr-ukol-t{color:var(--color-text-hint);text-decoration:line-through}
 .tr-ukol-k{font-size:var(--text-note);color:var(--color-text-muted)}
 /* přenesený nehotový úkol z dřívějšího týdne */
-.tr-ukol-z{display:block;margin-top:2px;font-size:var(--text-note);color:var(--state-warn-ink)}
-.tr-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tr-ukol-z{display:block;margin-top:var(--space-2xs);font-size:var(--text-note);color:var(--state-warn-ink)}
+.tr-add{display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-md)}
 .tr-add #tru-t{flex:1 1 200px}
 .tr-add #tru-k{flex:0 0 auto;width:auto}
-.tr-add .btn-ghost{padding:9px 16px;font-size:var(--text-small)}
+.tr-add .btn-ghost{padding:var(--space-sm) var(--space-lg);font-size:var(--text-small)}
 .tr-dlist{padding-top:var(--space-xs);padding-bottom:var(--space-xs)}
 .tr-dite{border-top:1px solid var(--color-border)}
 .tr-dite:first-child{border-top:none}
-.tr-dite-h{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:none;padding:6px 0;text-align:left;cursor:pointer;font-family:var(--font-sans)}
+.tr-dite-h{display:flex;align-items:center;gap:var(--space-md-tight);width:100%;min-height:48px;background:none;border:none;padding:var(--space-sm-tight) 0;text-align:left;cursor:pointer;font-family:var(--font-sans)}
 .tr-dite-n{flex:1;font-size:var(--text-body);font-weight:500;color:var(--color-text)}
 .tr-dite-s{font-size:var(--text-note);color:var(--color-text-muted)}
-.tr-dite-b{padding:0 0 14px 38px}
-.tr-dite-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
-.tr-dite-act .btn-ghost{padding:10px 16px;font-size:var(--text-small)}
+.tr-dite-b{padding:0 0 var(--space-lg-tight) 38px}
+.tr-dite-act{display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;margin-top:var(--space-sm)}
+.tr-dite-act .btn-ghost{padding:var(--space-md-tight) var(--space-lg);font-size:var(--text-small)}
 .tr-dite-act .tr-rok-link{width:auto;border-top:none;margin:0;padding:0}
 /* K dětem v zápisu dne – poznámka = avatar, jméno, kdo psal, text */
 .tr-kdetem{margin-top:var(--space-lg)}
-.tr-kd{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--color-border)}
+.tr-kd{display:flex;gap:var(--space-md-tight);align-items:flex-start;padding:var(--space-sm) 0;border-top:1px solid var(--color-border)}
 .tr-kd:first-child{border-top:none}
 .tr-kd-b{flex:1;min-width:0}
-.tr-kd-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:2px;font-size:var(--text-body);color:var(--color-text)}
-.tr-kd-form{margin-top:10px;padding-top:10px;border-top:1px solid var(--color-border)}
-.tr-kd-act{display:flex;gap:9px;justify-content:flex-end;margin-top:10px}
-.tr-kd-act>button{min-height:44px;padding:11px 18px;font-size:var(--text-small)}
+.tr-kd-h{display:flex;justify-content:space-between;gap:var(--space-md-tight);flex-wrap:wrap;margin-bottom:var(--space-2xs);font-size:var(--text-body);color:var(--color-text)}
+.tr-kd-form{margin-top:var(--space-md-tight);padding-top:var(--space-md-tight);border-top:1px solid var(--color-border)}
+.tr-kd-act{display:flex;gap:var(--space-sm);justify-content:flex-end;margin-top:var(--space-md-tight)}
+.tr-kd-act>button{min-height:44px;padding:var(--space-md) var(--space-lg);font-size:var(--text-small)}
 /* úprava a mazání poznámky – tichá tlačítka pod textem (44 px cíl drží .zsdil), potvrzení smazání v řádku */
-.tr-kd-ops{display:flex;gap:14px;margin:-4px 0 -10px}
-.tr-kd-on{background:var(--color-surface-2);border-radius:var(--radius-md);padding:9px 10px;margin:0 -10px}
-.tr-kd-maz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:var(--text-small);color:var(--color-danger)}
+.tr-kd-ops{display:flex;gap:var(--space-lg-tight);margin:calc(-1 * var(--space-xs)) 0 calc(-1 * var(--space-md-tight))}
+.tr-kd-on{background:var(--color-surface-2);border-radius:var(--radius-md);padding:9px var(--space-md-tight);margin:0 calc(-1 * var(--space-md-tight))}
+.tr-kd-maz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm-tight) var(--space-md);margin-top:var(--space-sm);font-size:var(--text-small);color:var(--color-danger)}
 .tr-kd-maz .tr-kd-act{margin:0 0 0 auto}
 .tr-btn-danger{background:var(--color-danger)}
 /* přehled: včerejšek a dnešek jako dva proklikové řádky */
-.tr-dash{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:9px 0;cursor:pointer;font-family:var(--font-sans)}
+.tr-dash{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-md-tight);width:100%;min-height:44px;text-align:left;background:none;border:none;border-top:1px solid var(--color-border);padding:var(--space-sm) 0;cursor:pointer;font-family:var(--font-sans)}
 .tr-dash:first-of-type{border-top:none}
 .tr-dash-d{flex:1;font-size:var(--text-body);color:var(--color-text)}
 .tr-dash-c{flex:0 0 100%;font-size:var(--text-note);color:var(--color-text-muted);line-height:var(--leading-normal)}
@@ -284,6 +284,6 @@
   .tr-deti,.tr-kdetem{display:block}
 }
 /* profil dítěte – rok z třídnice: souhrn a mezititulky měsíců */
-.tr-rok-sum{font-size:var(--text-note);color:var(--color-text-muted);margin:-4px 0 4px}
-.tr-rok-m{font-family:var(--font-serif);font-size:var(--text-body);font-weight:600;color:var(--color-primary-strong);margin:14px 0 2px}
+.tr-rok-sum{font-size:var(--text-note);color:var(--color-text-muted);margin:calc(-1 * var(--space-xs)) 0 var(--space-xs)}
+.tr-rok-m{font-family:var(--font-serif);font-size:var(--text-body);font-weight:600;color:var(--color-primary-strong);margin:var(--space-lg-tight) 0 var(--space-2xs)}
 .tr-mesic{width:auto;min-height:44px}

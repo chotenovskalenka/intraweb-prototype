@@ -12,7 +12,7 @@ function renderNovinky(){
     h+=`<div class="newscard${n.urgent?' urgent':''}" onclick="openNov('${n.id}')" ${KLAV}>`;
     if(n.img)h+=photoBox('nc-hero',n.img);
     h+=`<div class="nc-body">${n.urgent?'<span class="newsurg">Důležité</span>':''}<div class="nc-t">${esc(n.t)}</div>`;
-    h+=`<div class="newsmeta" style="margin-top:3px">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
+    h+=`<div class="newsmeta" style="margin-top:var(--space-xs)">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
     h+=`<div class="nc-x">${esc(novExcerpt(n))}</div>`;
     h+=`<div class="nc-foot nc-actions"><span>Celá novinka ›</span><a class="wabtn" href="${waLink(n)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Sdílet do WhatsAppu</a></div>`;
     h+=`</div></div>`;
@@ -30,9 +30,9 @@ function novModalHTML(){
     +`<button class="nd-x" onclick="closeNov()" aria-label="Zavřít">✕</button>`;
   if(n.img)h+=photoBox('nd-hero',n.img);
   h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}<h3 class="nd-t">${esc(n.t)}</h3>`;
-  h+=`<div class="newsmeta" style="margin:2px 0 10px">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
+  h+=`<div class="newsmeta" style="margin:var(--space-2xs) 0 var(--space-md-tight)">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
   h+=(n.full||'').split('\n\n').map(p=>`<p class="nd-p">${esc(p)}</p>`).join('');
-  if(n.imgs&&n.imgs.length)h+=`<div class="gal" style="margin-top:10px">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div>`;
+  if(n.imgs&&n.imgs.length)h+=`<div class="gal" style="margin-top:var(--space-md-tight)">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div>`;
   h+=`<div class="nd-akce"><a class="wabtn" href="${waLink(n)}" target="_blank" rel="noopener">Sdílet do WhatsAppu</a></div>`;
   return h+`</div></div>`;
 }
@@ -44,7 +44,7 @@ function novFormHTML(){
     <label class="pl">Titulek</label><input class="pin" value="${esc(f.t)}" oninput="setNovF('t',this.value)" placeholder="krátký titulek pro rodiče…">
     <label class="pl">Text</label><textarea class="note" style="min-height:96px" oninput="setNovF('full',this.value)" placeholder="napiš, co mají rodiče vědět…">${escTa(f.full)}</textarea>
     <label class="pl">Platí do</label><input class="pin" type="date" min="2026-06-03" max="2026-06-30" value="${d2date(f.until)}" oninput="setNovUntil(this.value)">
-    <div class="pchips" style="margin-top:9px"><button class="${f.urgent?'on':''}" onclick="toggleNovUrg()">Důležité</button></div>
+    <div class="pchips" style="margin-top:var(--space-sm)"><button class="${f.urgent?'on':''}" onclick="toggleNovUrg()">Důležité</button></div>
     <label class="pl">Úvodní fotka</label><input type="file" accept="image/*" onchange="setNovImg(this)">${f.img?' <span style="font-size:12px;color:var(--color-primary);font-weight:600">přidána ✓</span>':''}
     <div class="mbtns"><button class="btn-ghost" onclick="closeNovForm()">Zrušit</button><button class="btn-primary" onclick="saveNov()">Odeslat rodičům</button></div>
   </div></div>`;

@@ -87,9 +87,9 @@ function renderProfEdit(){
     <label class="pf-row"><span class="pf-lbl">Usínání</span>${inp('usinani','jak dítě usíná')}</label></div>`;
 
   h+=`<div class="tile"><div class="ch">Co ${c.ak} baví a jak reaguje</div>
-    <div class="pf-lbl" style="margin-bottom:4px">Co ${c.ak} baví</div>
+    <div class="pf-lbl" style="margin-bottom:var(--space-xs)">Co ${c.ak} baví</div>
     <textarea class="note" oninput="pfSet('bavi',this.value)">${escTa(d.bavi)}</textarea>
-    <div class="pf-lbl" style="margin:10px 0 4px">Když nesouhlasí</div>
+    <div class="pf-lbl" style="margin:var(--space-md-tight) 0 var(--space-xs)">Když nesouhlasí</div>
     <textarea class="note" oninput="pfSet('nesouhlas',this.value)">${escTa(d.nesouhlas)}</textarea></div>`;
 
   h+=`<div class="mbtns"><button class="btn-ghost" onclick="profCancel()">Zrušit</button><button class="btn-primary" onclick="profSave()">Uložit</button></div>`;

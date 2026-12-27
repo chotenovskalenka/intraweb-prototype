@@ -58,14 +58,14 @@ function renderObjednavka(){
         +(u?kuchForm('zitra',s):`<div class="np"><span>Obědy</span><b>${x.obed}${kuchAuto(x,'obed')}</b></div>`)
         +(d?`<div class="obj-diety">${d}</div>`:'')+`</div>`;}).join('')
     +`<div class="np vyk-suma"><span>Celkem</span><b>${ks} ${obedyPl(ks)}</b></div>`
-    +`<div class="note2" style="margin-top:8px">${objVecer?`Omlouvání na ${objDatum()} skončilo ve 20:00.`:`Počty jsou podle docházky v ${TEDCAS}. Rodiče můžou omlouvat do 20:00, do té doby se ještě můžou změnit.`}</div></div>`;
+    +`<div class="note2" style="margin-top:var(--space-sm)">${objVecer?`Omlouvání na ${objDatum()} skončilo ve 20:00.`:`Počty jsou podle docházky v ${TEDCAS}. Rodiče můžou omlouvat do 20:00, do té doby se ještě můžou změnit.`}</div></div>`;
   h+=`<div class="tile"><div class="ch">Mail do kuchyně</div>${objStavHTML(sk)}`;
   if(hotovo)h+=`<div class="note2">Kuchyň dostala objednávku na ${objPoslano.ks} ${obedyPl(objPoslano.ks)}. Když se počty ještě změní, půjde odtud poslat oprava.</div>`;
   else{
     h+=`<div class="obj-mail"><div class="obj-r"><span>Komu</span>Mamafood (adresa se teprve doplní)</div><div class="obj-r"><span>Předmět</span>${m.predmet}</div><div class="obj-text">${m.text}</div></div>`;
     if(objVecer)h+=`<button class="btn-primary" onclick="objOdeslat()" ${kuchEdit?'disabled':''}>${objPoslano?'Poslat opravu':'Odeslat do kuchyně'}</button>`
-      +(kuchEdit?`<div class="note2" style="margin-top:8px">Nejdřív ulož rozepsané počty.</div>`
-        :ceka.length?`<div class="note2" style="margin-top:8px">Hotovo ještě nemá: ${ceka.join(', ')}. Když se jejich počty po odeslání změní, půjde poslat oprava.</div>`:'');
+      +(kuchEdit?`<div class="note2" style="margin-top:var(--space-sm)">Nejdřív ulož rozepsané počty.</div>`
+        :ceka.length?`<div class="note2" style="margin-top:var(--space-sm)">Hotovo ještě nemá: ${ceka.join(', ')}. Když se jejich počty po odeslání změní, půjde poslat oprava.</div>`:'');
     else h+=`<div class="note2">Zatím je to náhled. Odeslat půjde po ${OBJ_OD}, až bude jasné, kdo je omluvený.</div>`;
   }
   h+=`</div><div class="tile obj-hist"><div class="ch">Odeslané objednávky</div>`

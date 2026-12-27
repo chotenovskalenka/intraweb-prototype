@@ -30,7 +30,7 @@ function renderUcet(){
 
   h+=`<div class="tile"><div class="ch">Změna hesla</div>
     ${row('Současné heslo','hesloSoucasne','password')}${row('Nové heslo','hesloNove','password')}${row('Heslo pro kontrolu','hesloKontrola','password')}
-    <button class="btn-primary" style="margin-top:10px" onclick="ucetSaveHeslo()">Změnit heslo</button></div>`;
+    <button class="btn-primary" style="margin-top:var(--space-md-tight)" onclick="ucetSaveHeslo()">Změnit heslo</button></div>`;
   return h;
 }
 window.openUcet=()=>{

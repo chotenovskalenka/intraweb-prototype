@@ -1,42 +1,42 @@
 /* Stránka „Design systém" – jen rozvržení přehledu. Vzhled ukázek dodávají styly appek. */
 body.ds{background:var(--color-bg);color:var(--color-text);overflow:auto;height:auto;display:block;margin:0}
-.ds-hero{position:relative;overflow:hidden;padding:28px 32px 44px}
+.ds-hero{position:relative;overflow:hidden;padding:28px var(--space-2xl) 44px}
 .ds-hero::before{content:"";position:absolute;inset:0;background:var(--wc-band) center/cover no-repeat;opacity:.42;
   -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .ds-hero>*{position:relative}
 .ds-in,.ds-hero>div{max-width:1080px;margin:0 auto}
-.ds-in{padding:0 32px 72px}
-.ds-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.ds-tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--radius-full);background:var(--surface-card);color:var(--color-primary-strong);font-weight:500;text-decoration:none}
+.ds-in{padding:0 var(--space-2xl) 72px}
+.ds-tabs{display:flex;gap:var(--space-sm-tight);flex-wrap:wrap}
+.ds-tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--space-lg);border-radius:var(--radius-full);background:var(--surface-card);color:var(--color-primary-strong);font-weight:500;text-decoration:none}
 .ds-tabs a[aria-current]{background:var(--color-primary-strong);color:var(--color-on-primary)}
-.ds-zn{display:flex;align-items:center;gap:20px;margin-top:36px}
+.ds-zn{display:flex;align-items:center;gap:var(--space-xl-tight);margin-top:36px}
 .ds-zn :is(img,svg){width:96px;height:auto}
 .ds h1{font:700 44px/1.1 var(--font-serif);margin:0;color:var(--color-primary-strong)}
-.ds h2{font:700 26px/1.2 var(--font-serif);margin:48px 0 6px;color:var(--color-primary-strong)}
-.ds h3{font:500 19px/1.3 var(--font-serif);margin:24px 0 10px}
-.ds p{max-width:68ch;margin:6px 0;line-height:1.55;font-size:15px}
-.ds-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.ds h2{font:700 26px/1.2 var(--font-serif);margin:var(--space-3xl) 0 var(--space-sm-tight);color:var(--color-primary-strong)}
+.ds h3{font:500 19px/1.3 var(--font-serif);margin:var(--space-xl) 0 var(--space-md-tight)}
+.ds p{max-width:68ch;margin:var(--space-sm-tight) 0;line-height:1.55;font-size:15px}
+.ds-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-lg-tight);margin-top:var(--space-lg)}
 .ds-sw{background:var(--surface-card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card);font-size:13px;line-height:1.45}
 .ds-sw i{display:block;height:72px;border-bottom:1px solid var(--color-border)}
-.ds-sw div{padding:10px 14px 14px}
+.ds-sw div{padding:var(--space-md-tight) var(--space-lg-tight) var(--space-lg-tight)}
 .ds-sw b{display:block;font-weight:600;font-size:14px}
 .ds-male{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .ds code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--color-text-muted);overflow-wrap:anywhere}
-.ds-t{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-.ds-t th{text-align:left;font-weight:500;color:var(--color-text-muted);padding:8px 12px 8px 0}
-.ds-t td{padding:10px 12px 10px 0;border-top:1px solid var(--color-border);vertical-align:middle}
-.ds-vz{display:inline-block;padding:8px 14px;border-radius:12px;font-weight:500;border:1px solid var(--color-border)}
+.ds-t{width:100%;border-collapse:collapse;margin-top:var(--space-lg-tight);font-size:14px}
+.ds-t th{text-align:left;font-weight:500;color:var(--color-text-muted);padding:var(--space-sm) var(--space-md) var(--space-sm) 0}
+.ds-t td{padding:var(--space-md-tight) var(--space-md) var(--space-md-tight) 0;border-top:1px solid var(--color-border);vertical-align:middle}
+.ds-vz{display:inline-block;padding:var(--space-sm) var(--space-lg-tight);border-radius:12px;font-weight:500;border:1px solid var(--color-border)}
 .ds-ne{color:var(--color-danger);font-weight:600}
-.ds-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+.ds-row{display:flex;flex-wrap:wrap;gap:var(--space-lg-tight);align-items:center;margin-top:var(--space-lg-tight)}
 .ds-row .btn-primary,.ds-row .btn-ghost,.ds-row .cardlink{flex:none;width:auto;margin:0}
-.ds-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px;align-items:start}
+.ds-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-xl-tight);margin-top:var(--space-lg);align-items:start}
 .ds-2 .tile{margin:0}
-.ds-kr{display:flex;flex-wrap:wrap;gap:28px;align-items:end;margin-top:16px}
+.ds-kr{display:flex;flex-wrap:wrap;gap:28px;align-items:end;margin-top:var(--space-lg)}
 .ds-kr .kresba{width:110px;height:100px}
-.ds-mz{display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin-top:14px;font-size:13px}
-.ds-mz i{display:block;background:var(--color-primary);margin-bottom:6px;height:14px}
-.ds-tv{width:110px;height:74px;background:var(--tint-brand);margin-bottom:6px}
-@media (max-width:600px){.ds-hero{padding:20px 18px 36px}.ds-in{padding:0 18px 56px}.ds h1{font-size:34px}.ds-t th:nth-child(3),.ds-t td:nth-child(3){display:none}}
+.ds-mz{display:flex;gap:var(--space-lg);flex-wrap:wrap;align-items:end;margin-top:var(--space-lg-tight);font-size:13px}
+.ds-mz i{display:block;background:var(--color-primary);margin-bottom:var(--space-sm-tight);height:14px}
+.ds-tv{width:110px;height:74px;background:var(--tint-brand);margin-bottom:var(--space-sm-tight)}
+@media (max-width:600px){.ds-hero{padding:var(--space-xl-tight) var(--space-lg) 36px}.ds-in{padding:0 var(--space-lg) 56px}.ds h1{font-size:34px}.ds-t th:nth-child(3),.ds-t td:nth-child(3){display:none}}
 /* obrázky z vlny mají různé poměry stran, nesmí se roztáhnout; nadpisy má Jaata černé jako v appce */
 .ds-kr .kresba.foto{background-size:contain!important;background-position:center!important}
 html[data-skolka="jaata"] :is(h1,h2){color:var(--color-text)}
