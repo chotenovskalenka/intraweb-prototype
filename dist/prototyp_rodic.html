@@ -2506,7 +2506,7 @@ function renderDashboard(){
   let blkNovinky='';
   {const nws=NEWS.filter(n=>TODAY<=n.until).slice(0,5);
    if(nws.length){blkNovinky=`<div class="tile newsbox"><div class="ch">Novinky ze školky</div>`;
-     nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="go('aktuality')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
+     nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="openNovinka('${n.id}')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
      blkNovinky+=`<button class="cardlink" onclick="go('aktuality')">Všechny novinky<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}}
 
   // Měsíční program – bez narozenin (mobil: 7.)
@@ -2604,7 +2604,7 @@ window.stepNovStrana=d=>{novStrana=Math.max(1,novStrana+d);render();};
 // datum → vlasová linka → text → fotky. Bez boxů (prostor a linky, ne rámečky).
 function renderNovinka(){
   const n=NEWS.find(x=>x.id===overlay.id);if(!n)return '';
-  let h=`<div class="novdet"><button class="back" onclick="closeOverlay()">← Zpět na novinky</button>`;
+  let h=`<div class="novdet"><button class="back" onclick="closeOverlay()">← ${section==='prehled'?'Zpět na přehled':'Zpět na novinky'}</button>`;
   if(n.img)h+=photoBox('nd-hero',n.img);
   h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}`;
   h+=`<h1 class="nd-t">${n.t}</h1>`;
@@ -2613,7 +2613,7 @@ function renderNovinka(){
   if(n.imgs&&n.imgs.length)h+=`<div class="nd-gal"><div class="ch">Fotky</div><div class="gal">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div></div>`;
   return h+`</div>`;
 }
-window.openNovinka=id=>{overlay={type:'novinka',id};render();};
+window.openNovinka=id=>{overlay={type:'novinka',id};render();window.scrollTo(0,0);const s=document.querySelector('.scroll');if(s)s.scrollTop=0;};
 </script>
 <script>
 /* SCREEN: RODIC_DOCHAZKA */
@@ -3290,8 +3290,9 @@ window.absClose=()=>{absModal=null;render();};
 window.absSubmit=()=>{
   const c=cur();
   if(!absModal.duvod){showToast('Vyberte důvod absence');return;}
+  if(absModal.obed===null){showToast('Vyberte, zda si oběd vyzvednete');return;}
   c.att[TODAY]='OM'; c.duvody[TODAY]=absModal.duvod; if(absModal.pozn)c.notes[TODAY]=absModal.pozn;
-  c.obed=c.obed||{}; c.obed[TODAY]=absModal.obed===true;
+  c.obed=c.obed||{}; c.obed[TODAY]=absModal.obed;
   const om={id:uid(),od:TODAY,do:TODAY,duvod:absModal.duvod,pozn:absModal.pozn,stav:'po-deadlinu',nahradaIds:[]};
   const n=nahFrom(juneDate(TODAY),'nevznikla',{den:TODAY,omId:om.id,exp:'–',expT:Infinity,h:0});
   c.nahrady.push(n); om.nahradaIds.push(n.id); c.omluvenky.unshift(om);
