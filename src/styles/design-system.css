@@ -20,6 +20,7 @@ body.ds{background:var(--color-bg);color:var(--color-text);overflow:auto;height:
 .ds-sw i{display:block;height:72px;border-bottom:1px solid var(--color-border)}
 .ds-sw div{padding:10px 14px 14px}
 .ds-sw b{display:block;font-weight:600;font-size:14px}
+.ds-male{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .ds code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--color-text-muted);overflow-wrap:anywhere}
 .ds-t{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 .ds-t th{text-align:left;font-weight:500;color:var(--color-text-muted);padding:8px 12px 8px 0}

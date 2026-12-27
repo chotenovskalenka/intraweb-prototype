@@ -24,7 +24,7 @@ Když si prototyp a dokument odporují, ozvi se, prosím. Nehádej, co je zámě
 |---|---|
 | Rozcestník všech rolí a školek | https://chotenovskalenka.github.io/intraweb-prototype/ |
 | Přihlášení (kontakt `k.dvorakova@email.cz`, heslo `ukazka`) | [MaHaJa](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_prihlaseni.html) |
-| Design systém podle školky, hodnoty čte z kódu | [Vhaaji](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=vhaaji), [Jaata](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=jaata), [Maata](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=maata) |
+| Design systém podle školky, hodnoty čte z kódu | [Vhaaji](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=vhaaji), [Jaata](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=jaata), [Maata](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=maata), [kuchyň a vedení](https://chotenovskalenka.github.io/intraweb-prototype/dist/prototyp_design-system.html?skolka=spolecna) |
 | Objekty a jejich stavy | [objekty-systemu.md](objekty-systemu.md) |
 | Diagramy hlavních postupů | [flows.md](flows.md) |
 | Proč je co jak | [decision-log.md](decision-log.md) (dlouhý, hledej podle názvu sekce; novější zápis platí před starším) |

@@ -413,7 +413,9 @@ dítěte, kulturní fond a CSV exporty.
 ## Školky – Vhaaji, Jaata, Maata (27. 12. 2026)
 
 Živý přehled pro každou školku: `src/design-system.html?skolka=vhaaji | jaata | maata` (po buildu
-`dist/prototyp_design-system.html`). Barvy, kontrast a komponenty čte přímo z kódu.
+`dist/prototyp_design-system.html`). Barvy, kontrast a komponenty čte přímo z kódu. Vzhled kuchyně a vedení je pod `?skolka=spolecna`.
+Stránka odděluje **barvy předlohy** (logo a obrázky, bez tokenu, jen pro nové obrázky) a **barvy rozhraní** (tokeny).
+Barvy předlohy jsou v `DS_PREDLOHA` (`scripts/design-system.js`): u loga Jaaty a Maaty změřené, u obrázků průměry, tedy přibližné.
 
 - **Mění se:** barevné tokeny (`styles/skolky.css`), pozadí hlavičky, obrázky (`predmety` v `scripts/skoly.js`),
   název, logo, kontakty a pravidlo náhrad (`scripts/skoly.js`).
