@@ -2648,3 +2648,5 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - **Datum u rodičů je podtržený nadpis, který otevře kalendář.** Pilulka „dnes" opakovala totéž, zrušena. Platí pro všechny školky.
 - **Šipky ‹ › stojí po stranách data** (designérka, týž den). Vedle výběru dítěte nebylo jasné, co přepínají. Jsou bez podkladu, bílá kolečka byla moc masivní.
 - **Hlavička přehledu je na počítači nižší** (178 → 118 px, všechny školky), pod řádky dne zbývalo prázdno. Dubánek je úměrně menší.
+- **Šipky těsně u data, údaje dne na jednom řádku** (designérka, týž den). V okně počítače se u Vhaaji vejdou tři údaje vedle sebe,
+  Jaata a Maata mají širší obrázek, tam až od 1400 px.
