@@ -1065,8 +1065,6 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
 .pay2{border-color:var(--color-accent);background:var(--wash-accent)}
 .wkrow.locked .wkmain .d{color:var(--color-text-hint)}
 .cal .cell.lock{opacity:.5}
-.lockwrap{display:flex;flex-direction:column;gap:8px}
-.lockmsg{font-size:var(--text-note);color:var(--color-text-muted);font-style:italic}
 .kcalhead{font-family:var(--font-serif);font-size:var(--text-heading);color:var(--color-primary-strong);margin:2px 0 11px;text-align:center;text-transform:capitalize}
 .kcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:15px}
 .kh{font-size:var(--text-chip);color:var(--color-text-muted);text-align:center;font-weight:600;padding:2px 0}
@@ -1794,7 +1792,7 @@ const CODES={
   NE:['Neomluveno','var(--state-danger-ink)','var(--state-danger-bg)']
 };
 const norm=s=>s.toLowerCase();
-const esc=s=>(s||'').replace(/"/g,'&quot;');
+const esc=s=>(s||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
@@ -2132,15 +2130,13 @@ function openPoster(i){openLightbox(TEMA_POSTERS[i],'tematicky-plan-cerven-'+(i+
    Průvodcovská appka do něj navíc promítá vlastní AKCE a služby – „spárování" kalendáře. */
 const EVMAP={
   4:[{t:'Výlet předškoláků – horolezení',type:'akce'}],
-  5:[{t:'Pedagogická porada – školka zavřená',type:'org'}],
-  8:[{t:'Kroužek Tanečky s Niki · 15:15',type:'rozvrh'}],
-  10:[{t:'Narozeniny – Eliška',type:'naro',vek:5}],
-  11:[{t:'Předškolácký den',type:'rozvrh'}],
+  5:[{t:'Pedagogická porada – končíme ve 14:00',type:'org'}],
+  8:[{t:'Kroužek Tanečky s Niki (15:15)',type:'rozvrh'},{t:'Narozeniny – Tonička',type:'naro',vek:6}],
+  11:[{t:'Předškolácký den',type:'rozvrh'},{t:'Narozeniny – Tobiáš',type:'naro',vek:5}],
   13:[{t:'Brigáda na zahradě',type:'akce'}],
-  17:[{t:'Narozeniny – Tonička',type:'naro',vek:4}],
-  18:[{t:'Kroužek Živly se Shaunem · 14:00',type:'rozvrh'}],
+  18:[{t:'Kroužek Živly se Shaunem (14:00)',type:'rozvrh'}],
   20:[{t:'Tatínkovský den',type:'akce'}],
-  24:[{t:'Výprava do lesa',type:'akce'},{t:'Narozeniny – Kuba',type:'naro',vek:6}],
+  24:[{t:'Výprava do lesa',type:'akce'}],
   27:[{t:'Společné focení tříd',type:'akce'}],
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
@@ -2339,7 +2335,7 @@ const NEWS=[
   {id:'nw7',t:'Prohlídka zoubků 5. 6.',from:'Táňa',time:'15:40',date:'22. 5.',until:6,
    full:'V pátek 5. 6. dopoledne k nám přijede dentální hygienistka na krátkou preventivní prohlídku a povídání o čištění zoubků.\n\nNejde o lékařský zákrok, jen o motivační program – kdo nechce, nemusí se účastnit. Dejte prosím vědět Táně, pokud dítě účast nechcete.'},
   {id:'nw8',t:'Plavání pro předškoláky od 9. 6.',from:'Honza',time:'19:20',date:'21. 5.',until:9,
-   full:'Od pondělí 9. 6. začíná čtyřtýdenní kurz plavání pro předškoláky v bazénu na Šutce. Odjezd vždy v 9:00, návrat do oběda.\n\nPřihlášené děti už máme v seznamu, plavky a ručník stačí přibalit v pondělí ráno.'},
+   full:'Od úterý 9. 6. začíná čtyřtýdenní kurz plavání pro předškoláky v bazénu na Šutce. Odjezd vždy v 9:00, návrat do oběda.\n\nPřihlášené děti už máme v seznamu, plavky a ručník stačí přibalit v úterý ráno.'},
   {id:'nw9',t:'Uzavírka příjezdové cesty 27.–28. 5.',from:'Darča',time:'17:05',date:'20. 5.',until:28,
    full:'Kvůli opravě vodovodu bude 27. a 28. 5. uzavřená příjezdová cesta k maringotce od hlavní silnice. Objízdná trasa vede přes cestu od hřiště.\n\nPočítejte prosím s pár minutami navíc při ranním předávání.'},
   {id:'nw10',t:'Sbírka pro útulek pokračuje',from:'Míša',time:'16:00',date:'19. 5.',until:20,
@@ -2369,15 +2365,15 @@ const DENNI=['Rytmika','Putování','Pohyb','Tvorba','Hrátky s pohádkou'];
 // zaz = zázemí (vedení, obědy, účetnictví); pracovní e-maily tým nemá (6. 11. 2026, jako u průvodců)
 const guides=[
   {n:'Tereza',sur:'Vavrečková',fce:'vedení',zaz:true,phone:'+420 603 200 512'},
-  {n:'Gabča',plne:'Gabriela',sur:'Vašíčková',photo:'Gabča',h:'7:30–16:00',phone:'+420 604 553 246'},
+  {n:'Gabča',plne:'Gabriela',sur:'Vašíčková',photo:'Gabča',phone:'+420 604 553 246'},
   {n:'Darča',plne:'Darina',sur:'Mikolášová',photo:'Darča',h:'7:30–16:00',phone:'+420 603 290 593',uspava:true},
   {n:'Honza',plne:'Jan',sur:'Kolář',photo:'Honza',h:'8:00–16:30',phone:'+420 605 426 333'},
   {n:'Ksenia',sur:'Andramanova',fce:'obědy a svačiny',zaz:true,photo:'Ksenia',phone:'+420 721 472 219'},
   {n:'Eva',sur:'Sionová',fce:'účetnictví',zaz:true,phone:'+420 777 752 533'},
-  {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',phone:'+420 733 142 437'},
+  {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',h:'8:20–15:00',phone:'+420 733 142 437'},
   {n:'Táňa',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
 ];
-const GUIDES_TODAY=[7,2,3,1];   // dnes ve školce (Táňa, Darča, Honza, Gabča) – dashboard „Průvodci dnes"
+const GUIDES_TODAY=[7,2,3,6];   // dnes ve školce (Táňa, Darča, Honza, Míša) – sedí s GUIDESHIFT průvodců, – dashboard „Průvodci dnes"
 const SCHOOL={name:'Lesní školka Vhaaji',email:'jsme@vhaaji.cz',phone:'+420 603 200 512',adresa:'Ďáblický háj, Praha 8',
   wa:'https://chat.whatsapp.com/K7mQx2vLpR4Nt9wYh3Jd6F'};
 const WEATHER={
@@ -2424,6 +2420,7 @@ children[0].zpravy.push({id:uid(),den:TODAY,typ:'vyzvednuti',kdo:'babička Jana 
    Desktop: .dash3 grid (3 sloupce, ≥1200px; 2 sloupce 900–1199px). Mobil: .dcol bloky
    se stohují v pořadí, v jakém jsou vykreslené – proto jsou seskupené přesně tak,
    aby zřetězení sloupců A→B→C dalo požadované mobilní pořadí (viz komentáře u bloků). */
+const VDEN=['v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu','v neděli'];
 const DOWFULL=['pondělí','úterý','středa','čtvrtek','pátek','sobota','neděle'];
 function renderDashboard(){
   const c=cur(), td=code(c,dashDay), unpaid=c.faktury.filter(f=>!f.paid), ev=EVENTS[dashDay], menu=jidelnicekDen(dashDay);
@@ -2444,7 +2441,7 @@ function renderDashboard(){
   let blkDochazka;
   // „dnes" nese nadpis karty, ne ještě jednou řádek s kódem; při listování na jiný den
   // musí nadpis říkat ten den, ne pořád „dnes"
-  blkDochazka=`<div class="tile"><div class="ch">${c.n} ${today?'dnes':`ve ${DOW[wd(dashDay)]} ${dashDay}. 6.`}</div>`;
+  blkDochazka=`<div class="tile"><div class="ch">${c.n} ${today?'dnes':`${VDEN[wd(dashDay)]} ${dashDay}. 6.`}</div>`;
   blkDochazka+=`<div class="doch-line"><span class="doch-code" style="color:${CODES[td][1]}">${CODES[td][0]}</span></div>`;
   if(!absent){const us=guides.find(g=>g.uspava);
     blkDochazka+=`<div class="doch-sleep">${c.spi?`☾ Spinká${us?`, uspává <b>${us.n}</b>`:''}`:'Nespinká'}</div>`;}
@@ -2515,9 +2512,8 @@ function renderDashboard(){
   // Měsíční program – bez narozenin (mobil: 7.)
   let blkMesicni='';
   {const rows=[];Object.keys(EVMAP).map(Number).sort((a,b)=>a-b).forEach(d=>{EVMAP[d].forEach(e=>{if(e.type!=='naro')rows.push([d,e.t]);});});
-   // řádek: datum · čas · název aktuality (čas se odděluje z názvu, pokud v něm je „ · HH:MM")
    blkMesicni=`<div class="tile"><div class="ch">Co se děje v ${MONTHS_V[TODAY_M]}</div>`
-     +rows.map(([d,t])=>{const m=t.match(/^(.*?) · (\d{1,2}:\d{2})$/);const nm=m?m[1]:t,tm=m?m[2]:'';return `<button class="newsrow" onclick="go('kalendar')"><span class="newsdate">${d}. 6.</span><span class="newsline">${nm}${tm?` (${tm})`:''}</span><span class="newsarr">›</span></button>`;}).join('')+`<button class="cardlink" onclick="go('kalendar')">Celý kalendář<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}
+     +rows.map(([d,t])=>{return `<button class="newsrow" onclick="go('kalendar')"><span class="newsdate">${d}. 6.</span><span class="newsline">${t}</span><span class="newsarr">›</span></button>`;}).join('')+`<button class="cardlink" onclick="go('kalendar')">Celý kalendář<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}
 
   // Narozeniny tento měsíc (mobil: 8., poslední)
   let blkNarozeniny='';
@@ -2623,30 +2619,6 @@ window.openNovinka=id=>{overlay={type:'novinka',id};render();};
 /* SCREEN: RODIC_DOCHAZKA */
 let bulkCode=null; // vybraný kód pro hromadné uložení (aplikuje se až tlačítkem Uložit)
 let bulkDuvod='', bulkPozn=''; // důvod a podrobnosti k hromadné omluvě
-let dayModal=null; // den otevřený v modalu docházky/omluvy (null = zavřeno)
-// Jen dnešek po termínu. Budoucí dny otevírá společné okno openDen (modals.js).
-function editor(d){const c=cur();
-  const dr=draft[d]||{};
-  const cd=dr.code!==undefined?dr.code:code(c,d);
-  const note=dr.note!==undefined?dr.note:(c.notes[d]||'');
-  // důvod absence je povinný a vybírá se z číselníku (DUVODY); ukládá se do draftu vedle poznámky
-  const duv=dr.duvod!==undefined?dr.duvod:(c.duvody[d]||'');
-  const duvodPole=`<div class="notelab">Důvod absence</div>${duvodSelect(duv,`draftDuvod(${d},this.value)`)}`
-    +`<div class="notelab">Podrobnosti – nepovinné</div><textarea class="note" placeholder="Co mají průvodci vědět" oninput="draftNote(${d},this.value)">${note}</textarea>`;
-  const dirty=dr.code!==undefined||dr.note!==undefined||dr.obed!==undefined||dr.duvod!==undefined;
-  const jeOml=cd==='OM';
-  let h=`<div class="lockwrap"><span class="chip" style="background:${CODES[code(c,d)][2]};color:${CODES[code(c,d)][1]}">${CODES[code(c,d)][0]}</span><div class="lockmsg">🔒 Docházku šlo změnit do 20:00 předchozího dne. Omluvit ještě můžete – náhrada už ale nevznikne.</div>`;
-  if(d===TODAY){
-    h+=`<div class="choices"><button class="abs ${jeOml?'on':''}" onclick="draftCode(${d},'OM')">Omluvit po termínu</button></div>`;
-    if(jeOml){
-      const ob=dr.obed!==undefined?dr.obed:(c.obed&&c.obed[d]);
-      h+=`<div class="notelab">Vyzvednete si oběd?</div><div class="choices"><button class="${ob===true?'on':''}" onclick="draftObed(${d},true)">Ano</button><button class="${ob===false?'on':''}" onclick="draftObed(${d},false)">Ne</button></div>`;
-      h+=duvodPole;
-    }
-    if(dirty)h+=`<button class="savebtn" onclick="saveDay(${d})">Uložit</button>`;
-  }
-  return h+'</div>';
-}
 function bulkControls(){
   if(!bulk)return `<button class="bulktoggle" onclick="toggleBulk()">Nastavit více dní najednou</button>`;
   let h=`<div class="bulkbar"><div class="top"><span>Hromadné nastavení</span><button class="linkbtn" onclick="toggleBulk()">Hotovo</button></div><div class="bulkactions"><button onclick="selectAll()">Vybrat všechny dny</button><button onclick="clearSel()">Zrušit výběr</button></div>`;
@@ -2660,7 +2632,12 @@ function bulkControls(){
     h+=`<button class="savebtn${bulkCode?'':' dis'}" ${bulkCode?'':'disabled'} onclick="saveBulk()">Uložit ${selSet.size} ${plural(selSet.size)}</button>`;
   }
   return h+'</div>';}
-function renderDen(){const c=cur();return `<button class="daycard daycard-btn" onclick="pick(${TODAY})"><div class="dt"><span class="wd">Středa 3. června</span>${chip(code(c,TODAY))}</div><div class="dm-open">Upravit docházku / omluvit ›</div></button>`;}
+// Dnešek má stejná pravidla jako přehled: do 8:30 nahlásí rodič, potom zapisuje vedoucí průvodce.
+function renderDen(){
+  const c=cur(), kod=code(c,TODAY), absent=kod==='OM'||kod==='NE';
+  const dt=`<div class="dt"><span class="wd">Středa 3. června</span>${chip(kod)}</div>`;
+  if(absent||poZacatkuProgramu())return `<div class="daycard">${dt}${absent?'':`<div class="small">${PO830}</div>`}</div>`;
+  return `<button class="daycard daycard-btn" onclick="pick(${TODAY})">${dt}<div class="dm-open">Nahlásit dnešní absenci ›</div></button>`;}
 function renderTyden(){
   const wend=Math.min(weekStart+4,30);
   let h=bulkControls();
@@ -2673,14 +2650,6 @@ function renderMesic(){let h=bulkControls()+'<div class="cal">';
     h+=`<div class="cell${d===TODAY?' today':''}${!editable(d)?' lock':''}${s?' sel':''}" onclick="pick(${d})"><span class="dnum">${d}</span><span class="mk" style="color:${CODES[cd][1]}">${CODES[cd][0].toLowerCase()}</span></div>`;}
   h+='</div>';
   return h;}
-// Modal docházky/omluvy pro vybraný den (editor je uvnitř). Otevírá se z kalendáře přes pick(d).
-function renderDayModal(){
-  const d=dayModal, c=cur();
-  let h=`<div class="modal-scrim" onclick="closeDayModal()"><div class="modal" onclick="event.stopPropagation()">`;
-  h+=`<h3>Docházka a omluva</h3><div class="abs-sub">${c.n}, ${DOWFULL[wd(d)]} ${d}. 6.</div>`;
-  h+=`<div class="dm-editor">${editor(d)}</div>`;
-  h+=`<div class="mbtns"><button class="btn-ghost" onclick="closeDayModal()">Zavřít</button></div>`;
-  return h+`</div></div>`;}
 function nahRow(n){
   // původ + kolik hodin z něj vzniklo; expirace je jedna pro všechny (30. 6.), proto u řádku není
   return `<div class="nahrow"><div class="nahL"><div class="naho">${n.puvod}</div><div class="nahv">připsáno ${n.vznik}</div></div><b class="nah-h">+ ${fmtHod(n.h||0)}</b></div>`;
@@ -2728,8 +2697,7 @@ function renderDochazka(){
   return h;
 }
 window.setView=v=>{view=v;sel=(v==='den')?TODAY:sel;bulk=false;selSet.clear();bulkCode=null;render();};
-window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}if(editable(d))openDen(d);else if(d===TODAY){dayModal=d;render();}};
-window.closeDayModal=()=>{dayModal=null;render();};
+window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}if(editable(d))openDen(d);else if(d===TODAY)openAbsDnes();};
 window.stepWeek=dir=>{let w=weekStart+dir*7;if(w<1)w=1;if(w>29)w=29;weekStart=w;render();};
 window.stepMonth=dir=>{showToast('Prototyp pracuje jen s červnem 2026');};
 window.toggleBulk=()=>{bulk=!bulk;bulkDuvod='';bulkPozn='';selSet.clear();bulkCode=null;sel=-1;render();};
@@ -2756,18 +2724,6 @@ window.saveBulk=()=>{
   dny.forEach(d=>{if(c.att[d]==='OM')zrusOmluvuDne(c,d);c.att[d]=bulkCode;});
   selSet.clear();bulkCode=null;render();showToast('Docházka uložena ('+n+' '+plural(n)+')');
 };
-window.draftCode=(d,k)=>{draft[d]={...(draft[d]||{}),code:k};render();};
-window.draftNote=(d,v)=>{draft[d]={...(draft[d]||{}),note:v};};
-window.draftDuvod=(d,v)=>{draft[d]={...(draft[d]||{}),duvod:v};render();};
-window.draftObed=(d,v)=>{draft[d]={...(draft[d]||{}),obed:v};render();};
-window.saveDay=d=>{const dr=draft[d]||{};
-  // důvod absence je povinný – bez něj se omluvení neuloží (rozhodnutí 10. 9. 2026)
-  const kod=dr.code!==undefined?dr.code:code(cur(),d);
-  if(kod==='OM'&&!(dr.duvod||cur().duvody[d])){showToast('Vyberte důvod absence');return;}
-  if(dr.duvod!==undefined)cur().duvody[d]=dr.duvod;
-  if(dr.code!==undefined)cur().att[d]=dr.code;if(dr.note!==undefined)cur().notes[d]=dr.note;if(dr.obed!==undefined){cur().obed=cur().obed||{};cur().obed[d]=dr.obed;}delete draft[d];dayModal=null;render();showToast('Docházka uložena ✓');};
-window.setCode=(d,k)=>{cur().att[d]=k;render();};
-window.setNote=(d,v)=>{cur().notes[d]=v;};
 </script>
 <script>
 /* SCREEN: RODIC_PROFIL – údaje o dítěti, zdraví, dokumenty a záznamy z rozhovorů.
@@ -2779,25 +2735,25 @@ window.setNote=(d,v)=>{cur().notes[d]=v;};
    Fotky prací a vlastní poznámky rodiče vypuštěny (dřív nefunkční prvky). */
 function renderProfil(){
   const c=cur(), p=PROFIL[c.n], rezim=CODES[c.base][0];
-  const row=(k,v)=>`<div class="mrow"><span class="mk2">${k}</span><span class="mv">${v}</span></div>`;
+  const row=(k,v)=>`<div class="mrow"><span class="mk2">${k}</span><span class="mv">${v}</span></div>`, re=(k,v)=>row(k,escTa(v));   // re = text, který píše rodič
   let h=`<div class="doch"><div class="page-cols">`;
 
   h+=`<div class="tile"><div class="ch">Základní údaje</div>
-    ${row('Jméno',c.n)}${row('Příjmení',c.sur)}${row('Narození',p.narozeni)}${row('Rodné číslo',p.rc)}${row('Bydliště',p.adresa)}
-    ${row('Jazyky doma',p.jazyky)}${row('Pojišťovna',p.pojistovna)}${row('Spádová MŠ',p.spadova)}
-    ${row('Režim',rezim)}${row('Sourozenci',p.sourozenci)}</div>`;
+    ${row('Jméno',c.n)}${row('Příjmení',c.sur)}${row('Narození',p.narozeni)}${row('Rodné číslo',p.rc)}${re('Bydliště',p.adresa)}
+    ${re('Jazyky doma',p.jazyky)}${row('Pojišťovna',p.pojistovna)}${row('Spádová MŠ',p.spadova)}
+    ${row('Režim',rezim)}${re('Sourozenci',p.sourozenci)}</div>`;
 
   h+=`<div class="tile"><div class="ch">Rodiče</div>
-    ${row('Matka',ACCOUNT.telMatka+'<br>'+ACCOUNT.emailMatka)}${row('Otec',ACCOUNT.telOtec+'<br>'+ACCOUNT.emailOtec)}
+    ${row('Matka',escTa(ACCOUNT.telMatka)+'<br>'+escTa(ACCOUNT.emailMatka))}${row('Otec',escTa(ACCOUNT.telOtec)+'<br>'+escTa(ACCOUNT.emailOtec))}
     <div class="note2">Telefon i e-mail spravujete v Nastavení účtu.</div></div>`;
 
   h+=`<div class="tile"><div class="ch">Zdraví a strava</div>
-    ${row('Alergie',profAlergie(p))}${row('Léky',profAno(p.leky,p.lekyText))}${row('Brýle',profAno(p.bryle,p.bryleText))}
-    ${row('Strava',p.strava)}${row('Dieta',p.dieta)}${row('Usínání',p.usinani)}</div>`;
+    ${row('Alergie',profAlergie(p))}${re('Léky',profAno(p.leky,p.lekyText))}${re('Brýle',profAno(p.bryle,p.bryleText))}
+    ${row('Strava',p.strava)}${re('Dieta',p.dieta)}${re('Usínání',p.usinani)}</div>`;
 
   h+=`<div class="tile"><div class="ch">Co ${c.ak} baví a jak reaguje</div>
-    <div class="rozhov"><div class="rd">Co ${c.ak} baví</div>${p.bavi}</div>
-    <div class="rozhov"><div class="rd">Když nesouhlasí</div>${p.nesouhlas}</div></div>`;
+    <div class="rozhov"><div class="rd">Co ${c.ak} baví</div>${escTa(p.bavi)}</div>
+    <div class="rozhov"><div class="rd">Když nesouhlasí</div>${escTa(p.nesouhlas)}</div></div>`;
 
 
   h+=`<div class="tile"><div class="ch">Dokumenty a souhlasy</div>
@@ -3189,6 +3145,7 @@ window.ucetSaveTel=()=>{
   showToast('Telefon uložen ✓');render();
 };
 window.ucetSaveEmail=()=>{
+  if([ucetEdit.emailMatka,ucetEdit.emailOtec].some(m=>m.trim()&&!/^\S+@\S+\.\S+$/.test(m.trim()))){showToast('Zkontrolujte e-mail, chybí zavináč nebo tečka');return;}
   ACCOUNT.emailMatka=ucetEdit.emailMatka;ACCOUNT.emailOtec=ucetEdit.emailOtec;
   showToast('E-mail uložen ✓');render();
 };
@@ -3321,7 +3278,11 @@ window.omCancel=id=>{
 
 /* --- Modal: Nahlásit dnešní absenci (po termínu → omluveno, ale bez náhrady) --- */
 let absModal=null;
-window.openAbsDnes=()=>{absModal={obed:null,duvod:'',pozn:''};render();};
+const PO830='Program už začal (8:30) – dnešní absenci zapíše vedoucí průvodce. Zavolejte prosím do školky.';
+window.openAbsDnes=()=>{
+  if(cur().att[TODAY]==='OM'){showToast('Dnešní absence už je nahlášená');return;}
+  if(poZacatkuProgramu()){showToast(PO830);return;}
+  absModal={obed:null,duvod:'',pozn:''};render();};
 window.absObed=v=>{absModal.obed=v;render();};
 window.absDuvod=v=>{absModal.duvod=v;render();};
 window.absPozn=v=>{absModal.pozn=v;};
@@ -3415,7 +3376,6 @@ let ci=0, section='prehled', view='tyden', sel=-1, bulk=false, selSet=new Set(),
 let kalY=2026, kalM=5;
 let kidMenuOpen=false;
 let dashEdit=false;
-let draft={};   // {den: {code, note}}
 let dashPickerOpen=false;
 let omModal=false;   // omluvenka jako modal (viz modals.js)
 let zpModal=false;   // informace pro průvodce – modal (viz modals.js)
@@ -3460,7 +3420,7 @@ function render(){
      Titulek zůstává jen u overlayů, které vlastní nadpis nemají. */
   document.getElementById('ttl').textContent=overlay?(overlay.type==='novinka'?'Novinka':(overlay.type==='profedit'||overlay.type==='ucet')?'':'Akce'):'';
   renderHead();renderDrawer();
-  document.getElementById('modalRoot').innerHTML = omModal?renderOmluvenka():zpModal?renderZprava():(typeof absModal!=='undefined'&&absModal)?renderAbsModal():((typeof dayModal!=='undefined'&&dayModal!=null)?renderDayModal():'');
+  document.getElementById('modalRoot').innerHTML = omModal?renderOmluvenka():zpModal?renderZprava():(typeof absModal!=='undefined'&&absModal)?renderAbsModal():'';
   document.getElementById('content').innerHTML = overlay?(overlay.type==='novinka'?renderNovinka():overlay.type==='profedit'?renderProfEdit():overlay.type==='ucet'?renderUcet():renderAkceDetail(overlay.idx)):RENDER[section]();
 }
 window.go=s=>{section=s;jidTyden=null;overlay=null;drawerOpen=false;render();};

@@ -1705,7 +1705,7 @@ const CODES={
   NE:['Neomluveno','var(--state-danger-ink)','var(--state-danger-bg)']
 };
 const norm=s=>s.toLowerCase();
-const esc=s=>(s||'').replace(/"/g,'&quot;');
+const esc=s=>(s||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
@@ -2043,15 +2043,13 @@ function openPoster(i){openLightbox(TEMA_POSTERS[i],'tematicky-plan-cerven-'+(i+
    Průvodcovská appka do něj navíc promítá vlastní AKCE a služby – „spárování" kalendáře. */
 const EVMAP={
   4:[{t:'Výlet předškoláků – horolezení',type:'akce'}],
-  5:[{t:'Pedagogická porada – školka zavřená',type:'org'}],
-  8:[{t:'Kroužek Tanečky s Niki · 15:15',type:'rozvrh'}],
-  10:[{t:'Narozeniny – Eliška',type:'naro',vek:5}],
-  11:[{t:'Předškolácký den',type:'rozvrh'}],
+  5:[{t:'Pedagogická porada – končíme ve 14:00',type:'org'}],
+  8:[{t:'Kroužek Tanečky s Niki (15:15)',type:'rozvrh'},{t:'Narozeniny – Tonička',type:'naro',vek:6}],
+  11:[{t:'Předškolácký den',type:'rozvrh'},{t:'Narozeniny – Tobiáš',type:'naro',vek:5}],
   13:[{t:'Brigáda na zahradě',type:'akce'}],
-  17:[{t:'Narozeniny – Tonička',type:'naro',vek:4}],
-  18:[{t:'Kroužek Živly se Shaunem · 14:00',type:'rozvrh'}],
+  18:[{t:'Kroužek Živly se Shaunem (14:00)',type:'rozvrh'}],
   20:[{t:'Tatínkovský den',type:'akce'}],
-  24:[{t:'Výprava do lesa',type:'akce'},{t:'Narozeniny – Kuba',type:'naro',vek:6}],
+  24:[{t:'Výprava do lesa',type:'akce'}],
   27:[{t:'Společné focení tříd',type:'akce'}],
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
@@ -2097,7 +2095,7 @@ function weekFor(i,plan){const b=planCode(plan),a=b==='C'?['O','C','O','O','O']:
 const LEZ=[0,2,3,6,8,11,14,18,21,24];
 const data=raw.map(([n,sur,plan,spi],i)=>({n,sur,plan,spi,status:'pritomen',att:{},predskolak:meta[i][0],lez:LEZ.includes(i),alergie:meta[i][1]}));
 // demo odchylky docházky na konkrétní dny
-data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[5]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
+data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[2]='OM'; data[3].att[11]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
 // dnes nepřítomné děti – 2 s rodičovskou omluvenkou (čas + důvod), 1 neomluvená
 data[5].status='omluveno'; data[5].parentExcuse={time:'6:40',reason:'nemoc',obed:false,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
 data[1].status='omluveno'; data[1].parentExcuse={time:'7:15',reason:'rodinné důvody',obed:true,pozn:''};
@@ -2130,6 +2128,7 @@ function parentExcuseDetail(c){
   return `<b>${d}${e.pozn?':':''}</b>`+(e.pozn?` ${esc(e.pozn)}`:'')+` <span class="rn-cas">${e.time}</span>`;
 }
 data.forEach((c,i)=>{const dd=((i*7)%27)+1,mm=((i*5)%12)+1,yy=c.predskolak?2020:2021;c.nar=`${dd}. ${mm}. ${yy}`;c.vek=2026-yy;});
+data[3].nar='14. 3. 2021';   // Eliška sedí s rodičovskou appkou a matrikou vedení
 /* P1 z testování (3 ze 3): interní záznamy musí být oddělené od toho, co vidí rodič.
    Každý dokument nese `sdileno`. Výchozí je VŽDY interní – sdílí se až vědomým krokem,
    protože odborné zprávy se před předáním rodiči upravují (změkčují) a respondenti se báli,
@@ -2142,9 +2141,15 @@ function zaznamyFor(i){const c=data[i];if(!zaznamyMap[i]){zaznamyMap[i]=[
   {nazev:'Pozorování v lese',datum:'3/2026',sdileno:false}];
   if(c.predskolak)zaznamyMap[i].push({nazev:'Posouzení školní zralosti',datum:'4/2026',sdileno:true});}
   return zaznamyMap[i];}
-function parentsFor(c){const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
-  {role:'Matka',name:'Jana '+c.sur,phone:'+420 605 '+(100+avHash(c.n)%900),email:base+'.matka@email.cz'},
-  {role:'Otec',name:'Petr '+c.sur,phone:'+420 606 '+(100+avHash(c.sur)%900),email:base+'.otec@email.cz'},
+/* Příjmení rodičů: dítě má jen svůj tvar, druhý se dohledá v tabulce (jinak vznikal „Petr Dvořáková"). */
+const PRIJMENI=[['Novák','Nováková'],['Procházka','Procházková'],['Svoboda','Svobodová'],['Dvořák','Dvořáková'],['Černý','Černá'],['Veselý','Veselá'],
+  ['Horák','Horáková'],['Němec','Němcová'],['Marek','Marková'],['Pospíšil','Pospíšilová'],['Král','Králová'],['Jelínek','Jelínková'],['Kučera','Kučerová'],
+  ['Fiala','Fialová'],['Růžička','Růžičková'],['Doležal','Doležalová'],['Sedláček','Sedláčková'],['Pokorný','Pokorná'],['Zeman','Zemanová'],['Kolář','Kolářová'],
+  ['Urban','Urbanová'],['Malý','Malá'],['Bláha','Bláhová'],['Tichý','Tichá']];
+const telRodice=(pred,klic)=>`+420 ${pred} ${100+avHash(klic)%900} ${100+avHash(klic+pred)%900}`;
+function parentsFor(c){const [otec,matka]=PRIJMENI.find(p=>p.includes(c.sur))||[c.sur,c.sur];const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
+  {role:'Matka',name:'Jana '+matka,phone:telRodice('605',c.n),email:base+'.matka@email.cz'},
+  {role:'Otec',name:'Petr '+otec,phone:telRodice('606',c.sur),email:base+'.otec@email.cz'},
 ];}
 /* Konzultace s rodiči probíhají 2× ročně – v listopadu a dubnu. */
 let rozhovoryMap={};
@@ -2390,7 +2395,7 @@ data[3].zpravy.push({id:'zp1',den:TODAYD,typ:'vyzvednuti',kdo:'babička Jana Dvo
 data[0].zpravy.push({id:'zp2',den:TODAYD,typ:'pozdeji',kdo:'',cas:'09:30',text:'Jdeme na kontrolu k zubaři.',odeslano:'6:55'});
 data[7].zpravy.push({id:'zp3',den:TODAYD,typ:'zdravi',kdo:'',cas:'',text:'Po ránu kapky do očí, má je v batohu.',odeslano:'7:40'});
 // Záměrně dlouhý vzkaz – rodiče píšou do skupin celé odstavce a přehled to musí unést.
-data[12].zpravy.push({id:'zp4',den:TODAYD,typ:'jine',kdo:'',cas:'',text:'Dobrý den, chtěla jsem vás poprosit – Kubík od víkendu hodně řeší, že se mu kluci smějí kvůli tomu, jak mluví. Doma o tom mluví každý večer a ráno se mu do školky nechce, dnes jsme šli asi dvacet minut od auta. Nechci z toho dělat velkou věc a vůbec netvrdím, že se něco stalo ve školce, jen jsem chtěla, abyste o tom věděli a případně se na to v kruhu nenápadně podívali. Kdyby to vydrželo do konce týdne, ozvu se a domluvíme se na schůzce.',odeslano:'6:38'});
+data[2].zpravy.push({id:'zp4',den:TODAYD,typ:'jine',kdo:'',cas:'',text:'Dobrý den, chtěla jsem vás poprosit – Kubík od víkendu hodně řeší, že se mu kluci smějí kvůli tomu, jak mluví. Doma o tom mluví každý večer a ráno se mu do školky nechce, dnes jsme šli asi dvacet minut od auta. Nechci z toho dělat velkou věc a vůbec netvrdím, že se něco stalo ve školce, jen jsem chtěla, abyste o tom věděli a případně se na to v kruhu nenápadně podívali. Kdyby to vydrželo do konce týdne, ozvu se a domluvíme se na schůzce.',odeslano:'6:38'});
 // starší vzkaz od rodičů – v sekci Vzkazy je vidět i historie, ne jen dnešek
 data[9].zpravy.push({id:'zp5',den:2,typ:'driv',kdo:'',cas:'13:00',text:'Jedeme k babičce.',odeslano:'1. 6. 19:20'});
 data[4].zpravy.push({id:'zp6',den:-9,typ:'vyzvednuti',kdo:'teta Petra',cas:'',text:'Bude čekat u brány kolem 15:00.',odeslano:'22. 5. 7:05'});
@@ -2948,7 +2953,7 @@ function renderPrehled(){
   {const akToday=[...AKCE].filter(a=>a.day<=TODAYD&&(a.dayEnd?a.dayEnd>=TODAYD:a.day===TODAYD)).sort((a,b)=>a.day-b.day);
    if(akToday.length){
      blkAkce=`<div class="tile has-kresba t-akc">${kresba('akce','kresba-k')}<div class="ch">${akToday.some(a=>a.dayEnd)?'Probíhá':'Akce'}</div>`;
-     akToday.forEach(a=>{const m=[a.time,a.place].filter(Boolean).join(', ');blkAkce+=`<button class="acard" onclick="openAkceDetail('${a.id}')"><span class="adate">${dayLbl(a)}</span><span style="flex:1"><span class="aname">${a.name}</span>${m?`<div class="ameta">${m}</div>`:''}</span></button>`;});
+     akToday.forEach(a=>{const m=[a.time,a.place].filter(Boolean).join(', ');blkAkce+=`<button class="acard" onclick="openAkceDetail('${a.id}')"><span class="adate">${dayLbl(a)}</span><span style="flex:1"><span class="aname">${esc(a.name)}</span>${m?`<div class="ameta">${esc(m)}</div>`:''}</span></button>`;});
      blkAkce+=`<button class="cardlink" onclick="go('akce')">Všechny akce<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
    }}
 
@@ -3164,7 +3169,7 @@ function renderDen(){
      z testování, kdo z nepřítomných je předškolák. */
   main+=`<div class="doch-filtry"><div class="dsez"><label class="pl" for="dsez">Seznam</label><select class="pin" id="dsez" onchange="setDochSeznam(this.value)">`
     +`<option value="all"${dochSeznam==='all'?' selected':''}>Všechny děti</option>`
-    +SEZNAMY.map(s=>`<option value="${s.id}"${dochSeznam===s.id?' selected':''}>${s.nazev}</option>`).join('')+`</select></div>`
+    +SEZNAMY.map(s=>`<option value="${s.id}"${dochSeznam===s.id?' selected':''}>${esc(s.nazev)}</option>`).join('')+`</select></div>`
     +`<input class="search" id="search" placeholder="Najít dítě…" value="${esc(query)}" oninput="onSearch(this.value)"></div>`;
   // vysvětlivka: dnes k záložce (jen zapisující role); jiný den jen roli, která docházku nezapisuje
   const tip=dnes?(smiZapisovat()?(CTX[tab][1]||''):'')
@@ -3242,11 +3247,14 @@ window.dochUkaz=i=>{const c=data[i];query='';if(!inTab(c,tab))tab=here(c)?(mode=
   open=smiZapisovat()?i:-1;render();const r=document.getElementById('r'+i);if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
 window.toggle=i=>{if(!smiZapisovat())return;open=open===i?-1:i;document.getElementById('roster').innerHTML=rosterHTML();vratFokus(`#r${i} .rmain`);};
 window.onSearch=v=>{query=v;document.getElementById('roster').innerHTML=rosterHTML();};
-window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);c.status=bylTu?'neomluveno':'pritomen';
+/* Jediné místo, kde se mění dnešní stav: vrácení do školky i „nepřišlo" ruší ruční omluvenku,
+   jinak by zůstala viset u přítomného dítěte. Omluvenka od rodiče zůstává – po omylem
+   zaškrtnutém dítěti se odškrtnutím vrátí „omluveno", ne „nepřišlo". */
+function nastavStav(c,v){c.status=v;if(v!=='omluveno')delete c.guideExcuse;}
+window.presence=i=>{if(!smiZapisovat())return;const pos=poziceChk(i);const c=data[i];const bylTu=here(c);nastavStav(c,bylTu?(c.parentExcuse?'omluveno':'neomluveno'):'pritomen');
   render();vratFokusChk(i,pos);showToast(bylTu?`${full(c)} → absence`:`${full(c)} → ve školce`);};
 window.setPlan=(i,v)=>{if(!smiZapisovat())return;data[i].plan=v;render();showToast('Docházka uložena ✓');};
-window.setStatus=(i,v)=>{if(!smiZapisovat())return;const c=data[i];c.status=v;
-  if(v==='pritomen')delete c.guideExcuse;   // vrácení do školky ruší i ruční omluvenku
+window.setStatus=(i,v)=>{if(!smiZapisovat())return;nastavStav(data[i],v);
   render();showToast('Docházka uložena ✓');};
 /* Vedoucí uzavírá absenci: důvod → vznikne ruční omluvenka (vždy bez náhrady) a stav omluveno. */
 window.setGuideReason=(i,v)=>{if(!smiZapisovat())return;const c=data[i];
@@ -3599,9 +3607,9 @@ function renderNovinky(){
   NEWS.forEach(n=>{
     h+=`<div class="newscard${n.urgent?' urgent':''}" onclick="openNov('${n.id}')" ${KLAV}>`;
     if(n.img)h+=photoBox('nc-hero',n.img);
-    h+=`<div class="nc-body">${n.urgent?'<span class="newsurg">Důležité</span>':''}<div class="nc-t">${n.t}</div>`;
+    h+=`<div class="nc-body">${n.urgent?'<span class="newsurg">Důležité</span>':''}<div class="nc-t">${esc(n.t)}</div>`;
     h+=`<div class="newsmeta" style="margin-top:3px">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
-    h+=`<div class="nc-x">${novExcerpt(n)}</div>`;
+    h+=`<div class="nc-x">${esc(novExcerpt(n))}</div>`;
     h+=`<div class="nc-foot nc-actions"><span>Celá novinka ›</span><a class="wabtn" href="${waLink(n)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Sdílet do WhatsAppu</a></div>`;
     h+=`</div></div>`;
   });
@@ -3617,9 +3625,9 @@ function novModalHTML(){
   let h=`<div class="modal-scrim" onclick="if(event.target===this)closeNov()"><div class="modal nd">`
     +`<button class="nd-x" onclick="closeNov()" aria-label="Zavřít">✕</button>`;
   if(n.img)h+=photoBox('nd-hero',n.img);
-  h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}<h3 class="nd-t">${n.t}</h3>`;
+  h+=`${n.urgent?'<span class="newsurg">Důležité</span>':''}<h3 class="nd-t">${esc(n.t)}</h3>`;
   h+=`<div class="newsmeta" style="margin:2px 0 10px">${n.from}, ${n.date} (${n.time}). Platí do ${n.until}. 6.</div>`;
-  h+=(n.full||'').split('\n\n').map(p=>`<p class="nd-p">${p}</p>`).join('');
+  h+=(n.full||'').split('\n\n').map(p=>`<p class="nd-p">${esc(p)}</p>`).join('');
   if(n.imgs&&n.imgs.length)h+=`<div class="gal" style="margin-top:10px">`+n.imgs.map(c=>photoBox('ph',c)).join('')+`</div>`;
   h+=`<div class="nd-akce"><a class="wabtn" href="${waLink(n)}" target="_blank" rel="noopener">Sdílet do WhatsAppu</a></div>`;
   return h+`</div></div>`;
@@ -3648,7 +3656,7 @@ window.setNovImg=inp=>{if(inp.files&&inp.files[0]){novForm.img='var(--photo-5)';
 window.saveNov=()=>{const f=novForm;
   if(!f.t.trim()&&!f.full.trim()){showToast('Napiš text novinky');return;}
   NEWS.unshift({id:'nw'+Date.now(),t:f.t.trim()||f.full.trim().split('\n')[0].slice(0,80),full:f.full.trim()||f.t.trim(),
-    from:'Táňa',time:'10:00',date:'3. 6.',until:f.until||30,urgent:f.urgent,img:f.img||null,imgs:f.img?[f.img]:null});
+    from:ja().n,time:TEDCAS,date:'3. 6.',until:f.until||30,urgent:f.urgent,img:f.img||null,imgs:f.img?[f.img]:null});
   novForm=null;renderModalRoot();render();showToast('Novinka odeslána rodičům ✓');};
 </script>
 <script>
@@ -3736,17 +3744,17 @@ function renderAkce(){
 }
 function akceCard(a,klik,lbl,plus){
   const m=[a.time,a.place,a.paid?`${a.paid} Kč/dítě`:'',a.note].filter(Boolean).join(', ');
-  return `<button class="acard" onclick="${klik}"><span class="adate">${(lbl||dayLbl)(a)}</span><span style="flex:1"><span class="aname">${a.name}</span>${m?`<div class="ameta">${m}</div>`:''}</span>${plus?'<span class="aplus">+</span>':''}</button>`;
+  return `<button class="acard" onclick="${klik}"><span class="adate">${(lbl||dayLbl)(a)}</span><span style="flex:1"><span class="aname">${esc(a.name)}</span>${m?`<div class="ameta">${esc(m)}</div>`:''}</span>${plus?'<span class="aplus">+</span>':''}</button>`;
 }
 /* Tabulka akcí (desktop). Poznámka je poslední, protože jako jediná zalamuje na víc řádků. */
 function akceTable(rows,klik,lbl,plus){
   return `<div class="dtab-wrap"><table class="dtab akce-tab"><thead><tr>`+['Datum','Akce','Čas','Místo','Z fondu','Poznámka'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`+
     rows.map((a,i)=>`<tr onclick="${klik(a,i)}"><td class="dt-date">${(lbl||dayLbl)(a)}</td>`+
-      `<td class="nm">${a.name}${plus?' <span class="aplus">+</span>':''}</td>`+
-      `<td>${a.time||'<span class="dt-no">–</span>'}</td>`+
-      `<td>${a.place||'<span class="dt-no">–</span>'}</td>`+
+      `<td class="nm">${esc(a.name)}${plus?' <span class="aplus">+</span>':''}</td>`+
+      `<td>${esc(a.time)||'<span class="dt-no">–</span>'}</td>`+
+      `<td>${esc(a.place)||'<span class="dt-no">–</span>'}</td>`+
       `<td class="dt-fond">${a.paid?`${a.paid} Kč/dítě`:'<span class="dt-no">–</span>'}</td>`+
-      `<td class="dt-note">${a.note||'<span class="dt-no">–</span>'}</td></tr>`).join('')+
+      `<td class="dt-note">${esc(a.note)||'<span class="dt-no">–</span>'}</td></tr>`).join('')+
     `</tbody></table></div>`;
 }
 window.stepAkceM=d=>{akceM=Math.max(0,Math.min(AKCE_MESICE.length-1,akceM+d));render();};
@@ -4101,7 +4109,7 @@ function renderKalendar(){
   h+=`</div></div><div class="kal-side">`;
   const evs=kalUdalosti(kalSel,jeCerven), we=wdLocal(kalY,kalM,kalSel)>=5;
   h+=`<div class="gday">${DOW[wdLocal(kalY,kalM,kalSel)]} ${kalSel}. ${MONTHS_G[kalM]}</div>`;
-  h+= evs.length? evs.map(e=>`<div class="gev"${e.id?` style="cursor:pointer" onclick="openAkceDetail('${e.id}')" ${KLAV} role="button"`:''}><span class="gvbar g-${e.type}"></span><span>${e.t}${e.id?' ›':''}</span><span class="gevt">${TYPELAB[e.type]}</span></div>`).join('') : `<div class="gnone">Žádná událost.</div>`;
+  h+= evs.length? evs.map(e=>`<div class="gev"${e.id?` style="cursor:pointer" onclick="openAkceDetail('${e.id}')" ${KLAV} role="button"`:''}><span class="gvbar g-${e.type}"></span><span>${esc(e.t)}${e.id?' ›':''}</span><span class="gevt">${TYPELAB[e.type]}</span></div>`).join('') : `<div class="gnone">Žádná událost.</div>`;
   // rozpis služeb – to rodiče nevidí, průvodce ano
   if(jeCerven&&!we){
     const gws=shiftProDen(kalSel).filter(g=>serving(g.days[wd(kalSel)]));
@@ -4156,7 +4164,7 @@ function renderDeti(){
   // počty u filtrů – ať je poznat, že filtrují, ne že něco spouštějí
   // Všechny, Alergici, pak seznamy (vestavěné i vlastní) a + Nový seznam
   const pocet=id=>id==='all'?data.length:id==='al'?data.filter(c=>c.alergie).length:data.filter((c,i)=>veSeznamu(c,i,id)).length;
-  const filtry=[['all','Všechny'],['al','Alergici'],...SEZNAMY.map(s=>[s.id,s.nazev])];
+  const filtry=[['all','Všechny'],['al','Alergici'],...SEZNAMY.map(s=>[s.id,esc(s.nazev)])];
   let h=`<div class="deti"><div class="filters">`+filtry
     .map(f=>`<button class="${detiFilter===f[0]?'on':''}" onclick="setDetiF('${f[0]}')" aria-pressed="${detiFilter===f[0]}">${f[1]} <span class="cnt">${pocet(f[0])}</span></button>`).join('')
     +`<button class="filters-add" onclick="openSeznam()">+ Nový seznam</button></div>`;
@@ -4202,7 +4210,7 @@ function renderDite(i){
   }
   h+=`</div>`;
   // zůstatek fondu je věc hospodářky – řadový průvodce ho v profilu nevidí
-  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${l.name} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
+  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${esc(l.name)} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
   const ps=parentsFor(c);
   h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div class="dite-rod"><div><b>${p.name}</b> (${p.role.toLowerCase()})</div><div class="contact"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}">${p.email}</a></div></div>`).join('')+`</div>`;
 
@@ -4310,7 +4318,7 @@ window.setDopo=(i,v)=>{dopoMap[i]=v;};
 function renderFotky(){
   let h=`<div class="doch"><div class="vhead-row"><div class="vhead-act"><button class="btn-primary" onclick="openGal()">+ Nová galerie</button></div></div>`+
     `<div class="note2">Fotky se nahrávají na Google Drive školky. Rodiče vidí tatáž alba ve své appce.</div><div class="tile">`;
-  h+=FOTO_ALBA.map(a=>`<a class="doc doc-dl" href="${a.url}" target="_blank" rel="noopener"><span>${a.nazev}<span class="dt2"> (${fmtAlbum(a)})</span></span><span class="drivelink">Otevřít na Drive ↗</span></a>`).join('');
+  h+=FOTO_ALBA.map(a=>`<a class="doc doc-dl" href="${esc(a.url)}" target="_blank" rel="noopener"><span>${esc(a.nazev)}<span class="dt2"> (${fmtAlbum(a)})</span></span><span class="drivelink">Otevřít na Drive ↗</span></a>`).join('');
   return h+`</div></div>`;
 }
 </script>
@@ -4358,7 +4366,7 @@ function renderFond(){
   const paidAkce=[...AKCE].filter(a=>a.paid>0).sort((a,b)=>a.day-b.day);
   let h=`<div class="doch">`;
   h+=`<div class="vhead">Placené akce</div>`;
-  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${a.name}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:6px 10px">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
+  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${esc(a.name)}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:6px 10px">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
   // „+ Přidat čerpání" je v topbaru (core.js) – stejně jako „+ Nová akce" a „+ Nová novinka"
   h+=`<div class="vhead">Zůstatky dětí</div>`;
   const list=fondList();
@@ -4375,11 +4383,11 @@ function renderFond(){
       list.map(({c,i})=>`<tr onclick="openFondChild(${i})"><td class="nm">${avatar(c,28)}${full(c)}</td>`+
         `<td class="dt-fond" style="color:${fondBarva(c)};font-weight:600">${c.fond.toLocaleString('cs-CZ')} Kč</td>`+
         `<td>${c.predskolak?'<span class="bdg pre">ano</span>':'<span class="dt-no">–</span>'}</td>`+
-        `<td>${c.fondLog&&c.fondLog.length?`${c.fondLog.length}×, naposled ${c.fondLog[0].name}`:'<span class="dt-no">zatím nic</span>'}</td></tr>`).join('')+
+        `<td>${c.fondLog&&c.fondLog.length?`${c.fondLog.length}×, naposled ${esc(c.fondLog[0].name)}`:'<span class="dt-no">zatím nic</span>'}</td></tr>`).join('')+
       `</tbody></table></div>`;
   }
   if(FONDHIST.length){h+=`<div class="vhead">Historie čerpání</div>`;
-    FONDHIST.forEach(x=>{h+=`<div class="frow"><div style="flex:1"><div class="aname">${x.name}</div><div class="ameta">${x.n}× ${x.amt} Kč = ${(x.n*x.amt).toLocaleString('cs-CZ')} Kč</div></div>${jeHospodar()?`<button class="odbtn ghostred" onclick="stornoFond(${x.id})">Vrátit</button>`:''}</div>`;});
+    FONDHIST.forEach(x=>{h+=`<div class="frow"><div style="flex:1"><div class="aname">${esc(x.name)}</div><div class="ameta">${x.n}× ${x.amt} Kč = ${(x.n*x.amt).toLocaleString('cs-CZ')} Kč</div></div>${jeHospodar()?`<button class="odbtn ghostred" onclick="stornoFond(${x.id})">Vrátit</button>`:''}</div>`;});
     h+=`<div class="note2">Spletl/a ses? „Vrátit" čerpání stornuje – částka se dětem přičte zpět.</div>`;}
   return h+`</div>`;
 }
@@ -4394,7 +4402,7 @@ function renderFondChild(i){
   // dítěti; hromadné čerpání zůstává ostatním. Smí to průvodce s právy hospodářky.
   h+=`<div class="tile"><div class="ch">Historie čerpání</div>`+
     (c.fondLog&&c.fondLog.length
-      ? c.fondLog.map((l,k)=>`<div class="np"><span>${l.name} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
+      ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
       : `<div class="empty">Zatím se nic nečerpalo.</div>`)+
     (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí průvodce s právy hospodářky.</div>`)+`</div>`;
   h+=`</div>`;
@@ -4404,7 +4412,7 @@ function renderOdecet(){
   const a=AKCE.find(x=>x.id===odecet.akceId), d=spanDay(a), wdi=wd(d);
   const present=isWE(d)?[]:data.map((c,i)=>({c,i})).filter(x=>{const k=getCode(x.c,d);return k&&k!=='OM';});
   let h=`<div class="doch"><button class="back" onclick="cancelOdecet()">← Zpět na fond</button>`;
-  h+=`<div class="tile"><div class="ch">Odečet po akci</div><div class="aname" style="font-size:var(--text-title)">${a.name}</div>`+
+  h+=`<div class="tile"><div class="ch">Odečet po akci</div><div class="aname" style="font-size:var(--text-title)">${esc(a.name)}</div>`+
     `<div class="ameta">${dayLbl(a)}, ${a.paid} Kč/dítě</div>`+
     `<div class="np" style="border-top:1px solid var(--color-border);margin-top:8px;padding-top:9px"><span>Přítomných ${d}. 6.</span><b>${present.length}</b></div></div>`;
   h+=pickerHTML(present,odecet.sel,odecet.group,'setOdGroup','togOdChild',odQuery,'onOdSearch');
@@ -4941,7 +4949,7 @@ function renderObjednavka(){
 </script>
 <script>
 /* MODALS: PRUVODCE – renderModalRoot + HTML modálů a jejich handlery */
-function d2date(day){return day?`2026-06-${String(day).padStart(2,'0')}`:'';}
+function d2date(day,o){o=o||AKCE_MESICE[AKCE_AKT];return day?`${o.key}-${String(day).padStart(2,'0')}`:'';}
 function renderModalRoot(){
   const r=document.getElementById('modalRoot');
   if(modal){r.innerHTML=akceModalHTML();return;}
@@ -4960,8 +4968,8 @@ function akceDetailHTML(){
   const a=AKCE.find(x=>x.id===detailA);if(!a)return '';
   const rows=[['Datum',dayLbl(a)],['Čas',a.time],['Místo',a.place],['Cena z fondu',a.paid?`${a.paid} Kč/dítě`:''],['Poznámka',a.note]].filter(r=>r[1]);
   return `<div class="modal-scrim" onclick="if(event.target===this)closeAkceDetail()"><div class="modal">
-    <h3>${a.name}</h3>
-    ${rows.map(r=>`<div class="np"><span>${r[0]}</span><b style="font-weight:500;text-align:right;max-width:62%">${r[1]}</b></div>`).join('')}
+    <h3>${esc(a.name)}</h3>
+    ${rows.map(r=>`<div class="np"><span>${r[0]}</span><b style="font-weight:500;text-align:right;max-width:62%">${esc(r[1])}</b></div>`).join('')}
     <div class="mbtns"><button class="btn-ghost" onclick="closeAkceDetail()">Zavřít</button><button class="btn-primary" onclick="editFromDetail()">Upravit</button></div>
   </div></div>`;
 }
@@ -4982,7 +4990,7 @@ function akceModalHTML(){
   return `<div class="modal-scrim" onclick="if(event.target===this)closeModal()"><div class="modal">
     <h3>${modal.id?'Upravit akci':'Nová akce'}</h3>
     <label class="pl">Název akce</label><input class="pin" value="${esc(modal.name)}" oninput="setMF('name',this.value)" placeholder="napiš název akce…">
-    <label class="pl">Datum (od – do)</label><div class="mrow2"><input class="pin" type="date" min="2026-06-01" max="2026-06-30" value="${d2date(modal.day)}" oninput="setMDate('day',this.value)"><input class="pin" type="date" min="2026-06-01" max="2026-06-30" value="${d2date(modal.dayEnd)}" oninput="setMDate('dayEnd',this.value)"></div>
+    <label class="pl">Datum (od – do)</label><div class="mrow2"><input class="pin" type="date" min="${d2date(1,akceO())}" max="${d2date(daysInMonth(akceO().y,akceO().m-1),akceO())}" value="${d2date(modal.day,akceO())}" oninput="setMDate('day',this.value)"><input class="pin" type="date" min="${d2date(1,akceO())}" max="${d2date(daysInMonth(akceO().y,akceO().m-1),akceO())}" value="${d2date(modal.dayEnd,akceO())}" oninput="setMDate('dayEnd',this.value)"></div>
     <label class="pl">Čas</label><input class="pin" value="${esc(modal.time)}" oninput="setMF('time',this.value)" placeholder="nepovinné, např. 15:30">
     <label class="pl">Místo</label><input class="pin" value="${esc(modal.place)}" oninput="setMF('place',this.value)" placeholder="nepovinné">
     <label class="pl">Cena z fondu (Kč/dítě)</label><input class="pin" type="number" min="0" value="${modal.paid||''}" oninput="setMF('paid',this.value)" placeholder="nepovinné – když je akce placená">
@@ -5059,6 +5067,7 @@ window.onFondQ=v=>{const a=document.activeElement,pos=a&&a.selectionStart;fondM.
 window.addFond=()=>{
   const m=fondM,n=m.name.trim(),d=m.date.trim(),amt=Number(m.amt)||0;
   if(!n){showToast('Napiš, co se čerpalo');return;}
+  if(amt<=0){showToast('Vyplň částku na dítě');return;}
   if(!m.sel.size){showToast('Vyber, komu se má strhnout');return;}
   const idxs=[...m.sel];
   idxs.forEach(i=>{data[i].fond-=amt;data[i].fondLog.unshift({name:n,date:d||'–',amt});});
@@ -5066,9 +5075,14 @@ window.addFond=()=>{
   fondM=null;renderModalRoot();render();showToast('Strženo '+pocetDeti(idxs.length)+' ✓');
 };
 
+/* Akce se zakládá do měsíce, který je v Seznamu vylistovaný (minulé jsou jen ke čtení → běžící).
+   Mimo Seznam akcí (kalendář, přehled) jde vždycky o běžící měsíc. */
+const akceCil=()=>section==='akce'&&akceView==='seznam'&&akceM>AKCE_AKT?akceM:AKCE_AKT;
+const akceO=()=>AKCE_MESICE[modal&&modal.mi!=null?modal.mi:AKCE_AKT];
 window.openAkce=id=>{
-  if(id){const a=AKCE.find(x=>x.id===id);modal={id:a.id,name:a.name,day:a.day,dayEnd:a.dayEnd||'',time:a.time||'',place:a.place||'',note:a.note||'',paid:a.paid||''};}
-  else{modal={id:null,name:'',day:8,dayEnd:'',time:'',place:'',note:'',paid:''};}
+  const mi=akceCil();
+  if(id){const a=akceMesic(mi).find(x=>x.id===id);modal={mi,id:a.id,name:a.name,day:a.day,dayEnd:a.dayEnd||'',time:a.time||'',place:a.place||'',note:a.note||'',paid:a.paid||''};}
+  else{modal={mi,id:null,name:'',day:8,dayEnd:'',time:'',place:'',note:'',paid:''};}
   renderModalRoot();
 };
 window.closeModal=()=>{modal=null;renderModalRoot();};
@@ -5076,24 +5090,29 @@ window.setMF=(f,v)=>{modal[f]=v;};
 window.setMDate=(f,v)=>{modal[f]=v?Number(v.slice(8,10)):'';};
 window.saveAkce=()=>{
   if(!modal.name.trim()){showToast('Napiš název akce');return;}
-  const prev=modal.id?AKCE.find(x=>x.id===modal.id):null;
-  const a={id:modal.id||('a'+(uid++)),name:modal.name.trim(),day:Number(modal.day)||1,dayEnd:modal.dayEnd?Number(modal.dayEnd):null,time:(modal.time||'').trim(),place:(modal.place||'').trim(),note:(modal.note||'').trim(),paid:modal.paid?Number(modal.paid):0,done:prev?prev.done:false};
-  if(modal.id){const k=AKCE.findIndex(x=>x.id===modal.id);if(k>=0)AKCE[k]=a;}else{AKCE.push(a);}
+  if(!modal.day){showToast('Vyber datum akce');return;}
+  if(modal.dayEnd&&Number(modal.dayEnd)<Number(modal.day)){showToast('Konec akce je dřív než začátek');return;}
+  const kam=akceMesic(modal.mi!=null?modal.mi:AKCE_AKT);
+  const prev=modal.id?kam.find(x=>x.id===modal.id):null;
+  const a={id:modal.id||('a'+(uid++)),name:modal.name.trim(),day:Number(modal.day),dayEnd:modal.dayEnd?Number(modal.dayEnd):null,time:(modal.time||'').trim(),place:(modal.place||'').trim(),note:(modal.note||'').trim(),paid:modal.paid?Number(modal.paid):0,done:prev?prev.done:false};
+  if(modal.id){const k=kam.findIndex(x=>x.id===modal.id);if(k>=0)kam[k]=a;}else{kam.push(a);}
   modal=null;renderModalRoot();render();showToast('Uloženo ✓');
 };
-window.delAkce=()=>{AKCE=AKCE.filter(x=>x.id!==modal.id);modal=null;renderModalRoot();render();showToast('Akce smazána');};
+window.delAkce=()=>{const kam=akceMesic(modal.mi!=null?modal.mi:AKCE_AKT),k=kam.findIndex(x=>x.id===modal.id);if(k>=0)kam.splice(k,1);modal=null;renderModalRoot();render();showToast('Akce smazána');};
 // den bez směny (null) se otevírá jako Nepřijde – dřív naskočilo Přijde 7:30–16:00
 window.openShift=(gi,di)=>{const d=shiftTyden(shiftT)[gi].days[di];shiftM={gi,di,on:serving(d),s:d&&d.s?d.s:'07:30',e:d&&d.e?d.e:'16:00',reason:d&&d.off?d.off:''};renderModalRoot();};
 window.closeShift=()=>{shiftM=null;renderModalRoot();};
 window.setShiftOn=b=>{shiftM.on=b;renderModalRoot();};
 window.setShiftF=(f,v)=>{shiftM[f]=v;};
-window.saveShift=()=>{const m=shiftM;shiftTyden(shiftT)[m.gi].days[m.di]=m.on?{s:m.s,e:m.e}:(m.reason?{off:m.reason}:null);shiftM=null;renderModalRoot();render();showToast('Uloženo ✓');};
+window.saveShift=()=>{const m=shiftM;
+  if(m.on&&(!m.s||!m.e||m.e<=m.s)){showToast('Odchod musí být později než příchod');return;}
+  shiftTyden(shiftT)[m.gi].days[m.di]=m.on?{s:m.s,e:m.e}:(m.reason?{off:m.reason}:null);shiftM=null;renderModalRoot();render();showToast('Uloženo ✓');};
 window.openAkceDetail=id=>{detailA=id;renderModalRoot();};
 window.closeAkceDetail=()=>{detailA=null;renderModalRoot();};
 window.editFromDetail=()=>{const id=detailA;detailA=null;openAkce(id);};
 window.openCell=(ci,d)=>{if(!denEditovatelny(d))return;cellM={ci,d};renderModalRoot();};
 window.closeCell=()=>{cellM=null;renderModalRoot();};
-window.setCell=code=>{const d=cellM.d;if(d===TODAYD)data[cellM.ci].status=code;else data[cellM.ci].att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
+window.setCell=code=>{const d=cellM.d;if(d===TODAYD)nastavStav(data[cellM.ci],code);else data[cellM.ci].att[d]=code;cellM=null;renderModalRoot();render();showToast('Docházka uložena ✓');};
 
 /* --- P4: nový seznam dětí (kroužek, výjezd, …) --- název + zaškrtnutí dětí. */
 let seznamM=null;
@@ -5265,11 +5284,11 @@ function navPush(){const st=navStav(),h=history.state;
   if(h&&h.s===st.s&&h.dite===st.dite&&h.fc===st.fc&&h.ks===st.ks)return;history.pushState(st,'');}
 window.addEventListener('popstate',e=>{const st=e.state||{s:'prehled',dite:-1,fc:-1};
   section=sekceVidi(st.s)?st.s:'prehled';detiOpen=st.dite>=0?st.dite:-1;fondChild=st.fc>=0?st.fc:-1;kuchDetail=st.ks||null;
-  drawerOpen=false;kuchEdit=null;kuchDraft=null;render();});
+  drawerOpen=false;kuchEdit=null;kuchDraft=null;odecet=null;render();});
 // z detailu dítěte / fondu jde tlačítko „Zpět" tou samou cestou jako systémové zpět
 window.navZpet=()=>{if(history.state&&(history.state.dite>=0||history.state.fc>=0||history.state.ks))history.back();
   else{detiOpen=-1;fondChild=-1;kuchDetail=null;render();}};
-window.go=s=>{if(!sekceVidi(s))s='prehled';kuchDetail=null;kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
+window.go=s=>{if(!sekceVidi(s))s='prehled';kuchDetail=null;kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;odecet=null;render();navPush();};
 window.togHosp=()=>{if(ROLE_PINNED)return;
   const p=['pruvodce','vedouci','hospodarka','kuchyn'];role=p[(p.indexOf(role)+1)%p.length];kuchDetail=null;
   render();showToast('Role: '+ROLE_LABEL[role]);};

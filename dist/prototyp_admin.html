@@ -1039,7 +1039,7 @@ const CODES={
   NE:['Neomluveno','var(--state-danger-ink)','var(--state-danger-bg)']
 };
 const norm=s=>s.toLowerCase();
-const esc=s=>(s||'').replace(/"/g,'&quot;');
+const esc=s=>(s||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
@@ -1547,7 +1547,7 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
     const pre=rnd()<.3, rok=pre?2020:2021+(rnd()<.5?1:0), mes=1+Math.floor(rnd()*12), den=1+Math.floor(rnd()*28);
     c.narozen=`${den}. ${mes}. ${rok}`; c.predskolak=pre||(rok===2020);
     c.alergie=rnd()<.13?ALG[Math.floor(rnd()*ALG.length)]:'';
-    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.n.match(/a$|e$|ie$/)?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${1000+Math.floor(rnd()*8999)}`;
+    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.sur.endsWith('á')?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${1000+Math.floor(rnd()*8999)}`;
     c.adresa=`${ULICE[Math.floor(rnd()*ULICE.length)]} ${10+Math.floor(rnd()*200)}, Praha 8`;
     c.pojistovna=POJ[Math.floor(rnd()*POJ.length)];
     const base=(c.n+'.'+c.sur).normalize('NFD').replace(/[^a-zA-Z.]/g,'').toLowerCase();
@@ -1698,7 +1698,7 @@ function renderAkForm(){
   let h=`<button class="back" onclick="akCancel()">‹ Zpět na seznam</button>`;
   h+=`<div class="tile">`;
   h+=`<div class="field"><div class="l">Text novinky</div>`
-    +`<textarea class="pta" id="akText" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
+    +`<textarea class="pta" id="akText" oninput="akStav()" placeholder="Co chcete rodičům oznámit?">${escTa(f.text)}</textarea></div>`;
   // důležité
   h+=`<div class="field"><div class="l">Označení</div><div class="pchips">`
     +`<button class="${f.urgent?'on':''}" onclick="akToggleUrgent()">Důležité (urgentní)</button></div></div>`;
@@ -1726,11 +1726,9 @@ function renderAkForm(){
   h+=`<div class="mbtns">`;
   h+=`<button class="btn-ghost" onclick="akSaveDraft()">Uložit koncept</button>`;
   const canSend=ok&&textOk;
-  h+=canSend
-    ? `<button class="btn-primary" onclick="akSend()">Odeslat</button>`
-    : `<button class="btn-primary" disabled>Odeslat</button>`;
+  h+=`<button class="btn-primary" id="akOdeslat" onclick="akSend()" ${canSend?'':'disabled'}>Odeslat</button>`;
   h+=`</div>`;
-  if(ok&&!textOk)h+=`<div class="ak-warn" style="margin-top:8px">Doplňte text novinky.</div>`;
+  if(ok)h+=`<div class="ak-warn" id="akHint" style="margin-top:8px" ${textOk?'hidden':''}>Doplňte text novinky.</div>`;
   h+=`</div>`;
   return h;
 }
@@ -1738,6 +1736,9 @@ function renderAkForm(){
 // před každou akcí, která překreslí, uložíme rozepsaný text (render zničí textarea)
 function akSyncText(){const el=document.getElementById('akText');if(el&&formA)formA.text=el.value;}
 
+// při psaní se nepřekresluje (utekl by kurzor), jen se odemkne tlačítko
+window.akStav=()=>{akSyncText();const t=!!formA.text.trim(),h=document.getElementById('akHint');
+  document.getElementById('akOdeslat').disabled=!(t&&hasRecip(formA.recip));if(h)h.hidden=t;};
 window.akNew=()=>{formA={text:'',urgent:false,recip:{}};akEditId=null;akView='new';render();};
 window.akEdit=id=>{const a=AKTUALITY.find(x=>x.id===id);formA={text:a.text,urgent:a.urgent,recip:JSON.parse(JSON.stringify(a.recip||{}))};akEditId=id;akView='new';render();};
 window.akCancel=()=>{akView='list';formA=null;akEditId=null;render();};
@@ -1868,19 +1869,19 @@ function renderPoForm(){
   const f=newZ;
   let h=`<button class="back" onclick="poCancel()">‹ Zpět na seznam</button>`;
   h+=`<div class="tile">`
-    +`<div class="field"><div class="l">Název zápisu</div><input class="pin" id="nzNazev" value="${esc(f.nazev)}" placeholder="Např. Provozní porada – červen"></div>`;
+    +`<div class="field"><div class="l">Název zápisu</div><input class="pin" id="nzNazev" oninput="nzStav()" value="${esc(f.nazev)}" placeholder="Např. Provozní porada – červen"></div>`;
   h+=`<div class="field"><div class="l">Typ</div><div class="pchips">`
     +`<button class="${f.typ==='porada'?'on':''}" onclick="poFType('porada')">Porada</button>`
     +`<button class="${f.typ==='evaluace'?'on':''}" onclick="poFType('evaluace')">Evaluace</button></div></div>`;
   h+=`<div class="field"><div class="l">Školka</div><div class="pchips">`
     +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${s.nazev}</button>`).join('')+`</div></div>`;
-  h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
+  h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" oninput="nzStav()" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
   h+=`<div class="field"><div class="l">Štítky</div><div class="pchips">`
     +STITKY.map(t=>`<button class="${f.stitky.indexOf(t)>=0?'on':''}" onclick="poFStitek('${t}')">${t}</button>`).join('')+`</div></div>`;
   const ok=f.nazev.trim()&&f.text.trim();
   h+=`<div class="mbtns"><button class="btn-ghost" onclick="poCancel()">Zrušit</button>`
-    +(ok?`<button class="btn-primary" onclick="poSave()">Uložit zápis</button>`:`<button class="btn-primary" disabled>Uložit zápis</button>`)+`</div>`;
-  if(!ok)h+=`<div class="note2">Vyplňte název a text zápisu.</div>`;
+    +`<button class="btn-primary" id="nzUloz" onclick="poSave()" ${ok?'':'disabled'}>Uložit zápis</button></div>`;
+  h+=`<div class="note2" id="nzHint" ${ok?'hidden':''}>Vyplňte název a text zápisu.</div>`;
   h+=`</div>`;
   return h;
 }
@@ -1899,6 +1900,9 @@ window.poToggleStitek=(zid,i,t)=>{const o=ZAPISY.find(z=>z.id===zid).odstavce[i]
 // nový zápis
 window.poNewZ=()=>{newZ={nazev:'',typ:'porada',skolka:SKOLKY[0].nazev,text:'',stitky:[]};poNew=true;render();};
 function nzSync(){const n=document.getElementById('nzNazev'),t=document.getElementById('nzText');if(newZ){if(n)newZ.nazev=n.value;if(t)newZ.text=t.value;}}
+// při psaní se nepřekresluje (utekl by kurzor), jen se odemkne tlačítko
+window.nzStav=()=>{nzSync();const ok=!!(newZ.nazev.trim()&&newZ.text.trim());
+  document.getElementById('nzUloz').disabled=!ok;document.getElementById('nzHint').hidden=ok;};
 window.poFType=v=>{nzSync();newZ.typ=v;render();};
 window.poFSkolka=v=>{nzSync();newZ.skolka=v;render();};
 window.poFStitek=t=>{nzSync();const k=newZ.stitky.indexOf(t);if(k>=0)newZ.stitky.splice(k,1);else newZ.stitky.push(t);render();};
@@ -2090,10 +2094,11 @@ window.plTog=id=>{plSel.has(id)?plSel.delete(id):plSel.add(id);render();};
 window.plVybratVse=on=>{plList().forEach(f=>on?plSel.add(f.id):plSel.delete(f.id));render();};
 window.plUpominka=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
   if(!v.length){showToast('Vybrané faktury jsou uhrazené – upomínka není potřeba');return;}
-  v.forEach(f=>f.upominka='3. 6.');plSel.clear();render();showToast(`Upomínka odeslána ${v.length} ${v.length===1?'rodině':'rodinám'} · e-mailem podle šablony`);};
+  v.forEach(f=>f.upominka='3. 6.');plSel.clear();render();const r=new Set(v.map(f=>f.ditId)).size;showToast(`Upomínka odeslána ${r} ${r===1?'rodině':'rodinám'} · e-mailem podle šablony`);};
 window.plUhrazeno=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
+  if(!v.length){showToast('Vybrané faktury už jsou uhrazené');return;}
   v.forEach(f=>{f.stav='uhrazeno';f.uhrazeno=0;f.poDnu=0;f.rucne=true;});plSel.clear();render();
-  showToast(`${v.length} ${v.length===1?'faktura označena':'faktury označeny'} jako uhrazené · spárováno ručně`);};
+  showToast(`${v.length} ${v.length===1?'faktura označena jako uhrazená':v.length<5?'faktury označeny jako uhrazené':'faktur označeno jako uhrazené'} · spárováno ručně`);};
 /* Stravné za květen z docházky – náhled napřed, jak to chtěla Radka: kolik faktur, a děti
    s poznámkou „odchod před obědem", u kterých se oběd účtovat nemá. */
 window.plNahledStravne=()=>{
