@@ -13,6 +13,8 @@ const SECTIONS=[
 const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 
 let section='prehled';
+// kdo je přihlášený – pata menu, stejně jako v průvodcovské appce
+const PRIHLASENA={jmeno:'Radka Polatová',role:'vedení Maata'};
 
 // Sekce mimo 3.1 zatím renderují decentní placeholder (navigace nevede do prázdna).
 function renderPlaceholder(){
@@ -25,7 +27,8 @@ function renderSidebar(){
   const el=document.getElementById('sidebar');
   el.innerHTML=`<div class="sb-brand">${skolaZnacka()}</div>`
     +`<div class="sb-nav">`+SECTIONS.map(s=>`<button class="sb-item ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')+`</div>`
-    +`<div class="sb-foot">Vedení<small>všechny školky</small></div>`;
+    +`<div class="sb-foot"><div class="sb-kdo">${PRIHLASENA.jmeno}<small>${PRIHLASENA.role}</small></div>`
+    +`<button class="sb-item" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
 }
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.

@@ -253,7 +253,8 @@
 .sidebar .brand-txt{font-weight:700;line-height:var(--leading-tight);color:var(--color-text)}
 .sb-item{min-height:44px;font-size:var(--text-action)}
 .sb-item.on{box-shadow:none}
-.sb-foot{margin-top:auto;padding:16px 22px 4px;border-top:1px solid var(--color-border);font-size:var(--text-body)}
+.sb-foot{margin-top:auto;padding:14px 0 0;border-top:1px solid var(--color-border);font-size:var(--text-body)}
+.sb-kdo{padding:0 22px 8px}
 .sb-foot small{display:block;font-size:var(--text-note);color:var(--color-text-muted)}
 .topbar-a{border-bottom:none;padding:26px 36px 8px;width:100%;max-width:1172px;margin:0 auto}
 .content-wrap{padding:16px 36px 40px;width:100%;max-width:1172px;margin:0 auto}
