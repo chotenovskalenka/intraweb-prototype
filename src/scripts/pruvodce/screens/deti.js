@@ -39,7 +39,7 @@ function renderDeti(){
   // počty u filtrů – ať je poznat, že filtrují, ne že něco spouštějí
   // Všechny, Alergici, pak seznamy (vestavěné i vlastní) a + Nový seznam
   const pocet=id=>id==='all'?data.length:id==='al'?data.filter(c=>c.alergie).length:data.filter((c,i)=>veSeznamu(c,i,id)).length;
-  const filtry=[['all','Všechny'],['al','Alergici'],...SEZNAMY.map(s=>[s.id,s.nazev])];
+  const filtry=[['all','Všechny'],['al','Alergici'],...SEZNAMY.map(s=>[s.id,esc(s.nazev)])];
   let h=`<div class="deti"><div class="filters">`+filtry
     .map(f=>`<button class="${detiFilter===f[0]?'on':''}" onclick="setDetiF('${f[0]}')" aria-pressed="${detiFilter===f[0]}">${f[1]} <span class="cnt">${pocet(f[0])}</span></button>`).join('')
     +`<button class="filters-add" onclick="openSeznam()">+ Nový seznam</button></div>`;
@@ -85,7 +85,7 @@ function renderDite(i){
   }
   h+=`</div>`;
   // zůstatek fondu je věc hospodářky – řadový průvodce ho v profilu nevidí
-  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${l.name} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
+  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${esc(l.name)} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
   const ps=parentsFor(c);
   h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div class="dite-rod"><div><b>${p.name}</b> (${p.role.toLowerCase()})</div><div class="contact"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}">${p.email}</a></div></div>`).join('')+`</div>`;
 

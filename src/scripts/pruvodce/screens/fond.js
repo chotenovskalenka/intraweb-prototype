@@ -41,7 +41,7 @@ function renderFond(){
   const paidAkce=[...AKCE].filter(a=>a.paid>0).sort((a,b)=>a.day-b.day);
   let h=`<div class="doch">`;
   h+=`<div class="vhead">Placené akce</div>`;
-  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${a.name}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:6px 10px">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
+  h+= paidAkce.length? `<div class="fond-akce">`+paidAkce.map(a=>`<div class="frow"><span class="adate">${dayLbl(a)}</span><div style="flex:1"><div class="aname">${esc(a.name)}</div><div class="ameta">${a.paid} Kč/dítě</div></div>${a.done?'<span class="bdg pre" style="padding:6px 10px">odečteno ✓</span>':(jeHospodar()?`<button class="odbtn" onclick="startOdecet('${a.id}')">Odečíst</button>`:'<span class="dt-no">čeká na hospodářku</span>')}</div>`).join('')+`</div>` : `<div class="empty">Žádné placené akce. Cenu nastavíš u akce v Plán &amp; program.</div>`;
   // „+ Přidat čerpání" je v topbaru (core.js) – stejně jako „+ Nová akce" a „+ Nová novinka"
   h+=`<div class="vhead">Zůstatky dětí</div>`;
   const list=fondList();
@@ -58,11 +58,11 @@ function renderFond(){
       list.map(({c,i})=>`<tr onclick="openFondChild(${i})"><td class="nm">${avatar(c,28)}${full(c)}</td>`+
         `<td class="dt-fond" style="color:${fondBarva(c)};font-weight:600">${c.fond.toLocaleString('cs-CZ')} Kč</td>`+
         `<td>${c.predskolak?'<span class="bdg pre">ano</span>':'<span class="dt-no">–</span>'}</td>`+
-        `<td>${c.fondLog&&c.fondLog.length?`${c.fondLog.length}×, naposled ${c.fondLog[0].name}`:'<span class="dt-no">zatím nic</span>'}</td></tr>`).join('')+
+        `<td>${c.fondLog&&c.fondLog.length?`${c.fondLog.length}×, naposled ${esc(c.fondLog[0].name)}`:'<span class="dt-no">zatím nic</span>'}</td></tr>`).join('')+
       `</tbody></table></div>`;
   }
   if(FONDHIST.length){h+=`<div class="vhead">Historie čerpání</div>`;
-    FONDHIST.forEach(x=>{h+=`<div class="frow"><div style="flex:1"><div class="aname">${x.name}</div><div class="ameta">${x.n}× ${x.amt} Kč = ${(x.n*x.amt).toLocaleString('cs-CZ')} Kč</div></div>${jeHospodar()?`<button class="odbtn ghostred" onclick="stornoFond(${x.id})">Vrátit</button>`:''}</div>`;});
+    FONDHIST.forEach(x=>{h+=`<div class="frow"><div style="flex:1"><div class="aname">${esc(x.name)}</div><div class="ameta">${x.n}× ${x.amt} Kč = ${(x.n*x.amt).toLocaleString('cs-CZ')} Kč</div></div>${jeHospodar()?`<button class="odbtn ghostred" onclick="stornoFond(${x.id})">Vrátit</button>`:''}</div>`;});
     h+=`<div class="note2">Spletl/a ses? „Vrátit" čerpání stornuje – částka se dětem přičte zpět.</div>`;}
   return h+`</div>`;
 }
@@ -77,7 +77,7 @@ function renderFondChild(i){
   // dítěti; hromadné čerpání zůstává ostatním. Smí to průvodce s právy hospodářky.
   h+=`<div class="tile"><div class="ch">Historie čerpání</div>`+
     (c.fondLog&&c.fondLog.length
-      ? c.fondLog.map((l,k)=>`<div class="np"><span>${l.name} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
+      ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
       : `<div class="empty">Zatím se nic nečerpalo.</div>`)+
     (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí průvodce s právy hospodářky.</div>`)+`</div>`;
   h+=`</div>`;
@@ -87,7 +87,7 @@ function renderOdecet(){
   const a=AKCE.find(x=>x.id===odecet.akceId), d=spanDay(a), wdi=wd(d);
   const present=isWE(d)?[]:data.map((c,i)=>({c,i})).filter(x=>{const k=getCode(x.c,d);return k&&k!=='OM';});
   let h=`<div class="doch"><button class="back" onclick="cancelOdecet()">← Zpět na fond</button>`;
-  h+=`<div class="tile"><div class="ch">Odečet po akci</div><div class="aname" style="font-size:var(--text-title)">${a.name}</div>`+
+  h+=`<div class="tile"><div class="ch">Odečet po akci</div><div class="aname" style="font-size:var(--text-title)">${esc(a.name)}</div>`+
     `<div class="ameta">${dayLbl(a)}, ${a.paid} Kč/dítě</div>`+
     `<div class="np" style="border-top:1px solid var(--color-border);margin-top:8px;padding-top:9px"><span>Přítomných ${d}. 6.</span><b>${present.length}</b></div></div>`;
   h+=pickerHTML(present,odecet.sel,odecet.group,'setOdGroup','togOdChild',odQuery,'onOdSearch');

@@ -183,7 +183,7 @@ function renderDen(){
      z testování, kdo z nepřítomných je předškolák. */
   main+=`<div class="doch-filtry"><div class="dsez"><label class="pl" for="dsez">Seznam</label><select class="pin" id="dsez" onchange="setDochSeznam(this.value)">`
     +`<option value="all"${dochSeznam==='all'?' selected':''}>Všechny děti</option>`
-    +SEZNAMY.map(s=>`<option value="${s.id}"${dochSeznam===s.id?' selected':''}>${s.nazev}</option>`).join('')+`</select></div>`
+    +SEZNAMY.map(s=>`<option value="${s.id}"${dochSeznam===s.id?' selected':''}>${esc(s.nazev)}</option>`).join('')+`</select></div>`
     +`<input class="search" id="search" placeholder="Najít dítě…" value="${esc(query)}" oninput="onSearch(this.value)"></div>`;
   // vysvětlivka: dnes k záložce (jen zapisující role); jiný den jen roli, která docházku nezapisuje
   const tip=dnes?(smiZapisovat()?(CTX[tab][1]||''):'')

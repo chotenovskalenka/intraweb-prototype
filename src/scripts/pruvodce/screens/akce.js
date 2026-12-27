@@ -29,17 +29,17 @@ function renderAkce(){
 }
 function akceCard(a,klik,lbl,plus){
   const m=[a.time,a.place,a.paid?`${a.paid} Kč/dítě`:'',a.note].filter(Boolean).join(', ');
-  return `<button class="acard" onclick="${klik}"><span class="adate">${(lbl||dayLbl)(a)}</span><span style="flex:1"><span class="aname">${a.name}</span>${m?`<div class="ameta">${m}</div>`:''}</span>${plus?'<span class="aplus">+</span>':''}</button>`;
+  return `<button class="acard" onclick="${klik}"><span class="adate">${(lbl||dayLbl)(a)}</span><span style="flex:1"><span class="aname">${esc(a.name)}</span>${m?`<div class="ameta">${esc(m)}</div>`:''}</span>${plus?'<span class="aplus">+</span>':''}</button>`;
 }
 /* Tabulka akcí (desktop). Poznámka je poslední, protože jako jediná zalamuje na víc řádků. */
 function akceTable(rows,klik,lbl,plus){
   return `<div class="dtab-wrap"><table class="dtab akce-tab"><thead><tr>`+['Datum','Akce','Čas','Místo','Z fondu','Poznámka'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`+
     rows.map((a,i)=>`<tr onclick="${klik(a,i)}"><td class="dt-date">${(lbl||dayLbl)(a)}</td>`+
-      `<td class="nm">${a.name}${plus?' <span class="aplus">+</span>':''}</td>`+
-      `<td>${a.time||'<span class="dt-no">–</span>'}</td>`+
-      `<td>${a.place||'<span class="dt-no">–</span>'}</td>`+
+      `<td class="nm">${esc(a.name)}${plus?' <span class="aplus">+</span>':''}</td>`+
+      `<td>${esc(a.time)||'<span class="dt-no">–</span>'}</td>`+
+      `<td>${esc(a.place)||'<span class="dt-no">–</span>'}</td>`+
       `<td class="dt-fond">${a.paid?`${a.paid} Kč/dítě`:'<span class="dt-no">–</span>'}</td>`+
-      `<td class="dt-note">${a.note||'<span class="dt-no">–</span>'}</td></tr>`).join('')+
+      `<td class="dt-note">${esc(a.note)||'<span class="dt-no">–</span>'}</td></tr>`).join('')+
     `</tbody></table></div>`;
 }
 window.stepAkceM=d=>{akceM=Math.max(0,Math.min(AKCE_MESICE.length-1,akceM+d));render();};

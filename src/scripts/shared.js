@@ -9,7 +9,7 @@ const CODES={
   NE:['Neomluveno','var(--state-danger-ink)','var(--state-danger-bg)']
 };
 const norm=s=>s.toLowerCase();
-const esc=s=>(s||'').replace(/"/g,'&quot;');
+const esc=s=>(s||'').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.

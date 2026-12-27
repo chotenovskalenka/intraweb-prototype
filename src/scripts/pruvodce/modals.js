@@ -18,8 +18,8 @@ function akceDetailHTML(){
   const a=AKCE.find(x=>x.id===detailA);if(!a)return '';
   const rows=[['Datum',dayLbl(a)],['Čas',a.time],['Místo',a.place],['Cena z fondu',a.paid?`${a.paid} Kč/dítě`:''],['Poznámka',a.note]].filter(r=>r[1]);
   return `<div class="modal-scrim" onclick="if(event.target===this)closeAkceDetail()"><div class="modal">
-    <h3>${a.name}</h3>
-    ${rows.map(r=>`<div class="np"><span>${r[0]}</span><b style="font-weight:500;text-align:right;max-width:62%">${r[1]}</b></div>`).join('')}
+    <h3>${esc(a.name)}</h3>
+    ${rows.map(r=>`<div class="np"><span>${r[0]}</span><b style="font-weight:500;text-align:right;max-width:62%">${esc(r[1])}</b></div>`).join('')}
     <div class="mbtns"><button class="btn-ghost" onclick="closeAkceDetail()">Zavřít</button><button class="btn-primary" onclick="editFromDetail()">Upravit</button></div>
   </div></div>`;
 }

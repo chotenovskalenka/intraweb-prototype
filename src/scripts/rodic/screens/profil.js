@@ -7,25 +7,25 @@
    Fotky prací a vlastní poznámky rodiče vypuštěny (dřív nefunkční prvky). */
 function renderProfil(){
   const c=cur(), p=PROFIL[c.n], rezim=CODES[c.base][0];
-  const row=(k,v)=>`<div class="mrow"><span class="mk2">${k}</span><span class="mv">${v}</span></div>`;
+  const row=(k,v)=>`<div class="mrow"><span class="mk2">${k}</span><span class="mv">${v}</span></div>`, re=(k,v)=>row(k,escTa(v));   // re = text, který píše rodič
   let h=`<div class="doch"><div class="page-cols">`;
 
   h+=`<div class="tile"><div class="ch">Základní údaje</div>
-    ${row('Jméno',c.n)}${row('Příjmení',c.sur)}${row('Narození',p.narozeni)}${row('Rodné číslo',p.rc)}${row('Bydliště',p.adresa)}
-    ${row('Jazyky doma',p.jazyky)}${row('Pojišťovna',p.pojistovna)}${row('Spádová MŠ',p.spadova)}
-    ${row('Režim',rezim)}${row('Sourozenci',p.sourozenci)}</div>`;
+    ${row('Jméno',c.n)}${row('Příjmení',c.sur)}${row('Narození',p.narozeni)}${row('Rodné číslo',p.rc)}${re('Bydliště',p.adresa)}
+    ${re('Jazyky doma',p.jazyky)}${row('Pojišťovna',p.pojistovna)}${row('Spádová MŠ',p.spadova)}
+    ${row('Režim',rezim)}${re('Sourozenci',p.sourozenci)}</div>`;
 
   h+=`<div class="tile"><div class="ch">Rodiče</div>
-    ${row('Matka',ACCOUNT.telMatka+'<br>'+ACCOUNT.emailMatka)}${row('Otec',ACCOUNT.telOtec+'<br>'+ACCOUNT.emailOtec)}
+    ${row('Matka',escTa(ACCOUNT.telMatka)+'<br>'+escTa(ACCOUNT.emailMatka))}${row('Otec',escTa(ACCOUNT.telOtec)+'<br>'+escTa(ACCOUNT.emailOtec))}
     <div class="note2">Telefon i e-mail spravujete v Nastavení účtu.</div></div>`;
 
   h+=`<div class="tile"><div class="ch">Zdraví a strava</div>
-    ${row('Alergie',profAlergie(p))}${row('Léky',profAno(p.leky,p.lekyText))}${row('Brýle',profAno(p.bryle,p.bryleText))}
-    ${row('Strava',p.strava)}${row('Dieta',p.dieta)}${row('Usínání',p.usinani)}</div>`;
+    ${row('Alergie',profAlergie(p))}${re('Léky',profAno(p.leky,p.lekyText))}${re('Brýle',profAno(p.bryle,p.bryleText))}
+    ${row('Strava',p.strava)}${re('Dieta',p.dieta)}${re('Usínání',p.usinani)}</div>`;
 
   h+=`<div class="tile"><div class="ch">Co ${c.ak} baví a jak reaguje</div>
-    <div class="rozhov"><div class="rd">Co ${c.ak} baví</div>${p.bavi}</div>
-    <div class="rozhov"><div class="rd">Když nesouhlasí</div>${p.nesouhlas}</div></div>`;
+    <div class="rozhov"><div class="rd">Co ${c.ak} baví</div>${escTa(p.bavi)}</div>
+    <div class="rozhov"><div class="rd">Když nesouhlasí</div>${escTa(p.nesouhlas)}</div></div>`;
 
 
   h+=`<div class="tile"><div class="ch">Dokumenty a souhlasy</div>

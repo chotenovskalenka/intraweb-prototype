@@ -25,7 +25,7 @@ function renderKalendar(){
   h+=`</div></div><div class="kal-side">`;
   const evs=kalUdalosti(kalSel,jeCerven), we=wdLocal(kalY,kalM,kalSel)>=5;
   h+=`<div class="gday">${DOW[wdLocal(kalY,kalM,kalSel)]} ${kalSel}. ${MONTHS_G[kalM]}</div>`;
-  h+= evs.length? evs.map(e=>`<div class="gev"${e.id?` style="cursor:pointer" onclick="openAkceDetail('${e.id}')" ${KLAV} role="button"`:''}><span class="gvbar g-${e.type}"></span><span>${e.t}${e.id?' ›':''}</span><span class="gevt">${TYPELAB[e.type]}</span></div>`).join('') : `<div class="gnone">Žádná událost.</div>`;
+  h+= evs.length? evs.map(e=>`<div class="gev"${e.id?` style="cursor:pointer" onclick="openAkceDetail('${e.id}')" ${KLAV} role="button"`:''}><span class="gvbar g-${e.type}"></span><span>${esc(e.t)}${e.id?' ›':''}</span><span class="gevt">${TYPELAB[e.type]}</span></div>`).join('') : `<div class="gnone">Žádná událost.</div>`;
   // rozpis služeb – to rodiče nevidí, průvodce ano
   if(jeCerven&&!we){
     const gws=shiftProDen(kalSel).filter(g=>serving(g.days[wd(kalSel)]));
