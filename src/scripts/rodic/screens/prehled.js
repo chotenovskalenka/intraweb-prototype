@@ -70,7 +70,7 @@ function renderDashboard(){
 
   // Co bude jíst (mobil: 3.)
   let blkJist=`<div class="tile has-kresba">${kresba('jidlo','kresba-k')}<div class="ch">Co bude ${c.n} jíst</div>`;
-  if(menu){blkJist+=menu.map(it=>`<div class="mrow"><span class="mk2">${it[0]}</span><span class="mv">${it[1]}</span>${it[2]?`<span class="alerg">${it[2]}</span>`:''}</div>`).join('')+alergenyLegenda(menu);}
+  if(menu){blkJist+=menu.map(jidChodHTML).join('')+alergenyLegenda(menu);}   // chod nad jídlem, stejně jako v jídelníčku
   else blkJist+=`<div class="empty">Jídelníček pro tento den zatím není k dispozici.</div>`;
   blkJist+=`<button class="cardlink" onclick="go('jidelnicek')">Celý jídelníček<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 

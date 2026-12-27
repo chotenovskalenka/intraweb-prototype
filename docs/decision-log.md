@@ -2457,3 +2457,9 @@ poznámka „Fotky ukládají průvodci na Google Drive školky. Album otevřete
   hlášky větami („Uloženo. Uvidí to rodiče."). V třídnici „zavřeno: vánoční zavření".
 
 Táňa Kynclová je i v kontaktech rodiče „Táňa", ne „Tatiana" (designérka).
+
+## Jídlo na přehledu rodiče: chod nad jídlem (27. 12. 2026)
+
+Designérka: „divně rozházený". Různě dlouhé popisky chodů vlevo posouvaly začátek každého jídla.
+Karta „Co bude Eliška jíst" má teď stejné rozložení jako jídelníček (`jidChodHTML`): chod nad
+jídlem, alergeny jako štítek pod ním.
