@@ -70,7 +70,7 @@ function omGrid(){
   for(let d=1;d<=30;d++){
     if(isWE(d)||d<omDraft.od){h+=`<div class="dpcell we">${d}</div>`;continue;}
     const sel=omDraft.do===d, rng=d>=omDraft.od&&d<=omDraft.do;
-    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}" onclick="omPick(${d})">${d}</div>`;
+    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}" onclick="omPick(${d})" ${KLAV} role="button">${d}</div>`;
   }
   return h+`</div>`;
 }

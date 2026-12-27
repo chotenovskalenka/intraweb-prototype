@@ -61,7 +61,7 @@ function renderNahrady(){
   h+=`<div class="dtab-wrap"><table class="dtab nh-tab"><thead><tr>${col('dite','Dítě')}${col('skolka','Školka · třída')}<th><span>Docházka</span></th><th><span>Pravidlo</span></th>`
     +`<th><span>Omluveno</span></th>${col('pripsano','Připsáno')}${col('cerpano','Čerpáno')}${col('zbyva','Zbývá')}${nahled?'<th><span>Změna</span></th>':''}</tr></thead><tbody>`
     +list.map(c=>{const pr=nhPravidlo(c),z=zbyva(c),d=pripsano(c)-pripsanoPlatne(c);
-      return `<tr onclick="openNahrada('${c.id}')"><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
+      return `<tr onclick="openNahrada('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
         +`<td>${pravidloKr(pr,c)}${!nahled&&!NAHR_PRAVIDLA[c.skolka].overeno?' <span class="bdg part" title="Pravidlo této školky není v podkladech – převzato z Vhaaji">ověřit</span>':''}</td>`
         +`<td>${fmtHod(c.omluvenoH)} h</td><td>${fmtHod(pripsano(c))} h</td><td>${fmtHod(c.cerpanoH)} h</td>`
         +`<td class="${z<0?'nh-minus':''}"><b>${fmtHod(z)} h</b></td>${nahled?`<td class="${d<0?'nh-minus':d>0?'nh-plus':''}">${d?(d>0?'+':'')+fmtHod(d)+' h':'–'}</td>`:''}</tr>`;}).join('')

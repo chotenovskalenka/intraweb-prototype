@@ -14,7 +14,17 @@ const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
    Vkládá se do šablony vedle onclick: `<div onclick="…" ${KLAV}>`. */
-const KLAV=`tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`;
+const KLAV=`tabindex="0" onkeydown="klav(event,this)"`;
+/* Klik překreslí obrazovku a prvek zmizí i s fokusem – vrátí se na tentýž prvek (podle onclick),
+   a když se otevřelo okno, skočí do něj. Jinak by klávesnice začínala pokaždé od začátku. */
+window.klav=(e,el)=>{
+  if(e.target!==el||(e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();const k=el.getAttribute('onclick');el.click();
+  if(document.activeElement&&document.activeElement!==document.body)return;
+  const okno=document.querySelector('#modalRoot > *'), kde=okno||document.getElementById('content');
+  const c=[...kde.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===k)||(okno&&okno.querySelector('button,select,input'));
+  if(c)c.focus({preventScroll:!okno});
+};
 const fmt=t=>t?t.replace(/^0(\d:)/,'$1'):t;
 const DOW=['Po','Út','St','Čt','Pá','So','Ne'];
 const wd=d=>(d-1)%7, isWE=d=>wd(d)>=5;

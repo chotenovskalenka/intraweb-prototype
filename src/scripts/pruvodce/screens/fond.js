@@ -26,7 +26,7 @@ function pickerHTML(pool,sel,group,fnGroup,fnTog,query,fnQuery){
     .map(g=>`<button class="${group===g[0]?'on':''}" onclick="${fnGroup}('${g[0]}')">${g[1]}</button>`).join('')+`</div>`;
   h+=`<input class="search" placeholder="Najít dítě…" value="${esc(query)}" oninput="${fnQuery}(this.value)">`;
   const vidno=pool.filter(x=>!query||norm(full(x.c)).includes(norm(query))).sort(byAlpha);
-  h+=`<div class="rosterbox">`+(vidno.length?vidno.map(x=>`<div class="row"><div class="rmain" onclick="${fnTog}(${x.i})"><span class="chk ${sel.has(x.i)?'on':''}">${sel.has(x.i)?'✓':''}</span>${avatar(x.c,26)}<span class="nm">${full(x.c)}</span>${x.c.predskolak?'<span class="bdg pre">předšk.</span>':''}<span class="ind" style="color:var(--color-text-muted)">${x.c.fond.toLocaleString('cs-CZ')} Kč</span></div></div>`).join('') : '<div class="empty">Nikdo neodpovídá hledání.</div>')+`</div>`;
+  h+=`<div class="rosterbox">`+(vidno.length?vidno.map(x=>`<div class="row"><div class="rmain" onclick="${fnTog}(${x.i})" ${KLAV}><span class="chk ${sel.has(x.i)?'on':''}">${sel.has(x.i)?'✓':''}</span>${avatar(x.c,26)}<span class="nm">${full(x.c)}</span>${x.c.predskolak?'<span class="bdg pre">předšk.</span>':''}<span class="ind" style="color:var(--color-text-muted)">${x.c.fond.toLocaleString('cs-CZ')} Kč</span></div></div>`).join('') : '<div class="empty">Nikdo neodpovídá hledání.</div>')+`</div>`;
   return h;
 }
 function souhrnHTML(n,castka,popisek,akce){
@@ -50,12 +50,12 @@ function renderFond(){
   if(!list.length)h+=`<div class="empty">Nikdo neodpovídá hledání.</div>`;
   else{
     // stejný vzor jako soupis dětí: na mobilu karty, na desktopu tabulka
-    h+=`<div class="deti-cards">`+list.map(({c,i})=>`<div class="row"><div class="rmain" onclick="openFondChild(${i})">${avatar(c,26)}<span class="nm">${full(c)}</span><span class="ind" style="color:${fondBarva(c)};font-weight:600">${c.fond.toLocaleString('cs-CZ')} Kč ›</span></div></div>`).join('')+`</div>`;
+    h+=`<div class="deti-cards">`+list.map(({c,i})=>`<div class="row"><div class="rmain" onclick="openFondChild(${i})" ${KLAV}>${avatar(c,26)}<span class="nm">${full(c)}</span><span class="ind" style="color:${fondBarva(c)};font-weight:600">${c.fond.toLocaleString('cs-CZ')} Kč ›</span></div></div>`).join('')+`</div>`;
     h+=`<div class="dtab-wrap"><table class="dtab"><thead><tr>`+FOND_SLOUPCE.map(([k,lab])=>{
       const on=fondSort===k;
       return `<th class="${on?'srt':''}" aria-sort="${on?(fondDir>0?'ascending':'descending'):'none'}"><button onclick="setFondSort('${k}')">${lab}<span class="arw">${on?(fondDir>0?'▲':'▼'):'⇅'}</span></button></th>`;
     }).join('')+`</tr></thead><tbody>`+
-      list.map(({c,i})=>`<tr onclick="openFondChild(${i})"><td class="nm">${avatar(c,28)}${full(c)}</td>`+
+      list.map(({c,i})=>`<tr onclick="openFondChild(${i})" ${KLAV}><td class="nm">${avatar(c,28)}${full(c)}</td>`+
         `<td class="dt-fond" style="color:${fondBarva(c)};font-weight:600">${c.fond.toLocaleString('cs-CZ')} Kč</td>`+
         `<td>${c.predskolak?'<span class="bdg pre">ano</span>':'<span class="dt-no">–</span>'}</td>`+
         `<td>${c.fondLog&&c.fondLog.length?`${c.fondLog.length}×, naposled ${esc(c.fondLog[0].name)}`:'<span class="dt-no">zatím nic</span>'}</td></tr>`).join('')+

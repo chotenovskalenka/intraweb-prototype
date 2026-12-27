@@ -34,7 +34,7 @@ function akceCard(a,klik,lbl,plus){
 /* Tabulka akcí (desktop). Poznámka je poslední, protože jako jediná zalamuje na víc řádků. */
 function akceTable(rows,klik,lbl,plus){
   return `<div class="dtab-wrap"><table class="dtab akce-tab"><thead><tr>`+['Datum','Akce','Čas','Místo','Z fondu','Poznámka'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`+
-    rows.map((a,i)=>`<tr onclick="${klik(a,i)}"><td class="dt-date">${(lbl||dayLbl)(a)}</td>`+
+    rows.map((a,i)=>`<tr onclick="${klik(a,i)}" ${KLAV}><td class="dt-date">${(lbl||dayLbl)(a)}</td>`+
       `<td class="nm">${esc(a.name)}${plus?' <span class="aplus">+</span>':''}</td>`+
       `<td>${esc(a.time)||'<span class="dt-no">–</span>'}</td>`+
       `<td>${esc(a.place)||'<span class="dt-no">–</span>'}</td>`+

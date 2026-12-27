@@ -15,7 +15,7 @@ function renderKalendar(){
   for(let d=1;d<=dim;d++){const evs=isJune?(EVMAP[d]||[]):[];
     const bars=evs.slice(0,3).map(e=>`<span class="gbar g-${e.type}"></span>`).join('');
     const we=wdLocal(kalY,kalM,d)>=5, today=isJune&&d===3;
-    h+=`<div class="gcell${today?' gtoday':''}${d===kalSel?' gsel':''}${we?' gwe':''}" onclick="kalPick(${d})"><span class="gn">${d}</span><span class="gbars">${bars}</span></div>`;}
+    h+=`<div class="gcell${today?' gtoday':''}${d===kalSel?' gsel':''}${we?' gwe':''}" onclick="kalPick(${d})" ${KLAV} role="button" aria-pressed="${d===kalSel}" aria-label="${d}. ${kalM+1}. ${kalY}"><span class="gn">${d}</span><span class="gbars">${bars}</span></div>`;}
   h+=`</div></div><div class="kal-side">`;
   const sevs=isJune?(EVMAP[kalSel]||[]):[];
   h+=`<div class="gday">${DOW[wdLocal(kalY,kalM,kalSel)]} ${kalSel}. ${MONTHS_G[kalM]}</div>`;

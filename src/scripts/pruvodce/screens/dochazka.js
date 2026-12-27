@@ -238,7 +238,7 @@ function renderTydenD(){
   const tot=[0,0,0,0,0];
   data.forEach((c,ci)=>{if(wquery&&!norm(full(c)).includes(norm(wquery)))return;h+=`<tr><td class="who">${avatar(c,18)}${full(c)}</td>`;
     for(let j=0;j<5;j++){const d=weekStart+j;if(d>30){h+=`<td></td>`;continue;}const code=getCode(c,d);if(code&&code!=='OM')tot[j]++;const ed=denEditovatelny(d),today=d===TODAYD;
-      h+=`<td class="${today?'today':''}${d<TODAYD?' pastc':''}${ed?' ced':''}" ${ed?`onclick="openCell(${ci},${d})"`:''}>${cellMark(code)}</td>`;}
+      h+=`<td class="${today?'today':''}${d<TODAYD?' pastc':''}${ed?' ced':''}" ${ed?`onclick="openCell(${ci},${d})" ${KLAV}`:''}>${cellMark(code)}</td>`;}
     h+=`</tr>`;});
   h+=`</tbody><tfoot><tr><td class="who">Přítomno</td>`+tot.map((n,j)=>{const d=weekStart+j;return `<td class="${d===TODAYD?'today':''}">${d>30?'':n}</td>`;}).join('')+`</tr></tfoot></table></div>`;
   h+=`<div class="hint">${!smiZapisovat()?'Docházku zapisuje vedoucí průvodce – tady ji jen kontroluješ.':smiJinyDen()?'Jako vedoucí průvodce můžeš měnit i proběhlé a budoucí dny.':'Klepni na buňku dneška a zapiš docházku. Ostatní dny mění vedoucí průvodce.'}</div>`;
@@ -250,7 +250,7 @@ function renderDenRoster(d){
   h+=`<div class="ctxhead"><span class="t">${DOW[wd(d)]} ${d}. června</span><span class="pres">přítomno <b>${presentCount(d)}</b> / ${data.length}</span></div>`;
   h+=`<div class="sectip">${!smiZapisovat()?'Docházku zapisuje vedoucí průvodce – tady ji jen kontroluješ.':locked?(minuly?'Proběhlý den – mění ho vedoucí průvodce.':'Budoucí den – plánuje ho vedoucí průvodce.'):(d===TODAYD?'Klepni na dítě a zapiš dnešní docházku.':minuly?'Proběhlý den – jako vedoucí ho můžeš opravit.':'Budoucí den – jako vedoucí můžeš docházku naplánovat.')}</div>`;
   h+=`<div class="rosterbox">`+data.map((c,ci)=>{const code=getCode(c,d);
-    return `<div class="row"><div class="rmain" ${locked?'style="cursor:default"':`onclick="openCell(${ci},${d})"`}>${avatar(c,30)}<span class="nm">${full(c)}</span><span class="ind" style="margin-left:auto;font-weight:500">${codeLabel(code)}</span></div></div>`;}).join('')+`</div>`;
+    return `<div class="row"><div class="rmain" ${locked?'style="cursor:default"':`onclick="openCell(${ci},${d})" ${KLAV}`}>${avatar(c,30)}<span class="nm">${full(c)}</span><span class="ind" style="margin-left:auto;font-weight:500">${codeLabel(code)}</span></div></div>`;}).join('')+`</div>`;
   return h;
 }
 window.setDView=v=>{view=v;open=-1;query='';monthDay=-1;if(v==='den')denDay=TODAYD;if(v==='tyden')weekStart=1;render();};

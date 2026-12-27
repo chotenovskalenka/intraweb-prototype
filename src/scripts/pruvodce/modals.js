@@ -179,7 +179,7 @@ window.setCell=code=>{const d=cellM.d,c=data[cellM.ci];
 let seznamM=null;
 function seznamModalHTML(){
   const m=seznamM;
-  const rows=data.map((c,i)=>({c,i})).sort(byAlpha).map(({c,i})=>`<div class="row"><div class="rmain" onclick="togSeznamDite(${i})"><span class="chk ${m.deti.has(i)?'on':''}" role="checkbox" aria-checked="${m.deti.has(i)}">${m.deti.has(i)?'✓':''}</span>${avatar(c,26)}<span class="nm">${full(c)}</span></div></div>`).join('');
+  const rows=data.map((c,i)=>({c,i})).sort(byAlpha).map(({c,i})=>`<div class="row"><div class="rmain" onclick="togSeznamDite(${i})" ${KLAV}><span class="chk ${m.deti.has(i)?'on':''}" role="checkbox" aria-checked="${m.deti.has(i)}">${m.deti.has(i)?'✓':''}</span>${avatar(c,26)}<span class="nm">${full(c)}</span></div></div>`).join('');
   return `<div class="modal-scrim" onclick="if(event.target===this)closeSeznam()"><div class="modal">
     <h3>Nový seznam dětí</h3>
     <label class="pl">Název</label><input class="pin" id="sez-nazev" value="${esc(m.nazev)}" placeholder="např. Tanečky, výjezd do ZOO" oninput="seznamM.nazev=this.value">
