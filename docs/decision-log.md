@@ -2646,3 +2646,5 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
   Andělka zůstává jen u novinek. Obrázky jsou vygenerované, linoryty zůstaly v `kresby.js` (odrážky v hlavičce).
 - **Akvarel v hlavičce** je originál z vhaaji.cz v plném rozlišení s viditelnými okraji skvrn, dřív rozmazaný výřez.
 - **Datum u rodičů je podtržený nadpis, který otevře kalendář.** Pilulka „dnes" opakovala totéž, zrušena. Platí pro všechny školky.
+- **Šipky ‹ › stojí po stranách data** (designérka, týž den). Vedle výběru dítěte nebylo jasné, co přepínají. Jsou bez podkladu, bílá kolečka byla moc masivní.
+- **Hlavička přehledu je na počítači nižší** (178 → 118 px, všechny školky), pod řádky dne zbývalo prázdno. Dubánek je úměrně menší.
