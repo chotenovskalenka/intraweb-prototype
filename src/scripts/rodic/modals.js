@@ -178,7 +178,11 @@ window.omCancel=id=>{
 
 /* --- Modal: Nahlásit dnešní absenci (po termínu → omluveno, ale bez náhrady) --- */
 let absModal=null;
-window.openAbsDnes=()=>{absModal={obed:null,duvod:'',pozn:''};render();};
+const PO830='Program už začal (8:30) – dnešní absenci zapíše vedoucí průvodce. Zavolejte prosím do školky.';
+window.openAbsDnes=()=>{
+  if(cur().att[TODAY]==='OM'){showToast('Dnešní absence už je nahlášená');return;}
+  if(poZacatkuProgramu()){showToast(PO830);return;}
+  absModal={obed:null,duvod:'',pozn:''};render();};
 window.absObed=v=>{absModal.obed=v;render();};
 window.absDuvod=v=>{absModal.duvod=v;render();};
 window.absPozn=v=>{absModal.pozn=v;};

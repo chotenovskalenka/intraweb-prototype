@@ -318,8 +318,6 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
 .pay2{border-color:var(--color-accent);background:var(--wash-accent)}
 .wkrow.locked .wkmain .d{color:var(--color-text-hint)}
 .cal .cell.lock{opacity:.5}
-.lockwrap{display:flex;flex-direction:column;gap:8px}
-.lockmsg{font-size:var(--text-note);color:var(--color-text-muted);font-style:italic}
 .kcalhead{font-family:var(--font-serif);font-size:var(--text-heading);color:var(--color-primary-strong);margin:2px 0 11px;text-align:center;text-transform:capitalize}
 .kcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:15px}
 .kh{font-size:var(--text-chip);color:var(--color-text-muted);text-align:center;font-weight:600;padding:2px 0}

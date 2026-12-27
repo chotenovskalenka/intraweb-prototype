@@ -7,7 +7,6 @@ let ci=0, section='prehled', view='tyden', sel=-1, bulk=false, selSet=new Set(),
 let kalY=2026, kalM=5;
 let kidMenuOpen=false;
 let dashEdit=false;
-let draft={};   // {den: {code, note}}
 let dashPickerOpen=false;
 let omModal=false;   // omluvenka jako modal (viz modals.js)
 let zpModal=false;   // informace pro průvodce – modal (viz modals.js)
@@ -52,7 +51,7 @@ function render(){
      Titulek zůstává jen u overlayů, které vlastní nadpis nemají. */
   document.getElementById('ttl').textContent=overlay?(overlay.type==='novinka'?'Novinka':(overlay.type==='profedit'||overlay.type==='ucet')?'':'Akce'):'';
   renderHead();renderDrawer();
-  document.getElementById('modalRoot').innerHTML = omModal?renderOmluvenka():zpModal?renderZprava():(typeof absModal!=='undefined'&&absModal)?renderAbsModal():((typeof dayModal!=='undefined'&&dayModal!=null)?renderDayModal():'');
+  document.getElementById('modalRoot').innerHTML = omModal?renderOmluvenka():zpModal?renderZprava():(typeof absModal!=='undefined'&&absModal)?renderAbsModal():'';
   document.getElementById('content').innerHTML = overlay?(overlay.type==='novinka'?renderNovinka():overlay.type==='profedit'?renderProfEdit():overlay.type==='ucet'?renderUcet():renderAkceDetail(overlay.idx)):RENDER[section]();
 }
 window.go=s=>{section=s;jidTyden=null;overlay=null;drawerOpen=false;render();};
