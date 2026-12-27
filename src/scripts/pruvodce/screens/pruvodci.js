@@ -34,12 +34,13 @@ function renderPruvodci(){
       if(t.od+di>t.do)return `<td class="pastc"></td>`;
       const bunka=shiftCell(d,jeDnes&&opener&&rows===GUIDESHIFT&&gi===opener.i);
       return minuly? `<td class="pastc">${bunka}</td>`
+        : !smiSmeny()? `<td class="${jeDnes?'today':''}">${bunka}</td>`
         : `<td class="ced${jeDnes?' today':''}" onclick="openShift(${gi},${di})" ${KLAV}>${bunka}</td>`;
     }).join('')+`</tr>`;});
   h+=`</tbody></table></div>`;
   h+=`<div class="sh-pata">`;
   if(akt&&todays.length)h+=`<label class="sh-usp"><span>Dnes uspává</span><select class="selin" onchange="setUspava(this.value)">`+todays.map(x=>`<option value="${x.i}" ${x.i===uspavaToday?'selected':''}>${x.g.n}</option>`).join('')+`</select></label>`;
-  h+=`<div class="hint">${minuly?'Minulý týden – jen k nahlédnutí.':'Klepni na buňku a uprav, kdy kdo přijde a odejde, nebo že nepřijde.'}</div></div>`;
+  h+=`<div class="hint">${minuly?'Minulý týden – jen k nahlédnutí.':!smiSmeny()?'Rozpis upravuje vedoucí průvodce.':'Klepni na buňku a uprav, kdy kdo přijde a odejde, nebo že nepřijde.'}</div></div>`;
   return h;
 }
 window.stepShiftT=d=>{shiftT=Math.max(0,Math.min(SHIFT_TYDNY.length-1,shiftT+d));render();};

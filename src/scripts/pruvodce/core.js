@@ -49,6 +49,8 @@ const jeHospodar=()=>role==='hospodarka';
 const smiZapisovat=()=>role==='vedouci'||role==='hospodarka';   // výčtem – nová role nesmí zápis zdědit omylem
 /* Opravit proběhlý den i naplánovat budoucí je administrativní zásah navíc – jen vedoucí. */
 const smiJinyDen=()=>role==='vedouci';
+// rozpis služeb kolegů mění jen vedoucí (rozhodnutí 27. 12. 2026)
+const smiSmeny=()=>role==='vedouci';
 // jídelníček zadává kuchyň (chystá jídlo) a hospodářka
 const smiJidelnicek=()=>role==='kuchyn'||role==='hospodarka';
 const denEditovatelny=d=>smiZapisovat()&&(d===TODAYD||smiJinyDen());

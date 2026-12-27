@@ -151,7 +151,7 @@ window.saveAkce=()=>{
 };
 window.delAkce=()=>{const kam=akceMesic(modal.mi!=null?modal.mi:AKCE_AKT),k=kam.findIndex(x=>x.id===modal.id);if(k>=0)kam.splice(k,1);modal=null;renderModalRoot();render();showToast('Akce smazána');};
 // den bez směny (null) se otevírá jako Nepřijde – dřív naskočilo Přijde 7:30–16:00
-window.openShift=(gi,di)=>{const d=shiftTyden(shiftT)[gi].days[di];shiftM={gi,di,on:serving(d),s:d&&d.s?d.s:'07:30',e:d&&d.e?d.e:'16:00',reason:d&&d.off?d.off:''};renderModalRoot();};
+window.openShift=(gi,di)=>{if(!smiSmeny())return;const d=shiftTyden(shiftT)[gi].days[di];shiftM={gi,di,on:serving(d),s:d&&d.s?d.s:'07:30',e:d&&d.e?d.e:'16:00',reason:d&&d.off?d.off:''};renderModalRoot();};
 window.closeShift=()=>{shiftM=null;renderModalRoot();};
 window.setShiftOn=b=>{shiftM.on=b;renderModalRoot();};
 window.setShiftF=(f,v)=>{shiftM[f]=v;};
