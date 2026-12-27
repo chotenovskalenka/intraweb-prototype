@@ -286,7 +286,7 @@ window.setGuideReason=(i,v)=>{if(!smiZapisovat())return;const c=data[i];
   if(!v&&omlCeka===i)return;
   omlCeka=-1;
   if(!v){delete c.guideExcuse;c.status='neomluveno';render();return;}
-  c.guideExcuse={by:role==='hospodarka'?ja().n:'Táňa',time:TEDCAS,reason:v,pozn:(c.guideExcuse&&c.guideExcuse.pozn)||''};
+  c.guideExcuse={by:'Táňa',time:TEDCAS,reason:v,pozn:(c.guideExcuse&&c.guideExcuse.pozn)||''};
   c.status='omluveno';render();showToast(`${kratke(c)} → omluveno bez náhrady`);};
 window.setGuidePozn=(i,v)=>{const c=data[i];if(c.guideExcuse)c.guideExcuse.pozn=v;};
 window.onWSearch=v=>{wquery=v;renderKeepFocus();};

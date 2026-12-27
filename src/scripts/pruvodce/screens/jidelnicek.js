@@ -63,13 +63,13 @@ function tydenSkolky(ti){
 
 /* Hlavička: úpravy v řádku nadpisu, jako u Docházky a Třídnice. Čtení nemá listování – ukazuje
    pět dnů od dneška, minulost průvodce nezajímá (designérka 28. 10. 2026). Listování týdny je jen
-   v úpravách: kuchyň a hospodářka zadávají dopředu a svačinářka plánuje z toho, co bylo. */
+   v úpravách: kuchyň zadává dopředu a svačinářka plánuje z toho, co bylo. */
 function jidHlavicka(){
   /* odkaz na alergie nahoře vpravo vedle Upravit (designérka 29. 10. 2026; dřív pod jídlem);
      kuchyň Děti nevidí – alergie na výdej má na svém přehledu */
   const alg=role==='kuchyn'?`<button class="cardlink jid-kdo" onclick="go('prehled')">Alergie na výdej jsou na přehledu ›</button>`
     :`<button class="cardlink jid-kdo" onclick="goAlergici()">Kdo má jakou alergii ›</button>`;
-  // jídelníček zadává kuchyň a hospodářka; ostatní ho jen čtou
+  // jídelníček zadává kuchyň; ostatní ho jen čtou
   if(!smiJidelnicek())return `<div class="dfield">${alg}</div>`;
   if(!jidEdit)return `<div class="dfield">${alg}<button class="btn-ghost" onclick="jidEditOn()">Upravit</button></div>`;
   const t=tydenSkolky(jidTyden);

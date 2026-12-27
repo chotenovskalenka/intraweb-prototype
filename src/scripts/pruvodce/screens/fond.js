@@ -74,7 +74,7 @@ function renderFondChild(i){
   h+=`<div class="fond-detail">`;
   h+=`<div class="tile"><div class="ch">Zůstatek</div><div class="fond-big" style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary-strong)'}">${c.fond.toLocaleString('cs-CZ')} Kč</div><div class="note2">Fond je veden per dítě. Po akci se strhne jen dětem, které ten den přišly a šly na akci.</div></div>`;
   // Zpětná oprava: dítě nakonec na akci nešlo, nebo se odečetlo omylem. Vrací jen tomuhle
-  // dítěti; hromadné čerpání zůstává ostatním. Smí to průvodce s právy hospodářky.
+  // dítěti; hromadné čerpání zůstává ostatním. Smí to jen role Kulturní fond.
   h+=`<div class="tile"><div class="ch">Historie čerpání</div>`+
     (c.fondLog&&c.fondLog.length
       ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')

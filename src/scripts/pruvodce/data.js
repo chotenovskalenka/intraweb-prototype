@@ -256,7 +256,6 @@ function shiftProDen(d){const i=SHIFT_TYDNY.findIndex(t=>t.m===6&&d>=t.od&&d<=t.
 function shiftLabel(t){return `${t.od}.–${t.do}. ${t.m}.`;}
 let uspavaToday=1;
 const OFFREASONS=['nemoc','málo dětí','volno','dovolená'];
-const PLANY=['celodenní','dopolední','odpolední'];   // režimy docházky dítěte
 /* Měsíce školního roku pro výběr „kdy se čerpalo" – ať se datum nepíše pokaždé jinak
    („červen 2026" vs „6/2026"). Vychází z TEMA_MESICE (září 2025 → červen 2026). */
 const MESICE_ROKU=TEMA_MESICE.map(t=>MONTHS[t.m-1]+' '+t.y);

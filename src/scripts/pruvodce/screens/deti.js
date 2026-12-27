@@ -67,24 +67,15 @@ function renderDeti(){
 function renderDite(i){
   const c=data[i];
   let h='';   // zpět a jméno jsou v hlavičce (detiHlavicka)
-  // Kmenová data dítěte mění jen průvodce s právy hospodářky; ostatní je vidí ke čtení.
+  // Kmenová data dítěte mění vedení v matrice (docházku i vedoucí v Docházce), tady jsou ke čtení.
   h+=`<div class="tile"><div class="ch">Přehled</div>`;
-  if(jeHospodar()){
-    h+=`<label class="pl">Režim docházky</label><div class="pchips">`+
-       PLANY.map(o=>`<button class="${c.plan===o?'on':''}" onclick="setDitePlan(${i},'${o}')">${o}</button>`).join('')+`</div>`+
-       `<label class="pl">Alergie</label><input class="pin" value="${esc(c.alergie||'')}" oninput="setDiteF(${i},'alergie',this.value)" placeholder="žádné">`+
-       `<label class="pl">Narozeniny</label><input class="pin" value="${esc(c.nar)}" oninput="setDiteF(${i},'nar',this.value)" placeholder="D. M. RRRR">`+
-       `<div class="np" style="margin-top:var(--space-sm)"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</button></div>`+
-       `<button class="btn-primary btn-block" style="margin-top:var(--space-md)" onclick="showToast('Uloženo ✓')">Uložit údaje</button>`;
-  }else{
-    h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
-       `<div class="np"><span>Věk</span><b>${c.vek} let</b></div>`+
-       `<div class="np"><span>Režim docházky</span><b>${c.plan}</b></div>`+
-       `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</b></div>`+
-       `<div class="np"><span>Alergie</span><b>${c.alergie||'žádné'}</b></div>`;
-  }
+  h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
+     `<div class="np"><span>Věk</span><b>${c.vek} let</b></div>`+
+     `<div class="np"><span>Režim docházky</span><b>${c.plan}</b></div>`+
+     `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</b></div>`+
+     `<div class="np"><span>Alergie</span><b>${c.alergie||'žádné'}</b></div>`;
   h+=`</div>`;
-  // zůstatek fondu je věc hospodářky – řadový průvodce ho v profilu nevidí
+  // zůstatek fondu je věc role Kulturní fond – řadový průvodce ho v profilu nevidí
   if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${esc(l.name)} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
   const ps=parentsFor(c);
   h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div class="dite-rod"><div><b>${p.name}</b> (${p.role.toLowerCase()})</div><div class="contact"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}">${p.email}</a></div></div>`).join('')+`</div>`;
@@ -173,9 +164,6 @@ window.stahniZaznam=(i,k)=>{const c=data[i],r=zaznamyFor(i)[k];if(!r)return;
   const nazev=`${r.nazev} – ${full(c)} (${r.datum})`;
   downloadBlob(dlName(nazev)+'.pdf',makePDF(nazev),'application/pdf');
   showToast('Stahuji '+r.nazev+' ✓');};
-window.setDitePlan=(i,v)=>{data[i].plan=v;render();};
-window.setDiteF=(i,f,v)=>{data[i][f]=v;};   // bez render() – kurzor v poli musí zůstat
-window.togDitePre=i=>{data[i].predskolak=!data[i].predskolak;render();};
 window.setDetiF=f=>{detiFilter=f;render();};
 window.onDetiSearch=v=>{detiQuery=v;renderKeepFocus();};
 // celý rok poznámek z třídnice v profilu (index dítěte, nebo -1 = zabaleno)

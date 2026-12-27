@@ -2,10 +2,10 @@
    P6 z testování: „Já tu nemám ani odhlášení… Informace o sobě tu zatím nejsou." a navazující
    přání profilu s výkazem hodin. Není v menu mezi sekcemi – otevírá se z paty menu (jméno),
    stejně jako Nastavení účtu v rodičovské appce. Kdo je „já", určuje role z odkazu. */
-/* Hospodářka je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
+/* Kulturní fond je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
    (Míša je průvodkyně, designérka 30. 10. 2026). Nemá telefon ani řádek v rozpisu sestavy. */
 const JA_PODLE_ROLE={pruvodce:'Darča',vedouci:'Táňa',kuchyn:'Ksenia'};
-const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'fond a údaje dětí',phone:''};
+const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'průvodce a správa fondu',phone:''};
 const ja=()=>role==='hospodarka'?JA_HOSPODARKA:([...guides,...ZAZEMI].find(g=>g.n===JA_PODLE_ROLE[role])||guides[0]);
 // délka služby v hodinách ("07:30"–"16:00" → 8,5)
 const hodinySluzby=d=>{if(!serving(d))return 0;const m=t=>(+t.split(':')[0])*60+(+t.split(':')[1]);return (m(d.e)-m(d.s))/60;};

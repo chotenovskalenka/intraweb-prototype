@@ -17,7 +17,7 @@ const SECTIONS=[
 ];
 const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 TITLES.mujprofil='Můj profil';   // mimo menu – otevírá se z paty menu
-// Sekce viditelné pro aktuální roli. Kulturní fond vede hospodářka – řadový průvodce
+// Sekce viditelné pro aktuální roli. Kulturní fond vede jen role „Kulturní fond" – řadový průvodce
 // ani vedoucí ho v menu nemají (a přímý go('fond') je vrátí na přehled).
 const SEKCE_ROLE={fond:()=>jeHospodar(),objednavka:()=>false};   // objednávku obědů má jen kuchyň (níž)
 /* Kuchyň (Ksenia, obědy a svačiny) nedělá práci s dětmi – vidí jen svůj přehled porcí,
@@ -30,29 +30,29 @@ let section='prehled', drawerOpen=false, wquery='';
    se třemi stavy, ne tři appky:
      pruvodce    – běžný; minulé dny docházky jsou zamčené
      vedouci     – vedoucí průvodce (Táňa); smí opravit docházku zpětně
-     hospodarka  – v appce „Kulturní fond" (designérka 27. 12. 2026), dřív hospodářka (bez jména – kdo to je, zatím nevíme); kmenová data dětí a fond
+     hospodarka  – v appce „Kulturní fond": běžný průvodce, který má navíc jen kulturní fond (designérka 27. 12. 2026)
      kuchyn      – kuchyň (Ksenia); přehled porcí a jídelníček (P3 z testování)
    Pro testování se role bere z URL (?role=vedouci) – respondent si ji nemá jak přepnout.
    Bez parametru je štítek v topbaru přepínač, aby šly stavy ukázat při moderaci. */
 const ROLE_LABEL={pruvodce:'Průvodce',vedouci:'Průvodce (vedoucí)',hospodarka:'Kulturní fond',kuchyn:'Kuchyň'};
 /* Role česky pod jménem v patě menu (v horní liště ji designérka zrušila, 28. 10. 2026). */
-const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:UCET?'kulturní fond':'fond a údaje dětí',kuchyn:'kuchyň'};
+const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:UCET?'kulturní fond':'průvodce a správa fondu',kuchyn:'kuchyň'};
 const ROLE_URL=(new URLSearchParams(location.search).get('role')||'').toLowerCase();
 const ROLE_PINNED=Object.prototype.hasOwnProperty.call(ROLE_LABEL,ROLE_URL);
-let role=ROLE_PINNED?ROLE_URL:'hospodarka';
+let role=ROLE_PINNED?ROLE_URL:'vedouci';
 // odvozená práva – obrazovky se ptají na právo, ne na roli
 const jeHospodar=()=>role==='hospodarka';
-/* Docházku zapisuje jen vedoucí průvodce a hospodářka; řadový průvodce ji čte a kontroluje.
+/* Docházku zapisuje jen vedoucí průvodce (a vedení ve své appce); řadový průvodce ji čte a kontroluje.
    Nález z testování (srpen 2026): prototyp pouštěl zápis dnešního dne i řadovému průvodci,
    což neodpovídá provozu školky – a sám o to právo nestojí („šlo mi to měnit, ale nedělal
    jsem to, protože nemám proč"). Viz docs/vyzkum-testovani-pruvodci.md, Z1. */
-const smiZapisovat=()=>role==='vedouci'||role==='hospodarka';   // výčtem – nová role nesmí zápis zdědit omylem
+const smiZapisovat=()=>role==='vedouci';   // výčtem – nová role nesmí zápis zdědit omylem
 /* Opravit proběhlý den i naplánovat budoucí je administrativní zásah navíc – jen vedoucí. */
 const smiJinyDen=()=>role==='vedouci';
 // rozpis služeb kolegů mění jen vedoucí (rozhodnutí 27. 12. 2026)
 const smiSmeny=()=>role==='vedouci';
-// jídelníček zadává kuchyň (chystá jídlo) a hospodářka
-const smiJidelnicek=()=>role==='kuchyn'||role==='hospodarka';
+// jídelníček zadává kuchyň
+const smiJidelnicek=()=>role==='kuchyn';
 const denEditovatelny=d=>smiZapisovat()&&(d===TODAYD||smiJinyDen());
 let jidTyden=jidIndex(TODAYD,6);   // vybraný týden jídelníčku (výchozí = aktuální)
 let view='den', open=-1, query='', tab='rano';
