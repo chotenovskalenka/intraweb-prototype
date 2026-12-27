@@ -2622,9 +2622,13 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 
 - Designérka porovnala dvě varianty hlavičky (lístky z loga / dětské postavičky) a vybrala **lístky**.
 - V menu zůstaly z loga **jen tři lístky**, celé logo by vedle „IS Maata" název opakovalo. Lístky jsou překreslené
-  jako vektor podle loga z webu školky (to má jen 203 px na šířku); před ostrým nasazením nahradit originálem od školky.
+  jako vektor, křivky i barvy jsou změřené z pixelů loga na webu školky (to má jen 203 px na šířku); před ostrým nasazením nahradit originálem od školky.
 - **Obrázky na kartách zmenšené** ze 78 na 54 px, moc přesahovaly. Díky tomu mohly být mezery mezi kartami stejné a hlavička
-  průvodců nižší. Platí jen pro Maatu.
+  průvodců nižší. Menší obrázky a stejné mezery má i Jaata.
 - Přebarvený akvarel (`skolky-pozadi.css`) je smazaný, žádná školka ho už nepoužívá.
 - Obrázky jsou vygenerované podle lístků a postaviček na webu školky. **Před zveřejněním je potřeba souhlas školky.**
 - **Jaata:** vlna je posunutá tak, aby pod nadpisem stránky byl vždy světlý pramen.
+- **Obrázky na další tři karty rodičů** (Novinky, Co se děje, Narozeniny) mají Jaata a Maata: obálka, vlaječky, dort.
+  Vhaaji ne, tam by to měly být linoryty designérky.
+- **Užší okno počítače (900–1239 px):** přehled průvodců má dva sloupce místo tří a čtyř, Nepřijdou je přes celou šířku.
+  Dřív čísla docházky přesahovala do Vzkazů a obrázky do nadpisů. Platí pro všechny školky.
