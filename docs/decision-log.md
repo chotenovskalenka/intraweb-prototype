@@ -2702,7 +2702,7 @@ Otázky pro vývojáře:
 - Časy jsou jednou v `skoly.js` (`DOCH_CASY`), berou je všechny appky. Delší dopoledne = 5,5 h, náhrada za omluvený dopolední den je 1,1 h (dřív 1 h).
 - Příručka Vhaaji uvádí odchod po obědě 12:45–13:00; platí novější údaj designérky.
 - **Maata:** příručka 2024/25 má dopolední do 13:00, zkrácený do 15:00, odpolední do 17:00 (do 17 jednou týdně). V prototypu 13:00 / 15:00 / 17:00 – ověřit pro 2025/26.
-- **Kouzlo lesa:** časy v podkladech nejsou, převzato z Vhaaji. Ve vedení je vždy poslední v pořadí.
+- **Kouzlo lesa:** časy v podkladech nejsou, převzato z Vhaaji.
 - Celodenní zůstává jen v úterý; detail docházky ve vedení proto ukazuje režim platný ten den, jako průvodci.
 
 ## Kouzlo lesa: vlastní vstup (27. 12. 2026)
@@ -2710,7 +2710,7 @@ Otázky pro vývojáře:
 - Designérka: Kouzlo lesa má svůj vstup, **nevidí MaHaJa**, vzhled má jako Maata. Školka se volí `?skolka=kouzlo`, i u vedení.
 - Vedení Kouzla lesa má jen svou školku. V prototypu se cizí data z appky odstraní; **v ostré verzi to musí hlídat server**, ne vzhled.
 - Lístky v menu jsou logo Maaty, Kouzlo lesa je proto v menu nemá. Vlastní logo a kontakty chybí. Lístky v záhlaví zůstaly jako součást vzhledu – ověřit, že to Maatě nevadí.
-- V přehledu MaHaJa Kouzlo lesa zůstává, vždy poslední. **K potvrzení:** má ho vedení MaHaJa vůbec vidět?
+- **V MaHaJa Kouzlo lesa není** (designérka): vedení MaHaJa vidí jen Vhaaji, Jaatu a Maatu. Obě strany o sobě nevědí. Nahrazuje dřívější „čtyři školky, Kouzlo lesa poslední".
 
 ## Přihlášení a více rolí (27. 12. 2026) – návrh
 
