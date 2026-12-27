@@ -466,7 +466,9 @@ barvu berou z inkoustu (`currentColor`), jsou dekorace (`aria-hidden`):
 - **Dubánek v hlavičce** (od 27. 12. 2026 místo ptáčka, `SKOLA.predmety.ptacek_*`): dřevěná loutka školky zdraví zpoza karet. Jaro má věneček z květů, léto z lučního kvítí a jahod, podzim z listí a jeřabin, zima z větviček a k tomu šálu. **Andělka**, kočička školky, se drží linky na kartě Novinky ze školky a jinde se neopakuje;
 - **vodovky na kartách Vhaaji** (od 27. 12. 2026 místo linorytů): vrabci, červenka, batoh, miska, třídnice, kalendář, dort. Stojí na lince pod nadpisem karty,
   výšku a přesah má každý obrázek v `skoly.js`. Akvarel v hlavičce je originál z webu v plném rozlišení (`vhaaji-akvarel.css`);
-- **datum v hlavičce rodiče** je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář, po stranách má šipky ‹ ›. Jiný den má odkaz „Zpět na dnešek".
+- **datum v hlavičce rodiče** je nadpis i výběr dne: podtržené, klepnutím rozbalí kalendář, po stranách má šipky ‹ ›. Jiný den má odkaz „Zpět na dnešek";
+- **přehled rodiče na počítači** má stejnou kostru jako přehled průvodců: společný panel (`.dash-rod`: docházka, vzkazy, program) a pod ním mřížka
+  se zarovnanými konci karet (`.dash-g`). Na mobilu zůstávají karty pod sebou.
 - **ptáček** (v `kresby.js` zůstává, v hlavičce už není) ve čtyřech ročních obdobích (`kresbaPtacek(měsíc)`): jaro 3–5, léto 6–8,
   podzim 9–11, zima 12–2. Všechny varianty mají stejný formát, kompozice se nehýbe; text hlavičky
   má vyhrazený sloupec a pod kresbu nezajíždí;

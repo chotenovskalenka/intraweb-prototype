@@ -2650,3 +2650,6 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - **Hlavička přehledu je na počítači nižší** (178 → 118 px, všechny školky), pod řádky dne zbývalo prázdno. Dubánek je úměrně menší.
 - **Šipky těsně u data, údaje dne na jednom řádku** (designérka, týž den). V okně počítače se u Vhaaji vejdou tři údaje vedle sebe,
   Jaata a Maata mají širší obrázek, tam až od 1400 px.
+- **Přehled rodiče na počítači má kostru průvodců** (designérka, týž den: „takové rozházené"). Tři různě dlouhé sloupce nahradil panel
+  Dítě dnes | vzkazy oběma směry | program, pod ním průvodci s narozeninami | básnička | jídlo, dole novinky | kalendář.
+  Kalendář ukazuje na počítači pět akcí a odkaz na celý, dřív celý měsíc. Pořadí na mobilu se nezměnilo.
