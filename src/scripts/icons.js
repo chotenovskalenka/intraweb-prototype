@@ -22,10 +22,13 @@ const ICON_SVG={
   // vzkazy – bublina (dokresleno ve stejném stylu)
   vzkaz:'<path d="M5.5 5h13A2 2 0 0 1 20.5 7v8a2 2 0 0 1-2 2H11l-4.5 3.5V17h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8.5 10h7"/><path d="M8.5 13h4.5"/>',
   // třídnice – otevřená kniha (dokresleno ve stejném stylu)
-  kniha:'<path d="M12 6.5c-1.8-1.4-4.3-2-7.5-2v13c3.2 0 5.7.6 7.5 2 1.8-1.4 4.3-2 7.5-2v-13c-3.2 0-5.7.6-7.5 2Z"/><path d="M12 6.5v13"/>'
+  kniha:'<path d="M12 6.5c-1.8-1.4-4.3-2-7.5-2v13c3.2 0 5.7.6 7.5 2 1.8-1.4 4.3-2 7.5-2v-13c-3.2 0-5.7.6-7.5 2Z"/><path d="M12 6.5v13"/>',
+  // očko u hesla – zobrazit / skrýt (dokresleno ve stejném stylu)
+  oko:'<path d="M3 12c2-4 5.1-6 9-6s7 2 9 6c-2 4-5.1 6-9 6s-7-2-9-6Z"/><circle cx="12" cy="12" r="2.75"/>',
+  okoSkryt:'<path d="M3 12c2-4 5.1-6 9-6s7 2 9 6c-2 4-5.1 6-9 6s-7-2-9-6Z"/><circle cx="12" cy="12" r="2.75"/><path d="m4.5 4.5 15 15"/>'
 };
 /* klíč sekce (napříč appkami) → ikona */
 const ICON_KEY={prehled:'prehled',aktuality:'news',novinky:'news',dochazka:'dochazka',profil:'profil',
   platby:'platby',kalendar:'kalendar',plan:'plan',akce:'kalendar',priprava:'plan',fotky:'fotky',kontakty:'kontakty',jidelnicek:'jidelnicek',objednavka:'objednavka',
-  pruvodci:'clock',deti:'smile',fond:'coins',porady:'clipboard',nahrady:'refresh',tridnice:'kniha',vzkazy:'vzkaz'};
+  pruvodci:'clock',deti:'smile',fond:'coins',porady:'clipboard',nahrady:'refresh',tridnice:'kniha',vzkazy:'vzkaz',oko:'oko',okoSkryt:'okoSkryt'};
 function icon(key){const k=ICON_KEY[key];return k?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_SVG[k]}</svg>`:'';}

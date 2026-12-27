@@ -19,7 +19,7 @@ function kPrihlaseni(){
     <input class="pin" id="prK" autocomplete="username" autocapitalize="none" value="${esc(kontakt)}" oninput="kontakt=this.value" ${chyba?'aria-invalid="true" aria-describedby="prChyba"':''}>
     <div class="pr-hl"><label class="pr-l" for="prH">Heslo</label><button type="button" class="pr-odkaz" onclick="naKrok('zapomenute')">Zapomenuté heslo</button></div>
     <div class="pr-heslo"><input class="pin" id="prH" type="${videt?'text':'password'}" autocomplete="current-password" autocapitalize="none" value="${esc(heslo)}" oninput="heslo=this.value" ${chyba?'aria-invalid="true" aria-describedby="prChyba"':''}>
-      <button type="button" class="pr-odkaz" onclick="videt=!videt;render('prH')" aria-label="${videt?'Skrýt heslo':'Zobrazit heslo'}">${videt?'Skrýt':'Zobrazit'}</button></div>${chybaHtml()}
+      <button type="button" class="pr-oko" onclick="videt=!videt;render('prH')" aria-label="${videt?'Skrýt heslo':'Zobrazit heslo'}" title="${videt?'Skrýt heslo':'Zobrazit heslo'}">${icon(videt?'okoSkryt':'oko')}</button></div>${chybaHtml()}
     <label class="pr-pam"><input type="checkbox" checked><span>Pamatovat si přihlášení 30 dní<small>Na společném tabletu nebo počítači odškrtněte.</small></span></label>
     <button class="btn-primary btn-block">Přihlásit se</button></form>`;}
 function kZapomenute(){

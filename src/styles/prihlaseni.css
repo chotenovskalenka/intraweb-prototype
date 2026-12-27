@@ -16,9 +16,11 @@ html[data-skolka="maata"] .pr-obr .kresba{height:160px}
 .prihl .pin[aria-invalid]{border-color:var(--color-danger)}
 .pr-karta form{margin-top:18px}
 .pr-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
-.pr-hl .pr-odkaz,.pr-heslo .pr-odkaz{font-size:var(--text-small)}
-.pr-heslo{position:relative}.prihl .pr-heslo .pin{padding-right:104px}
-.pr-heslo .pr-odkaz{position:absolute;right:8px;top:4px;height:44px;margin:0;padding:0 10px}
+.pr-hl .pr-odkaz{font-size:var(--text-small)}
+.pr-heslo{position:relative}.prihl .pr-heslo .pin{padding-right:60px}
+.pr-oko{position:absolute;right:6px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:none;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer}
+.pr-oko:hover{color:var(--color-primary);background:var(--wash-primary)}
+.pr-oko svg{width:24px;height:24px}
 .pr-chyba{margin-top:8px;color:var(--color-danger);font-size:var(--text-small)}
 .prihl .btn-block{min-height:52px;margin-top:18px}
 .pr-pam{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:6px 0;cursor:pointer}
