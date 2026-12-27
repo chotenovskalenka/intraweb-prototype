@@ -32,7 +32,7 @@ Když si prototyp a dokument odporují, ozvi se, prosím. Nehádej, co je zámě
 | Předloha CLAUDE.md pro práci s Claude Code v ostrém projektu | [predani-CLAUDE.md](predani-CLAUDE.md) (zkopírovat do kořene projektu a doplnit místa DOPLNIT) |
 | Zdrojový kód | `src/` (upravuje se), `dist/` (výstup z `./build.sh`, ručně neupravovat) |
 
-Prototyp se ovládá adresou: `?skolka=vhaaji | jaata | maata | kouzlo`, `?role=pruvodce | vedouci | hospodarka | kuchyn`,
+Prototyp se ovládá adresou: `?skolka=vhaaji | jaata | maata`, `?role=pruvodce | vedouci | hospodarka | kuchyn`,
 `?ucet=katerina` (člověk s více rolemi). „Teď" je napevno středa 3. 6. 2026: rodič 7:40, průvodci 10:00.
 
 Soubory `plan-faze-*.md`, `roadmapa.md` a `*-srovnani.html` jsou historie práce, číst je nemusíš.
@@ -55,7 +55,7 @@ Jeden webový systém, tři aplikace podle toho, kdo ho používá. Žádná nat
 3. **Důsledek je vidět předem.** Rodič před odesláním omluvy ví, jestli vznikne náhrada. Vedení před vystavením faktur vidí součet.
 
 **Školky.** Vhaaji, Jaata a Maata tvoří MaHaJa: rodič a průvodce vidí svou školku v jejím vzhledu, vedení a kuchyň vidí všechny tři
-v neutrálním vzhledu. **Kouzlo lesa je samostatné:** vlastní vstup, vlastní účty, nikde nevidí MaHaJa a MaHaJa nevidí je.
+v neutrálním vzhledu.
 
 ## 3. Role a práva
 
@@ -99,11 +99,11 @@ Stav prototypu. Práva jsou v kódu na jednom místě, `src/scripts/pruvodce/cor
 
 ### Docházka
 
-| Typ | Vhaaji | Jaata | Maata | Kouzlo lesa |
-|---|---|---|---|---|
-| Dopolední do | 13:30 | 13:30 | 13:00 (ověřit) | 13:30 (ověřit) |
-| Odpolední do | 15:00 | 15:00 | 15:00 (ověřit) | 15:00 (ověřit) |
-| Celodenní do 17:00 | jen úterý | jen čtvrtek | úterý (ověřit) | úterý (ověřit) |
+| Typ | Vhaaji | Jaata | Maata |
+|---|---|---|---|
+| Dopolední do | 13:30 | 13:30 | 13:00 (ověřit) |
+| Odpolední do | 15:00 | 15:00 | 15:00 (ověřit) |
+| Celodenní do 17:00 | jen úterý | jen čtvrtek | úterý (ověřit) |
 
 Dítě s celodenní docházkou se v ostatní dny počítá jako odpolední. Vše je v `src/scripts/skoly.js` (`DOCH_CASY`, `CELODEN`).
 Čtvrtek v Jaatě vychází z podkladů k vyúčtování za tři měsíce, škola ho výslovně nepotvrdila.
@@ -114,7 +114,7 @@ Dítě s celodenní docházkou se v ostatní dny počítá jako odpolední. Vše
 - **Vhaaji (platí):** 20 % délky včas omluveného dne. Odpolední den 7 h dá 1,4 h.
 - **Maata (platí pro 2024/25, ověřit pro další roky):** pevný balík hodin na rok podle počtu dnů v týdnu, omluvy ho nemění.
   Polovina se má vyčerpat v 1. pololetí. Tabulka je v `NAHR_PRAVIDLA`.
-- **Jaata a Kouzlo lesa (ověřit):** pravidlo v podkladech není, dočasně 20 %.
+- **Jaata (ověřit):** pravidlo v podkladech není, dočasně 20 %.
 - Čerpá se delším pobytem (dopolední do 15:00 nebo do 17:00, odpolední do 17:00) nebo příměstským táborem.
 - Propadají 30. 6., do dalšího roku se nepřenášejí.
 - **Výběr dne, kdy rodič náhradu čerpá, navržený není.** Naplánovaná náhrada je v prototypu jen jako ukázka.
@@ -184,7 +184,7 @@ Vykreslování přes `innerHTML` a globální proměnné do ostré verze nepatř
 
 Prototyp tohle řeší jen vzhledem, a to v ostrém provozu nestačí.
 
-1. **Oddělení školek.** Kouzlo lesa a MaHaJa se nesmí potkat ani v odpovědích serveru. Rodič dostane jen data svých dětí.
+1. **Oddělení školek.** Rodič dostane jen data svých dětí, průvodce jen svou školku. Všechny tři vidí jen vedení a kuchyň.
 2. **Práva rolí** podle kapitoly 3, u každého zápisu znovu.
 3. **Lhůty 20:00 a 8:30** podle času serveru v pražském čase, ne podle telefonu.
 4. **Kdo a kdy** změnil docházku, omluvu, porce a platbu. Prototyp to na několika místech ukazuje.
@@ -210,7 +210,7 @@ Neopisuj čísla, ber tokeny: `skin-vhaaji.css` a `skolky.css` přepisují čás
 - **Texty:** průvodci tykáme, rodiči vykáme, vedení neosobně. Datum „3. 6. 2026". Systém se jmenuje „IS", ne „intraweb". Tečka „·" se jako oddělovač v aplikaci nepoužívá.
 - **Chyby formuláře:** hned u pole a slovy, co s tím. Tlačítko se po chybě nezamkne.
 
-**Než to půjde naostro, chybí:** souhlas Jaaty a Maaty s obrázky (vznikly podle jejich webů), původní soubory log, logo a kontakty Kouzla lesa.
+**Než to půjde naostro, chybí:** souhlas Jaaty a Maaty s obrázky (vznikly podle jejich webů), původní soubory log.
 
 ## 9. Co není navržené
 
@@ -265,7 +265,7 @@ Při každém nasazení připravit krátký popis, co je nového a co zmizelo.
 ### Na vedení
 
 1. **Blokuje krok 1:** platí hranice 8:30 a omluva po 20:00 „bez náhrady"? Smí docházku opravovat i vedení?
-2. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty a Kouzla lesa, tabulka Maaty pro letošní rok.
+2. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
 3. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené a pozdní absenci, celodenní den Maaty.
 4. **Blokuje krok 5:** adresa kuchyně, kdo objednávku pošle, když chybí člověk, který ji posílá, a jestli kuchyň přijetí potvrzuje.
 5. Kdo zapisuje porce za Jaatu a Maatu a kdo spravuje kulturní fond v jednotlivých školkách?

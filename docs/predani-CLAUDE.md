@@ -57,10 +57,10 @@ Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na ser
 - **Dítě je přítomné, dokud někdo nezapíše opak.**
 - **Lhůta 20:00 předchozího dne** rozhoduje, jestli omluva vytvoří náhradu. Počítá se podle času serveru v pásmu `Europe/Prague`.
   Vícedenní omluva se posuzuje den po dni.
-- **Náhrady jsou v hodinách** a pravidlo má každá školka své: Vhaaji 20 % omluveného dne, Maata pevný roční balík. Jaata a Kouzlo lesa ověřit.
-- **Celodenní docházka je jen jeden den v týdnu** a ten se liší: Vhaaji úterý, Jaata čtvrtek, ostatní ověřit.
+- **Náhrady jsou v hodinách** a pravidlo má každá školka své: Vhaaji 20 % omluveného dne, Maata pevný roční balík. Jaatu ověřit.
+- **Celodenní docházka je jen jeden den v týdnu** a ten se liší: Vhaaji úterý, Jaata čtvrtek, Maatu ověřit.
 - **Co se liší podle školky, patří do nastavení,** ne do podmínek v kódu: časy, celodenní den, náhrady, ceny jídla, vzhled, kontakty.
-- **Kouzlo lesa a MaHaJa** (Vhaaji, Jaata, Maata) se nesmí potkat: jiné účty, jiná data, ani jméno druhé strany v odpovědi serveru.
+- **Rodič dostane jen data svých dětí,** průvodce jen svou školku. Všechny tři školky (Vhaaji, Jaata, Maata) vidí jen vedení a kuchyň.
 - **Záznamy o dítěti jsou interní,** dokud je někdo vědomě nenasdílí rodiči. Interní poznámku nesmí server rodiči vůbec poslat.
 - **V objednávce obědů nejsou jména dětí,** jen počty a porce bez alergenů.
 - U docházky, omluv, porcí a plateb se ukládá, **kdo a kdy** je změnil.
