@@ -15,6 +15,8 @@ function kresba(k,cls){
   if((cls||'').includes('kresba-k')){const [,,w,h]=x.vb.split(' ').map(Number),r=Math.sqrt(w/h),z=KRESBA_K*(KRESBA_OPT[k]||1);
     st=` style="width:${Math.round(z*r)}px;height:${Math.round(z/r)}px;margin-top:${Math.round((KRESBA_K-z/r)/2)}px"`;}
   return `<svg class="kresba ${cls||''}" viewBox="${x.vb}"${st} aria-hidden="true" focusable="false">${x.svg}</svg>`;}
+/* začátek karty s obrázkem; školka, která obrázek nemá, dostane obyčejnou kartu */
+const kartaSKresbou=(k,cls='')=>{const o=kresba(k,'kresba-k');return `<div class="tile ${cls}${o?' has-kresba':''}">${o}`;};
 /* Roční období podle měsíce (školní rok začíná podzimem): jaro 3–5, léto 6–8, podzim 9–11, zima 12–2. */
 const OBDOBI_URL=new URLSearchParams(location.search).get('obdobi');   // náhled: ?obdobi=jaro|leto|podzim|zima
 /* odrážky v hlavičce: školka s fotkami je střídá (chomáčky vlny), jinak jedna kresba */

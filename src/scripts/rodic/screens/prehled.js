@@ -89,21 +89,21 @@ function renderDashboard(){
   // Novinky ze školky (mobil: 6.)
   let blkNovinky='';
   {const nws=NEWS.filter(n=>TODAY<=n.until).slice(0,5);
-   if(nws.length){blkNovinky=`<div class="tile newsbox"><div class="ch">Novinky ze školky</div>`;
+   if(nws.length){blkNovinky=`${kartaSKresbou('novinky','newsbox')}<div class="ch">Novinky ze školky</div>`;
      nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="openNovinka('${n.id}')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
      blkNovinky+=`<button class="cardlink" onclick="go('aktuality')">Všechny novinky<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}}
 
   // Měsíční program – bez narozenin (mobil: 7.)
   let blkMesicni='';
   {const rows=[];Object.keys(EVMAP).map(Number).sort((a,b)=>a-b).forEach(d=>{EVMAP[d].forEach(e=>{if(e.type!=='naro')rows.push([d,e.t]);});});
-   blkMesicni=`<div class="tile"><div class="ch">Co se děje v ${MONTHS_V[TODAY_M]}</div>`
+   blkMesicni=`${kartaSKresbou('kalendar')}<div class="ch">Co se děje v ${MONTHS_V[TODAY_M]}</div>`
      +rows.map(([d,t])=>{return `<button class="newsrow" onclick="go('kalendar')"><span class="newsdate">${d}. 6.</span><span class="newsline">${t}</span><span class="newsarr">›</span></button>`;}).join('')+`<button class="cardlink" onclick="go('kalendar')">Celý kalendář<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}
 
   // Narozeniny tento měsíc (mobil: 8., poslední)
   let blkNarozeniny='';
   {const vekLab=n=>n===1?'rok':(n>=2&&n<=4?'roky':'let');
    const bday=[];Object.keys(EVMAP).map(Number).sort((a,b)=>a-b).forEach(d=>{EVMAP[d].forEach(e=>{if(e.type==='naro')bday.push([d,e]);});});
-   if(bday.length){blkNarozeniny=`<div class="tile"><div class="ch">Narozeniny v ${MONTHS_V[TODAY_M]}</div>`
+   if(bday.length){blkNarozeniny=`${kartaSKresbou('narozeniny')}<div class="ch">Narozeniny v ${MONTHS_V[TODAY_M]}</div>`
      +bday.map(([d,e])=>{const jmeno=e.t.split(' – ')[1]||e.t;return `<div class="mrow"><span class="mk2">${d}. 6.</span><span class="mv">${jmeno} (${e.vek} ${vekLab(e.vek)})</span></div>`;}).join('')+`</div>`;}}
 
   // Sloupce (mobil stohuje A, pak B, pak C → dá přesně požadované pořadí 1–8 výše).
