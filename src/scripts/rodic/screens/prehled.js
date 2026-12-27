@@ -33,8 +33,8 @@ function renderDashboard(){
   // (Testování ukázalo, že „Neomluveno" u pozdní omluvenky čte rodič jako obvinění.)
   if(absent){const om=omluvenkaProDen(c,dashDay);
     if(om)blkDochazka+=`<div class="doch-nasl">${om.stav==='po-deadlinu'
-      ?'<b>Po termínu</b> – bez náhrady'
-      :'<b>Včas</b> – s náhradou'}</div>`;}
+      ?`<b>Po termínu</b> – ${jeBalik?'den nejde nahradit':'bez náhrady'}`
+      :`<b>Včas</b> – ${jeBalik?'den můžete nahradit':'s náhradou'}`}</div>`;}
   if(c.notes[dashDay])blkDochazka+=`<div class="doch-pozn">Poznámka: ${escTa(c.notes[dashDay])}</div>`;
   if(c.obed&&c.obed[dashDay]!==undefined&&absent)blkDochazka+=`<div class="doch-sleep">Oběd: ${c.obed[dashDay]?'vyzvednete si':'propadá'}</div>`;
   if(today&&!absent)blkDochazka+=poZacatkuProgramu()

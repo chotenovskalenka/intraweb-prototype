@@ -36,12 +36,21 @@ function nahRow(n){
   // původ + kolik hodin z něj vzniklo; expirace je jedna pro všechny (30. 6.), proto u řádku není
   return `<div class="nahrow"><div class="nahL"><div class="naho">${n.puvod}</div><div class="nahv">připsáno ${n.vznik}</div></div><b class="nah-h">+ ${fmtHod(n.h||0)}</b></div>`;
 }
+function renderBalik(c){
+  const celkem=balik(c), cerp=balikCerpano(c);
+  return `<div class="tile"><div class="ch">Bonusové hodiny</div><div class="nahbig">${fmtHod(celkem-cerp)}</div>`
+    +`<div class="nahsub2" style="margin-top:2px">zbývá z ${fmtHod(celkem)} na školní rok 2025/26</div>`
+    +`<div class="nahsub2">Počet hodin vychází z délky docházky, omluvy ho nemění. Nahradit můžete den omluvený do 20:00 předchozího dne. Polovinu hodin je potřeba vyčerpat v 1. pololetí, zbytek do 30. 6. Termín si domluvte předem se školkou.</div>`
+    +`<div class="notelab">Vyčerpáno ${fmtHod(cerp)}</div>`
+    +c.balikCerp.map(([kdy,co,h])=>`<div class="nahrow"><div class="nahL"><div class="naho">${co[0].toUpperCase()+co.slice(1)}</div><div class="nahv">${kdy}</div></div><b class="nah-h">− ${fmtHod(h)}</b></div>`).join('')+`</div>`;
+}
 function renderNahrady(c){
+  if(jeBalik)return renderBalik(c);
   const av=dostupne(c), pl=naplanovano(c);
   let h=`<div class="tile"><div class="ch">Dostupné náhrady</div><div class="nahbig">${fmtHod(av)}</div>`;
   if(pl)h+=`<div class="nahsub2" style="margin-top:2px">+ ${fmtHod(pl)} naplánováno (${c.nahrady.filter(n=>n.stav==='naplanovana').map(n=>n.plan).join(', ')})</div>`;
-  // pravidlo z příručky Vhaaji, aby rodič věděl, z čeho čísla jsou
-  h+=`<div class="nahsub2">Náhrada je 20 % omluvené docházky – za každý den omluvený do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo úterní docházkou do 17:00; s plnou docházkou i na příměstský tábor. Propadá 30. 6.</div>`;
+  // pravidlo školky slovy, aby rodič věděl, z čeho čísla jsou
+  h+=`<div class="nahsub2">Náhrada je ${Math.round(NAHR.p*100)} % omluvené docházky – za každý den omluvený do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo úterní docházkou do 17:00; s plnou docházkou i na příměstský tábor. Propadá 30. 6.</div>`;
   const avail=c.nahrady.filter(n=>n.stav==='dostupna');
   h+=avail.length?avail.map(nahRow).join(''):'<div class="empty">Zatím žádné náhrady. Připíšou se za každý včas omluvený den.</div>';
   return h+`</div>`;
@@ -100,7 +109,7 @@ window.saveBulk=()=>{
     const useky=[];
     nove.forEach(d=>{const u=useky[useky.length-1];let p=d-1;while(p>0&&isWE(p))p--;
       if(u&&u[u.length-1]===p)u.push(d);else useky.push([d]);});
-    const h=useky.reverse().reduce((s,u)=>s+zapisOmluvu(c,u,bulkDuvod,bulkPozn),0);
+    const h=useky.reverse().map(u=>zapisOmluvu(c,u,bulkDuvod,bulkPozn)).reduce((s,x)=>({vcas:s.vcas+x.vcas,h:s.h+x.h}),{vcas:0,h:0});
     selSet.clear();bulkCode=null;bulkDuvod='';bulkPozn='';render();omToast(h);return;
   }
   dny.forEach(d=>{if(c.att[d]==='OM')zrusOmluvuDne(c,d);c.att[d]=bulkCode;});

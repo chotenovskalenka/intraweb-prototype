@@ -161,13 +161,8 @@ let ZAPISY=[
    lesa: pravidlo v podkladech není – převzato 20 % s příznakem k ověření.
    Seed: jména smyšlená; rozložení čísel podle Radčiny tabulky (100 dětí: připsáno medián
    43 h, čerpáno medián 16,5 h, zbývá −89 až 94 h, 23 % dětí v záporu). */
-const NAHR_PRAVIDLA={
-  vhaaji:{typ:'procento',p:.2,overeno:true},
-  jaata:{typ:'procento',p:.2,overeno:false},
-  kouzlo:{typ:'procento',p:.2,overeno:false},
-  maata:{typ:'pausal',h:{D:30,O:80,C:100},overeno:true},
-};
-const NAHR_PAUSAL={D:30,O:80,C:100};          // Terčin návrh / pravidlo Maaty – pro náhled
+// platná pravidla školek (NAHR_PRAVIDLA) jsou v scripts/skoly.js – společně s rodičovskou appkou
+const NAHR_PAUSAL={D:30,O:80,C:100};          // Terčin návrh – pro náhled ve všech školkách
 const REZIM_LAB={D:'dopolední',O:'odpolední',C:'celodenní'};
 const REZIM_H={D:5,O:7,C:9};                  // délka dne v hodinách (do 13 / 15 / 17)
 const NAHR_EXP='30. 6. 2026', NAHR_DNU_DO_EXP=27;
@@ -184,9 +179,9 @@ const NAHRADY_DETI=(()=>{
   const MESD=['30. 9. 2025','31. 10. 2025','30. 11. 2025','31. 12. 2025','31. 1. 2026','28. 2. 2026','31. 3. 2026','30. 4. 2026','31. 5. 2026'];
   const out=[]; let id=0;
   tridy.forEach(([sk,skN,tr,n])=>{for(let k=0;k<n;k++){
-    const r=rnd(), rezim=r<.25?'D':r<.85?'O':'C';
+    const r=rnd(), rezim=r<.25?'D':r<.85?'O':'C', dnu=[5,5,4,3,5,2][k%6];   // dnů v týdnu (určuje balík Maaty)
     const omluvenoH=pick(OML);
-    const pr=NAHR_PRAVIDLA[sk], pripsanoPlatne=pr.typ==='procento'?omluvenoH*pr.p:pr.h[rezim];
+    const pr=NAHR_PRAVIDLA[sk], pripsanoPlatne=pr.typ==='procento'?omluvenoH*pr.p:balikHodin(pr,rezim,dnu);
     // historie vzniku: omluvené hodiny rozložené do měsíců
     const vznik=[];let zb=omluvenoH;
     MES.forEach((m,mi)=>{if(zb<=0)return;const x=mi===MES.length-1?zb:Math.min(zb,Math.round(rnd()*omluvenoH/3/(REZIM_H[rezim]))*REZIM_H[rezim]);
@@ -201,7 +196,7 @@ const NAHRADY_DETI=(()=>{
       cerp.push({datum:dny[di]+(di<4?' 2025':' 2026'),typ:ut?'utery':'odpo',h:ut?Math.min(cil,2):h,popis:ut?'úterní docházka do 17:00':'odpoledne navíc (do 15:00)',kdo:rnd()<.5?'Radka':'vedoucí průvodce',obs:`${10+Math.floor(rnd()*4)}/14`});
       cil-=cerp[cerp.length-1].h;di++;}
     const cerpanoH=cerp.reduce((s,c)=>s+c.h,0);
-    out.push({id:'n'+(++id),n:pick(JM),sur:pick(PR)+(rnd()<.5?'ová':''),skolka:sk,skN,trida:tr,rezim,omluvenoH,cerpanoH,vznik,cerp:cerp.reverse()});
+    out.push({id:'n'+(++id),n:pick(JM),sur:pick(PR)+(rnd()<.5?'ová':''),skolka:sk,skN,trida:tr,rezim,dnu,omluvenoH,cerpanoH,vznik,cerp:cerp.reverse()});
   }});
   // příjmení: ženská jména → -ová, jinak mužské tvary (jen kosmetika smyšlených jmen)
   const zen=['Bára','Dora','Ema','Gréta','Ida','Kája','Mia','Nela','Pavla','Rozálie','Táňa','Zoe','Anička','Julie','Ela','Viki'];

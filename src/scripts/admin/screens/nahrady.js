@@ -15,11 +15,13 @@ function nhPravidlo(c){
   if(nhNahled==='pausal')return {typ:'pausal',h:NAHR_PAUSAL};
   return NAHR_PRAVIDLA[c.skolka];
 }
-const pripsano=(c,pr)=>{pr=pr||nhPravidlo(c);return pr.typ==='procento'?c.omluvenoH*pr.p:pr.h[c.rezim];};
+// roční hodiny: balík Maaty podle dnů a délky docházky, nebo Terčin návrh paušálu (náhled)
+const rocniH=(pr,c)=>pr.typ==='balik'?balikHodin(pr,c.rezim,c.dnu):pr.h[c.rezim];
+const pripsano=(c,pr)=>{pr=pr||nhPravidlo(c);return pr.typ==='procento'?c.omluvenoH*pr.p:rocniH(pr,c);};
 const pripsanoPlatne=c=>pripsano(c,NAHR_PRAVIDLA[c.skolka]);
 const zbyva=c=>pripsano(c)-c.cerpanoH;
-const pravidloKr=(pr,c)=>pr.typ==='procento'?`${Math.round(pr.p*100)} %`:`paušál ${pr.h[c?c.rezim:'O']} h`;
-const pravidloTxt=(pr,c)=>pr.typ==='procento'?`${Math.round(pr.p*100)} % z omluvených hodin`:`paušál ${pr.h[c?c.rezim:'O']} h za rok`;
+const pravidloKr=(pr,c)=>pr.typ==='procento'?`${Math.round(pr.p*100)} %`:`${pr.typ==='balik'?'balík':'paušál'} ${rocniH(pr,c)} h`;
+const pravidloTxt=(pr,c)=>pr.typ==='procento'?`${Math.round(pr.p*100)} % z omluvených hodin`:pr.typ==='balik'?`balík ${rocniH(pr,c)} h za rok (${c.dnu} dny v týdnu)`.replace('5 dny','5 dní'):`paušál ${rocniH(pr,c)} h za rok`;
 function nhList(){
   return NAHRADY_DETI
     .filter(c=>nhSkolka==='vse'||c.skolka===nhSkolka)
@@ -87,7 +89,7 @@ function renderNahradaDite(c){
   h+=`<div class="nh-2">`;
   h+=`<div class="tile"><div class="ch">Vznik · z omluvených absencí</div>`
     +c.vznik.map(v=>`<div class="np"><span>${v.mes} <span class="dt-no">· omluveno ${fmtHod(v.omluvenoH)} h</span></span><b>${pr.typ==='procento'?'+ '+fmtHod(v.omluvenoH*pr.p)+' h':'<span class="dt-no">–</span>'}</b></div>`).join('')
-    +(pr.typ==='pausal'?`<div class="note2" style="margin-top:6px">Maata má pevný roční balík ${pr.h[c.rezim]} h – omluvy ho nezvyšují, jen se evidují.</div>`:'')+`</div>`;
+    +(pr.typ==='balik'?`<div class="note2" style="margin-top:6px">Maata má pevný roční balík ${rocniH(pr,c)} h – omluvy ho nezvyšují, jen se evidují.</div>`:'')+`</div>`;
   h+=`<div class="tile"><div class="ch">Čerpání</div>`
     +(c.cerp.length?c.cerp.map(x=>`<div class="np"><span>${x.datum} · ${x.popis}<span class="nh-kdo">zadal(a) ${x.kdo}${x.obs?` · obsazenost třídy ${x.obs}`:''}</span></span><b>− ${fmtHod(x.h)} h</b></div>`).join('')
       :`<div class="empty-l">Za celý rok nic nevyčerpáno.</div>`)+`</div>`;
