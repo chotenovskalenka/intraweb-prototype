@@ -104,19 +104,20 @@ window.plUhrazeno=()=>{const v=plVybrane().filter(f=>kZaplate(f)>0);
 /* Stravné za květen z docházky – náhled napřed, jak to chtěla Radka: kolik faktur, a děti
    s poznámkou „odchod před obědem", u kterých se oběd účtovat nemá. */
 window.plNahledStravne=()=>{
-  const deti=NAHRADY_DETI, pred=deti.filter((c,i)=>i%11===4).slice(0,3);
-  plNahled=`<div class="pl-nahled"><b>Vystaví se ${deti.length} faktur stravného za květen</b> podle snědených jídel v docházce`
-    +` (dopolední 100 Kč/den, ostatní 125 Kč/den; omluvené dny se neúčtují).`
-    +`<div class="pl-pozn">${pred.length} děti mají v docházce poznámku <b>„odchod před obědem“</b> – oběd se jim v ty dny neúčtuje: `
-    +pred.map(c=>c.n+' '+c.sur).join(', ')+`.</div>`
-    +`<div class="pl-akce-r"><button class="btn-primary" onclick="plVystavitStravne()">Vystavit ${deti.length} faktur</button><button class="btn-ghost" onclick="plNahled=null;render()">Zrušit</button></div></div>`;
+  if(section!=='platby')go('platby');   // jde sem i z měsíce v Docházce
+  const l=NAHRADY_DETI.map(c=>({c,t:soucetKvetna(c)})).filter(x=>x.t.kc), sum=k=>l.reduce((n,x)=>n+x.t[k],0), pred=l.filter(x=>x.c.bezObeda.length).map(x=>x.c);
+  plNahled=`<div class="pl-nahled"><b>Vystaví se ${l.length} faktur stravného za květen, celkem ${kc(sum('kc'))} Kč</b> za ${kc(sum('obedy'))} obědů a svačiny podle docházky`
+    +` (dopolední 100 Kč/den, ostatní 125 Kč/den; omluvené a neomluvené dny se neúčtují).`
+    +(pred.length?`<div class="pl-pozn">Poznámku <b>„odchod před obědem“</b> ${pred.length===1?'má':'mají'} v docházce: ${pred.map(c=>c.n+' '+c.sur).join(', ')}. Ten den se účtuje jen dopolední svačina.</div>`:'')
+    +`<div class="pl-akce-r"><button class="btn-primary" onclick="plVystavitStravne()">Vystavit ${l.length} faktur</button><button class="btn-ghost" onclick="dsKveten('vse')">Zkontrolovat docházku</button><button class="btn-ghost" onclick="plNahled=null;render()">Zrušit</button></div></div>`;
   render();};
 window.plVystavitStravne=()=>{
-  let id=FAKTURY.length;NAHRADY_DETI.forEach((c,i)=>{const dny=14+(i*7)%8, sk=SKOLKY.find(s=>s.id===c.skolka).nazev;
-    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné, květen 2026 (${dny} dní)`,
-      castka:dny*STRAVNE_DEN[c.rezim],stav:'neuhrazeno',uhrazeno:0,poDnu:0,vyst:'3. 6. 2026',spl:'17. 6. 2026',odeslano:true});});
+  let id=FAKTURY.length;const l=NAHRADY_DETI.map(c=>({c,t:soucetKvetna(c)})).filter(x=>x.t.kc);
+  l.forEach(({c,t})=>{const sk=SKOLKY.find(s=>s.id===c.skolka).nazev;
+    FAKTURY.push({id:'fs'+(++id),dite:c.n+' '+c.sur,ditId:c.id,skolka:sk,skolkaId:c.skolka,mesic:'2026-05',druh:'stravne',obdobi:`Stravné, květen 2026 (${t.dny} dní)`,
+      castka:t.kc,stav:'neuhrazeno',uhrazeno:0,poDnu:0,vyst:'3. 6. 2026',spl:'17. 6. 2026',odeslano:true});});
   STRAVNE_KVETEN_VYST=true;plNahled=null;plMesic='2026-05';plDruh='stravne';render();
-  showToast(`Vystaveno a odesláno ${NAHRADY_DETI.length} faktur stravného za květen`);};
+  showToast(`Vystaveno a odesláno ${l.length} faktur stravného za květen`);};
 window.exportPlatby=()=>{const l=plList();
   stahniCSV(`platby-${plKResi?'k-reseni':plMesic}.csv`,['Dítě','Školka','Druh','Období','Částka (Kč)','K úhradě (Kč)','Splatnost','Stav'],
     l.map(f=>[f.dite,f.skolka,f.druh==='skolne'?'školné':'stravné',f.obdobi,f.castka,kZaplate(f),f.spl,PLATBASTAVY[f.stav].lab]));

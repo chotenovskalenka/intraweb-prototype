@@ -23,7 +23,7 @@ const DS_PARY=[
   ['--color-on-primary',DS_JAATA?'--color-action':'--color-primary-strong','Hlavní tlačítko'],...(DS_JAATA?[['--color-pop','--tint-pop','Počítadlo']]:[]),['--color-on-primary','--color-primary','Tlačítko v kartě'],['--color-primary-strong','--tint-brand','Vedlejší tlačítko'],
   ['--color-danger','--color-surface','Upozornění'],['--color-danger','--tint-rose','Počet absencí (velké číslo, stačí 3 : 1)',3],
 ];
-const DS_STAVY=[['ok','V pořádku','zaplaceno, včas'],['info','Informace','odpolední, naplánováno'],['warn','Pozor','dopolední, po termínu'],['danger','Problém','po splatnosti, alergie'],['neutral','Neutrální','omluveno'],['muted','Utlumené','zrušeno, propadlé'],['brand','Školka','celodenní, předškolák']];
+const DS_STAVY=[['makeup','Náhrada','dítě zůstává déle než běžně'],['ok','V pořádku','zaplaceno, včas'],['info','Informace','odpolední, naplánováno'],['warn','Pozor','dopolední, po termínu'],['danger','Problém','po splatnosti, alergie'],['neutral','Neutrální','omluveno'],['muted','Utlumené','zrušeno, propadlé'],['brand','Školka','celodenní, předškolák']];
 function dsRender(){
   const t=(k,b)=>`<div class="c-tile ${k}"><span class="num">${b[0]}</span><span class="lab">${b[1]}</span></div>`;
   let h=`<header class="ds-hero"><div><nav class="ds-tabs" aria-label="Školka">`+Object.values(SKOLY).filter(s=>DS_TXT_VSE[s.id]).map(s=>`<a href="?skolka=${s.id}"${s.id===SKOLA.id?' aria-current="page"':''}>${s.nazev}</a>`).join('')+`</nav>
