@@ -2463,3 +2463,9 @@ Táňa Kynclová je i v kontaktech rodiče „Táňa", ne „Tatiana" (designér
 Designérka: „divně rozházený". Různě dlouhé popisky chodů vlevo posouvaly začátek každého jídla.
 Karta „Co bude Eliška jíst" má teď stejné rozložení jako jídelníček (`jidChodHTML`): chod nad
 jídlem, alergeny jako štítek pod ním.
+
+## Jídelníček rodiče: listování do minulých týdnů (27. 12. 2026)
+
+Designérka chce možnost jít i zpět (mění rozhodnutí z 27. 11. 2026). Výchozí je dál „Od dneška";
+šipka ‹ v hlavičce ukáže celý aktuální týden (i dny, co už byly) a pak starší týdny, šipka ›
+vede zpátky k „Od dneška". Přechod do jiné sekce listování vrátí na výchozí.

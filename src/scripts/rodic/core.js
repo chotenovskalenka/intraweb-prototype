@@ -27,7 +27,7 @@ function renderDrawer(){
       <button class="ditem" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
 }
 /* Nadpis sekce (H1) se renderuje do topbaru (v řádku s přepínačem dítěte), ne do obsahu. */
-const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',jidelnicek:'Jídelníček',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
+const PAGEH={dochazka:'Docházka a náhrady',platby:'Platby',kalendar:'Kalendář',plan:'Tématický plán',fotky:'Fotky',aktuality:'Novinky ze školky',kontakty:'Kontakty'};
 function renderHead(){
   const dh=document.getElementById('dashhead');
   dh.innerHTML = overlay ? ''
@@ -35,6 +35,7 @@ function renderHead(){
     : section==='dochazka' ? `<h1 class="dh-t">Docházka a náhrady</h1>${dochHlavicka()}`
     : section==='profil'  ? `<h1 class="dh-t">Profil dítěte</h1><div class="dfield"><button class="btn-ghost" onclick="openProfEdit()">Upravit údaje</button></div>`
     : section==='platby'  ? `<h1 class="dh-t">Platby</h1>${platbyHlavicka()}`
+    : section==='jidelnicek'? `<h1 class="dh-t">Jídelníček</h1>${jidHlavicka()}`
     : section==='kalendar'? `<h1 class="dh-t">Kalendář</h1>${kalHlavicka()}`
     : section==='plan'    ? `<h1 class="dh-t">Tématický plán</h1>${planHlavicka()}`
     : `<h1 class="dh-t">${PAGEH[section]||''}</h1>`;
@@ -54,7 +55,7 @@ function render(){
   document.getElementById('modalRoot').innerHTML = omModal?renderOmluvenka():zpModal?renderZprava():(typeof absModal!=='undefined'&&absModal)?renderAbsModal():((typeof dayModal!=='undefined'&&dayModal!=null)?renderDayModal():'');
   document.getElementById('content').innerHTML = overlay?(overlay.type==='novinka'?renderNovinka():overlay.type==='profedit'?renderProfEdit():overlay.type==='ucet'?renderUcet():renderAkceDetail(overlay.idx)):RENDER[section]();
 }
-window.go=s=>{section=s;overlay=null;drawerOpen=false;render();};
+window.go=s=>{section=s;jidTyden=null;overlay=null;drawerOpen=false;render();};
 window.openDrawer=()=>{drawerOpen=true;render();};
 window.toggleKidMenu=e=>{e.stopPropagation();kidMenuOpen=!kidMenuOpen;render();};
 window.pickKid=i=>{ci=i;kidMenuOpen=false;render();};
