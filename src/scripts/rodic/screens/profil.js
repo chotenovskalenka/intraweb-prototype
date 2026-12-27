@@ -109,6 +109,7 @@ window.pfDelAlergie=a=>{const i=pfEdit.alergie.indexOf(a);if(i>=0)pfEdit.alergie
 window.profCancel=()=>{pfEdit=null;overlay=null;render();};
 window.profSave=()=>{
   const p=PROFIL[cur().n], d=pfEdit;
+  if(d.leky&&!d.lekyText.trim()){showToast('Doplňte, jaké léky dítě užívá');return;}
   p.adresa=d.adresa;p.jazyky=d.jazyky;p.pojistovna=d.pojistovna;p.sourozenci=d.sourozenci;
   p.alergie=d.alergie.slice();p.leky=d.leky;p.lekyText=d.leky?d.lekyText:'';p.bryle=d.bryle;p.bryleText=d.bryle?d.bryleText:'';
   p.strava=d.strava;p.dieta=d.dieta;p.usinani=d.usinani;p.bavi=d.bavi;p.nesouhlas=d.nesouhlas;

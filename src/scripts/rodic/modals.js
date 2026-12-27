@@ -42,6 +42,9 @@ window.openUcet=()=>{
 window.ucetSet=(f,v)=>{ucetEdit[f]=v;};
 window.ucetCancel=()=>{ucetEdit=null;overlay=null;render();};
 window.ucetSaveTel=()=>{
+  const tel=[ucetEdit.telMatka,ucetEdit.telOtec].map(t=>t.trim()).filter(Boolean);
+  if(!tel.length){showToast('Nechte prosím aspoň jedno telefonní číslo');return;}
+  if(tel.some(t=>!/^\+?[\d ]+$/.test(t)||t.replace(/\D/g,'').length<9)){showToast('Zkontrolujte telefon, má mít aspoň 9 číslic');return;}
   ACCOUNT.telMatka=ucetEdit.telMatka;ACCOUNT.telOtec=ucetEdit.telOtec;
   showToast('Telefon uložen ✓');render();
 };
