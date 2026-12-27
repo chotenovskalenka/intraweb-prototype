@@ -4,6 +4,7 @@
    Desktop: .dash3 grid (3 sloupce, ≥1200px; 2 sloupce 900–1199px). Mobil: .dcol bloky
    se stohují v pořadí, v jakém jsou vykreslené – proto jsou seskupené přesně tak,
    aby zřetězení sloupců A→B→C dalo požadované mobilní pořadí (viz komentáře u bloků). */
+const VDEN=['v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu','v neděli'];
 const DOWFULL=['pondělí','úterý','středa','čtvrtek','pátek','sobota','neděle'];
 function renderDashboard(){
   const c=cur(), td=code(c,dashDay), unpaid=c.faktury.filter(f=>!f.paid), ev=EVENTS[dashDay], menu=jidelnicekDen(dashDay);
@@ -24,7 +25,7 @@ function renderDashboard(){
   let blkDochazka;
   // „dnes" nese nadpis karty, ne ještě jednou řádek s kódem; při listování na jiný den
   // musí nadpis říkat ten den, ne pořád „dnes"
-  blkDochazka=`<div class="tile"><div class="ch">${c.n} ${today?'dnes':`ve ${DOW[wd(dashDay)]} ${dashDay}. 6.`}</div>`;
+  blkDochazka=`<div class="tile"><div class="ch">${c.n} ${today?'dnes':`${VDEN[wd(dashDay)]} ${dashDay}. 6.`}</div>`;
   blkDochazka+=`<div class="doch-line"><span class="doch-code" style="color:${CODES[td][1]}">${CODES[td][0]}</span></div>`;
   if(!absent){const us=guides.find(g=>g.uspava);
     blkDochazka+=`<div class="doch-sleep">${c.spi?`☾ Spinká${us?`, uspává <b>${us.n}</b>`:''}`:'Nespinká'}</div>`;}
