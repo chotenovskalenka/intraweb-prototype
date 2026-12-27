@@ -1579,9 +1579,11 @@ html[data-skolka="maata"] .pr-obr .kresba{height:160px}
 .prihl .pin[aria-invalid]{border-color:var(--color-danger)}
 .pr-karta form{margin-top:18px}
 .pr-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px}
-.pr-hl .pr-odkaz,.pr-heslo .pr-odkaz{font-size:var(--text-small)}
-.pr-heslo{position:relative}.prihl .pr-heslo .pin{padding-right:104px}
-.pr-heslo .pr-odkaz{position:absolute;right:8px;top:4px;height:44px;margin:0;padding:0 10px}
+.pr-hl .pr-odkaz{font-size:var(--text-small)}
+.pr-heslo{position:relative}.prihl .pr-heslo .pin{padding-right:60px}
+.pr-oko{position:absolute;right:6px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:none;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer}
+.pr-oko:hover{color:var(--color-primary);background:var(--wash-primary)}
+.pr-oko svg{width:24px;height:24px}
 .pr-chyba{margin-top:8px;color:var(--color-danger);font-size:var(--text-small)}
 .prihl .btn-block{min-height:52px;margin-top:18px}
 .pr-pam{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:6px 0;cursor:pointer}
@@ -2028,12 +2030,15 @@ const ICON_SVG={
   // vzkazy – bublina (dokresleno ve stejném stylu)
   vzkaz:'<path d="M5.5 5h13A2 2 0 0 1 20.5 7v8a2 2 0 0 1-2 2H11l-4.5 3.5V17h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8.5 10h7"/><path d="M8.5 13h4.5"/>',
   // třídnice – otevřená kniha (dokresleno ve stejném stylu)
-  kniha:'<path d="M12 6.5c-1.8-1.4-4.3-2-7.5-2v13c3.2 0 5.7.6 7.5 2 1.8-1.4 4.3-2 7.5-2v-13c-3.2 0-5.7.6-7.5 2Z"/><path d="M12 6.5v13"/>'
+  kniha:'<path d="M12 6.5c-1.8-1.4-4.3-2-7.5-2v13c3.2 0 5.7.6 7.5 2 1.8-1.4 4.3-2 7.5-2v-13c-3.2 0-5.7.6-7.5 2Z"/><path d="M12 6.5v13"/>',
+  // očko u hesla – zobrazit / skrýt (dokresleno ve stejném stylu)
+  oko:'<path d="M3 12c2-4 5.1-6 9-6s7 2 9 6c-2 4-5.1 6-9 6s-7-2-9-6Z"/><circle cx="12" cy="12" r="2.75"/>',
+  okoSkryt:'<path d="M3 12c2-4 5.1-6 9-6s7 2 9 6c-2 4-5.1 6-9 6s-7-2-9-6Z"/><circle cx="12" cy="12" r="2.75"/><path d="m4.5 4.5 15 15"/>'
 };
 /* klíč sekce (napříč appkami) → ikona */
 const ICON_KEY={prehled:'prehled',aktuality:'news',novinky:'news',dochazka:'dochazka',profil:'profil',
   platby:'platby',kalendar:'kalendar',plan:'plan',akce:'kalendar',priprava:'plan',fotky:'fotky',kontakty:'kontakty',jidelnicek:'jidelnicek',objednavka:'objednavka',
-  pruvodci:'clock',deti:'smile',fond:'coins',porady:'clipboard',nahrady:'refresh',tridnice:'kniha',vzkazy:'vzkaz'};
+  pruvodci:'clock',deti:'smile',fond:'coins',porady:'clipboard',nahrady:'refresh',tridnice:'kniha',vzkazy:'vzkaz',oko:'oko',okoSkryt:'okoSkryt'};
 function icon(key){const k=ICON_KEY[key];return k?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_SVG[k]}</svg>`:'';}
 </script>
 <script>
@@ -2058,7 +2063,7 @@ function kPrihlaseni(){
     <input class="pin" id="prK" autocomplete="username" autocapitalize="none" value="${esc(kontakt)}" oninput="kontakt=this.value" ${chyba?'aria-invalid="true" aria-describedby="prChyba"':''}>
     <div class="pr-hl"><label class="pr-l" for="prH">Heslo</label><button type="button" class="pr-odkaz" onclick="naKrok('zapomenute')">Zapomenuté heslo</button></div>
     <div class="pr-heslo"><input class="pin" id="prH" type="${videt?'text':'password'}" autocomplete="current-password" autocapitalize="none" value="${esc(heslo)}" oninput="heslo=this.value" ${chyba?'aria-invalid="true" aria-describedby="prChyba"':''}>
-      <button type="button" class="pr-odkaz" onclick="videt=!videt;render('prH')" aria-label="${videt?'Skrýt heslo':'Zobrazit heslo'}">${videt?'Skrýt':'Zobrazit'}</button></div>${chybaHtml()}
+      <button type="button" class="pr-oko" onclick="videt=!videt;render('prH')" aria-label="${videt?'Skrýt heslo':'Zobrazit heslo'}" title="${videt?'Skrýt heslo':'Zobrazit heslo'}">${icon(videt?'okoSkryt':'oko')}</button></div>${chybaHtml()}
     <label class="pr-pam"><input type="checkbox" checked><span>Pamatovat si přihlášení 30 dní<small>Na společném tabletu nebo počítači odškrtněte.</small></span></label>
     <button class="btn-primary btn-block">Přihlásit se</button></form>`;}
 function kZapomenute(){
