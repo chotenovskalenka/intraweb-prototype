@@ -1601,6 +1601,28 @@ button.chk.ro{cursor:default}
 .kt-tab .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* detail novinky u rodiče: nadpis jako nadpisy karet (Alegreya 500, barva textu), jen větší */
 .novdet .nd-t{font-weight:500;color:var(--color-text)}
+/* Děti (27. 12. 2026): soupis na mobilu jako jeden seznam místo 25 boxů, tabulky (Děti, Akce,
+   Fond) se stejným záhlavím jako Kontakty */
+.deti-cards{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:4px 18px}
+.deti-cards .acard{background:none;border:none;border-top:1px solid var(--color-border);border-radius:0;box-shadow:none;margin:0;padding:12px 0;align-items:center}
+.deti-cards .acard:first-child{border-top:none}
+.dtab{border:none;border-radius:var(--radius-card)}
+.dtab thead th{background:none}
+.dtab thead th>button,.dtab thead th>span{min-height:44px;font-size:var(--text-small);font-weight:500;text-transform:none;letter-spacing:0}
+.dtab td.nm{color:var(--color-text)}
+/* Profil dítěte: jméno s fotkou jako nadpis stránky, zpět nad ním */
+.dite-hd .back{display:block;min-height:44px;margin:0}
+.dite-hd .dh-t{display:flex;align-items:center;gap:14px}
+.dite-rod{padding:10px 0;border-top:1px solid var(--color-border);font-size:var(--text-body)}
+.ch+.dite-rod{border-top:none;padding-top:2px}
+.dite-rod .contact{flex-wrap:wrap}
+.dite-rod .cbtn{flex:1 1 auto;font-size:var(--text-meta);white-space:nowrap}
+/* Zóny ve sloupcích místo mřížky: karty různě vysoké nenechávají díry a mají mezi sebou mezeru */
+@media (min-width:900px){
+  #content>.zona{display:block;column-count:2;column-gap:20px}
+  #content>.zona>.zona-h{column-span:all}
+  #content>.zona>.tile{break-inside:avoid;margin-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -2724,7 +2746,7 @@ const trVyplneno=k=>TR_POLE.filter(p=>!p.volitelne&&((TRIDNICE[k]||{pole:{}}).po
    Dnešek bez zápisu není chyba – den ještě běží. */
 function trStav(k){
   const x=trInfo(k);
-  if(x&&x.zav)return {k:'zavreno',lab:'zavřeno · '+x.zav,cls:'muted'};
+  if(x&&x.zav)return {k:'zavreno',lab:'zavřeno: '+x.zav,cls:'muted'};
   if(k>TR_DNES)return {k:'budouci',lab:'ještě neproběhl',cls:'muted'};
   const n=trVyplneno(k);
   if(n>=TR_POVINNE)return {k:'hotovo',lab:'zapsáno',cls:'ok'};
@@ -4071,27 +4093,34 @@ function detiCmp(a,b){
   else r=String(A[detiSort]||'').localeCompare(String(B[detiSort]||''),'cs');
   return r*detiDir || A.n.localeCompare(B.n,'cs');   // shodné hodnoty dorovná jméno
 }
+/* Hlavička: u soupisu akce vpravo jako jinde (.dfield), u dítěte zpět a jméno jako nadpis stránky. */
+function detiHlavicka(){
+  if(detiOpen>=0){const c=data[detiOpen];
+    return `<div class="dite-hd"><button class="back" onclick="closeDite()">← Zpět na seznam</button><h1 class="dh-t">${avatar(c,52)}<span>${full(c)}</span></h1></div>`;}
+  return `<h1 class="dh-t">Děti</h1><div class="dfield">`
+    /* Seznam na výdej (P5): jména alergiků se řeší u výdeje, kdy se do mobilu nekouká –
+       v kuchyni je mají vyvěšená na papíře. Tohle je ten papír. */
+    +(detiFilter==='al'?`<button class="btn-ghost" onclick="alergiePDF()">Seznam na výdej (PDF)</button>`:'')
+    +`<button class="btn-ghost" onclick="exportDeti()">Stáhnout jako CSV</button></div>`;
+}
 function renderDeti(){
   if(detiOpen>=0)return renderDite(detiOpen);
   // počty u filtrů – ať je poznat, že filtrují, ne že něco spouštějí
-  // Všechny · Alergici · pak seznamy (vestavěné i vlastní) · + Nový seznam
+  // Všechny, Alergici, pak seznamy (vestavěné i vlastní) a + Nový seznam
   const pocet=id=>id==='all'?data.length:id==='al'?data.filter(c=>c.alergie).length:data.filter((c,i)=>veSeznamu(c,i,id)).length;
   const filtry=[['all','Všechny'],['al','Alergici'],...SEZNAMY.map(s=>[s.id,s.nazev])];
   let h=`<div class="deti"><div class="filters">`+filtry
     .map(f=>`<button class="${detiFilter===f[0]?'on':''}" onclick="setDetiF('${f[0]}')" aria-pressed="${detiFilter===f[0]}">${f[1]} <span class="cnt">${pocet(f[0])}</span></button>`).join('')
     +`<button class="filters-add" onclick="openSeznam()">+ Nový seznam</button></div>`;
   const list=detiList();
-  h+=`<div class="deti-bar"><input class="search" placeholder="Najít dítě…" value="${esc(detiQuery)}" oninput="onDetiSearch(this.value)">`+
-    `<button class="btn-ghost deti-exp" onclick="exportDeti()">Stáhnout jako CSV</button>`+
-    /* Seznam na výdej (P5): jména alergiků se řeší u výdeje, kdy se do mobilu nekouká –
-       v kuchyni je mají vyvěšená na papíře. Tohle je ten papír. */
-    (detiFilter==='al'?`<button class="btn-ghost deti-exp" onclick="alergiePDF()">Seznam na výdej (PDF)</button>`:'')+`</div>`;
+  // stažení (CSV, seznam na výdej) je v hlavičce – detiHlavicka
+  h+=`<div class="deti-bar"><input class="search" placeholder="Najít dítě…" aria-label="Najít dítě" value="${esc(detiQuery)}" oninput="onDetiSearch(this.value)"></div>`;
   if(!list.length)return h+`<div class="empty">Nikdo neodpovídá filtru.</div></div>`;
   // Dvojí výpis: na mobilu karty (dobře se na ně klepe), na desktopu tabulka (25 dětí se
   // dá přehlédnout na jednu obrazovku). Přepíná se v CSS – appka nemá listener na resize.
   h+=`<div class="deti-cards">`+list.map(x=>{const c=x.c;
     const b=(c.predskolak?'<span class="bdg pre">předškolák</span>':'')+(c.alergie?` <span class="bdg al">${c.alergie}</span>`:'');
-    return `<button class="acard" onclick="openDite(${x.i})">${avatar(c,32)}<span style="flex:1"><span class="aname">${full(c)}</span><div class="ameta">${c.plan}${b?' · ':''}${b}</div></span></button>`;
+    return `<button class="acard" onclick="openDite(${x.i})">${avatar(c,32)}<span style="flex:1"><span class="aname">${full(c)}</span><div class="ameta">${c.plan}${b?' ':''}${b}</div></span></button>`;
   }).join('')+`</div>`;
   h+=`<div class="dtab-wrap"><table class="dtab"><thead><tr>`+DETI_SLOUPCE.map(([k,lab])=>{
     const on=detiSort===k;
@@ -4106,9 +4135,7 @@ function renderDeti(){
 }
 function renderDite(i){
   const c=data[i];
-  // hlavička detailu je jeden blok → na desktopu přeskočí masonry sloupce (column-span:all)
-  let h=`<div class="dite-head"><button class="back" onclick="closeDite()">← Zpět na seznam</button>`;
-  h+=`<div class="pav">${avatar(c,72)}</div><div class="pname">${full(c)}</div><div class="pfull">${c.plan}${c.predskolak?' · předškolák':''}</div></div>`;
+  let h='';   // zpět a jméno jsou v hlavičce (detiHlavicka)
   // Kmenová data dítěte mění jen průvodce s právy hospodářky; ostatní je vidí ke čtení.
   h+=`<div class="tile"><div class="ch">Přehled</div>`;
   if(jeHospodar()){
@@ -4116,25 +4143,25 @@ function renderDite(i){
        PLANY.map(o=>`<button class="${c.plan===o?'on':''}" onclick="setDitePlan(${i},'${o}')">${o}</button>`).join('')+`</div>`+
        `<label class="pl">Alergie</label><input class="pin" value="${esc(c.alergie||'')}" oninput="setDiteF(${i},'alergie',this.value)" placeholder="žádné">`+
        `<label class="pl">Narozeniny</label><input class="pin" value="${esc(c.nar)}" oninput="setDiteF(${i},'nar',this.value)" placeholder="D. M. RRRR">`+
-       `<div class="np" style="margin-top:9px"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano · nástup do ZŠ 2026':'ne'}</button></div>`+
+       `<div class="np" style="margin-top:9px"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</button></div>`+
        `<button class="btn-primary btn-block" style="margin-top:var(--space-md)" onclick="showToast('Uloženo ✓')">Uložit údaje</button>`;
   }else{
     h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
        `<div class="np"><span>Věk</span><b>${c.vek} let</b></div>`+
        `<div class="np"><span>Režim docházky</span><b>${c.plan}</b></div>`+
-       `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano · nástup do ZŠ 2026':'ne'}</b></div>`+
+       `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</b></div>`+
        `<div class="np"><span>Alergie</span><b>${c.alergie||'žádné'}</b></div>`;
   }
   h+=`</div>`;
   // zůstatek fondu je věc hospodářky – řadový průvodce ho v profilu nevidí
-  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${l.name} · ${l.date}</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
+  if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${l.name} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
   const ps=parentsFor(c);
-  h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div style="padding:8px 0${k?';border-top:1px solid var(--color-border)':''}"><div style="font-size:14px"><b>${p.role}</b> · ${p.name}</div><div class="contact" style="margin-top:6px"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}" style="font-size:11.5px">${p.email}</a></div></div>`).join('')+`</div>`;
+  h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div class="dite-rod"><div><b>${p.name}</b> (${p.role.toLowerCase()})</div><div class="contact"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}">${p.email}</a></div></div>`).join('')+`</div>`;
 
   /* P1: dvě zóny místo jednoho bloku. Průvodce musí na první pohled vědět, co z toho
      čte rodič – nejistota, „jak to rodič přečte", byla jádro nálezu (3 ze 3). */
   const zz=zaznamyFor(i), rz=rozhovoryFor(i), tp=tymPoznFor(i);
-  const docRow=(r,k)=>`<div class="zrow"><button class="doc doc-dl" onclick="stahniZaznam(${i},${k})"><span>${r.nazev}<span class="dt2"> · ${r.datum}</span></span><span class="pdf">PDF ↓</span></button>`
+  const docRow=(r,k)=>`<div class="zrow"><button class="doc doc-dl" onclick="stahniZaznam(${i},${k})"><span>${r.nazev}<span class="dt2"> (${r.datum})</span></span><span class="pdf">PDF ↓</span></button>`
     +`<button class="zsdil" onclick="sdilejZaznam(${i},${k},${!r.sdileno})">${r.sdileno?'Přestat sdílet':'Sdílet s rodiči'}</button></div>`;
 
   h+=`<div class="zona"><div class="zona-h"><span class="zona-t">Vidí rodiče</span><span class="zona-s">Tohle je v rodičovské aplikaci u dítěte.</span></div>`;
@@ -4146,16 +4173,16 @@ function renderDite(i){
   const rzDom=rz.map((r,k)=>[r,k]).filter(([r])=>r.domluva);
   // vzkazy rodičům na konkrétní den – taky je čte rodič, patří do téže zóny
   const vz=vzkazyFor(i);
-  h+=`<div class="tile"><div class="ch">Vzkazy rodičům</div>`+(vz.length?vz.map(v=>`<div class="rozh"><div class="rozhd">na ${denLbl(v.den)} · ${esc(v.kdo)}, ${v.cas}</div>${esc(v.text)}</div>`).join(''):`<div class="empty-l">Zatím žádné vzkazy.</div>`)
+  h+=`<div class="tile"><div class="ch">Vzkazy rodičům</div>`+(vz.length?vz.map(v=>`<div class="rozh"><div class="rozhd">Na ${denLbl(v.den)} (${esc(v.kdo)}, ${v.cas})</div>${esc(v.text)}</div>`).join(''):`<div class="empty-l">Zatím žádné vzkazy.</div>`)
     +`<button class="btn-ghost btn-block" style="margin-top:var(--space-sm)" onclick="openVzkaz(${i})">Napsat vzkaz rodičům</button></div>`;
-  h+=`<div class="tile"><div class="ch">Domluveno s rodiči</div>`+(rzDom.length?rzDom.map(([r,k])=>`<div class="rozh"><div class="rozh-top"><span class="rozhd">${r.typ} · ${r.date}</span>${upr(k)}</div>${esc(r.domluva)}</div>`).join(''):`<div class="empty-l">S rodiči zatím nic nesdílíte.</div>`)+`</div></div>`;
+  h+=`<div class="tile"><div class="ch">Domluveno s rodiči</div>`+(rzDom.length?rzDom.map(([r,k])=>`<div class="rozh"><div class="rozh-top"><span class="rozhd">${r.typ} (${r.date})</span>${upr(k)}</div>${esc(r.domluva)}</div>`).join(''):`<div class="empty-l">S rodiči zatím nic nesdílíte.</div>`)+`</div></div>`;
 
   h+=`<div class="zona zona-int"><div class="zona-h"><span class="zona-t">Jen pro tým</span><span class="zona-s">Rodič tohle nikdy neuvidí.</span></div>`;
   const int=zz.map((r,k)=>[r,k]).filter(([r])=>!r.sdileno);
   h+=`<div class="tile"><div class="ch">Pracovní dokumenty</div>`+(int.length?int.map(([r,k])=>docRow(r,k)).join(''):`<div class="empty-l">Všechny dokumenty jsou sdílené.</div>`)+`</div>`;
   // interní části konzultací; záznam bez domluvy tu nese upozornění, že rodič z něj zatím nic nevidí
-  const zRozh=rz.map((r,k)=>[r,k]).filter(([r])=>r.interni||!r.domluva).map(([r,k])=>`<div class="rozh"><div class="rozh-top"><span class="rozhd">${r.typ} · ${r.date}</span>${upr(k)}</div>${esc(r.interni||'')}${r.domluva?'':`<div class="rozh-chybi">Domluva s rodiči zatím chybí – rodič z konzultace nic nevidí.</div>`}</div>`);
-  const zPozn=tp.map(p=>`<div class="rozh"><div class="rozhd">${p.date} · ${esc(p.kdo)}</div>${esc(p.text)}</div>`);
+  const zRozh=rz.map((r,k)=>[r,k]).filter(([r])=>r.interni||!r.domluva).map(([r,k])=>`<div class="rozh"><div class="rozh-top"><span class="rozhd">${r.typ} (${r.date})</span>${upr(k)}</div>${esc(r.interni||'')}${r.domluva?'':`<div class="rozh-chybi">Domluva s rodiči zatím chybí – rodič z konzultace nic nevidí.</div>`}</div>`);
+  const zPozn=tp.map(p=>`<div class="rozh"><div class="rozhd">${esc(p.kdo)} (${p.date})</div>${esc(p.text)}</div>`);
   h+=`<div class="tile"><div class="ch">Poznámky týmu</div>`+([...zPozn,...zRozh].join('')||`<div class="empty-l">Zatím žádné poznámky.</div>`)
     +`<label class="pl" style="margin-top:10px">Nová poznámka</label><textarea class="pta" id="tym-new" placeholder="upřímně – jen pro kolegy"></textarea>`
     +`<button class="btn-ghost btn-block" style="margin-top:var(--space-sm)" onclick="addTymPozn(${i})">Uložit poznámku</button></div>`;
@@ -4165,22 +4192,22 @@ function renderDite(i){
   /* Za rok je to kolem padesáti poznámek – nahoře posledních šest, celý rok se rozbalí
      a rozdělí po měsících (tak se před pohovorem hledá „jak to bylo v listopadu"). */
   const rok=trDetiRok(i), vse=trRokVse===i, ROK_NAHLED=6;
-  const radek=x=>`<div class="rozh"><div class="rozhd">${x.datum} · ${esc(x.kdo)}</div>${esc(x.t)}</div>`;
+  const radek=x=>`<div class="rozh"><div class="rozhd">${esc(x.kdo)} (${x.datum})</div>${esc(x.t)}</div>`;
   let rokH='';
   if(vse){let ym=0;rok.forEach(x=>{const m=Math.floor(x.srt/100);
     if(m!==ym){ym=m;rokH+=`<div class="tr-rok-m">${MONTHS[m%100-1].replace(/^./,c=>c.toUpperCase())} ${Math.floor(m/100)}</div>`;}
     rokH+=radek(x);});}
   else rokH=rok.slice(0,ROK_NAHLED).map(radek).join('');
-  h+=`<div class="tile" id="tr-rok"><div class="ch">Z třídnice · školní rok 2025/26</div>`
-    +(rok.length?`<div class="tr-rok-sum">${rok.length} ${rok.length===1?'poznámka':rok.length<5?'poznámky':'poznámek'} od září</div>`+rokH
+  h+=`<div class="tile" id="tr-rok"><div class="ch">Z třídnice</div>`
+    +(rok.length?`<div class="tr-rok-sum">${rok.length} ${rok.length===1?'poznámka':rok.length<5?'poznámky':'poznámek'} od září 2025</div>`+rokH
       :`<div class="empty-l">V třídnici zatím k dítěti nic není.</div>`)
     +(rok.length>ROK_NAHLED?`<button class="btn-ghost btn-block" style="margin-top:var(--space-sm)" onclick="trRokPrepni(${i})" aria-expanded="${vse}">${vse?'Zobrazit jen posledních '+ROK_NAHLED:'Zobrazit celý rok ('+rok.length+')'}</button>`:'')
-    +`<button class="cardlink" onclick="trNapsat(${i},TR_DNES)">Napsat do dnešní třídnice ›</button></div>`;
+    +`<button class="cardlink" onclick="trNapsat(${i},TR_DNES)">Napsat do dnešní třídnice<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
   h+=`</div>`;
 
   // Záznam z konzultace: obě části naráz, každá s jasnou viditelností
   const re=rozhEdit!=null?rz[rozhEdit]:null;
-  h+=`<div class="tile" id="rozh-form"><div class="ch">${re?`Upravit záznam · ${re.typ} ${re.date}`:'Nový záznam z konzultace'}</div>`
+  h+=`<div class="tile" id="rozh-form"><div class="ch">${re?`Upravit záznam: ${re.typ} (${re.date})`:'Nový záznam z konzultace'}</div>`
     +`<label class="pl">Co jste s rodiči domluvili <span class="vis vis-r">uvidí rodiče</span></label><textarea class="pta" id="rozh-dom" placeholder="shrnutí a doporučení na doma – můžeš doplnit později">${re?esc(re.domluva):''}</textarea>`
     +`<label class="pl" style="margin-top:10px">Interní poznámka <span class="vis vis-t">jen tým</span></label><textarea class="pta" id="rozh-int" placeholder="co rodiče číst nemají">${re?esc(re.interni):''}</textarea>`
     +`<button class="btn-primary btn-block" style="margin-top:var(--space-sm)" onclick="addRozhovor(${i})">${re?'Uložit změny':'Uložit záznam'}</button>`
@@ -4193,11 +4220,11 @@ window.addRozhovor=i=>{const g=id=>{const t=document.getElementById(id);return t
   if(rozhEdit!=null){const r=rozhovoryFor(i)[rozhEdit];r.domluva=dom;r.interni=int;rozhEdit=null;}
   else rozhovoryFor(i).unshift({date:'3. 6. 2026',typ:'Konzultace',domluva:dom,interni:int});
   render();
-  showToast(dom&&int?'Uloženo · domluvu uvidí rodiče, poznámku jen tým':dom?'Uloženo · uvidí rodiče':'Uloženo · zatím jen pro tým');};
+  showToast(dom&&int?'Uloženo. Domluvu uvidí rodiče, poznámku jen tým.':dom?'Uloženo. Uvidí to rodiče.':'Uloženo. Zatím jen pro tým.');};
 window.upravRozhovor=k=>{rozhEdit=k;render();const f=document.getElementById('rozh-form');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});};
 window.zrusUpravuRozh=()=>{rozhEdit=null;render();};
 window.addTymPozn=i=>{const t=document.getElementById('tym-new');const v=t?t.value.trim():'';if(!v){showToast('Napiš poznámku');return;}
-  tymPoznFor(i).unshift({date:'3. 6. 2026',kdo:ja().n,text:v});render();showToast('Poznámka uložena · jen pro tým');};
+  tymPoznFor(i).unshift({date:'3. 6. 2026',kdo:ja().n,text:v});render();showToast('Poznámka uložena. Uvidí ji jen tým.');};
 window.sdilejZaznam=(i,k,ano)=>{const r=zaznamyFor(i)[k];if(!r)return;r.sdileno=ano;render();
   showToast(ano?`${r.nazev} teď uvidí rodiče v aplikaci`:`${r.nazev} už rodiče nevidí`);};
 window.exportDeti=()=>{
@@ -5009,6 +5036,7 @@ function render(){
     // Docházka: přepínač Den/Týden a listování data v řádku nadpisu, ne pod ním (ladění C, 28. 10. 2026)
     : section==='dochazka' ? `<h1 class="dh-t">Docházka</h1>${renderDochNav()}`
     : section==='tridnice' ? `<h1 class="dh-t">Třídnice</h1>${trHlavicka()}`
+    : section==='deti' ? detiHlavicka()
     : section==='akce' ? `<h1 class="dh-t">Kalendář a akce</h1>${akceHlavicka()}`
     : section==='priprava' ? `<h1 class="dh-t">Příprava</h1>${temaHlavicka()}`
     : section==='pruvodci' ? `<h1 class="dh-t">Docházka průvodců</h1>${shiftHlavicka()}`

@@ -1734,6 +1734,28 @@ button.chk.ro{cursor:default}
 .kt-tab .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* detail novinky u rodiče: nadpis jako nadpisy karet (Alegreya 500, barva textu), jen větší */
 .novdet .nd-t{font-weight:500;color:var(--color-text)}
+/* Děti (27. 12. 2026): soupis na mobilu jako jeden seznam místo 25 boxů, tabulky (Děti, Akce,
+   Fond) se stejným záhlavím jako Kontakty */
+.deti-cards{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:4px 18px}
+.deti-cards .acard{background:none;border:none;border-top:1px solid var(--color-border);border-radius:0;box-shadow:none;margin:0;padding:12px 0;align-items:center}
+.deti-cards .acard:first-child{border-top:none}
+.dtab{border:none;border-radius:var(--radius-card)}
+.dtab thead th{background:none}
+.dtab thead th>button,.dtab thead th>span{min-height:44px;font-size:var(--text-small);font-weight:500;text-transform:none;letter-spacing:0}
+.dtab td.nm{color:var(--color-text)}
+/* Profil dítěte: jméno s fotkou jako nadpis stránky, zpět nad ním */
+.dite-hd .back{display:block;min-height:44px;margin:0}
+.dite-hd .dh-t{display:flex;align-items:center;gap:14px}
+.dite-rod{padding:10px 0;border-top:1px solid var(--color-border);font-size:var(--text-body)}
+.ch+.dite-rod{border-top:none;padding-top:2px}
+.dite-rod .contact{flex-wrap:wrap}
+.dite-rod .cbtn{flex:1 1 auto;font-size:var(--text-meta);white-space:nowrap}
+/* Zóny ve sloupcích místo mřížky: karty různě vysoké nenechávají díry a mají mezi sebou mezeru */
+@media (min-width:900px){
+  #content>.zona{display:block;column-count:2;column-gap:20px}
+  #content>.zona>.zona-h{column-span:all}
+  #content>.zona>.tile{break-inside:avoid;margin-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -2349,7 +2371,7 @@ const guides=[
   {n:'Ksenia',sur:'Andramanova',fce:'obědy a svačiny',zaz:true,photo:'Ksenia',phone:'+420 721 472 219'},
   {n:'Eva',sur:'Sionová',fce:'účetnictví',zaz:true,phone:'+420 777 752 533'},
   {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',phone:'+420 733 142 437'},
-  {n:'Táňa',plne:'Tatiana',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
+  {n:'Táňa',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
 ];
 const GUIDES_TODAY=[7,2,3,1];   // dnes ve školce (Táňa, Darča, Honza, Gabča) – dashboard „Průvodci dnes"
 const SCHOOL={name:'Lesní školka Vhaaji',email:'jsme@vhaaji.cz',phone:'+420 603 200 512',adresa:'Ďáblický háj, Praha 8',
