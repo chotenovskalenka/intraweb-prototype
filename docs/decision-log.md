@@ -2544,3 +2544,17 @@ kalendářích. Čekala jen důvod a potvrzení.
 - **Více dní** je rozbalení „Omluvit i další dny": začátek zůstává, vybírá se jen „do kdy".
 - **Opraveno:** když rozsah přešel přes už omluvený den, náhrada se připsala podruhé; zrušení
   takové omluvenky zrušilo i ten cizí den.
+
+## Jedno okno „Docházka a omluva" pro budoucí den (27. 12. 2026)
+
+Designérka: okno z přehledu má být podobné jako v detailu docházky, včetně změny docházky.
+Přehled i kalendář v Docházce teď otevírají **totéž okno** (`openDen` v `rodic/modals.js`):
+Dopolední / Odpolední / Celodenní / Omluvit, u omluvy důvod, podrobnosti a „Omluvit i další dny".
+Z tlačítka „Omluvit na…" je Omluvit předvybrané, z kalendáře platí současný stav dne. Omluvený
+budoucí den má na přehledu „Upravit docházku".
+
+- **Opraveno:** omluva uložená v Docházce jen přepnula kód dne – nezaložila omluvenku a nepřipsala
+  náhradu. Obě cesty teď ukládají stejně.
+- **Zrušení omluvy jednoho dne** (volba jiné docházky) odečte jeho náhradu, okno to řekne předem,
+  a omluvenka se zkrátí nebo rozdělí.
+- **Zbývá:** „Nastavit více dní najednou" v Docházce omlouvá pořád bez důvodu, omluvenky i náhrady.

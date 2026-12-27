@@ -42,7 +42,7 @@ Z dashboardu jedním klikem. Deadline i vznik náhrady jsou vysvětlené před o
 ```mermaid
 flowchart TD
   A([Dashboard / Docházka a náhrady]):::term --> B["Tlačítko „Omluvit dítě“"]
-  B --> C["Den je daný tím, odkud rodič přišel<br/>(volitelně „Omluvit i další dny“: vybere jen do kdy)"]
+  B --> C["Den je daný tím, odkud rodič přišel<br/>(volitelně „Omluvit i další dny“: vybere jen do kdy;<br/>v tomtéž okně jde i změnit docházku)"]
   C --> D["Důvod: nemoc / rodinné důvody / jiné<br/>(+ nepovinná poznámka)"]
   D --> E{"Deadline<br/>do 20:00 předchozího dne"}:::dec
   E -->|"den včas (zítra a dál)"| F["Vznikne náhrada"]:::ok

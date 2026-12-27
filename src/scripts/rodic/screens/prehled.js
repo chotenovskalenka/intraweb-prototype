@@ -19,7 +19,7 @@ function renderDashboard(){
   }
 
   // Docházka (mobil: 1.). Omluvenka se otevírá odsud (openOmluvenka), ne přes Docházku –
-  // goEditDay respondenty odhodil do kalendáře a nevěděli, kde skončili. Sekce zůstává
+  // přechod do kalendáře respondenty odhodil a nevěděli, kde skončili. Sekce zůstává
   // 'prehled', takže po „Hotovo" jsou zpátky tady.
   let blkDochazka;
   // „dnes" nese nadpis karty, ne ještě jednou řádek s kódem; při listování na jiný den
@@ -41,7 +41,8 @@ function renderDashboard(){
     :`<button class="omluvbtn" onclick="openAbsDnes()">Nahlásit dnešní absenci</button><div class="doch-note">Dnešní absenci lze nahlásit do 8:30, kdy začíná program.</div>`;
   else if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<button class="omluvbtn" onclick="openOmluvenka(${dashDay})">Omluvit na ${DOW[wd(dashDay)]} ${dashDay}. 6.</button>`;
   else if(!today&&!editable(dashDay))blkDochazka+=`<div class="edlock">Proběhlý den – jen ke čtení</div>`;
-  if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<div class="doch-note">V omluvence můžete vybrat i více dní.</div>`;
+  if(!today&&editable(dashDay)&&!absent)blkDochazka+=`<div class="doch-note">V okně můžete i změnit docházku nebo omluvit více dní.</div>`;
+  if(!today&&editable(dashDay)&&absent)blkDochazka+=`<button class="omluvbtn ghost" onclick="openDen(${dashDay})">Upravit docházku</button>`;
   blkDochazka+=`<button class="cardlink" onclick="go('dochazka')">Docházka a náhrady<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
   /* Informace pro průvodce – to, co dnes končí ve WhatsAppu (kdo dítě vyzvedne, pozdější

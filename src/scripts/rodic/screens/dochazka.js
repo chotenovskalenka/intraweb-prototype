@@ -1,6 +1,7 @@
 /* SCREEN: RODIC_DOCHAZKA */
 let bulkCode=null; // vybraný kód pro hromadné uložení (aplikuje se až tlačítkem Uložit)
 let dayModal=null; // den otevřený v modalu docházky/omluvy (null = zavřeno)
+// Jen dnešek po termínu. Budoucí dny otevírá společné okno openDen (modals.js).
 function editor(d){const c=cur();
   const dr=draft[d]||{};
   const cd=dr.code!==undefined?dr.code:code(c,d);
@@ -10,26 +11,19 @@ function editor(d){const c=cur();
   const duvodPole=`<div class="notelab">Důvod absence</div>${duvodSelect(duv,`draftDuvod(${d},this.value)`)}`
     +`<div class="notelab">Podrobnosti – nepovinné</div><textarea class="note" placeholder="Co mají průvodci vědět" oninput="draftNote(${d},this.value)">${note}</textarea>`;
   const dirty=dr.code!==undefined||dr.note!==undefined||dr.obed!==undefined||dr.duvod!==undefined;
-  if(!editable(d)){
-    const jeOml=cd==='OM';
-    let h=`<div class="lockwrap"><span class="chip" style="background:${CODES[code(c,d)][2]};color:${CODES[code(c,d)][1]}">${CODES[code(c,d)][0]}</span><div class="lockmsg">🔒 Docházku šlo změnit do 20:00 předchozího dne. Omluvit ještě můžete – náhrada už ale nevznikne.</div>`;
-    if(d===TODAY){
-      h+=`<div class="choices"><button class="abs ${jeOml?'on':''}" onclick="draftCode(${d},'OM')">Omluvit po termínu</button></div>`;
-      if(jeOml){
-        const ob=dr.obed!==undefined?dr.obed:(c.obed&&c.obed[d]);
-        h+=`<div class="notelab">Vyzvednete si oběd?</div><div class="choices"><button class="${ob===true?'on':''}" onclick="draftObed(${d},true)">Ano</button><button class="${ob===false?'on':''}" onclick="draftObed(${d},false)">Ne</button></div>`;
-        h+=duvodPole;
-      }
-      if(dirty)h+=`<button class="savebtn" onclick="saveDay(${d})">Uložit</button>`;
+  const jeOml=cd==='OM';
+  let h=`<div class="lockwrap"><span class="chip" style="background:${CODES[code(c,d)][2]};color:${CODES[code(c,d)][1]}">${CODES[code(c,d)][0]}</span><div class="lockmsg">🔒 Docházku šlo změnit do 20:00 předchozího dne. Omluvit ještě můžete – náhrada už ale nevznikne.</div>`;
+  if(d===TODAY){
+    h+=`<div class="choices"><button class="abs ${jeOml?'on':''}" onclick="draftCode(${d},'OM')">Omluvit po termínu</button></div>`;
+    if(jeOml){
+      const ob=dr.obed!==undefined?dr.obed:(c.obed&&c.obed[d]);
+      h+=`<div class="notelab">Vyzvednete si oběd?</div><div class="choices"><button class="${ob===true?'on':''}" onclick="draftObed(${d},true)">Ano</button><button class="${ob===false?'on':''}" onclick="draftObed(${d},false)">Ne</button></div>`;
+      h+=duvodPole;
     }
-    return h+'</div>';
+    if(dirty)h+=`<button class="savebtn" onclick="saveDay(${d})">Uložit</button>`;
   }
-  const OPTS=[['D','Dopolední'],['O','Odpolední'],['C','Celodenní'],['OM','Omluvit']];
-  let h='<div class="choices">'+OPTS.map(([k,l])=>{const abs=(k==='OM');
-    return `<button class="${cd===k?'on':''}${abs?' abs':''}" onclick="draftCode(${d},'${k}')">${l}</button>`;}).join('')+'</div>';
-  if(cd==='OM')h+=duvodPole;
-  h+=`<button class="savebtn${dirty?'':' dis'}" ${dirty?'':'disabled'} onclick="saveDay(${d})">Uložit</button>`;
-  return h;}
+  return h+'</div>';
+}
 function bulkControls(){
   if(!bulk)return `<button class="bulktoggle" onclick="toggleBulk()">Nastavit více dní najednou</button>`;
   let h=`<div class="bulkbar"><div class="top"><span>Hromadné nastavení</span><button class="linkbtn" onclick="toggleBulk()">Hotovo</button></div><div class="bulkactions"><button onclick="selectAll()">Vybrat všechny dny</button><button onclick="clearSel()">Zrušit výběr</button></div>`;
@@ -106,9 +100,8 @@ function renderDochazka(){
   h+=`</div></div>`;
   return h;
 }
-window.goEditDay=d=>{section='dochazka';if(d<=5){view='tyden';}else{view='mesic';}sel=d;dayModal=d;overlay=null;drawerOpen=false;render();};
 window.setView=v=>{view=v;sel=(v==='den')?TODAY:sel;bulk=false;selSet.clear();bulkCode=null;render();};
-window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}if(editable(d)||d===TODAY){dayModal=d;render();}};
+window.pick=d=>{if(bulk){if(!editable(d))return;selSet.has(d)?selSet.delete(d):selSet.add(d);render();return;}if(editable(d))openDen(d);else if(d===TODAY){dayModal=d;render();}};
 window.closeDayModal=()=>{dayModal=null;render();};
 window.stepWeek=dir=>{let w=weekStart+dir*7;if(w<1)w=1;if(w>29)w=29;weekStart=w;render();};
 window.stepMonth=dir=>{showToast('Prototyp pracuje jen s červnem 2026');};
