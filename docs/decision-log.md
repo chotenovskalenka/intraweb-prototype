@@ -2763,7 +2763,7 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
 
 ## Práva vedení a lhůta rodiče (27. 12. 2026)
 
-- **Vedení má stejné pravomoci jako vedoucí průvodce** (designérka), a to ve všech školkách: zapisuje a opravuje docházku, uzavírá nevyřešené absence,
+- **Vedení smí všechno** (designérka, upřesněno týž den), a to ve všech školkách: mění i jídelníček, porce s objednávkou a kulturní fond, zapisuje a opravuje docházku, uzavírá nevyřešené absence,
   mění rozpis průvodců, píše do třídnice. Nahrazuje dřívější „docházka vedení jen ke čtení". Prototyp je zatím beze změny, vedení v něm docházku a třídnici jen čte.
 - **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (designérka). Docházku nezapisuje, absence neuzavírá, jídelníček a údaje dětí nemění.
   Jídelníček zadává jen kuchyň, údaje dětí vedení. V prototypu hotovo (`smiZapisovat`, `smiJidelnicek` v `core.js`). Nahrazuje práva dřívější „hospodářky".

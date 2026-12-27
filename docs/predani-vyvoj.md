@@ -59,8 +59,8 @@ v neutrálním vzhledu.
 
 ## 3. Role a práva
 
-Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách (**platí**). Prototyp to zatím neukazuje: docházku a třídnici má vedení jen ke čtení
-a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (**platí**). Ostatní práva odpovídají prototypu, v kódu jsou na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
+Vedení smí všechno, a to ve všech školkách (**platí**). Prototyp to zatím neukazuje: docházku a třídnici má vedení jen ke čtení
+a rozpis průvodců, jídelníček, porce s objednávkou a kulturní fond tam nejsou. **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (**platí**). Ostatní práva odpovídají prototypu, v kódu jsou na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
 
 | Co | Průvodce | Vedoucí průvodce | Kulturní fond | Kuchyň | Vedení | Rodič |
 |---|---|---|---|---|---|---|
@@ -68,9 +68,9 @@ a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který m�
 | Zapsat dnešní docházku | ne | ano | ne | ne | ano | do 8:30 jen nahlásí „neomluveno" s důvodem |
 | Opravit minulý nebo budoucí den | ne | ano | ne | ne | ano | jen budoucí |
 | Měnit rozpis průvodců | ne | ano | ne | ne | ano | ne |
-| Měnit jídelníček | ne | ne | ne | ano | ne | ne |
-| Upravit počty porcí, poslat objednávku | ne | ne | ne | ano | ne | ne |
-| Spravovat kulturní fond | ne | ne | ano | ne | ne | vidí zůstatek dítěte |
+| Měnit jídelníček | ne | ne | ne | ano | ano | ne |
+| Upravit počty porcí, poslat objednávku | ne | ne | ne | ano | ano | ne |
+| Spravovat kulturní fond | ne | ne | ano | ne | ano | vidí zůstatek dítěte |
 | Psát novinky | ano | ano | ano | ne | ano | ne |
 | Psát do třídnice | ano | ano | ano | ne | ano | ne |
 | Faktury, náhrady, matrika | ne | ne | ne | ne | ano | své platby a náhrady |
