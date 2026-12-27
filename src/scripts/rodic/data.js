@@ -20,7 +20,7 @@ function nahFrom(origin,stav,extra){
     exp:fmtD(exp),expT:+exp,puvod:'omluva '+origin.getDate()+'. '+(origin.getMonth()+1)+'.'},extra||{});
 }
 const NAHLAB={dostupna:'Dostupná',naplanovana:'Naplánovaná',vyuzita:'Využitá',expirovana:'Expirovaná',nevznikla:'Nevznikla'};
-const OMLAB={vcas:'Včas',['po-deadlinu']:'Po deadlinu',zrusena:'Zrušena'};
+const OMLAB={vcas:'Včas',['po-deadlinu']:'Po termínu',zrusena:'Zrušena'};
 /* Číselník důvodů absence. Výběr je povinný (rozhodnutí 10. 9. 2026) – proto má „jiné"
    zůstat: vynucený výběr bez únikové kategorie vyrábí nepravdivá data, ne lepší. */
 const DUVODY=[['nemoc','Nemoc'],['rodinné důvody','Rodinné důvody'],['dovolená','Dovolená'],['jiné','Jiné']];
