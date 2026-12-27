@@ -338,7 +338,7 @@ const denLbl=d=>d===TODAYD?'dnes':d===TODAYD+1?'zítra':denDatum(d);
 const KUCH_SKOLKY=[
   {nazev:'Jaata',zapsano:12,objednano:11,jedi:10,dopol:3,vyzv:0,alergie:[['lepek',1]],
     zitra:{dop:12,obed:12,odp:9}},
-  {nazev:'Maata',zapsano:16,objednano:15,jedi:15,dopol:5,vyzv:0,alergie:[['mléko',1]],
+  {nazev:'Maata',zapsano:16,objednano:15,jedi:15,dopol:5,vyzv:0,alergie:[['arašídy',1],['lepek',1]],
     zitra:{dop:14,obed:14,odp:9}},
 ];
 const zpravyDnes=()=>data.map((c,i)=>({c,i})).filter(x=>(x.c.zpravy||[]).some(z=>z.den===TODAYD));

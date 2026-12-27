@@ -212,7 +212,9 @@ const NAHRADY_DETI=(()=>{
   // Vhaaji: tytéž děti jako v průvodcovské appce (Eliška a Kuba první kvůli vlastním seedům níž)
   const REZ={'dopolední':'D','odpolední':'O','celodenní':'C'}, prvni=c=>c.n==='Eliška'?0:c.n==='Kuba'?1:2;
   DETI_VHAAJI.slice().sort((a,b)=>prvni(a)-prvni(b)).forEach((d,i)=>ren('vhaaji',i,d.n,d.sur,REZ[d.plan]));
-  ren('jaata',0,'Tomáš','Beran');ren('maata',0,'Ela','Marešová');
+  ren('jaata',0,'Tomáš','Beran');
+  {const x=out.find(c=>c.skolka==='jaata'&&c.n==='Viki'&&c.sur==='Kučerová');if(x)x.sur='Hájková';}   // stejné jméno bylo i v Maatě
+  ren('maata',0,'Ela','Marešová');
   return out;
 })();
 
