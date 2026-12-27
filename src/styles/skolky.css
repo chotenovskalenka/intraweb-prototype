@@ -142,3 +142,28 @@ html[data-skolka="jaata"] .screen::before{background-repeat:repeat-x;background-
 @media (min-width:900px){
   html[data-skolka="jaata"] .screen::before{background-size:2800px auto;background-position:calc(max(286px,50vw - 369px) - 536px) -6px}
 }
+
+/* VHAAJI – Dubánek v hlavičce. Sedí za kartami, takže z něj kouká hlava a tělo a nohy schová první karta;
+   karty proto nesmějí prosvítat. (designérka 27. 12. 2026) */
+html[data-skolka="vhaaji"]{--surface-card:var(--color-surface)}
+html[data-skolka="vhaaji"] .screen{overflow-x:clip}
+html[data-skolka="vhaaji"] .screen:has(.c-head) .scroll>.topbar{z-index:auto}
+html[data-skolka="vhaaji"] .screen:has(.c-head) #content{position:relative;z-index:1}
+html[data-skolka="vhaaji"] .topbar:has(.c-head)>.kidsel{position:relative;z-index:3}
+html[data-skolka="vhaaji"] .p-head .dh-nav{z-index:3}
+html[data-skolka="vhaaji"] .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 128px)}
+html[data-skolka="vhaaji"] .c-head .c-bird.foto{width:auto;height:236px;top:20px;right:-10px;z-index:0;pointer-events:none;
+  filter:drop-shadow(0 8px 12px rgba(46,34,22,.22))}
+html[data-skolka="vhaaji"] .p-head .c-bird.foto{top:62px}
+@media (min-width:900px){
+  html[data-skolka="vhaaji"] .c-head .c-bird.foto,html[data-skolka="vhaaji"] .p-head .c-bird.foto{height:400px;top:10px;right:34px}
+  html[data-skolka="vhaaji"] .c-head .c-lines{max-width:calc(100% - 90px)}
+  html[data-skolka="vhaaji"] .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}
+}
+/* Andělka se tlapkami drží horní hrany karty; karta jí nahoře dělá místo, ať nezakrývá tu předchozí */
+html[data-skolka="vhaaji"] .tile.newsbox.has-kresba{margin-top:78px}
+html[data-skolka="vhaaji"] .tile.newsbox.has-kresba>.ch{padding-right:0;min-height:0}
+html[data-skolka="vhaaji"] .tile>.kresba-k.p-novinky{width:84px!important;height:auto!important;margin:0!important;top:-86.5px;right:22px}
+@media (max-width:379px){   /* úzký mobil: klobouk nesmí zasahovat do data */
+  html[data-skolka="vhaaji"] .c-head:not(.p-head) .c-bird.foto{top:48px;height:214px}
+}
