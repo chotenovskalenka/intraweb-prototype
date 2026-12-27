@@ -1848,7 +1848,6 @@ html[data-skolka="spolecna"] .tile.has-kresba>.ch{padding-right:0;min-height:0}
 .va-kap .cap-top{font-size:var(--text-note);color:var(--color-text-muted)}
 .va-kap .cap-top b{font-weight:600;color:var(--color-text)}.va-kap .cap-top b.ds-warn{color:var(--state-warn-ink)}
 .va-kap .cap-fill{background:var(--skb)}
-.va-pozn{margin:10px 4px 0}
 .va-karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
 .va-karty>.tile{display:flex;flex-direction:column;margin:0}
 .va-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--color-border);font-size:var(--text-body);line-height:var(--leading-normal)}
@@ -1947,6 +1946,12 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 /* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
 @media (min-width:900px) and (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
 @media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:11px 9px}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 9px}}
+/* vysvětlivka u ikonky „i"; dotyková plocha 44 px přes ::before, bublina se drží ve sloupci školky */
+.va-r:has(.va-tip){position:relative}
+.va-tip button{position:relative;width:18px;height:18px;margin-left:7px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:var(--state-warn-ink);font:600 11px/1 var(--font-sans);vertical-align:1px;cursor:help}
+.va-tip button::before{content:"";position:absolute;inset:-14px}
+.va-tip-t{position:absolute;left:0;top:calc(100% + 6px);z-index:10;width:max-content;max-width:min(260px,100%);padding:10px 12px;border-radius:var(--radius-md);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-note);line-height:var(--leading-normal);opacity:0;visibility:hidden;transition:opacity .12s}
+.va-tip button:is(:hover,:focus)+.va-tip-t,.va-tip-t:hover{opacity:1;visibility:visible}
 </style>
 </head>
 <body>
@@ -2688,6 +2693,8 @@ const matrikaChybi=c=>MATRIKA_POLE.filter(([k])=>Array.isArray(c[k])?!c[k].lengt
    porady (mají vlastní sekci) z přehledu vypadly.
    Kostra jako u průvodců a rodičů (27. 12. 2026): nahoře panel, sloupec = školka, pod ním karty k řešení. */
 const vaPata=(lab,onclick)=>`<button class="cardlink" onclick="${onclick}">${lab}<span class="cl-sip" aria-hidden="true">→</span></button>`;
+// vysvětlivka u ikonky: ukáže se po najetí, na dotyk i z klávesnice (Esc ji zavře)
+const vaTip=(id,text)=>`<span class="va-tip"><button type="button" aria-label="Co znamená nevyřešeno" aria-describedby="tip-${id}" onkeydown="if(event.key==='Escape')this.blur()">i</button><span class="va-tip-t" role="tooltip" id="tip-${id}">${text}</span></span>`;
 function renderPrehled(){
   // (a) dnes ve školkách; nevyřešená absence je úkol pro vedoucí, obsazenost = místa ve školce
   let h=`<div class="va-panel">`;
@@ -2695,13 +2702,12 @@ function renderPrehled(){
     h+=`<div class="va-sk"><div class="ch">${skolkaZn(s.nazev)}</div>`
       +`<div class="va-num">${d.pritomno}<span>z ${obs} dětí dnes</span></div>`
       +`<div class="va-r">${d.omluveno} omluveno</div>`
-      +`<div class="va-r">${d.nevyreseno?`<b class="ds-warn">${d.nevyreseno} nevyřešeno</b>`:'vše vyřešeno'}</div>`
+      +`<div class="va-r">${d.nevyreseno?`<b class="ds-warn">${d.nevyreseno} nevyřešeno</b>${vaTip(s.id,'Dítě nepřišlo a nikdo ho neomluvil. Uzavírá to vedoucí průvodce jako omluveno bez náhrady.')}`:'vše vyřešeno'}</div>`
       +`<div class="va-r">${d.pruvodci} průvodci</div>`
       +`<div class="va-kap"><div class="cap-top"><span>Obsazená místa</span><b class="${full?'ds-warn':''}">${obs} z ${s.kapacita}${full?' (plno)':''}</b></div>`
       +`<div class="cap-bar"><span class="cap-fill skz-${s.id}" style="width:${Math.min(100,Math.round(obs/s.kapacita*100))}%"></span></div>`
       +(s.tridy.length>1?`<div class="cap-sub">${s.tridy.map(t=>`${t.n} ${t.obs} z ${t.kap}`).join(', ')}</div>`:'')+`</div></div>`;});
   h+=`</div>`;
-  if(SKOLKY.some(s=>DNES_SKOLKY[s.id].nevyreseno))h+=`<div class="note2 va-pozn">Nevyřešeno: dítě nepřišlo a nikdo ho neomluvil. Uzavírá to vedoucí průvodce jako omluveno bez náhrady.</div>`;
 
   h+=`<div class="va-karty">`;
   // (b) platby k řešení – jen po splatnosti a čekající na spárování (ne všechny neuhrazené)
