@@ -542,6 +542,8 @@ button.chk.ro{cursor:default}
   font-size:var(--text-body);color:var(--color-primary-strong);cursor:pointer}
 .p-head .dh-step-dnes{padding:0 14px;font-weight:600}
 .p-head .dh-step:hover{background:var(--wash-primary)}
+/* šipky jsou vlevo, kalendář zarovnaný doprava vyjížděl na mobilu mimo obrazovku */
+.p-head .daypicker{left:0;right:auto}
 @media (max-width:899px){
   .topbar:has(.p-head){grid-template-columns:auto minmax(0,1fr) auto}
   .topbar:has(.p-head)>.kidsel{grid-column:3;grid-row:1}
