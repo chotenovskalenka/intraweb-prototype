@@ -2687,3 +2687,11 @@ Otázky pro vývojáře:
 2. Je adresa pro Jaatu volná, nebo by kolidovala s jejím stávajícím samostatným systémem?
 3. Rodič s dětmi ve dvou školkách: návrh je jedno přihlášení a vzhled podle vybraného dítěte. Jde to přes různé domény?
 4. Kam patří Kouzlo lesa, které vlastní vzhled nemá?
+
+## Vedení: detail docházky školky (27. 12. 2026)
+
+- Designérka: co když se vedení bude chtít podívat na detail docházky? Sloupec školky na přehledu má dole odkaz **Docházka dětí**.
+- Detail je jen ke čtení: kdo chybí je nahoře (nevyřešené, pak omluvené s důvodem, kdo a kdy omluvil a zda bez náhrady), pod tím ostatní děti.
+  Docházku zapisuje a nevyřešené uzavírá dál vedoucí průvodce. Jde listovat po dnech 1.–3. 6., z dítěte se otevře matrika a šipka vrátí zpět.
+- Čísla na přehledu se počítají z téhož seznamu (`dochazkaDne`), Vhaaji sedí s průvodcovskou appkou.
+- Vysvětlení „nevyřešeno" je u ikonky v řádku, ne pod panelem. V patě menu je přihlášená osoba a odhlášení.
