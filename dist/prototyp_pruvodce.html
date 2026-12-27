@@ -1686,6 +1686,11 @@ button.chk.ro{cursor:default}
   #content>.dash-row>.tile:nth-child(3) .dash-scroll{flex:none;height:auto;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
   .dash-c{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"pru bas" "akc bas" "tri jid";grid-template-rows:auto auto auto}
 }
+/* Výběr dítěte stojí na počítači v řadě s listováním dat: stejná výška, plocha i stín (designérka 27. 12. 2026).
+   Na mobilu je sám nahoře vedle menu, tam zůstává 44 px. */
+@media (min-width:900px){
+  .topbar .kidsel .kbtn{min-height:52px;padding:4px 18px 4px 8px;border:none;background:var(--surface-card);box-shadow:var(--shadow-card);border-radius:var(--radius-full)}
+}
 </style>
 <style>
 /* JAATA – nadýchaná ovčí vlna s barevnými chomáčky v hlavičce (místo akvarelu).
