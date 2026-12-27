@@ -148,6 +148,8 @@ select.pf-in{cursor:pointer}
 .bdg.n-nevznikla{color:var(--state-danger-ink);background:var(--state-danger-bg)}
 .bdg.om-po-deadlinu{color:var(--state-warn-ink);background:var(--state-warn-bg)}
 .dpcell.rng{background:var(--soft-primary);color:var(--color-primary-strong)}
+.om-kdy{font-size:var(--text-body);color:var(--color-text)}
+.om-vic{min-height:44px;padding:0;background:none;border:none;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-primary);cursor:pointer}
 .omdrow{font-size:var(--text-meta);color:var(--color-text);line-height:var(--leading-normal);margin-top:4px}
 .omdrow.ok{color:var(--color-primary)}
 .omdrow.bad{color:var(--color-accent-ink)}

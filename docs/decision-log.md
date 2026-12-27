@@ -2533,3 +2533,14 @@ Designérka: přehled je společný pro všechny kuchyně, „Vhaaji podrobně" 
   společný oběd); jména dětí má v prototypu jen Vhaaji. Funguje i systémové zpět.
 - **Opraveno:** PDF alergií z kuchyně tisklo všechny alergiky, teď jen ty, kdo dnes jedí, stejně
   jako karta. V sekci Děti tiskne dál všechny.
+
+## Omluvenka z přehledu: den se znovu nevybírá (27. 12. 2026)
+
+Designérka: rodič klepne „Omluvit na Čt 4. 6." a okno po něm chtělo znovu vybrat od–do ve dvou
+kalendářích. Čekala jen důvod a potvrzení.
+
+- Okno má **daný den, důvod, nepovinnou poznámku a odeslání**. Věta o náhradě je jedna a říká
+  rovnou výsledek („Omlouváte včas… Připíše se 1,4 h náhrad").
+- **Více dní** je rozbalení „Omluvit i další dny": začátek zůstává, vybírá se jen „do kdy".
+- **Opraveno:** když rozsah přešel přes už omluvený den, náhrada se připsala podruhé; zrušení
+  takové omluvenky zrušilo i ten cizí den.
