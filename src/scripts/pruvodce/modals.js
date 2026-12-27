@@ -117,6 +117,7 @@ window.onFondQ=v=>{const a=document.activeElement,pos=a&&a.selectionStart;fondM.
 window.addFond=()=>{
   const m=fondM,n=m.name.trim(),d=m.date.trim(),amt=Number(m.amt)||0;
   if(!n){showToast('Napiš, co se čerpalo');return;}
+  if(amt<=0){showToast('Vyplň částku na dítě');return;}
   if(!m.sel.size){showToast('Vyber, komu se má strhnout');return;}
   const idxs=[...m.sel];
   idxs.forEach(i=>{data[i].fond-=amt;data[i].fondLog.unshift({name:n,date:d||'–',amt});});
