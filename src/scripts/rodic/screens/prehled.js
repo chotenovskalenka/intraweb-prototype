@@ -1,9 +1,8 @@
 /* SCREEN: RODIC_PREHLED – „soupis dne" dle priorit rodiče:
    1) faktura po splatnosti  2) docházka (stav, spinkání, poznámka) + nahlášení absence
    3) dnešek (program, jídlo, básnička)  4) výhled (měsíční program, aktuality školky).
-   Desktop: .dash3 grid (3 sloupce, ≥1200px; 2 sloupce 900–1199px). Mobil: .dcol bloky
-   se stohují v pořadí, v jakém jsou vykreslené – proto jsou seskupené přesně tak,
-   aby zřetězení sloupců A→B→C dalo požadované mobilní pořadí (viz komentáře u bloků). */
+   Desktop: společný panel .dash-rod (docházka | vzkazy | program) a pod ním mřížka .dash-g.
+   Mobil: karty pod sebou v pořadí, v jakém jsou v DOM. */
 const VDEN=['v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu','v neděli'];
 const DOWFULL=['pondělí','úterý','středa','čtvrtek','pátek','sobota','neděle'];
 function renderDashboard(){
@@ -63,7 +62,7 @@ function renderDashboard(){
   blkZpravy+=`</div>`;
 
   // Co bude dělat (mobil: 2.)
-  let blkDela=`<div class="tile has-kresba"><div class="ch">${kresba('akce','kresba-k')}Co bude ${c.n} dělat</div>`;
+  let blkDela=`<div class="tile has-kresba t-dela"><div class="ch">${kresba('akce','kresba-k')}Co bude ${c.n} dělat</div>`;
   blkDela+=`<div class="prog-day">${DENNI[wd(dashDay)]||'Volný program'}</div>`;
   if(ev){blkDela+=`<div class="ev"><div class="evt">${ev.title}</div><div class="evd">Sraz: <b>${ev.place}</b> (${ev.time})</div><div class="evd">${ev.note}</div>`;
     if(ev.map)blkDela+=`<a class="maplink" href="${ev.map}" target="_blank" rel="noopener">Otevřít mapu</a>`;
@@ -71,47 +70,45 @@ function renderDashboard(){
   blkDela+=`</div>`;
 
   // Co bude jíst (mobil: 3.)
-  let blkJist=`<div class="tile has-kresba"><div class="ch">${kresba('jidlo','kresba-k')}Co bude ${c.n} jíst</div>`;
+  let blkJist=`<div class="tile has-kresba t-jid"><div class="ch">${kresba('jidlo','kresba-k')}Co bude ${c.n} jíst</div>`;
   if(menu){blkJist+=menu.map(jidChodHTML).join('')+alergenyLegenda(menu);}   // chod nad jídlem, stejně jako v jídelníčku
   else blkJist+=`<div class="empty">Jídelníček pro tento den zatím není k dispozici.</div>`;
   blkJist+=`<button class="cardlink" onclick="go('jidelnicek')">Celý jídelníček<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
   // Průvodci dnes (mobil: 4.)
-  let blkPruvodci=`<div class="tile has-kresba"><div class="ch">${kresba('sestava','kresba-k')}Průvodci dnes</div><div class="glist">`+GUIDES_TODAY.map(i=>{const g=guides[i];return `<button class="grow" onclick="go('kontakty')">${avatar(g,30)}<span class="grow-n">${g.n}${g.uspava?' <span class="moon">☾</span>':''}</span><span class="grow-h">${g.h||''}</span></button>`;}).join('')+`</div>`;
+  let blkPruvodci=`<div class="tile has-kresba t-pru"><div class="ch">${kresba('sestava','kresba-k')}Průvodci dnes</div><div class="glist">`+GUIDES_TODAY.map(i=>{const g=guides[i];return `<button class="grow" onclick="go('kontakty')">${avatar(g,30)}<span class="grow-n">${g.n}${g.uspava?' <span class="moon">☾</span>':''}</span><span class="grow-h">${g.h||''}</span></button>`;}).join('')+`</div>`;
   if(guides.some(g=>g.uspava))blkPruvodci+=`<div class="doch-note" style="margin-top:8px">☾ = dnes uspává</div>`;
   blkPruvodci+=`</div>`;
 
   // Básnička a písnička týdne (mobil: 5.)
-  const blkBasnicky=`<div class="tile has-kresba"><div class="ch">${kresba('basnicka','kresba-k')}Básnička a písnička týdne</div>
+  const blkBasnicky=`<div class="tile has-kresba t-bas"><div class="ch">${kresba('basnicka','kresba-k')}Básnička a písnička týdne</div>
     <div class="bp"><div class="bp-k">Básnička</div><div class="bp-t">${TYDEN.basnicka.t}</div><a class="bp-link" href="${TYDEN.basnicka.url}" target="_blank" rel="noopener">▶ Poslechnout na YouTube ›</a></div>
     <div class="bp"><div class="bp-k">Písnička</div><div class="bp-t">${TYDEN.pisnicka.t}</div><a class="bp-link" href="${TYDEN.pisnicka.url}" target="_blank" rel="noopener">▶ Přehrát na YouTube ›</a></div></div>`;
 
   // Novinky ze školky (mobil: 6.)
   let blkNovinky='';
   {const nws=NEWS.filter(n=>TODAY<=n.until).slice(0,5);
-   if(nws.length){blkNovinky=`${kartaSKresbou('novinky','newsbox')}Novinky ze školky</div>`;
+   if(nws.length){blkNovinky=`${kartaSKresbou('novinky','newsbox t-nov')}Novinky ze školky</div>`;
      nws.forEach(n=>{blkNovinky+=`<button class="newsrow" onclick="openNovinka('${n.id}')"><span class="newsdate">${n.date}</span><span class="newsline">${n.t}</span><span class="newsarr">›</span></button>`;});
      blkNovinky+=`<button class="cardlink" onclick="go('aktuality')">Všechny novinky<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}}
 
   // Měsíční program – bez narozenin (mobil: 7.)
   let blkMesicni='';
   {const rows=[];Object.keys(EVMAP).map(Number).sort((a,b)=>a-b).forEach(d=>{EVMAP[d].forEach(e=>{if(e.type!=='naro')rows.push([d,e.t]);});});
-   blkMesicni=`${kartaSKresbou('kalendar')}Co se děje v ${MONTHS_V[TODAY_M]}</div>`
+   blkMesicni=`${kartaSKresbou('kalendar','t-mes')}Co se děje v ${MONTHS_V[TODAY_M]}</div>`
      +rows.map(([d,t])=>{return `<button class="newsrow" onclick="go('kalendar')"><span class="newsdate">${d}. 6.</span><span class="newsline">${t}</span><span class="newsarr">›</span></button>`;}).join('')+`<button class="cardlink" onclick="go('kalendar')">Celý kalendář<span class="cl-sip" aria-hidden="true">→</span></button></div>`;}
 
   // Narozeniny tento měsíc (mobil: 8., poslední)
   let blkNarozeniny='';
   {const vekLab=n=>n===1?'rok':(n>=2&&n<=4?'roky':'let');
    const bday=[];Object.keys(EVMAP).map(Number).sort((a,b)=>a-b).forEach(d=>{EVMAP[d].forEach(e=>{if(e.type==='naro')bday.push([d,e]);});});
-   if(bday.length){blkNarozeniny=`${kartaSKresbou('narozeniny')}Narozeniny v ${MONTHS_V[TODAY_M]}</div>`
+   if(bday.length){blkNarozeniny=`${kartaSKresbou('narozeniny','t-nar')}Narozeniny v ${MONTHS_V[TODAY_M]}</div>`
      +bday.map(([d,e])=>{const jmeno=e.t.split(' – ')[1]||e.t;return `<div class="mrow"><span class="mk2">${d}. 6.</span><span class="mv">${jmeno} (${e.vek} ${vekLab(e.vek)})</span></div>`;}).join('')+`</div>`;}}
 
-  // Sloupce (mobil stohuje A, pak B, pak C → dá přesně požadované pořadí 1–8 výše).
-  h+=`<div class="dash3">`;
-  h+=`<div class="dcol">${blkDochazka}${blkVzkazy}${blkZpravy}${blkDela}${blkJist}</div>`;
-  h+=`<div class="dcol">${blkPruvodci}${blkBasnicky}${blkNovinky}</div>`;
-  h+=`<div class="dcol">${blkMesicni}${blkNarozeniny}</div>`;
-  h+=`</div>`;
+  /* Stejná kostra jako u průvodců (designérka 27. 12. 2026): nahoře společný panel s tím hlavním,
+     pod ním dnešek a dole výhled. Pořadí v DOM = pořadí na mobilu (1–8 výše). */
+  h+=`<div class="dash-row dash-rod">${blkDochazka}<div class="dcol">${blkVzkazy}${blkZpravy}</div>${blkDela}</div>`;
+  h+=`<div class="dash3 dash-g">${blkJist}${blkPruvodci}${blkBasnicky}${blkNovinky}${blkMesicni}${blkNarozeniny}</div>`;
   return h;
 }
 /* Hlavička přehledu ve vzhledu C (jako u průvodců, 6. 11. 2026): velké datum, pod ním řádky dne
