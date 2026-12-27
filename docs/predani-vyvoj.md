@@ -29,6 +29,7 @@ Když si prototyp a dokument odporují, ozvi se, prosím. Nehádej, co je zámě
 | Diagramy hlavních postupů | [flows.md](flows.md) |
 | Proč je co jak | [decision-log.md](decision-log.md) (dlouhý, hledej podle názvu sekce; novější zápis platí před starším) |
 | Co zjistil výzkum, bez osobních údajů | [vyzkum-zjisteni.md](vyzkum-zjisteni.md) |
+| Předloha CLAUDE.md pro práci s Claude Code v ostrém projektu | [predani-CLAUDE.md](predani-CLAUDE.md) (zkopírovat do kořene projektu a doplnit místa DOPLNIT) |
 | Zdrojový kód | `src/` (upravuje se), `dist/` (výstup z `./build.sh`, ručně neupravovat) |
 
 Prototyp se ovládá adresou: `?skolka=vhaaji | jaata | maata | kouzlo`, `?role=pruvodce | vedouci | hospodarka | kuchyn`,
