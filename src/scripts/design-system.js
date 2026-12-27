@@ -1,10 +1,11 @@
 /* DESIGN SYSTÉM ŠKOLKY – živý přehled. Hodnoty se nečtou z dokumentu, ale z tokenů, které
    používají appky, takže stránka nemůže zastarat. Školka: ?skolka=vhaaji | jaata | maata. */
-const DS_TXT={
+const DS_TXT_VSE={
   vhaaji:{zdroj:'vhaaji.cz: akvarel v zelené, okrové a růžové, ruční linoryt v logu.',hlavni:'Zelená z akvarelu.'},
   jaata:{zdroj:'jaata.cz: krémová plocha, ovčí vlna a plstěné panenky. Barvy jsou z loga.',hlavni:'Zelená z písmen loga pro odkazy a výběr, tyrkysová pro hlavní tlačítka, malinová pro počítadla. Všechny jsou ztmavené, aby se daly číst.'},
   maata:{zdroj:'maata.cz: tři lístky loga v oranžové, korálové a zelené.',hlavni:'Oranžová, která na webu patří Maatě. Tlačítka ji mají plnou s tmavým textem, odkazy ztmavenou, aby se daly číst.'},
-}[SKOLA.id];
+};
+const DS_TXT=DS_TXT_VSE[SKOLA.id]||DS_TXT_VSE[SKOLA.vzhled]||DS_TXT_VSE.vhaaji;
 const DS_JAATA=SKOLA.id==='jaata';   // vlna místo akvarelu, vlastní barva tlačítek a počítadel
 const dsCss=getComputedStyle(document.documentElement);
 const dsVal=t=>dsCss.getPropertyValue(t).trim();
@@ -25,7 +26,7 @@ const DS_PARY=[
 const DS_STAVY=[['ok','V pořádku','zaplaceno, včas'],['info','Informace','odpolední, naplánováno'],['warn','Pozor','dopolední, po termínu'],['danger','Problém','po splatnosti, alergie'],['neutral','Neutrální','omluveno'],['muted','Utlumené','zrušeno, propadlé'],['brand','Školka','celodenní, předškolák']];
 function dsRender(){
   const t=(k,b)=>`<div class="c-tile ${k}"><span class="num">${b[0]}</span><span class="lab">${b[1]}</span></div>`;
-  let h=`<header class="ds-hero"><div><nav class="ds-tabs" aria-label="Školka">`+Object.values(SKOLY).map(s=>`<a href="?skolka=${s.id}"${s.id===SKOLA.id?' aria-current="page"':''}>${s.nazev}</a>`).join('')+`</nav>
+  let h=`<header class="ds-hero"><div><nav class="ds-tabs" aria-label="Školka">`+Object.values(SKOLY).filter(s=>DS_TXT_VSE[s.id]).map(s=>`<a href="?skolka=${s.id}"${s.id===SKOLA.id?' aria-current="page"':''}>${s.nazev}</a>`).join('')+`</nav>
     <div class="ds-zn">${SKOLA.znacka||(SKOLA.logo?`<img src="${SKOLA.logo}" alt="Logo ${SKOLA.nazev}">`:'')}<div><h1>${SKOLA.nazev}</h1><p>Design systém pro rodičovskou a průvodcovskou appku</p></div></div></div></header><main class="ds-in">`;
   h+=`<h2>Odkud vzhled vychází</h2><p>${DS_TXT.zdroj}</p><p><b>Hlavní barva:</b> ${DS_TXT.hlavni}</p>${SKOLA.logo?'':'<p class="ds-ne">Logo zatím chybí, appka ukazuje jen název.</p>'}`;
   h+=`<h2>Barvy školky</h2><p>Jen tyhle barvy se mezi školkami liší.</p>`+dsVzorky([

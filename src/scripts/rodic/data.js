@@ -118,7 +118,7 @@ const profAno=(flag,text)=>flag?('ano'+(text?' – '+text:'')):'ne';
 /* Účet (domácnost) – přihlášený rodič spravuje telefon/e-mail/heslo v Nastavení účtu (core.js overlay 'ucet').
    Telefon i e-mail jsou jediný zdroj pravdy pro oba rodiče napříč dětmi – PROFIL.*.matka/otec je nedrží,
    profil dítěte je jen zobrazuje (viz renderProfil). */
-const ACCOUNT={jmeno:'Kateřina Dvořáková',
+const ACCOUNT={jmeno:UCET?UCET.jmeno:'Kateřina Dvořáková',
   telMatka:'+420 774 512 908', telOtec:'+420 603 847 221',
   emailMatka:'k.dvorakova@email.cz', emailOtec:'j.dvorak@email.cz'};
 
@@ -197,6 +197,7 @@ const NEWS=[
   {id:'nw14',t:'Dětský den se povedl',from:'Míša',time:'18:45',date:'2. 5.',until:15,
    full:'Děkujeme všem, kdo pomohli s přípravou i průběhem dětského dne – soutěžní stanoviště, opékání i hledání pokladu se moc povedly.\n\nFotky z akce zpracováváme, album přidáme do sekce Fotky v nejbližších dnech.'},
 ];
+bezSester(NEWS);
 const ALERTS=[
   {text:'Ve třídě se vyskytly roupy. Prosíme, zkontrolujte dítě.',until:5},
 ];

@@ -284,7 +284,7 @@
 .va-karty .cardlink:hover{background:var(--wash-primary);text-decoration:none}
 @media (max-width:1179px){.va-panel{grid-template-columns:1fr 1fr}.va-sk:nth-child(odd){border-left:none}.va-sk:nth-child(n+3){border-top:1px solid var(--color-border)}
   .va-karty{grid-template-columns:1fr 1fr}.va-karty>.tile:last-child{grid-column:1/-1}}
-@media (max-width:720px){.sidebar{display:block}.sb-foot{display:none}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
+@media (max-width:720px){.sidebar{display:block}.sb-foot{display:flex;align-items:center;margin:8px 0 0;padding:4px 4px 0 16px}.sb-kdo{padding:0;margin-right:auto}.sb-foot .sb-item{padding:9px 10px;min-height:44px;font-size:var(--text-small)}.sb-foot .sb-item .ic{display:none}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
   .content-wrap .vhead-row>.vhead+.vhead-act{width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:480px){.va-panel{grid-template-columns:minmax(0,1fr)}.va-sk{border-left:none}.va-sk+.va-sk{border-top:1px solid var(--color-border)}}
@@ -384,3 +384,8 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 .nh-n.ds-warn{color:var(--state-warn-ink)}
 @media (max-width:1179px){.va-sk:first-child .cardlink{border-radius:0}.va-sk:nth-child(3) .cardlink{border-bottom-left-radius:var(--radius-card)}}
 @media (max-width:480px){.va-sk:nth-child(3) .cardlink{border-radius:0}.va-sk:last-child .cardlink{border-radius:0 0 var(--radius-card) var(--radius-card)}}
+/* vedení jediné školky (Kouzlo lesa): výběr školky ani její název v řádcích nedávají smysl */
+.jedna-skolka .filters,.jedna-skolka .vyber-skolky,.jedna-skolka .va-row small:has(>.skz){display:none}
+.jedna-skolka .va-panel{grid-template-columns:minmax(0,1fr)}
+.jedna-skolka .cap-fill,.jedna-skolka .skz{--skb:var(--color-accent-soft)}
+.jedna-skolka .sb-brand{border-bottom:1px solid var(--color-border)}

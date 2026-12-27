@@ -137,6 +137,10 @@ let ZAPISY=[
     {text:'Revize dřevěných herních prvků na zahradě – dva prvky určeny k opravě, dočasně ohrazeny.',stitky:['bezpečnost','provoz']},
     {text:'Kontrola lékárniček a expirací léčiv, prošlé položky vyřazeny a doplněny.',stitky:['hygiena','bezpečnost']},
   ]},
+  {id:'z10',dt:20260512,datum:'12. 5. 2026',typ:'porada',skolka:'Kouzlo lesa',nazev:'Provozní porada – květen',ucastnici:['vedení'],odstavce:[
+    {text:'Doplněna lékárnička na vycházky, zkontrolovány expirace.',stitky:['hygiena','bezpečnost']},
+    {text:'Domluven letní provoz a obsazení služeb v červenci.',stitky:['provoz','personál']},
+  ]},
   {id:'z9',dt:20260602,datum:'2. 6. 2026',typ:'porada',skolka:'Vhaaji',nazev:'Provozní porada – červen',ucastnici:['Táňa','vedení'],odstavce:[
     {text:'Uzávěrka docházky a náhrad před koncem školního roku, kontrola nevyčerpaných náhrad.',stitky:['provoz']},
     {text:'Plán letního provozu a personální pokrytí prázdninových týdnů.',stitky:['personál','provoz']},
@@ -307,4 +311,12 @@ function dochazkaDne(sk,d){
     .sort((a,b)=>poradi[a.stav]-poradi[b.stav]||(a.c.sur+a.c.n).localeCompare(b.c.sur+b.c.n,'cs'));
   const n=s=>deti.filter(x=>x.stav===s).length, pr=DOCH_PRUVODCI[sk];
   return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:pr[d]?pr[d].length:pr,jmena:pr[d]||[]};
+}
+
+/* Vedení Kouzla lesa vidí jen svou školku: data ostatních se z appky odstraní, ne jen schovají. */
+if(SKOLA.id==='kouzlo'){
+  const nech=(a,ano)=>{for(let i=a.length-1;i>=0;i--)if(!ano(a[i]))a.splice(i,1);};
+  nech(SKOLKY,s=>s.id==='kouzlo');nech(NAHRADY_DETI,c=>c.skolka==='kouzlo');nech(FAKTURY,f=>f.skolkaId==='kouzlo');
+  nech(AKTUALITY,a=>a.recip.kouzlo);AKTUALITY.forEach(a=>{a.recip={kouzlo:a.recip.kouzlo};});
+  nech(ZAPISY,z=>z.skolka==='Kouzlo lesa');nech(UPOZORNENI,u=>!u.skolka||u.skolka==='Kouzlo lesa');
 }

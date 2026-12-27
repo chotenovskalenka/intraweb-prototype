@@ -1,6 +1,6 @@
 /* ŠKOLKY – jediné místo, kde se nastavuje, čím se školky liší: název, kontakty, logo
    a pravidlo náhrad. Barvy jsou v styles/skolky.css, pozadí v jaata-vlna.css a maata-papir.css.
-   Školka se volí odkazem ?skolka=vhaaji | jaata | maata (stejně jako ?role=), výchozí je Vhaaji.
+   Školka se volí odkazem ?skolka=vhaaji | jaata | maata | kouzlo (stejně jako ?role=), výchozí je Vhaaji.
    Kuchyň a vedení pracují se všemi školkami najednou, mají proto společný vzhled (`spolecna`): stejné písmo a karty,
    neutrální barva, žádné postavy ani obrázky. Školka se v nich pozná podle barevné tečky u názvu (skolkaZn).
    Načítá se hned po shared.js, před data.js. */
@@ -75,6 +75,10 @@ const SKOLY={
     },
     kontakt:{email:'maata@maata.cz',phone:'+420 739 415 070',adresa:'Květnová 553/52, Praha – Ďáblice'}},
 };
+/* KOUZLO LESA – cizí školka s vlastním vstupem (designérka 27. 12. 2026): nevidí nic z MaHaJa, vzhled má jako Maata.
+   Lístky v menu jsou logo Maaty, proto tu nejsou; vlastní logo a kontakty zatím chybí. */
+SKOLY.kouzlo={...SKOLY.maata,id:'kouzlo',vzhled:'maata',nazev:'Kouzlo lesa',is:'IS Kouzlo lesa',plny:'Kouzlo lesa',znacka:'',logo:'',
+  kontakt:{email:'doplní školka',phone:'doplní školka',adresa:'doplní školka'}};
 /* Pravidla náhrad. `procento` = podíl z omluvených hodin (příručka Vhaaji: 20 %).
    `balik` = pevný počet hodin na školní rok podle počtu dnů v týdnu a délky dne; omluvy ho
    nezvyšují a polovina se má vyčerpat v 1. pololetí (příručka Maaty 2024/25, „Bonusy").
@@ -95,12 +99,18 @@ const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
-const SKOLA=SKOLY[document.querySelector('.admin')||SKOLKA_URL.get('role')==='kuchyn'?'spolecna':(SKOLKA_URL.get('skolka')||'').toLowerCase()]||SKOLY.vhaaji;
-document.documentElement.dataset.skolka=SKOLA.id;
+const SKOLKA_CHCE=(SKOLKA_URL.get('skolka')||'').toLowerCase();
+/* vedení a kuchyň jsou společné pro MaHaJa; vedení Kouzla lesa má svůj vstup jen se svou školkou. Přihlášení bez školky = MaHaJa. */
+const SKOLA=SKOLY[document.querySelector('.admin')?(SKOLKA_CHCE==='kouzlo'?'kouzlo':'spolecna'):SKOLKA_URL.get('role')==='kuchyn'?'spolecna':SKOLKA_CHCE]
+  ||(document.querySelector('.prihl')?SKOLY.spolecna:SKOLY.vhaaji);
+document.documentElement.dataset.skolka=SKOLA.vzhled||SKOLA.id;
+if(SKOLA.id!=='spolecna')document.querySelectorAll('a[href*="MaHaJa"]').forEach(a=>{a.href=a.getAttribute('href').replace('IS MaHaJa',SKOLA.is);});
 document.title=document.title.replace('Vhaaji',SKOLA.nazev);
 document.querySelectorAll('.is-nazev').forEach(el=>{el.textContent=SKOLA.is;});
 // ikona v záložce prohlížeče je logo Vhaaji – jiná školka ho nesmí nosit
 if(SKOLA.id!=='vhaaji')document.querySelectorAll('link[rel="icon"]').forEach(l=>{if(SKOLA.znacka)l.href='data:image/svg+xml,'+encodeURIComponent(SKOLA.znacka);else if(SKOLA.logo)l.href=SKOLA.logo;else l.remove();});
+/* Ukázkový obsah je společný a místy zmiňuje sesterské školky; Kouzlo lesa o nich vědět nemá, takové položky vypadnou */
+const bezSester=a=>{if(SKOLA.id==='kouzlo')for(let i=a.length-1;i>=0;i--)if(/Jaat|Maat/.test(JSON.stringify(a[i])))a.splice(i,1);return a;};
 /* fotka předmětu místo kresby (výřez z většího snímku) */
 function predmet(k,cls){const [src,W,H,x,y,w,h,vyska,presah]=SKOLA.predmety[k];
   let st='';

@@ -71,8 +71,8 @@ function renderDrawer(){
     // pata menu jako v rodičovské appce: kdo je přihlášený (→ profil s výkazem) a odhlášení (P6)
     // pod jménem role – horní lišta ji už neukazuje; přepínač role jen v prototypu bez ?role=
     +`<div class="dfoot"><button class="ditem ${section==='mujprofil'?'on':''}" onclick="go('mujprofil')"><span class="dfoot-acc">${ja().n} ${ja().sur}<small>${ROLE_POPIS[role]}</small></span></button>`
-    +(ROLE_PINNED?'':`<button class="ditem" onclick="togHosp()"><span class="ic">⇄</span>Přepnout roli (prototyp)</button>`)
-    +`<button class="ditem" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
+    +(ROLE_PINNED||UCET?'':`<button class="ditem" onclick="togHosp()"><span class="ic">⇄</span>Přepnout roli (prototyp)</button>`)
+    +uctyPata('ditem')+`</div>`;
 }
 function render(){
   // Nadpis sekce (H1) do topbaru – v řádku s rolí, ne pod ním v obsahu.

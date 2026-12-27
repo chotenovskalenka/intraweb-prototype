@@ -105,7 +105,7 @@ function renderPoForm(){
   h+=`<div class="field"><div class="l">Typ</div><div class="pchips">`
     +`<button class="${f.typ==='porada'?'on':''}" onclick="poFType('porada')">Porada</button>`
     +`<button class="${f.typ==='evaluace'?'on':''}" onclick="poFType('evaluace')">Evaluace</button></div></div>`;
-  h+=`<div class="field"><div class="l">Školka</div><div class="pchips">`
+  h+=`<div class="field vyber-skolky"><div class="l">Školka</div><div class="pchips">`
     +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${skolkaZn(s.nazev)}</button>`).join('')+`</div></div>`;
   h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" oninput="nzStav()" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
   h+=`<div class="field"><div class="l">Štítky</div><div class="pchips">`

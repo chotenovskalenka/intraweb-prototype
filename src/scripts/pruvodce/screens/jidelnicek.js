@@ -42,7 +42,7 @@ let jidEdit=false, jidDraft=null;
    dodává Mamafood všem stejně. Vhaaji drží svačiny přímo v JIDELNICEK (čte je i rodičovská
    appka); Jaata a Maata mají svačiny zvlášť v SVACINY a obědy berou společné.
    Demo svačiny ostatních školek se poprvé poskládají z receptů Vhaaji, jen jinak rozložené. */
-const JID_SKOLKY=[['vhaaji','Vhaaji'],['jaata','Jaata'],['maata','Maata']];
+const JID_SKOLKY=SKOLA.id==='kouzlo'?[['vhaaji',SKOLA.nazev]]:[['vhaaji','Vhaaji'],['jaata','Jaata'],['maata','Maata']];
 let jidSkolka='vhaaji';
 const SVACINY={jaata:{},maata:{}};
 const jeSvacina=it=>/svačina/i.test(it[0]);

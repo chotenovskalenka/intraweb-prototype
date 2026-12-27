@@ -13,6 +13,7 @@ const EVMAP={
   24:[{t:'Výprava do lesa',type:'akce'}],
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
+Object.values(EVMAP).forEach(bezSester);
 const TYPELAB={akce:'akce',naro:'narozeniny',rozvrh:'rozvrh',org:'organizace'};
 
 // datum → pozice v mřížce měsíce

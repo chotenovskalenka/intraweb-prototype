@@ -268,7 +268,7 @@ function traRenderEvaluace(){
     .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${skolkaZn(l)}</button>`).join('')+`</div>`;
   h+=`<div class="nh-bar no-print"><label class="nh-pr">Období <select class="pin" onchange="traFiltr('ob',this.value)">${TRA_OBDOBI.map(([k,l])=>`<option value="${k}"${traOb===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
   const obLab=TRA_OBDOBI.find(o=>o[0]===traOb)[1];
-  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${SKOLKY.length===1?SKOLKY[0].nazev:traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
   tydny.forEach(({w,i})=>sks.forEach(s=>{
     const r=traTyden(s.id,i), ev=r.dny.filter(d=>d.pole.evaluace);
     if(!ev.length&&!r.uzavreni&&!r.uzavreniChybi)return;

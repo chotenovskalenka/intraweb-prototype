@@ -42,7 +42,7 @@ function renderPrehled(){
   const kCerp=NAHRADY_DETI.reduce((s,c)=>s+Math.max(0,z(c)),0);
   h+=`<div class="tile"><div class="ch">Výkyvy v náhradách</div><div class="dl-big nh-minus">${minus.length}<span>dětí v záporu</span></div>`
     +minus.slice(0,3).map(c=>`<div class="va-row"><div><b>${c.n} ${c.sur}</b><small>${skolkaZn(c.skN)}</small></div><b class="nh-minus">${fmtHod(z(c))} h</b></div>`).join('')
-    +(nad.length?`<div class="va-row"><span>Čerpá víc než dvojnásobek průměru</span><b>${nad.length} dětí</b></div>`:'')
+    +(nad.length?`<div class="va-row"><span>Čerpá víc než dvojnásobek průměru</span><b>${nad.length} ${nad.length===1?'dítě':nad.length<5?'děti':'dětí'}</b></div>`:'')
     +`<div class="va-row"><span>Nevyčerpáno, propadne 30.&nbsp;6.</span><b>${fmtHod(kCerp)} h</b></div>`
     +vaPata('Děti v záporu','goNahradyMinus()')+`</div>`;
 

@@ -220,6 +220,7 @@ const AKCE_LONI=[
   {name:'Svatojánský jarmark – rozloučení s předškoláky',day:24,dayEnd:null,time:'15:30',place:'s Jaatou a Maatou',note:'',paid:0},
   {name:'Konec řádného provozu',day:30,dayEnd:null,time:'',place:'',note:'docházka do 15h',paid:0},
 ];
+bezSester(AKCE);bezSester(AKCE_LONI);
 /* Rozpis služeb. Základní rota se opakuje týden co týden, odchylky (nemoc, dovolená) se
    dopisují – proto jeden vzor + seznam výjimek místo sedmi ručně vypsaných týdnů.
    Aktuální týden (1.–5. 6.) je živé GUIDESHIFT, ať ho dashboard a kontakty čtou beze změny. */
