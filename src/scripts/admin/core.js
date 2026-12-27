@@ -41,6 +41,9 @@ function render(){
   renderSidebar();
   document.getElementById('content').innerHTML=RENDER[section]();
 }
-window.go=s=>{section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti')mtOpen=null;if(s!=='tridnice')traDetail=null;render();};
+window.go=s=>{
+  // filtry zapnuté proklikem platí jen do odchodu ze sekce, příště se otevře celá
+  if(s!==section){if(section==='nahrady')nhJenMinus=false;if(section==='deti')mtNekompl=false;if(section==='platby'){plQuery='';plStav='vse';plSel.clear();}}
+  section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti')mtOpen=null;if(s!=='tridnice')traDetail=null;render();};
 
 render();
