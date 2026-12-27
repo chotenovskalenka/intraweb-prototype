@@ -270,7 +270,6 @@
 .va-kap .cap-top{font-size:var(--text-note);color:var(--color-text-muted)}
 .va-kap .cap-top b{font-weight:600;color:var(--color-text)}.va-kap .cap-top b.ds-warn{color:var(--state-warn-ink)}
 .va-kap .cap-fill{background:var(--skb)}
-.va-pozn{margin:10px 4px 0}
 .va-karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
 .va-karty>.tile{display:flex;flex-direction:column;margin:0}
 .va-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--color-border);font-size:var(--text-body);line-height:var(--leading-normal)}
@@ -369,3 +368,9 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 /* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
 @media (min-width:900px) and (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
 @media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:11px 9px}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 9px}}
+/* vysvětlivka u ikonky „i"; dotyková plocha 44 px přes ::before, bublina se drží ve sloupci školky */
+.va-r:has(.va-tip){position:relative}
+.va-tip button{position:relative;width:18px;height:18px;margin-left:7px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:var(--state-warn-ink);font:600 11px/1 var(--font-sans);vertical-align:1px;cursor:help}
+.va-tip button::before{content:"";position:absolute;inset:-14px}
+.va-tip-t{position:absolute;left:0;top:calc(100% + 6px);z-index:10;width:max-content;max-width:min(260px,100%);padding:10px 12px;border-radius:var(--radius-md);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-note);line-height:var(--leading-normal);opacity:0;visibility:hidden;transition:opacity .12s}
+.va-tip button:is(:hover,:focus)+.va-tip-t,.va-tip-t:hover{opacity:1;visibility:visible}
