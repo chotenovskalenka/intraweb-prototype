@@ -103,7 +103,7 @@ stateDiagram-v2
   po_deadlinu --> zrusena: zrušení (jen budoucí)
   zrusena --> [*]
   note right of po_deadlinu
-    dítě omluvené, ale bez náhrady
+    neomluveno s důvodem, bez náhrady
   end note
 ```
 

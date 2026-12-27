@@ -65,9 +65,8 @@ a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který m�
 | Co | Průvodce | Vedoucí průvodce | Kulturní fond | Kuchyň | Vedení | Rodič |
 |---|---|---|---|---|---|---|
 | Číst docházku | ano | ano | ano | jen počty porcí | všechny školky | své dítě |
-| Zapsat dnešní docházku | ne | ano | ne | ne | ano | ne, omluvit ji může do 20:00 předchozího dne |
+| Zapsat dnešní docházku | ne | ano | ne | ne | ano | do 8:30 jen nahlásí „neomluveno" s důvodem |
 | Opravit minulý nebo budoucí den | ne | ano | ne | ne | ano | jen budoucí |
-| Uzavřít nevyřešenou absenci | ne | ano | ne | ne | ano | ne |
 | Měnit rozpis průvodců | ne | ano | ne | ne | ano | ne |
 | Měnit jídelníček | ne | ne | ne | ano | ne | ne |
 | Upravit počty porcí, poslat objednávku | ne | ne | ne | ano | ne | ne |
@@ -87,15 +86,14 @@ a rozpis průvodců tam není. **Kulturní fond je běžný průvodce, který m�
 | Kdy | Kdo | Výsledek | Štítek |
 |---|---|---|---|
 | do 20:00 předchozího dne | rodič | omluveno, náhrada vznikne | platí |
-| po 20:00 a ráno do 8:30 | rodič jen nahlásí, že dítě nepřijde | omluveno, náhrada nevznikne | návrh, ověřit, jestli zůstane |
-| po 8:30 | vedoucí průvodce nebo vedení | omluveno, náhrada nikdy | návrh |
-| nikdo neomluvil | odškrtne vedoucí průvodce | „nepřišlo, nevyřešeno", dokud se neuzavře | návrh |
+| po 20:00 a ráno do 8:30 | rodič, důvod povinný | **neomluveno**, náhrada nevznikne | platí |
+| po 8:30, kdy začíná školka | vedoucí průvodce nebo vedení změní naplánovanou docházku | **neomluveno**, náhrada nevznikne, důvod jen když ho zná | platí |
 
-- Důvod je povinný a nemá předvolbu: nemoc, rodinné důvody, dovolená, jiné.
+- Důvod je u rodiče povinný a nemá předvolbu: nemoc, rodinné důvody, dovolená, jiné.
 - Dítě je **přítomné, dokud někdo nezapíše opak**. Kdo se neomluví, počítá se do obědů.
 - Omluva na víc dní se posuzuje **den po dni**: část dní může mít náhradu a část ne.
 - Budoucí omluvu může rodič zrušit nebo zkrátit. Náhrada za zrušený den zmizí a okno to řekne předem.
-- „Nevyřešeno" je pracovní stav, ne výtka rodině, průvodcům se proto píše „nepřišlo, nevyřešeno". „Neomluveno" je až u dnů, které už proběhly.
+- **Žádný mezistav „nevyřešeno" není.** Dítě má svou naplánovanou docházku (dopolední, odpolední, celodenní) a ta platí, dokud ji někdo nezmění na „neomluveno".
 
 ### Docházka
 
@@ -162,7 +160,7 @@ Vychází z průzkumu dnešního IS, neúplného. Oprav, prosím, co nesedí. U 
 | Délka lesní dopolední docházky | 8:00–13:00, **5 h** | do 13:30, **5,5 h**, mění to i výši náhrady |
 | Platnost náhrad | nastavení „počet dnů pro výpočet náhrad: **300**" | propadají **30. 6.** |
 | Plná třída | v den s plnou kapacitou nejde náhradu přidat | kapacita se u náhrad **nehlídá**, v ostré verzi musí |
-| Omluva po 20:00 | už jen „neomluveno" | rodič může do 8:30 nahlásit absenci, „omluveno" bez náhrady (návrh) |
+| Omluva po 20:00 | už jen „neomluveno" | stejně, „neomluveno"; rodič ho do 8:30 zadá sám i s důvodem |
 | Oprava docházky vedením | ano | jen čtení, v ostré verzi **má umět opravovat** |
 | Fialová ve vyúčtování | bez legendy, vždy u dne delšího, než má dítě v plánu | čerpaná náhrada (**ověřit**) |
 | Dny v týdnu | cena podle počtu dnů, děti nechodí nutně každý den | počet dnů má vliv jen na balík Maaty, v mřížce docházky chodí všichni pět dní |
@@ -266,12 +264,11 @@ Při každém nasazení připravit krátký popis, co je nového a co zmizelo.
 
 ### Na vedení
 
-1. **Blokuje krok 1:** rodič omlouvá do 20:00 předchozího dne. Smí po ní ještě ráno do 8:30 nahlásit, že dítě nepřijde (bez náhrady), nebo to po 20:00 řeší jen školka?
-2. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
-3. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené a pozdní absenci, celodenní den Maaty.
-4. **Blokuje krok 5:** adresa kuchyně, kdo objednávku pošle, když chybí člověk, který ji posílá, a jestli kuchyň přijetí potvrzuje.
-5. Kdo zapisuje porce za Jaatu a Maatu a kdo spravuje kulturní fond v jednotlivých školkách?
-6. MiniMaata je v dnešním IS zvlášť, v prototypu není. Má mít vlastní třídu?
+1. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
+2. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené absenci, celodenní den Maaty.
+3. **Blokuje krok 5:** adresa kuchyně, kdo objednávku pošle, když chybí člověk, který ji posílá, a jestli kuchyň přijetí potvrzuje.
+4. Kdo zapisuje porce za Jaatu a Maatu a kdo spravuje kulturní fond v jednotlivých školkách?
+5. MiniMaata je v dnešním IS zvlášť, v prototypu není. Má mít vlastní třídu?
 
 ### Na designérku
 

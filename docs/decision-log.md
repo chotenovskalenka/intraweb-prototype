@@ -2767,8 +2767,16 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
   mění rozpis průvodců, píše do třídnice. Nahrazuje dřívější „docházka vedení jen ke čtení". Prototyp je zatím beze změny, vedení v něm docházku a třídnici jen čte.
 - **Kulturní fond je běžný průvodce, který má navíc jen správu fondu** (designérka). Docházku nezapisuje, absence neuzavírá, jídelníček a údaje dětí nemění.
   Jídelníček zadává jen kuchyň, údaje dětí vedení. V prototypu hotovo (`smiZapisovat`, `smiJidelnicek` v `core.js`). Nahrazuje práva dřívější „hospodářky".
-- **Rodič omlouvá do 20:00 předchozího dne** (designérka). Dnešní docházku nezapisuje. Prototyp navíc nechává rodiče do 8:30 nahlásit, že dítě dnes nepřijde (bez náhrady);
-  jestli to má zůstat, je otevřené.
+
+## Po 20:00 neomluveno, bez mezistavu (27. 12. 2026)
+
+Rozhodla designérka. Nahrazuje „Pozdní omluvenka = omluveno" i uzavírání nevyřešené absence „omluveno bez náhrady" (10. 9. 2026).
+
+- **Do 20:00 předchozího dne** rodič omluví: omluveno, vznikne náhrada.
+- **Po 20:00 do 8:30** rodič může nahlásit, že dítě nepřijde, a napsat důvod: **neomluveno**, bez náhrady.
+- **Od 8:30**, kdy začíná školka, to zapisuje vedoucí průvodce (nebo vedení): změní dopolední/odpolední na **neomluveno**. Důvod je nepovinný.
+- **Stav „nepřišlo, nevyřešeno" se ruší.** Dítě má naplánovanou docházku, dokud ji někdo nezmění. Z přehledu vedení zmizel i s vysvětlivkou.
+- Testování ukázalo, že „Neomluveno" u pozdní omluvenky může rodič číst jako výtku. Appka to proto řekne předem v okně a u dne uvádí „Po termínu".
 
 ## Mezery převedené na tokeny (27. 12. 2026)
 

@@ -89,7 +89,7 @@ Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách. Ku
 
 - Průvodci **tykáme**, rodiči **vykáme**, vedení píšeme neosobně.
 - Systém je „IS", ne „intraweb". Role je „Kulturní fond", ne „hospodářka" (klíč `hospodarka` v prototypu je jen historický).
-- „Nepřišlo, nevyřešeno" je pracovní stav, ne výtka rodině.
+- Do 20:00 předchozího dne „omluveno", potom „neomluveno" s důvodem. Mezistav „nevyřešeno" neexistuje.
 - Datum „3. 6. 2026", čas „8:30". Tečka „·" se jako oddělovač nepoužívá.
 - Chyba se píše u pole a říká, co s tím.
 

@@ -383,7 +383,7 @@ flex kontejneru – a mimo něj se to obcházelo inline `width:100%` (6×). Odsu
   - **typ / kategorie → dvojtečka:** „Zdravotní informace: Po ránu kapky do očí…", „Nemoc: Zvracela v noci…"
   - **dvě věty nebo dva údaje → tečka:** „Přijdeme později – 9:30. Jdeme na kontrolu k zubaři."
   - **čas nebo upřesnění na konci → závorka:** „Rodinné důvody (7:15)", „Táňa (otevírá)"
-  - **dvojice štítek–hodnota nebo rozsah → pomlčka „ – "** (s mezerami): „Včera – Út 2. 6.", „nepřišlo – nevyřešeno"
+  - **dvojice štítek–hodnota nebo rozsah → pomlčka „ – "** (s mezerami): „Včera – Út 2. 6."
   - když už text pomlčku obsahuje, druhou nepřidávat; použít tečku nebo čárku.
   Platí pro texty v appkách i pro seed data; při převodu obrazovek do kódu se „ · " v šablonách
   a v `data.js` mění podle těchto pravidel (v kódu ho je zatím kolem 150 výskytů).

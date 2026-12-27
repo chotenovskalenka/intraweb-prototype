@@ -34,7 +34,7 @@ Rodičem odeslaná omluva nepřítomnosti dítěte na jeden nebo více dní.
 ### Stavy
 
 - **`vcas`** – omluvenka odeslána včas (před deadlinem prvního dne). Vznikly náhrady.
-- **`po-deadlinu`** – odeslána po deadlinu. Dítě je omluvené, ale náhrada nevznikla.
+- **`po-deadlinu`** – odeslána po deadlinu. Den je neomluvený (`NE`) s důvodem, náhrada nevznikla. Štítek „Neomluveno".
 - **`zrusena`** – rodič zrušil budoucí omluvenku. Docházka i vzniklé náhrady se vrátily.
 
 > Stav **„čeká na potvrzení"** z briefu (kap. 4) se v této fázi NEZAVÁDÍ – prototyp potvrzuje omluvenku okamžitě. Otevřená otázka pro flow průvodce/vedení (viz decision-log).
@@ -47,7 +47,7 @@ Omluvit lze do **20:00 předchozího dne** (`beforeDeadline(d)` v `data.js`; pra
 - omluva na **zítřek (4. 6.)** = včas (deadline dnes 20:00) → náhrada vznikne;
 - omluva na **pozdější dny** = včas.
 
-Omluvenka odeslaná po deadlinu **projde** (dítě je omluvené), jen bez náhrady.
+Po deadlinu rodič den už neomluví, jen nahlásí, že dítě nepřijde: zapíše se **neomluveno** s důvodem a bez náhrady (designérka 27. 12. 2026). Rozsah přes deadline založí dva záznamy.
 
 ### Přechody
 
@@ -57,7 +57,7 @@ Omluvenka odeslaná po deadlinu **projde** (dítě je omluvené), jen bez náhra
 vcas | po-deadlinu --zrušení (jen budoucí)--> zrusena
 ```
 
-Při zrušení: dny omluvenky se v kalendáři docházky vrátí (smaže se kód `OM`, platí `base`), a náhrady vzniklé z omluvenky se z pole `nahrady` odeberou.
+Při zrušení: dny omluvenky se v kalendáři docházky vrátí (smaže se kód `OM` nebo `NE`, platí `base`), a náhrady vzniklé z omluvenky se z pole `nahrady` odeberou.
 
 ### Propis do docházky
 
@@ -182,16 +182,12 @@ Tři cesty, jak absence vznikne:
 
 | Stav | Kdo a kdy | Náhrada |
 |---|---|---|
-| **omluveno rodičem** | rodič ve své appce, do **8:30** (začátek programu) | podle deadlinu 20:00 předchozího dne: včas → vznikne, po termínu → ne |
-| **nepřišlo – nevyřešeno** (`neomluveno`) | průvodce odškrtne dítě v soupisu – „není tu a zatím nevím proč" | – |
-| **omluveno vedoucí** (`guideExcuse`) | vedoucí průvodce nebo vedení uzavře nevyřešenou absenci; po 8:30 to je jediná cesta | **nikdy** |
+| **omluveno** (`parentExcuse.vcas`) | rodič do **20:00** předchozího dne | vznikne |
+| **neomluveno** (`parentExcuse`) | rodič po 20:00, nejpozději do **8:30** (začátek školky), důvod povinný | nevznikne |
+| **neomluveno** (`guideExcuse`) | vedoucí průvodce nebo vedení po 8:30 změní naplánovanou docházku, důvod nepovinný | nevznikne |
 
-**`neomluveno` je pracovní stav, ne verdikt o rodině.** Proto se v UI píše „nepřišlo –
-nevyřešeno", ne „absence bez omluvy". Uzavírá ho vedoucí výběrem důvodu ze stejného číselníku,
-jaký má rodič (nemoc, rodinné důvody, dovolená, jiné); **důvod je povinný** – „omluveno"
-bez důvodu by byla výmluva za rodinu, o které nic nevíme. Vrácení stavu na „přítomen" ruční
-omluvenku smaže.
+**Mezistav „nepřišlo – nevyřešeno" neexistuje** (designérka 27. 12. 2026). Dítě má naplánovanou docházku a ta platí,
+dokud ji někdo nezmění. Vrácení na „přítomen" zápis vedoucí smaže.
 
-Ruční omluvenka nese autora a čas (`{by,time,reason,pozn}`) – je to podklad
-k tomu, proč za tento den nevznikla náhrada.
+Zápis nese autora a čas (`{by,time,reason,pozn}`) – je podkladem k tomu, proč za ten den nevznikla náhrada.
 
