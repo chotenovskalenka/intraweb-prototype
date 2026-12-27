@@ -7,7 +7,8 @@ const TODAYD=3;                    // St 3. 6. 2026 – shodný simulovaný čas
 /* Sesterské školky: obsazenost/kapacita a třídy/skupiny. Vhaaji sedí s průvodcovskou
    appkou (25 dětí). Názvy převzaty z reálného intrawebu – viz decision-log, revize dle
    reality. Kouzlo lesa je samostatná školka (ne třída Jaaty). Školka s jednou skupinou
-   má jednu třídu pojmenovanou po sobě (obsazenost se všude odvozuje z pole tříd). */
+   má jednu třídu pojmenovanou po sobě (obsazenost se všude odvozuje z pole tříd).
+   Pořadí platí všude ve vedení; Kouzlo lesa je poslední (cizí školka). */
 const SKOLKY=[
   {id:'vhaaji',nazev:'Vhaaji',kapacita:28,tridy:[
     {n:'Vhaaji',obs:13,kap:14},
@@ -16,12 +17,12 @@ const SKOLKY=[
   {id:'jaata',nazev:'Jaata',kapacita:12,tridy:[
     {n:'Jaata',obs:12,kap:12},
   ]},
-  {id:'kouzlo',nazev:'Kouzlo lesa',kapacita:14,tridy:[
-    {n:'Kouzlo lesa',obs:12,kap:14},
-  ]},
   {id:'maata',nazev:'Maata',kapacita:20,tridy:[
     {n:'Modrá třída',obs:9,kap:10},
     {n:'Zelená třída',obs:7,kap:10},
+  ]},
+  {id:'kouzlo',nazev:'Kouzlo lesa',kapacita:14,tridy:[
+    {n:'Kouzlo lesa',obs:12,kap:14},
   ]},
 ];
 const obsazeno=s=>s.tridy.reduce((n,t)=>n+t.obs,0);
@@ -155,7 +156,7 @@ let ZAPISY=[
 // platná pravidla školek (NAHR_PRAVIDLA) jsou v scripts/skoly.js – společně s rodičovskou appkou
 const NAHR_PAUSAL={D:30,O:80,C:100};          // Terčin návrh – pro náhled ve všech školkách
 const REZIM_LAB={D:'dopolední',O:'odpolední',C:'celodenní'};
-const REZIM_H={D:5,O:7,C:9};                  // délka dne v hodinách (do 13 / 15 / 17)
+const REZIM_H={D:5,O:7,C:9};                  // jen pro rozložení ukázkových dat; skutečná délka dne je dochCasy(školka).h
 const NAHR_EXP='30. 6. 2026', NAHR_DNU_DO_EXP=27;
 const NAHRADY_DETI=(()=>{
   const JM=['Adam','Bára','Cyril','Dora','Ema','Filip','Gréta','Hugo','Ida','Jonáš','Kája','Lukáš','Mia','Nela','Ondra','Pavla','Quido','Rozálie','Sam','Táňa','Vojta','Zoe','Matyáš','Anička','Šimon','Julie','Kryštof','Ela','Tadeáš','Viki'];
@@ -296,8 +297,9 @@ const DOCH_CHYBI={
   maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30',true]],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15',true]]},
 };
 const DOCH_PRUVODCI={vhaaji:{1:['Táňa','Darča','Míša'],2:['Táňa','Gabča'],3:['Táňa','Darča','Honza','Míša']},jaata:2,kouzlo:2,maata:3};   // jména máme jen ve Vhaaji
-// celodenní docházka je do 17:00 jen v úterý, jinak do 15:00
-const dochDo=(c,d)=>c.rezim==='D'?'13:00':c.rezim==='C'&&wd(d)===1?'17:00':'15:00';
+// režim platný ten den: celodenní je jen v úterý, jinak odpolední – stejně jako u průvodců a rodičů
+const dochKod=(c,d)=>c.rezim==='C'&&wd(d)!==1?'O':c.rezim;
+const dochDo=(c,d)=>dochCasy(c.skolka)[dochKod(c,d)];
 function dochazkaDne(sk,d){
   const chybi=DOCH_CHYBI[sk][d], poradi={ne:0,om:1,ok:2};
   const deti=NAHRADY_DETI.filter(c=>c.skolka===sk).map(c=>{const x=chybi.find(r=>r[0]===c.n+' '+c.sur);

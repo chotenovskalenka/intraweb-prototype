@@ -28,7 +28,7 @@ function nhList(){
     .filter(c=>!nhJenMinus||zbyva(c)<0)
     .filter(c=>!nhJenBez||c.cerpanoH===0)
     .filter(c=>!nhQuery||norm(c.n+' '+c.sur).includes(norm(nhQuery)))
-    .sort((a,b)=>{const v={dite:x=>x.sur+x.n,skolka:x=>x.skN+x.trida,pripsano:x=>pripsano(x),cerpano:x=>x.cerpanoH,zbyva:x=>zbyva(x)}[nhSort];
+    .sort((a,b)=>{const v={dite:x=>x.sur+x.n,skolka:x=>SKOLKY.findIndex(s=>s.id===x.skolka)+x.trida,pripsano:x=>pripsano(x),cerpano:x=>x.cerpanoH,zbyva:x=>zbyva(x)}[nhSort];
       const A=v(a),B=v(b);return (typeof A==='string'?A.localeCompare(B,'cs'):A-B)*nhDir;});
 }
 function renderNahrady(){
@@ -75,7 +75,7 @@ function renderNahrady(){
 function renderNahradaDite(c){
   const pr=NAHR_PRAVIDLA[c.skolka], z=pripsanoPlatne(c)-c.cerpanoH;
   let h=`<button class="back" onclick="closeNahrada()">← Zpět na náhrady</button>`;
-  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka (${REZIM_H[c.rezim]} h denně)</div></div>`
+  h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka (${dochCasy(c.skolka).h[c.rezim].toLocaleString('cs-CZ')} h denně)</div></div>`
     +`<div class="nh-dz"><span>Zbývá</span><b class="${z<0?'nh-minus':''}">${fmtHod(z)} h</b></div></div>`;
   // výpočet napsaný slovy – ať se dá zkontrolovat proti Radčině tabulce
   h+=`<div class="tile"><div class="ch">Jak se to spočítalo</div>`

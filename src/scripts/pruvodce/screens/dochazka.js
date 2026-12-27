@@ -29,9 +29,9 @@ const CTX={rano:['Kdo dnes přišel',''],
   vyprava:['Na výpravě',''],
   obed:['Oběd – všichni',''],
   spi:['Spáči v maringotce','Zaškrtnuté dítě je ve školce. Odškrtnutím ho zapíšeš jako absenci – zaškrtnutím ho vrátíš zpět.'],
-  poobede:['Dopolední docházka','Tyhle děti odcházejí po obědě.'],
-  celodenni:['Celodenní docházka','Úterní dlouhý den – tyhle děti zůstávají až do 17:00.'],
-  odpoledni:['Odpolední docházka','Tyhle děti zůstávají i odpoledne (do 15:00).'],
+  poobede:['Dopolední docházka',`Tyhle děti odcházejí po obědě (do ${dochCasy(SKOLA.id).D}).`],
+  celodenni:['Celodenní docházka',`Úterní dlouhý den – tyhle děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
+  odpoledni:['Odpolední docházka',`Tyhle děti zůstávají i odpoledne (do ${dochCasy(SKOLA.id).O}).`],
   neprit:['Absence','']};
 function counts(){const o={};TABS_BY().forEach(([k])=>o[k]=data.filter(c=>inTab(c,k)).length);o.pres=data.filter(here).length;return o;}
 /* Jeden štítek režimu na řádek, vždy podle KÓDU DNE (ne přihlášeného plánu): celodenní plán je
