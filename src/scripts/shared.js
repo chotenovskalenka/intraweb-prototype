@@ -22,7 +22,7 @@ window.klav=(e,el)=>{
   e.preventDefault();const k=el.getAttribute('onclick');el.click();
   if(document.activeElement&&document.activeElement!==document.body)return;
   const okno=document.querySelector('#modalRoot > *'), kde=okno||document.getElementById('content');
-  const c=[...kde.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===k)||(okno&&okno.querySelector('button,select,input'));
+  const c=[...kde.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===k)||(okno?okno.querySelector('button,select,input'):kde.querySelector('.back'));
   if(c)c.focus({preventScroll:!okno});
 };
 const fmt=t=>t?t.replace(/^0(\d:)/,'$1'):t;
