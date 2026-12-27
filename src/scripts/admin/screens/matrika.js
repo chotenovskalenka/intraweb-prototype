@@ -2,7 +2,7 @@
    Terka: výkazy pro MŠMT 4× ročně „mě štvou"; údaje o dítěti na třech místech; přihláška
    je papírová a přepisuje se; nápad „rodiče vyplní dotazník a rovnou se to přepíše".
    Správa uživatelských účtů (525 řádků, hesla, blokace) sem nepatří – to je Patova administrace. */
-let mtSkolka='vse', mtPre=false, mtAl=false, mtNekompl=false, mtQuery='', mtOpen=null, mtPozvano=new Set();
+let mtSkolka='vse', mtPre=false, mtAl=false, mtNekompl=false, mtQuery='', mtOpen=null, mtZpet=null, mtPozvano=new Set();
 function mtList(){
   return NAHRADY_DETI.filter(c=>mtSkolka==='vse'||c.skolka===mtSkolka)
     .filter(c=>!mtPre||c.predskolak).filter(c=>!mtAl||c.alergie).filter(c=>!mtNekompl||matrikaChybi(c).length)
@@ -39,7 +39,7 @@ function renderMatrika(){
 function renderMatrikaDite(c){
   const ch=matrikaChybi(c), z=pripsanoPlatne(c)-c.cerpanoH, dluh=FAKTURY.filter(f=>f.ditId===c.id).reduce((s,f)=>s+kZaplate(f),0);
   const row=(k,v)=>`<div class="np"><span>${k}</span><b>${v||'<span class="nh-minus">chybí</span>'}</b></div>`;
-  let h=`<button class="back" onclick="mtOpen=null;render()">← Zpět na děti</button>`;
+  let h=`<button class="back" onclick="mtZavrit()">← ${mtZpet?'Zpět na docházku':'Zpět na děti'}</button>`;
   h+=`<div class="nh-dh"><div><div class="pname">${c.n} ${c.sur}</div><div class="pfull">${skolkaZn(c.skN)}${c.trida!==c.skN?', '+c.trida:''}, ${REZIM_LAB[c.rezim]} docházka${c.predskolak?', předškolák':''}</div></div>`
     +`<div>${ch.length?`<span class="bdg part">chybí ${ch.length} ${ch.length===1?'údaj':'údaje'}</span>`:'<span class="bdg ok">matrika kompletní</span>'}</div></div>`;
   h+=`<div class="nh-2">`;
@@ -56,7 +56,8 @@ function renderMatrikaDite(c){
 }
 window.setMt=(k,v)=>{({mtPre:()=>mtPre=v,mtAl:()=>mtAl=v,mtNekompl:()=>mtNekompl=v})[k]();render();};
 window.onMtSearch=v=>{mtQuery=v;renderKeepFocus();};
-window.openMt=id=>{mtOpen=id;render();window.scrollTo(0,0);};
+window.mtZavrit=()=>{const z=mtZpet;mtOpen=null;mtZpet=null;z?z():render();};
+window.openMt=id=>{mtOpen=id;mtZpet=null;render();window.scrollTo(0,0);};
 /* Terčin nápad: rodiče vyplní dotazník a údaje se rovnou přepíšou. V rodičovské appce by se
    rodině objevil formulář jen s chybějícími poli; tady se jen eviduje, že pozvánka odešla. */
 window.mtPozvat=id=>{const cil=id?[NAHRADY_DETI.find(c=>c.id===id)]:NAHRADY_DETI.filter(c=>(mtSkolka==='vse'||c.skolka===mtSkolka)&&matrikaChybi(c).length);

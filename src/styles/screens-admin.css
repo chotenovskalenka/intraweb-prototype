@@ -367,7 +367,7 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 }
 @media print{.li-tile{break-inside:auto!important}.va-panel,.nh-sum,.dtab-wrap{box-shadow:none}}
 /* tabulka jen tam, kde se vejde celá; v užším okně karty, ať stav neskončí za okrajem */
-@media (min-width:900px) and (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
+@media (max-width:1239px){.dtab-wrap{display:none}.nh-cards{display:block}}
 @media (min-width:1240px) and (max-width:1359px){.dtab-wrap .dtab td{padding:11px 9px}.dtab-wrap .dtab thead th>button,.dtab-wrap .dtab thead th>span{padding:0 9px}}
 /* vysvětlivka u ikonky „i"; dotyková plocha 44 px přes ::before, bublina se drží ve sloupci školky */
 .va-r:has(.va-tip){position:relative}
@@ -375,3 +375,12 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 .va-tip button::before{content:"";position:absolute;inset:-14px}
 .va-tip-t{position:absolute;left:0;top:calc(100% + 6px);z-index:10;width:max-content;max-width:min(260px,100%);padding:10px 12px;border-radius:var(--radius-md);background:var(--color-primary-strong);color:var(--color-on-primary);font-size:var(--text-note);line-height:var(--leading-normal);opacity:0;visibility:hidden;transition:opacity .12s}
 .va-tip button:is(:hover,:focus)+.va-tip-t,.va-tip-t:hover{opacity:1;visibility:visible}
+/* pata sloupce školky na přehledu: odkaz na detail docházky */
+.va-sk .cardlink{display:flex;justify-content:space-between;width:calc(100% + 36px);min-height:48px;margin:auto -18px -18px;padding:12px 18px;border:none;border-top:1px solid var(--color-border);border-radius:0;background:none}
+.va-sk .cardlink:hover{background:var(--wash-primary);text-decoration:none}
+.va-sk .va-kap{margin-bottom:16px}
+.va-sk:first-child .cardlink{border-bottom-left-radius:var(--radius-card)}
+.va-sk:last-child .cardlink{border-bottom-right-radius:var(--radius-card)}
+.nh-n.ds-warn{color:var(--state-warn-ink)}
+@media (max-width:1179px){.va-sk:first-child .cardlink{border-radius:0}.va-sk:nth-child(3) .cardlink{border-bottom-left-radius:var(--radius-card)}}
+@media (max-width:480px){.va-sk:nth-child(3) .cardlink{border-radius:0}.va-sk:last-child .cardlink{border-radius:0 0 var(--radius-card) var(--radius-card)}}

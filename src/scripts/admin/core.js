@@ -33,6 +33,7 @@ function renderSidebar(){
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.
 const TOPACT={
+  prehled:()=>vaSkolka?vaHlavicka():'',
   aktuality:()=>akView==='new'?'':`<button class="btn-primary" onclick="akNew()">+ Nová novinka</button>`,
   porady:()=>poHlavicka(),
   tridnice:()=>traHlavicka(),
@@ -41,7 +42,7 @@ const TOPACT={
   deti:()=>mtOpen?'':`<button class="btn-primary" onclick="exportMsmt()">Export pro MŠMT</button>`,
 };
 function render(){
-  document.getElementById('ttl').textContent=section==='prehled'?'Středa 3. 6. 2026'
+  document.getElementById('ttl').textContent=section==='prehled'?(vaSkolka?'Docházka '+SKOLKY.find(s=>s.id===vaSkolka).nazev:'Středa 3. 6. 2026')
     :section==='aktuality'&&akView==='new'?(akEditId?'Upravit novinku':'Nová novinka'):section==='porady'&&poNew?'Nový zápis':TITLES[section];   // přehled má v nadpisu datum jako ostatní appky
   document.getElementById('topact').innerHTML=TOPACT[section]?TOPACT[section]():'';
   renderSidebar();
@@ -50,6 +51,6 @@ function render(){
 window.go=s=>{
   // filtry zapnuté proklikem platí jen do odchodu ze sekce, příště se otevře celá
   if(s!==section){if(section==='nahrady')nhJenMinus=false;if(section==='deti')mtNekompl=false;if(section==='platby'){plQuery='';plStav='vse';plSel.clear();}}
-  section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti')mtOpen=null;if(s!=='tridnice')traDetail=null;render();};
+  section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti'){mtOpen=null;mtZpet=null;}vaSkolka=null;if(s!=='tridnice')traDetail=null;render();};
 
 render();

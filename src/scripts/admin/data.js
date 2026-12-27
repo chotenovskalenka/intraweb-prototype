@@ -57,15 +57,6 @@ const UPOZORNENI=[
   {typ:'system',text:'Záloha dat proběhla v pořádku (3. 6. 04:00)',skolka:''},
 ];
 
-/* Dnes ve školkách – Terčin „dohled" (draft-admin 4.1). Vhaaji sedí s průvodcovskou appkou
-   (25 dětí, dnes 21 ve školce, 4 průvodci), ostatní s přehledem kuchyně (KUCH_SKOLKY). */
-const DNES_SKOLKY={
-  vhaaji:{pritomno:21,omluveno:3,nevyreseno:1,pruvodci:4},
-  jaata:{pritomno:10,omluveno:2,nevyreseno:0,pruvodci:2},
-  kouzlo:{pritomno:10,omluveno:1,nevyreseno:1,pruvodci:2},
-  maata:{pritomno:15,omluveno:1,nevyreseno:0,pruvodci:3},
-};
-
 /* Aktuality (Flow 4). Stavy: koncept / naplanovana / odeslana / archivovana.
    `naplanovana` jen v seed datech – plánování odeslání se nedělá (viz decision-log).
    `recip` = mapa skolkaId → {all:bool, tridy:[názvy tříd]}; příjemci jsou POVINNÍ pro odeslání.
@@ -290,3 +281,28 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
     cerp:[{datum:'15. 5. 2026',typ:'utery',h:1.4,popis:'úterní docházka do 17:00',kdo:'vedoucí průvodce',obs:'12/14'}]});
 })();
 const matrikaChybi=c=>MATRIKA_POLE.filter(([k])=>Array.isArray(c[k])?!c[k].length:!c[k]).map(([,l])=>l);
+
+/* Docházka po dnech (1.–3. 6., jen čtení). Zapisuje se jen, kdo chybí; ostatní jsou ve školce. Z téhož seznamu
+   se počítají i čísla na přehledu. Vhaaji sedí s průvodcovskou appkou (dnes 21 z 25, 4 průvodci), ostatní počty
+   s přehledem kuchyně (KUCH_SKOLKY). Omluva po 20:00 předchozího dne = bez náhrady.
+   [jméno, stav om/ne, důvod, kdy a kdo omluvil, včas] */
+const DOCH_CHYBI={
+  vhaaji:{1:[],2:[['Eliška Dvořáková','om','nemoc','rodič, 2. 6. v 6:50',false]],
+    3:[['Vilém Růžička','ne'],['Róza Veselá','om','nemoc','rodič, dnes v 6:40',false],['Tonička Procházková','om','rodinné důvody','rodič, dnes v 7:15',false],['Linda Kolářová','om','nemoc','Táňa, dnes v 9:10',false]]},
+  jaata:{1:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],2:[['Dora Černá','om','nemoc','rodič, 31. 5. v 19:05',true]],
+    3:[['Kryštof Růžička','om','rodinné důvody','rodič, 1. 6. v 20:30',true],['Ida Doležalová','om','nemoc','rodič, dnes v 7:20',false]]},
+  kouzlo:{1:[['Quido Dvořák','om','nemoc','rodič, 31. 5. v 17:40',true]],2:[],
+    3:[['Lukáš Pospíšil','ne'],['Pavla Hájková','om','nemoc','rodič, 2. 6. v 18:10',true]]},
+  maata:{1:[],2:[['Sam Němec','om','jiné','rodič, 1. 6. v 16:30',true]],3:[['Gréta Pospíšilová','om','nemoc','rodič, 2. 6. v 19:15',true]]},
+};
+const DOCH_PRUVODCI={vhaaji:{1:['Táňa','Darča','Míša'],2:['Táňa','Gabča'],3:['Táňa','Darča','Honza','Míša']},jaata:2,kouzlo:2,maata:3};   // jména máme jen ve Vhaaji
+// celodenní docházka je do 17:00 jen v úterý, jinak do 15:00
+const dochDo=(c,d)=>c.rezim==='D'?'13:00':c.rezim==='C'&&wd(d)===1?'17:00':'15:00';
+function dochazkaDne(sk,d){
+  const chybi=DOCH_CHYBI[sk][d], poradi={ne:0,om:1,ok:2};
+  const deti=NAHRADY_DETI.filter(c=>c.skolka===sk).map(c=>{const x=chybi.find(r=>r[0]===c.n+' '+c.sur);
+      return {c,stav:x?x[1]:'ok',duvod:x&&x[2],kdy:x&&x[3],vcas:x&&x[4]};})
+    .sort((a,b)=>poradi[a.stav]-poradi[b.stav]||(a.c.sur+a.c.n).localeCompare(b.c.sur+b.c.n,'cs'));
+  const n=s=>deti.filter(x=>x.stav===s).length, pr=DOCH_PRUVODCI[sk];
+  return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:pr[d]?pr[d].length:pr,jmena:pr[d]||[]};
+}
