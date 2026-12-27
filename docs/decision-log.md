@@ -2602,8 +2602,8 @@ pozadí, název a logo**. Tím padá dřívější záměr, že ostatní školky
 přebarvená malba u ostatních neplatí. Písmo zůstává společné. Jaata je hotová, Maata následuje.
 
 - **Jaata vychází z jaata.cz:** krémové pozadí (čistá bílá je nepříjemná na oči), v hlavičce ovčí vlna
-  s barevnými chomáčky, která se dole rozplyne, velká plstěná panenka za kartami, jiná v každém ročním
-  období, a obrázky z volné vlny. Zavrženo: rouno s kudrlinami, visící třásně, příliš dokonalé figurky.
+  s barevnými chomáčky, která se dole rozplyne, velká plstěná panenka, jiná v každém ročním
+  období (leží nakloněná na vlně v pozadí, karty jdou přes ni), a obrázky z volné vlny. Zavrženo: rouno s kudrlinami, visící třásně, příliš dokonalé figurky.
 - **Barvy z loga** místo modrofialové: tyrkysová tlačítka, zelené odkazy, malinová počítadla.
 - **Před zveřejněním ověřit:** obrázky jsou vygenerované podle figurek na webu Jaaty, je potřeba její
   souhlas; logo se čte z jejího webu, je potřeba původní soubor.

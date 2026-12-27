@@ -418,7 +418,7 @@ dítěte, kulturní fond a CSV exporty.
   název, logo, kontakty a pravidlo náhrad (`scripts/skoly.js`).
 - **Nemění se:** písmo, mezery, rozložení a význam stavových barev.
 - **Akvarel a linoryt patří jen Vhaaji.** Maata má zatím přebarvený akvarel (`skolky-pozadi.css`), vlastní vzhled ji čeká.
-- **Jaata:** krémová plocha, ovčí vlna v hlavičce (`jaata-vlna.css`), panenka podle ročního období za kartami
+- **Jaata:** krémová plocha, ovčí vlna v hlavičce (`jaata-vlna.css`), panenka podle ročního období velká, nakloněná, leží na vlně v pozadí a karty jdou přes ni
   (náhled `?obdobi=jaro|leto|podzim|zima`), chomáčky jako odrážky. Obrázky mají být volné a nedokonalé.
   Barvy z loga: zelená odkazy a výběr, tyrkysová `--color-action` hlavní tlačítka, malinová `--color-pop` / `--tint-pop` počítadla.
 - Světlá značková plocha je `--tint-brand`; `--tint-green` patří stavu „přítomni" a je společná.

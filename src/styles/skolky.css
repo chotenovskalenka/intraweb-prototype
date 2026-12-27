@@ -49,9 +49,9 @@ html[data-skolka="jaata"]{
 }
 html[data-skolka="jaata"] .dh-t{color:var(--color-text)}
 /* vlna přes horní okraj; konce se rozplynou do pozadí, takže je nic neuřízne */
-html[data-skolka="jaata"] .screen::before{height:155px;opacity:1;
-  background:var(--rouno) center top/860px auto no-repeat;
-  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+html[data-skolka="jaata"] .screen::before{height:250px;opacity:1;
+  background:var(--rouno) center top/980px auto no-repeat;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 html[data-skolka="jaata"] .screen::after{display:none}
 html[data-skolka="jaata"] .drawer .dh{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
 html[data-skolka="jaata"] .brand-mark{width:74px;height:auto}
@@ -60,23 +60,26 @@ html[data-skolka="jaata"] .brand-mark{width:74px;height:auto}
 .tile>.kresba-k.foto{top:-26px}
 html[data-skolka="jaata"] .tile.has-kresba>.ch{padding-right:96px;min-height:34px}
 .c-head .c-bird.foto{height:auto}
-/* panenka je hlavní motiv: velká a v pozadí, karty jdou přes ni (lišta proto nesmí tvořit vlastní vrstvu) */
+/* panenka je hlavní motiv: velká, nakloněná a s měkkým stínem leží na vlně v pozadí. Karty jdou přes ni a v mezerách
+   mezi nimi je vidět dál, neořezávat (lišta proto nesmí tvořit vlastní vrstvu). Určuje se výškou, období mají různý poměr stran. */
 html[data-skolka="jaata"]{--surface-card:var(--color-surface)}   /* neprůhledné, ať panenka pod kartou neprosvítá */
+html[data-skolka="jaata"] .screen{overflow-x:clip}   /* roh nakloněné panenky nesmí roztáhnout stránku do strany */
 html[data-skolka="jaata"] .screen:has(.c-head) .scroll>.topbar{z-index:auto}
 html[data-skolka="jaata"] .topbar:has(.c-head)>.kidsel{position:relative;z-index:3}
 html[data-skolka="jaata"] .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 140px)}
-html[data-skolka="jaata"] .c-head .c-bird{width:190px;right:-14px;z-index:0;pointer-events:none}
+html[data-skolka="jaata"] .c-head .c-bird{width:auto;height:192px;top:14px;right:-8px;z-index:0;pointer-events:none;
+  transform:rotate(12deg);filter:drop-shadow(0 1px 1px rgba(70,48,20,.30)) drop-shadow(-3px 6px 7px rgba(70,48,20,.30))}
+html[data-skolka="jaata"] .p-head .c-bird{height:192px;top:62px}
+@media (max-width:379px){   /* úzký mobil: vlasy nesmí zasahovat do data */
+  html[data-skolka="jaata"] .c-head:not(.p-head) .c-bird{top:34px}
+}
 html[data-skolka="jaata"] .c-head .c-lines li .kresba{width:20px;height:20px;margin-top:1px;background-position:center!important;background-size:contain!important}
 @media (min-width:900px){
-  html[data-skolka="jaata"] .screen::before{height:215px;background-size:max(1400px,100%) auto}
-  html[data-skolka="jaata"] .screen:has(.c-head):not(:has(.p-head))::before{height:185px}   /* průvodci: karta začíná výš */
-  html[data-skolka="jaata"] .c-head .c-bird{width:clamp(270px,23vw,330px);top:4px;right:6px}
+  html[data-skolka="jaata"] .screen::before{height:330px;background-size:max(1400px,100%) auto}
+  html[data-skolka="jaata"] .c-head .c-bird{height:286px;top:4px;right:22px}
+  html[data-skolka="jaata"] .scroll>.topbar:has(.c-head){min-height:178px;align-content:center;align-items:center}   /* u průvodců by jinak karta zakryla půl panenky */
   html[data-skolka="jaata"] .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
   html[data-skolka="jaata"] .c-head .c-lines li .kresba{width:26px;height:26px;margin-top:-1px}
-}
-/* rodič má pod hlavičkou nízkou kartu: cípy šatů by vykukovaly v mezeře pod ní */
-@media (min-width:900px) and (max-width:1380px){
-  html[data-skolka="jaata"] .p-head .c-bird{clip-path:inset(0 0 calc(100% - 255px) 0)}
 }
 /* na vlně by drobný zelený popisek neměl dost kontrastu */
 html[data-skolka="jaata"] .burger-lb{color:var(--color-text)}
