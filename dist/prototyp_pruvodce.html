@@ -2868,7 +2868,6 @@ function shiftProDen(d){const i=SHIFT_TYDNY.findIndex(t=>t.m===6&&d>=t.od&&d<=t.
 function shiftLabel(t){return `${t.od}.–${t.do}. ${t.m}.`;}
 let uspavaToday=1;
 const OFFREASONS=['nemoc','málo dětí','volno','dovolená'];
-const PLANY=['celodenní','dopolední','odpolední'];   // režimy docházky dítěte
 /* Měsíce školního roku pro výběr „kdy se čerpalo" – ať se datum nepíše pokaždé jinak
    („červen 2026" vs „6/2026"). Vychází z TEMA_MESICE (září 2025 → červen 2026). */
 const MESICE_ROKU=TEMA_MESICE.map(t=>MONTHS[t.m-1]+' '+t.y);
@@ -3784,7 +3783,7 @@ window.setGuideReason=(i,v)=>{if(!smiZapisovat())return;const c=data[i];
   if(!v&&omlCeka===i)return;
   omlCeka=-1;
   if(!v){delete c.guideExcuse;c.status='neomluveno';render();return;}
-  c.guideExcuse={by:role==='hospodarka'?ja().n:'Táňa',time:TEDCAS,reason:v,pozn:(c.guideExcuse&&c.guideExcuse.pozn)||''};
+  c.guideExcuse={by:'Táňa',time:TEDCAS,reason:v,pozn:(c.guideExcuse&&c.guideExcuse.pozn)||''};
   c.status='omluveno';render();showToast(`${kratke(c)} → omluveno bez náhrady`);};
 window.setGuidePozn=(i,v)=>{const c=data[i];if(c.guideExcuse)c.guideExcuse.pozn=v;};
 window.onWSearch=v=>{wquery=v;renderKeepFocus();};
@@ -4718,24 +4717,15 @@ function renderDeti(){
 function renderDite(i){
   const c=data[i];
   let h='';   // zpět a jméno jsou v hlavičce (detiHlavicka)
-  // Kmenová data dítěte mění jen průvodce s právy hospodářky; ostatní je vidí ke čtení.
+  // Kmenová data dítěte mění vedení v matrice (docházku i vedoucí v Docházce), tady jsou ke čtení.
   h+=`<div class="tile"><div class="ch">Přehled</div>`;
-  if(jeHospodar()){
-    h+=`<label class="pl">Režim docházky</label><div class="pchips">`+
-       PLANY.map(o=>`<button class="${c.plan===o?'on':''}" onclick="setDitePlan(${i},'${o}')">${o}</button>`).join('')+`</div>`+
-       `<label class="pl">Alergie</label><input class="pin" value="${esc(c.alergie||'')}" oninput="setDiteF(${i},'alergie',this.value)" placeholder="žádné">`+
-       `<label class="pl">Narozeniny</label><input class="pin" value="${esc(c.nar)}" oninput="setDiteF(${i},'nar',this.value)" placeholder="D. M. RRRR">`+
-       `<div class="np" style="margin-top:var(--space-sm)"><span>Předškolák</span><button class="tgl ${c.predskolak?'on':''}" role="switch" aria-checked="${c.predskolak}" onclick="togDitePre(${i})">${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</button></div>`+
-       `<button class="btn-primary btn-block" style="margin-top:var(--space-md)" onclick="showToast('Uloženo ✓')">Uložit údaje</button>`;
-  }else{
-    h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
-       `<div class="np"><span>Věk</span><b>${c.vek} let</b></div>`+
-       `<div class="np"><span>Režim docházky</span><b>${c.plan}</b></div>`+
-       `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</b></div>`+
-       `<div class="np"><span>Alergie</span><b>${c.alergie||'žádné'}</b></div>`;
-  }
+  h+=`<div class="np"><span>Narozeniny</span><b>${c.nar}</b></div>`+
+     `<div class="np"><span>Věk</span><b>${c.vek} let</b></div>`+
+     `<div class="np"><span>Režim docházky</span><b>${c.plan}</b></div>`+
+     `<div class="np"><span>Předškolák</span><b>${c.predskolak?'ano, nástup do ZŠ 2026':'ne'}</b></div>`+
+     `<div class="np"><span>Alergie</span><b>${c.alergie||'žádné'}</b></div>`;
   h+=`</div>`;
-  // zůstatek fondu je věc hospodářky – řadový průvodce ho v profilu nevidí
+  // zůstatek fondu je věc role Kulturní fond – řadový průvodce ho v profilu nevidí
   if(jeHospodar())h+=`<div class="tile"><div class="ch">Kulturní fond</div><div class="np"><span>Zůstatek</span><b style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary)'}">${c.fond.toLocaleString('cs-CZ')} Kč</b></div>`+c.fondLog.slice(0,4).map(l=>`<div class="np" style="font-size:13px"><span style="color:var(--color-text-muted)">${esc(l.name)} (${l.date})</span><b style="font-weight:500;color:var(--color-text-muted)">−${l.amt} Kč</b></div>`).join('')+`</div>`;
   const ps=parentsFor(c);
   h+=`<div class="tile"><div class="ch">Rodiče</div>`+ps.map((p,k)=>`<div class="dite-rod"><div><b>${p.name}</b> (${p.role.toLowerCase()})</div><div class="contact"><a class="cbtn" href="tel:${p.phone.replace(/ /g,'')}">${p.phone}</a><a class="cbtn" href="mailto:${p.email}">${p.email}</a></div></div>`).join('')+`</div>`;
@@ -4824,9 +4814,6 @@ window.stahniZaznam=(i,k)=>{const c=data[i],r=zaznamyFor(i)[k];if(!r)return;
   const nazev=`${r.nazev} – ${full(c)} (${r.datum})`;
   downloadBlob(dlName(nazev)+'.pdf',makePDF(nazev),'application/pdf');
   showToast('Stahuji '+r.nazev+' ✓');};
-window.setDitePlan=(i,v)=>{data[i].plan=v;render();};
-window.setDiteF=(i,f,v)=>{data[i][f]=v;};   // bez render() – kurzor v poli musí zůstat
-window.togDitePre=i=>{data[i].predskolak=!data[i].predskolak;render();};
 window.setDetiF=f=>{detiFilter=f;render();};
 window.onDetiSearch=v=>{detiQuery=v;renderKeepFocus();};
 // celý rok poznámek z třídnice v profilu (index dítěte, nebo -1 = zabaleno)
@@ -4925,7 +4912,7 @@ function renderFondChild(i){
   h+=`<div class="fond-detail">`;
   h+=`<div class="tile"><div class="ch">Zůstatek</div><div class="fond-big" style="color:${c.fond<300?'var(--color-danger)':'var(--color-primary-strong)'}">${c.fond.toLocaleString('cs-CZ')} Kč</div><div class="note2">Fond je veden per dítě. Po akci se strhne jen dětem, které ten den přišly a šly na akci.</div></div>`;
   // Zpětná oprava: dítě nakonec na akci nešlo, nebo se odečetlo omylem. Vrací jen tomuhle
-  // dítěti; hromadné čerpání zůstává ostatním. Smí to průvodce s právy hospodářky.
+  // dítěti; hromadné čerpání zůstává ostatním. Smí to jen role Kulturní fond.
   h+=`<div class="tile"><div class="ch">Historie čerpání</div>`+
     (c.fondLog&&c.fondLog.length
       ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
@@ -5042,13 +5029,13 @@ function tydenSkolky(ti){
 
 /* Hlavička: úpravy v řádku nadpisu, jako u Docházky a Třídnice. Čtení nemá listování – ukazuje
    pět dnů od dneška, minulost průvodce nezajímá (designérka 28. 10. 2026). Listování týdny je jen
-   v úpravách: kuchyň a hospodářka zadávají dopředu a svačinářka plánuje z toho, co bylo. */
+   v úpravách: kuchyň zadává dopředu a svačinářka plánuje z toho, co bylo. */
 function jidHlavicka(){
   /* odkaz na alergie nahoře vpravo vedle Upravit (designérka 29. 10. 2026; dřív pod jídlem);
      kuchyň Děti nevidí – alergie na výdej má na svém přehledu */
   const alg=role==='kuchyn'?`<button class="cardlink jid-kdo" onclick="go('prehled')">Alergie na výdej jsou na přehledu ›</button>`
     :`<button class="cardlink jid-kdo" onclick="goAlergici()">Kdo má jakou alergii ›</button>`;
-  // jídelníček zadává kuchyň a hospodářka; ostatní ho jen čtou
+  // jídelníček zadává kuchyň; ostatní ho jen čtou
   if(!smiJidelnicek())return `<div class="dfield">${alg}</div>`;
   if(!jidEdit)return `<div class="dfield">${alg}<button class="btn-ghost" onclick="jidEditOn()">Upravit</button></div>`;
   const t=tydenSkolky(jidTyden);
@@ -5187,10 +5174,10 @@ window.downloadSkolniDoc=i=>{const t=SKOLNI_DOKUMENTY[i];downloadBlob(dlName(t)+
    P6 z testování: „Já tu nemám ani odhlášení… Informace o sobě tu zatím nejsou." a navazující
    přání profilu s výkazem hodin. Není v menu mezi sekcemi – otevírá se z paty menu (jméno),
    stejně jako Nastavení účtu v rodičovské appce. Kdo je „já", určuje role z odkazu. */
-/* Hospodářka je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
+/* Kulturní fond je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
    (Míša je průvodkyně, designérka 30. 10. 2026). Nemá telefon ani řádek v rozpisu sestavy. */
 const JA_PODLE_ROLE={pruvodce:'Darča',vedouci:'Táňa',kuchyn:'Ksenia'};
-const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'fond a údaje dětí',phone:''};
+const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'průvodce a správa fondu',phone:''};
 const ja=()=>role==='hospodarka'?JA_HOSPODARKA:([...guides,...ZAZEMI].find(g=>g.n===JA_PODLE_ROLE[role])||guides[0]);
 // délka služby v hodinách ("07:30"–"16:00" → 8,5)
 const hodinySluzby=d=>{if(!serving(d))return 0;const m=t=>(+t.split(':')[0])*60+(+t.split(':')[1]);return (m(d.e)-m(d.s))/60;};
@@ -5726,7 +5713,7 @@ const SECTIONS=[
 ];
 const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 TITLES.mujprofil='Můj profil';   // mimo menu – otevírá se z paty menu
-// Sekce viditelné pro aktuální roli. Kulturní fond vede hospodářka – řadový průvodce
+// Sekce viditelné pro aktuální roli. Kulturní fond vede jen role „Kulturní fond" – řadový průvodce
 // ani vedoucí ho v menu nemají (a přímý go('fond') je vrátí na přehled).
 const SEKCE_ROLE={fond:()=>jeHospodar(),objednavka:()=>false};   // objednávku obědů má jen kuchyň (níž)
 /* Kuchyň (Ksenia, obědy a svačiny) nedělá práci s dětmi – vidí jen svůj přehled porcí,
@@ -5739,29 +5726,29 @@ let section='prehled', drawerOpen=false, wquery='';
    se třemi stavy, ne tři appky:
      pruvodce    – běžný; minulé dny docházky jsou zamčené
      vedouci     – vedoucí průvodce (Táňa); smí opravit docházku zpětně
-     hospodarka  – v appce „Kulturní fond" (designérka 27. 12. 2026), dřív hospodářka (bez jména – kdo to je, zatím nevíme); kmenová data dětí a fond
+     hospodarka  – v appce „Kulturní fond": běžný průvodce, který má navíc jen kulturní fond (designérka 27. 12. 2026)
      kuchyn      – kuchyň (Ksenia); přehled porcí a jídelníček (P3 z testování)
    Pro testování se role bere z URL (?role=vedouci) – respondent si ji nemá jak přepnout.
    Bez parametru je štítek v topbaru přepínač, aby šly stavy ukázat při moderaci. */
 const ROLE_LABEL={pruvodce:'Průvodce',vedouci:'Průvodce (vedoucí)',hospodarka:'Kulturní fond',kuchyn:'Kuchyň'};
 /* Role česky pod jménem v patě menu (v horní liště ji designérka zrušila, 28. 10. 2026). */
-const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:UCET?'kulturní fond':'fond a údaje dětí',kuchyn:'kuchyň'};
+const ROLE_POPIS={pruvodce:'průvodce',vedouci:'vedoucí průvodce',hospodarka:UCET?'kulturní fond':'průvodce a správa fondu',kuchyn:'kuchyň'};
 const ROLE_URL=(new URLSearchParams(location.search).get('role')||'').toLowerCase();
 const ROLE_PINNED=Object.prototype.hasOwnProperty.call(ROLE_LABEL,ROLE_URL);
-let role=ROLE_PINNED?ROLE_URL:'hospodarka';
+let role=ROLE_PINNED?ROLE_URL:'vedouci';
 // odvozená práva – obrazovky se ptají na právo, ne na roli
 const jeHospodar=()=>role==='hospodarka';
-/* Docházku zapisuje jen vedoucí průvodce a hospodářka; řadový průvodce ji čte a kontroluje.
+/* Docházku zapisuje jen vedoucí průvodce (a vedení ve své appce); řadový průvodce ji čte a kontroluje.
    Nález z testování (srpen 2026): prototyp pouštěl zápis dnešního dne i řadovému průvodci,
    což neodpovídá provozu školky – a sám o to právo nestojí („šlo mi to měnit, ale nedělal
    jsem to, protože nemám proč"). Viz docs/vyzkum-testovani-pruvodci.md, Z1. */
-const smiZapisovat=()=>role==='vedouci'||role==='hospodarka';   // výčtem – nová role nesmí zápis zdědit omylem
+const smiZapisovat=()=>role==='vedouci';   // výčtem – nová role nesmí zápis zdědit omylem
 /* Opravit proběhlý den i naplánovat budoucí je administrativní zásah navíc – jen vedoucí. */
 const smiJinyDen=()=>role==='vedouci';
 // rozpis služeb kolegů mění jen vedoucí (rozhodnutí 27. 12. 2026)
 const smiSmeny=()=>role==='vedouci';
-// jídelníček zadává kuchyň (chystá jídlo) a hospodářka
-const smiJidelnicek=()=>role==='kuchyn'||role==='hospodarka';
+// jídelníček zadává kuchyň
+const smiJidelnicek=()=>role==='kuchyn';
 const denEditovatelny=d=>smiZapisovat()&&(d===TODAYD||smiJinyDen());
 let jidTyden=jidIndex(TODAYD,6);   // vybraný týden jídelníčku (výchozí = aktuální)
 let view='den', open=-1, query='', tab='rano';
