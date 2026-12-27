@@ -200,8 +200,9 @@ Přesné hodnoty jsou na živé stránce design systému a v `src/styles/tokens.
 Neopisuj čísla, ber tokeny: `skin-vhaaji.css` a `skolky.css` přepisují část toho, co je v `tokens.css`.
 
 - **Písmo:** Alegreya pro nadpisy a čísla, Lexend pro ostatní text. Stejné pro všechny školky. V ostré verzi je hostuj u sebe, ne z Google Fonts.
-- **Barvy:** školka mění značkové barvy, pozadí hlavičky, obrázky a logo. **Stavové barvy (`--state-*`) jsou všude stejné.**
+- **Barvy:** školka mění značkové barvy, pozadí hlavičky, obrázky a logo. **Význam stavů (`--state-*`) je všude stejný,** odstín se drobně liší jen u upozornění (Maata), utlumených šedých a značkového stavu.
   Stav nikdy nenese jen barva, vždy i text.
+- **Mezery:** škála je `--space-*`, ale v CSS prototypu je většina mezer zatím zapsaná v px. Při převodu je zaokrouhli na nejbližší krok. `--color-action` a `--color-pop` mají jen Jaata a Maata, Vhaaji a společný vzhled mají tlačítka v `--color-primary-strong`.
 - **Šířky:** hlavní zlom je **900 px**. Pod ním mobil s vysouvacím menu, od něj širší rozložení. Vedení má tabulky od 1240 px, pod tím karty.
   Měsíc docházky se na úzkém displeji posouvá do strany a jméno zůstává vlevo.
 - **Dotyk:** cíle alespoň 44 × 44 px, výjimky jsou v [design-system.md](design-system.md).

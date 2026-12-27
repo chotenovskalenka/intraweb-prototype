@@ -75,7 +75,9 @@ Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na ser
 ## Vzhled
 
 - Barvy, mezery, zaoblení a velikosti písma jen přes tokeny, nikdy natvrdo.
-- Školka mění značkové barvy, pozadí, obrázky a logo. **Stavové barvy `--state-*` jsou všude stejné** a stav nikdy nenese jen barva, vždy i text.
+- Školka mění značkové barvy, pozadí, obrázky a logo. Význam stavů `--state-*` je všude stejný, odstín se drobně liší jen u upozornění (Maata), utlumených šedých a značkového stavu. Stav nikdy nenese jen barva, vždy i text.
+- Velikosti písma, řádkování, zaoblení a škála mezer jsou pro všechny školky společné. Výjimka je tvar skvrny s počtem (`--blob-r`) v Jaatě.
+- V CSS prototypu je většina mezer zapsaná v px, ne přes `--space-*`. Při převodu je zaokrouhli na nejbližší krok škály.
 - Vedení a kuchyň mají neutrální společný vzhled bez obrázků.
 - Barvy loga a obrázků z design systému nejsou barvy pro text. Na text a tlačítka ber jen ty s tokenem.
 - Písmo: Alegreya pro nadpisy a velká čísla, Lexend pro zbytek.
