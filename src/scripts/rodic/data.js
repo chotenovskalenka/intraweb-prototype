@@ -176,7 +176,7 @@ const NEWS=[
   {id:'nw7',t:'Prohlídka zoubků 5. 6.',from:'Táňa',time:'15:40',date:'22. 5.',until:6,
    full:'V pátek 5. 6. dopoledne k nám přijede dentální hygienistka na krátkou preventivní prohlídku a povídání o čištění zoubků.\n\nNejde o lékařský zákrok, jen o motivační program – kdo nechce, nemusí se účastnit. Dejte prosím vědět Táně, pokud dítě účast nechcete.'},
   {id:'nw8',t:'Plavání pro předškoláky od 9. 6.',from:'Honza',time:'19:20',date:'21. 5.',until:9,
-   full:'Od pondělí 9. 6. začíná čtyřtýdenní kurz plavání pro předškoláky v bazénu na Šutce. Odjezd vždy v 9:00, návrat do oběda.\n\nPřihlášené děti už máme v seznamu, plavky a ručník stačí přibalit v pondělí ráno.'},
+   full:'Od úterý 9. 6. začíná čtyřtýdenní kurz plavání pro předškoláky v bazénu na Šutce. Odjezd vždy v 9:00, návrat do oběda.\n\nPřihlášené děti už máme v seznamu, plavky a ručník stačí přibalit v úterý ráno.'},
   {id:'nw9',t:'Uzavírka příjezdové cesty 27.–28. 5.',from:'Darča',time:'17:05',date:'20. 5.',until:28,
    full:'Kvůli opravě vodovodu bude 27. a 28. 5. uzavřená příjezdová cesta k maringotce od hlavní silnice. Objízdná trasa vede přes cestu od hřiště.\n\nPočítejte prosím s pár minutami navíc při ranním předávání.'},
   {id:'nw10',t:'Sbírka pro útulek pokračuje',from:'Míša',time:'16:00',date:'19. 5.',until:20,
@@ -206,15 +206,15 @@ const DENNI=['Rytmika','Putování','Pohyb','Tvorba','Hrátky s pohádkou'];
 // zaz = zázemí (vedení, obědy, účetnictví); pracovní e-maily tým nemá (6. 11. 2026, jako u průvodců)
 const guides=[
   {n:'Tereza',sur:'Vavrečková',fce:'vedení',zaz:true,phone:'+420 603 200 512'},
-  {n:'Gabča',plne:'Gabriela',sur:'Vašíčková',photo:'Gabča',h:'7:30–16:00',phone:'+420 604 553 246'},
+  {n:'Gabča',plne:'Gabriela',sur:'Vašíčková',photo:'Gabča',phone:'+420 604 553 246'},
   {n:'Darča',plne:'Darina',sur:'Mikolášová',photo:'Darča',h:'7:30–16:00',phone:'+420 603 290 593',uspava:true},
   {n:'Honza',plne:'Jan',sur:'Kolář',photo:'Honza',h:'8:00–16:30',phone:'+420 605 426 333'},
   {n:'Ksenia',sur:'Andramanova',fce:'obědy a svačiny',zaz:true,photo:'Ksenia',phone:'+420 721 472 219'},
   {n:'Eva',sur:'Sionová',fce:'účetnictví',zaz:true,phone:'+420 777 752 533'},
-  {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',phone:'+420 733 142 437'},
+  {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',h:'8:20–15:00',phone:'+420 733 142 437'},
   {n:'Táňa',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
 ];
-const GUIDES_TODAY=[7,2,3,1];   // dnes ve školce (Táňa, Darča, Honza, Gabča) – dashboard „Průvodci dnes"
+const GUIDES_TODAY=[7,2,3,6];   // dnes ve školce (Táňa, Darča, Honza, Míša) – sedí s GUIDESHIFT průvodců, – dashboard „Průvodci dnes"
 const SCHOOL={name:'Lesní školka Vhaaji',email:'jsme@vhaaji.cz',phone:'+420 603 200 512',adresa:'Ďáblický háj, Praha 8',
   wa:'https://chat.whatsapp.com/K7mQx2vLpR4Nt9wYh3Jd6F'};
 const WEATHER={

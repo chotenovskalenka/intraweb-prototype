@@ -262,7 +262,7 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
     const pre=rnd()<.3, rok=pre?2020:2021+(rnd()<.5?1:0), mes=1+Math.floor(rnd()*12), den=1+Math.floor(rnd()*28);
     c.narozen=`${den}. ${mes}. ${rok}`; c.predskolak=pre||(rok===2020);
     c.alergie=rnd()<.13?ALG[Math.floor(rnd()*ALG.length)]:'';
-    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.n.match(/a$|e$|ie$/)?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${1000+Math.floor(rnd()*8999)}`;
+    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.sur.endsWith('á')?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${1000+Math.floor(rnd()*8999)}`;
     c.adresa=`${ULICE[Math.floor(rnd()*ULICE.length)]} ${10+Math.floor(rnd()*200)}, Praha 8`;
     c.pojistovna=POJ[Math.floor(rnd()*POJ.length)];
     const base=(c.n+'.'+c.sur).normalize('NFD').replace(/[^a-zA-Z.]/g,'').toLowerCase();

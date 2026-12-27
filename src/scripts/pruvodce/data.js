@@ -23,7 +23,7 @@ function weekFor(i,plan){const b=planCode(plan),a=b==='C'?['O','C','O','O','O']:
 const LEZ=[0,2,3,6,8,11,14,18,21,24];
 const data=raw.map(([n,sur,plan,spi],i)=>({n,sur,plan,spi,status:'pritomen',att:{},predskolak:meta[i][0],lez:LEZ.includes(i),alergie:meta[i][1]}));
 // demo odchylky docházky na konkrétní dny
-data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[5]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
+data[5].att[4]='OM'; data[12].att[4]=''; data[3].att[2]='OM'; data[3].att[11]='OM'; data[8].att[19]='OM'; data[1].att[18]='OM'; data[20].att[12]='';
 // dnes nepřítomné děti – 2 s rodičovskou omluvenkou (čas + důvod), 1 neomluvená
 data[5].status='omluveno'; data[5].parentExcuse={time:'6:40',reason:'nemoc',obed:false,pozn:'Zvracela v noci, dnes ji necháme doma. Zítra dáme vědět.'};
 data[1].status='omluveno'; data[1].parentExcuse={time:'7:15',reason:'rodinné důvody',obed:true,pozn:''};
@@ -56,6 +56,7 @@ function parentExcuseDetail(c){
   return `<b>${d}${e.pozn?':':''}</b>`+(e.pozn?` ${esc(e.pozn)}`:'')+` <span class="rn-cas">${e.time}</span>`;
 }
 data.forEach((c,i)=>{const dd=((i*7)%27)+1,mm=((i*5)%12)+1,yy=c.predskolak?2020:2021;c.nar=`${dd}. ${mm}. ${yy}`;c.vek=2026-yy;});
+data[3].nar='14. 3. 2021';   // Eliška sedí s rodičovskou appkou a matrikou vedení
 /* P1 z testování (3 ze 3): interní záznamy musí být oddělené od toho, co vidí rodič.
    Každý dokument nese `sdileno`. Výchozí je VŽDY interní – sdílí se až vědomým krokem,
    protože odborné zprávy se před předáním rodiči upravují (změkčují) a respondenti se báli,
@@ -68,9 +69,15 @@ function zaznamyFor(i){const c=data[i];if(!zaznamyMap[i]){zaznamyMap[i]=[
   {nazev:'Pozorování v lese',datum:'3/2026',sdileno:false}];
   if(c.predskolak)zaznamyMap[i].push({nazev:'Posouzení školní zralosti',datum:'4/2026',sdileno:true});}
   return zaznamyMap[i];}
-function parentsFor(c){const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
-  {role:'Matka',name:'Jana '+c.sur,phone:'+420 605 '+(100+avHash(c.n)%900),email:base+'.matka@email.cz'},
-  {role:'Otec',name:'Petr '+c.sur,phone:'+420 606 '+(100+avHash(c.sur)%900),email:base+'.otec@email.cz'},
+/* Příjmení rodičů: dítě má jen svůj tvar, druhý se dohledá v tabulce (jinak vznikal „Petr Dvořáková"). */
+const PRIJMENI=[['Novák','Nováková'],['Procházka','Procházková'],['Svoboda','Svobodová'],['Dvořák','Dvořáková'],['Černý','Černá'],['Veselý','Veselá'],
+  ['Horák','Horáková'],['Němec','Němcová'],['Marek','Marková'],['Pospíšil','Pospíšilová'],['Král','Králová'],['Jelínek','Jelínková'],['Kučera','Kučerová'],
+  ['Fiala','Fialová'],['Růžička','Růžičková'],['Doležal','Doležalová'],['Sedláček','Sedláčková'],['Pokorný','Pokorná'],['Zeman','Zemanová'],['Kolář','Kolářová'],
+  ['Urban','Urbanová'],['Malý','Malá'],['Bláha','Bláhová'],['Tichý','Tichá']];
+const telRodice=(pred,klic)=>`+420 ${pred} ${100+avHash(klic)%900} ${100+avHash(klic+pred)%900}`;
+function parentsFor(c){const [otec,matka]=PRIJMENI.find(p=>p.includes(c.sur))||[c.sur,c.sur];const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
+  {role:'Matka',name:'Jana '+matka,phone:telRodice('605',c.n),email:base+'.matka@email.cz'},
+  {role:'Otec',name:'Petr '+otec,phone:telRodice('606',c.sur),email:base+'.otec@email.cz'},
 ];}
 /* Konzultace s rodiči probíhají 2× ročně – v listopadu a dubnu. */
 let rozhovoryMap={};
@@ -316,7 +323,7 @@ data[3].zpravy.push({id:'zp1',den:TODAYD,typ:'vyzvednuti',kdo:'babička Jana Dvo
 data[0].zpravy.push({id:'zp2',den:TODAYD,typ:'pozdeji',kdo:'',cas:'09:30',text:'Jdeme na kontrolu k zubaři.',odeslano:'6:55'});
 data[7].zpravy.push({id:'zp3',den:TODAYD,typ:'zdravi',kdo:'',cas:'',text:'Po ránu kapky do očí, má je v batohu.',odeslano:'7:40'});
 // Záměrně dlouhý vzkaz – rodiče píšou do skupin celé odstavce a přehled to musí unést.
-data[12].zpravy.push({id:'zp4',den:TODAYD,typ:'jine',kdo:'',cas:'',text:'Dobrý den, chtěla jsem vás poprosit – Kubík od víkendu hodně řeší, že se mu kluci smějí kvůli tomu, jak mluví. Doma o tom mluví každý večer a ráno se mu do školky nechce, dnes jsme šli asi dvacet minut od auta. Nechci z toho dělat velkou věc a vůbec netvrdím, že se něco stalo ve školce, jen jsem chtěla, abyste o tom věděli a případně se na to v kruhu nenápadně podívali. Kdyby to vydrželo do konce týdne, ozvu se a domluvíme se na schůzce.',odeslano:'6:38'});
+data[2].zpravy.push({id:'zp4',den:TODAYD,typ:'jine',kdo:'',cas:'',text:'Dobrý den, chtěla jsem vás poprosit – Kubík od víkendu hodně řeší, že se mu kluci smějí kvůli tomu, jak mluví. Doma o tom mluví každý večer a ráno se mu do školky nechce, dnes jsme šli asi dvacet minut od auta. Nechci z toho dělat velkou věc a vůbec netvrdím, že se něco stalo ve školce, jen jsem chtěla, abyste o tom věděli a případně se na to v kruhu nenápadně podívali. Kdyby to vydrželo do konce týdne, ozvu se a domluvíme se na schůzce.',odeslano:'6:38'});
 // starší vzkaz od rodičů – v sekci Vzkazy je vidět i historie, ne jen dnešek
 data[9].zpravy.push({id:'zp5',den:2,typ:'driv',kdo:'',cas:'13:00',text:'Jedeme k babičce.',odeslano:'1. 6. 19:20'});
 data[4].zpravy.push({id:'zp6',den:-9,typ:'vyzvednuti',kdo:'teta Petra',cas:'',text:'Bude čekat u brány kolem 15:00.',odeslano:'22. 5. 7:05'});
