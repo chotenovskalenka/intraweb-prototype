@@ -36,7 +36,7 @@ const duvodSelect=(val,onchange)=>`<select class="pin" onchange="${onchange}">`
 const HOD_KODU=dochCasy(SKOLA.id).h, NAHR=NAHR_PRAVIDLA[SKOLA.id];   // pravidlo školky viz skoly.js
 /* Maata má pevný balík hodin na školní rok – omluva ho nezvyšuje, jen dovolí den nahradit. */
 const jeBalik=NAHR.typ==='balik';
-const planKod=(c,d)=>c.base==='C'&&wd(d)!==1?'O':c.base;              // plán dne bez omluvy
+const planKod=(c,d)=>c.base==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':c.base;              // plán dne bez omluvy
 const hodinyNahrady=(c,d)=>jeBalik?0:Math.round(HOD_KODU[planKod(c,d)]*NAHR.p*10)/10;
 const fmtHod=h=>(Math.round(h*10)/10).toLocaleString('cs-CZ')+' h';
 // zůstatek se všude odvozuje z pole – součet hodin dostupných náhrad
@@ -79,8 +79,8 @@ const children=[
       nahFrom(new Date(2026,4,12),'dostupna',{h:1.4}),
       nahFrom(new Date(2026,4,20),'dostupna',{h:1.4}),
       nahFrom(juneDate(11),'dostupna',{id:'nE-fut',den:11,omId:'omE-fut',h:1.4}),
-      nahFrom(new Date(2026,4,26),'naplanovana',{plan:'úterý 16. 6. do 17:00',h:1.4}),
-      nahFrom(new Date(2026,3,8),'vyuzita',{pouzita:'15. 5. 2026',h:1.4}),
+      nahFrom(new Date(2026,4,26),'naplanovana',{plan:`${celoden(SKOLA.id).nazev} ${15+celoden(SKOLA.id).den}. 6. do 17:00`,h:1.4}),
+      nahFrom(new Date(2026,3,8),'vyuzita',{pouzita:`${18+celoden(SKOLA.id).den}. 5. 2026`,h:1.4}),
       nahFrom(new Date(2025,4,20),'expirovana',{h:1.4}),   // z minulého šk. roku – propadla 30. 6. 2025
       nahFrom(juneDate(2),'nevznikla',{id:'nE-nev',den:2,omId:'omE-2',exp:'–',expT:Infinity,h:0}),
     ],
@@ -244,8 +244,8 @@ const TODAY_M=5;   // měsíc „dneška" (0=leden … 5=červen) – zdroj pro 
 const MONTHS_V=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'];
 const editable=d=>d>TODAY;
 
-// celodenní docházka je jen v úterý – v ostatní dny platí odpolední
-const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==1?'O':c.base);
+// celodenní docházka je jen jeden den v týdnu (celoden v skoly.js) – v ostatní dny platí odpolední
+const code=(c,d)=>c.att[d]||(c.base==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':c.base);
 /* Omluvenka pokrývající daný den (kvůli rozlišení „včas" vs „po termínu" – kód docházky
    je v obou případech OM, liší se jen důsledek: náhrada vznikla / nevznikla). */
 const omluvenkaProDen=(c,d)=>(c.omluvenky||[]).find(o=>o.stav!=='zrusena'&&d>=o.od&&d<=o.do);

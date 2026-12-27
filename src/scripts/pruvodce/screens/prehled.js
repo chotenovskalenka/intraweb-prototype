@@ -46,11 +46,11 @@ function renderPrehled(){
   const todays=GUIDESHIFT.map((g,i)=>({g,i})).filter(x=>serving(x.g.days[TODAY])).sort((a,b)=>minOf(a.g.days[TODAY])-minOf(b.g.days[TODAY]));
   const prvni=todays.length?minOf(todays[0].g.days[TODAY]):0;
   const usIdx=todays.some(x=>x.i===uspavaToday)?uspavaToday:(todays[0]?todays[0].i:-1);
-  const utery=wd(TODAYD)===1;
+  const dlouhy=wd(TODAYD)===celoden(SKOLA.id).den;
 
   /* ── Docházka: počty jako skvrny ──
      Přítomni + Absence = všechny děti. Pod nimi „z přítomných": dopolední, odpolední
-     (v úterý i celodenní – jinak se celodenní plán počítá do odpoledních) a spí. Spí není
+     (v celodenní den školky i celodenní – jinak se celodenní plán počítá do odpoledních) a spí. Spí není
      stav docházky (P2 z testování), proto je dlaždice čárkovaná a po klepnutí ukáže jména. */
   const spici=data.filter(x=>inTab(x,'spi'));
   const dl=(cls,n,lab,click,extra='')=>`<button class="c-tile ${cls}" onclick="${click}" ${extra}><span class="num">${n}</span><span class="lab">${lab}</span></button>`;
@@ -60,7 +60,7 @@ function renderPrehled(){
     +`<div class="c-cap">Z nich</div>`
     +dl('t-dop',c.poobede,'Dopolední',"goDochTab('poobede')")
     +dl('t-odp',c.odpoledni,'Odpolední',"goDochTab('odpoledni')")
-    +(utery?dl('t-cel',data.filter(x=>inTab(x,'celodenni')).length,'Celodenní',"goDochTab('celodenni')"):'')
+    +(dlouhy?dl('t-cel',data.filter(x=>inTab(x,'celodenni')).length,'Celodenní',"goDochTab('celodenni')"):'')
     +dl('t-spi','☾ '+spici.length,'Odpoledne spí','spiToggle()',`aria-expanded="${spiOtevreno}" aria-controls="spi-list"`)
     +(spiOtevreno?`<div class="c-spi-list" id="spi-list">${spici.map(x=>`<span>${kratke(x)}</span>`).join('')||'<span>Odpoledne nikdo nespí.</span>'}</div>`:'')
     +`</div><button class="addbig" onclick="go('dochazka')">${smiZapisovat()?'Zapsat docházku':'Zobrazit docházku'} →</button></div>`;

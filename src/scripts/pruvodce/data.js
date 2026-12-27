@@ -278,8 +278,8 @@ const kratke=c=>c.sur?`${c.n} ${c.sur.charAt(0)}.`:c.n;
 const byAlpha=(a,b)=>a.c.n.localeCompare(b.c.n,'cs');
 
 const TODAYD=3;
-// celodenní docházka je jen v úterý – v ostatní dny se dítě počítá jako odpolední
-const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==1?'O':b;};
+// celodenní docházka je jen jeden den v týdnu (podle školky, celoden v skoly.js) – jindy se dítě počítá jako odpolední
+const baseCode=(c,d)=>{const b=planCode(c.plan);return b==='C'&&wd(d)!==celoden(SKOLA.id).den?'O':b;};
 function todayCode(c){if(c.status==='omluveno')return 'OM';if(c.status==='neomluveno')return '';return baseCode(c,TODAYD);}
 function getCode(c,d){if(d===TODAYD)return todayCode(c);if(Object.prototype.hasOwnProperty.call(c.att,d))return c.att[d];return isWE(d)?'':baseCode(c,d);}
 function presentCount(d){return data.filter(c=>{const k=getCode(c,d);return k&&k!=='OM';}).length;}

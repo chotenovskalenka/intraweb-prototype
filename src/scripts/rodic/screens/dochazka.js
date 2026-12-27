@@ -50,7 +50,7 @@ function renderNahrady(c){
   let h=`<div class="tile"><div class="ch">Dostupné náhrady</div><div class="nahbig">${fmtHod(av)}</div>`;
   if(pl)h+=`<div class="nahsub2" style="margin-top:2px">+ ${fmtHod(pl)} naplánováno (${c.nahrady.filter(n=>n.stav==='naplanovana').map(n=>n.plan).join(', ')})</div>`;
   // pravidlo školky slovy, aby rodič věděl, z čeho čísla jsou
-  h+=`<div class="nahsub2">Náhrada je ${Math.round(NAHR.p*100)} % omluvené docházky – za každý den omluvený do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo úterní docházkou do 17:00; s plnou docházkou i na příměstský tábor. Propadá 30. 6.</div>`;
+  h+=`<div class="nahsub2">Náhrada je ${Math.round(NAHR.p*100)} % omluvené docházky – za každý den omluvený do 20:00 předchozího dne. Čerpá se odpoledne navíc nebo ${celoden(SKOLA.id).prid} docházkou do 17:00; s plnou docházkou i na příměstský tábor. Propadá 30. 6.</div>`;
   const avail=c.nahrady.filter(n=>n.stav==='dostupna');
   h+=avail.length?avail.map(nahRow).join(''):'<div class="empty">Zatím žádné náhrady. Připíšou se za každý včas omluvený den.</div>';
   return h+`</div>`;
