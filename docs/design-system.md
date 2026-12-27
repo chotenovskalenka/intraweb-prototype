@@ -414,11 +414,15 @@ dítěte, kulturní fond a CSV exporty.
 Živý přehled pro každou školku: `src/design-system.html?skolka=vhaaji | jaata | maata` (po buildu
 `dist/prototyp_design-system.html`). Barvy, kontrast a komponenty čte přímo z kódu.
 
-- **Mění se:** barevné tokeny značky a pozadí (`styles/skolky.css`), akvarel (`skolky-pozadi.css`),
+- **Mění se:** barevné tokeny (`styles/skolky.css`), pozadí hlavičky, obrázky (`predmety` v `scripts/skoly.js`),
   název, logo, kontakty a pravidlo náhrad (`scripts/skoly.js`).
-- **Nemění se:** písmo, tvary, mezery, rozložení, kresby a význam stavových barev.
+- **Nemění se:** písmo, mezery, rozložení a význam stavových barev.
+- **Akvarel a linoryt patří jen Vhaaji.** Maata má zatím přebarvený akvarel (`skolky-pozadi.css`), vlastní vzhled ji čeká.
+- **Jaata:** krémová plocha, ovčí vlna v hlavičce (`jaata-vlna.css`), panenka podle ročního období za kartami
+  (náhled `?obdobi=jaro|leto|podzim|zima`), chomáčky jako odrážky. Obrázky mají být volné a nedokonalé.
+  Barvy z loga: zelená odkazy a výběr, tyrkysová `--color-action` hlavní tlačítka, malinová `--color-pop` / `--tint-pop` počítadla.
 - Světlá značková plocha je `--tint-brand`; `--tint-green` patří stavu „přítomni" a je společná.
-- Nová školka = blok v `skoly.js`, blok tokenů v `skolky.css` a akvarel. Komponenty se neupravují.
+- Nová školka = blok v `skoly.js`, blok tokenů v `skolky.css` a vlastní pozadí a obrázky. Komponenty se neupravují.
 
 ## Skin Vhaaji – „Deník z háje" (27. 10. 2026)
 

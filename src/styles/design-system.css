@@ -36,3 +36,6 @@ body.ds{background:var(--color-bg);color:var(--color-text);overflow:auto;height:
 .ds-mz i{display:block;background:var(--color-primary);margin-bottom:6px;height:14px}
 .ds-tv{width:110px;height:74px;background:var(--tint-brand);margin-bottom:6px}
 @media (max-width:600px){.ds-hero{padding:20px 18px 36px}.ds-in{padding:0 18px 56px}.ds h1{font-size:34px}.ds-t th:nth-child(3),.ds-t td:nth-child(3){display:none}}
+/* obrázky z vlny mají různé poměry stran, nesmí se roztáhnout; nadpisy má Jaata černé jako v appce */
+.ds-kr .kresba.foto{background-size:contain!important;background-position:center!important}
+html[data-skolka="jaata"] :is(h1,h2){color:var(--color-text)}

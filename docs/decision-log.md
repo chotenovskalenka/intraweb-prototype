@@ -2598,6 +2598,16 @@ pozadí, název a logo**. Tím padá dřívější záměr, že ostatní školky
 - **Loga** Maaty a Jaaty zatím chybí (`logo:null` = ukáže se jen název).
 - Děti, průvodci, akce a texty programu jsou dál ukázková data Vhaaji.
 
+**Revize téhož dne – každá školka má vlastní identitu (Lenka).** Akvarel a linoryt patří jen Vhaaji,
+přebarvená malba u ostatních neplatí. Písmo zůstává společné. Jaata je hotová, Maata následuje.
+
+- **Jaata vychází z jaata.cz:** krémové pozadí (čistá bílá je nepříjemná na oči), v hlavičce ovčí vlna
+  s barevnými chomáčky, která se dole rozplyne, velká plstěná panenka za kartami, jiná v každém ročním
+  období, a obrázky z volné vlny. Zavrženo: rouno s kudrlinami, visící třásně, příliš dokonalé figurky.
+- **Barvy z loga** místo modrofialové: tyrkysová tlačítka, zelené odkazy, malinová počítadla.
+- **Před zveřejněním ověřit:** obrázky jsou vygenerované podle figurek na webu Jaaty, je potřeba její
+  souhlas; logo se čte z jejího webu, je potřeba původní soubor.
+
 **Náhrady Maaty podle příručky 2024/25** („Bonusy"): pevný počet hodin na školní rok podle počtu dnů
 v týdnu a délky dne, 44–110 h pro dopoledne a 60–150 h pro celé dny. Omluva počet nemění, polovina se
 čerpá v 1. pololetí. Admin dřív počítal 30 / 80 / 100 h, to je ale Terčin návrh, ne pravidlo Maaty;

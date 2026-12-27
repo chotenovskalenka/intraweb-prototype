@@ -2,9 +2,10 @@
    používají appky, takže stránka nemůže zastarat. Školka: ?skolka=vhaaji | jaata | maata. */
 const DS_TXT={
   vhaaji:{zdroj:'vhaaji.cz: akvarel v zelené, okrové a růžové, ruční linoryt v logu.',hlavni:'Zelená z akvarelu.'},
-  jaata:{zdroj:'jaata.cz: plstěná vlna v modrofialové a růžové, tyrkysová a zelená z loga.',hlavni:'Modrofialová z vlny. Zelená z loga by se nedala odlišit od Vhaaji.'},
+  jaata:{zdroj:'jaata.cz: krémová plocha, ovčí vlna a plstěné panenky. Barvy jsou z loga.',hlavni:'Zelená z písmen loga pro odkazy a výběr, tyrkysová pro hlavní tlačítka, malinová pro počítadla. Všechny jsou ztmavené, aby se daly číst.'},
   maata:{zdroj:'maata.cz: tři lístky loga v oranžové, korálové a zelené.',hlavni:'Oranžová, která na webu patří Maatě. Pro text a tlačítka je ztmavená, aby se dala číst.'},
 }[SKOLA.id];
+const DS_JAATA=SKOLA.id==='jaata';   // vlna místo akvarelu, vlastní barva tlačítek a počítadel
 const dsCss=getComputedStyle(document.documentElement);
 const dsVal=t=>dsCss.getPropertyValue(t).trim();
 /* barvu (i s var() a průhledností) spočítá prohlížeč; průhledná se složí na podklad */
@@ -18,7 +19,7 @@ const dsVzorky=l=>`<div class="ds-g">`+l.map(([t,n,k])=>`<div class="ds-sw"><i s
 const DS_PARY=[
   ['--color-text','--color-surface','Text v kartě'],['--color-text-muted','--color-surface','Popisky v kartě'],['--color-text-hint','--color-bg','Nejsvětlejší text na pozadí'],
   ['--color-primary','--color-surface','Odkazy a vybraná položka'],['--color-primary','--soft-primary','Vybraná položka v menu'],['--color-primary-strong','--color-bg','Nadpis na pozadí'],
-  ['--color-on-primary','--color-primary-strong','Hlavní tlačítko'],['--color-on-primary','--color-primary','Tlačítko v kartě'],['--color-primary-strong','--tint-brand','Vedlejší tlačítko'],
+  ['--color-on-primary',DS_JAATA?'--color-action':'--color-primary-strong','Hlavní tlačítko'],...(DS_JAATA?[['--color-pop','--tint-pop','Počítadlo']]:[]),['--color-on-primary','--color-primary','Tlačítko v kartě'],['--color-primary-strong','--tint-brand','Vedlejší tlačítko'],
   ['--color-danger','--color-surface','Upozornění'],['--color-danger','--tint-rose','Počet absencí (velké číslo, stačí 3 : 1)',3],
 ];
 const DS_STAVY=[['ok','V pořádku','zaplaceno, včas'],['info','Informace','odpolední, naplánováno'],['warn','Pozor','dopolední, po termínu'],['danger','Problém','po splatnosti, alergie'],['neutral','Neutrální','omluveno'],['muted','Utlumené','zrušeno, propadlé'],['brand','Školka','celodenní, předškolák']];
@@ -28,12 +29,13 @@ function dsRender(){
     <div class="ds-zn">${SKOLA.logo?`<img src="${SKOLA.logo}" alt="Logo ${SKOLA.nazev}">`:''}<div><h1>${SKOLA.nazev}</h1><p>Design systém pro rodičovskou a průvodcovskou appku</p></div></div></div></header><main class="ds-in">`;
   h+=`<h2>Odkud vzhled vychází</h2><p>${DS_TXT.zdroj}</p><p><b>Hlavní barva:</b> ${DS_TXT.hlavni}</p>${SKOLA.logo?'':'<p class="ds-ne">Logo zatím chybí, appka ukazuje jen název.</p>'}`;
   h+=`<h2>Barvy školky</h2><p>Jen tyhle barvy se mezi školkami liší.</p>`+dsVzorky([
-    ['--color-primary','Hlavní','odkazy, ikony, výběr'],['--color-primary-strong','Hlavní tmavá','nadpisy, hlavní tlačítko'],['--color-on-primary','Text na hlavní','popisek tlačítka'],
-    ['--tint-brand','Světlá plocha','vedlejší tlačítko, počítadlo'],['--color-accent-soft','Doplňková','jen dekorace, nikdy text'],['--color-bg','Pozadí','stránka'],['--color-surface','Karta','plochy s obsahem'],['--color-danger','Upozornění','chyby, dluhy, absence']]);
-  h+=`<h3>Akvarel v pozadí</h3><p>V appce je v hlavičce s krytím 32 % a dole se rozplývá. Tvary jsou stejné, mění se jen barvy.</p><div style="height:220px;border-radius:22px;background:var(--wc-band) center/cover"></div>`;
+    ['--color-primary','Hlavní','odkazy, ikony, výběr'],['--color-primary-strong','Hlavní tmavá',DS_JAATA?'výrazné odkazy':'nadpisy, hlavní tlačítko'],...(DS_JAATA?[['--color-action','Tlačítko','hlavní tlačítko'],['--color-pop','Počítadlo','číslo u nadpisu'],['--tint-pop','Pod počítadlem','světlá plocha']]:[]),['--color-on-primary','Text na hlavní','popisek tlačítka'],
+    ['--tint-brand','Světlá plocha',DS_JAATA?'vedlejší tlačítko':'vedlejší tlačítko, počítadlo'],['--color-accent-soft','Doplňková','jen dekorace, nikdy text'],['--color-bg','Pozadí','stránka'],['--color-surface','Karta','plochy s obsahem'],['--color-danger','Upozornění','chyby, dluhy, absence']]);
+  h+=DS_JAATA?`<h3>Vlna v hlavičce</h3><p>Ovčí vlna s barevnými chomáčky přes horní okraj. Dole se rozplyne do krémového pozadí, nic ji neuřízne. Kontrast je snížený už v obrázku, aby se nadpis dobře četl.</p><div style="height:240px;border-radius:22px;background:var(--rouno) center top/cover no-repeat"></div>`
+    :`<h3>Akvarel v pozadí</h3><p>V appce je v hlavičce s krytím 32 % a dole se rozplývá. Tvary jsou stejné, mění se jen barvy.</p><div style="height:220px;border-radius:22px;background:var(--wc-band) center/cover"></div>`;
   h+=`<h2>Čitelnost</h2><p>Nejmenší povolený poměr textu a podkladu je 4,5 : 1 (WCAG AA). Hodnoty se počítají přímo z barev výše.</p><table class="ds-t"><thead><tr><th>Ukázka</th><th>Kde</th><th>Tokeny</th><th>Poměr</th></tr></thead><tbody>`
     +DS_PARY.map(([i,b,n,min=4.5])=>{const k=dsKontrast(i,b,b==='--color-bg'?'--color-bg':undefined);return `<tr><td><span class="ds-vz" style="color:var(${i});background:linear-gradient(var(${b}),var(${b})),var(--color-surface)">Eliška 14:30</span></td><td>${n}</td><td><code>${i}<br>${b}</code></td><td class="${k<min?'ds-ne':''}">${k.toFixed(1).replace('.',',')} : 1</td></tr>`;}).join('')+`</tbody></table>`;
-  h+=`<h2>Společné všem školkám</h2><p>Písmo, tvary, kresby a barvy stavů jsou všude stejné. Díky tomu znamená každý stav ve všech školkách totéž.</p>`;
+  h+=`<h2>Společné všem školkám</h2><p>Písmo, rozložení a barvy stavů jsou všude stejné. Díky tomu znamená každý stav ve všech školkách totéž.</p>`;
   h+=`<h3>Stavy</h3><table class="ds-t"><thead><tr><th>Štítek</th><th>Použití</th><th>Tokeny</th><th>Poměr</th></tr></thead><tbody>`+DS_STAVY.map(([k,n,p])=>{const r=dsKontrast(`--state-${k}-ink`,`--state-${k}-bg`);return `<tr><td><span class="bdg" style="color:var(--state-${k}-ink);background:var(--state-${k}-bg)">${n}</span></td><td>${p}</td><td><code>--state-${k}-ink<br>--state-${k}-bg</code></td><td class="${r<4.5?'ds-ne':''}">${r.toFixed(1).replace('.',',')} : 1</td></tr>`;}).join('')+`</tbody></table>`;
   h+=`<h3>Písmo</h3><div class="ds-2"><div class="tile"><div style="font:700 36px/1.15 var(--font-serif)">Středa 3. 6. 2026</div><p>Alegreya: nadpisy, datum v hlavičce, velká čísla.</p></div><div class="tile"><div style="font:500 20px/1.4 var(--font-sans)">Zítra jdeme k potoku, přibalte holínky.</div><p>Lexend: text, popisky, tlačítka, časy.</p></div></div>`;
   h+=`<table class="ds-t"><thead><tr><th>Ukázka</th><th>Použití</th><th>Token</th><th>Velikost</th></tr></thead><tbody>`+[['--text-display','nadpis stránky',1],['--text-number','počty',1],['--text-heading','nadpis karty',1],['--text-action','tlačítko'],['--text-body','běžný text'],['--text-small','vedlejší text'],['--text-note','poznámka'],['--text-chip','štítek, nejmenší povolený text']].map(([k,p,s])=>`<tr><td style="font:${s?600:400} var(${k})/1.2 var(${s?'--font-serif':'--font-sans'})">Dnes přijde 21</td><td>${p}</td><td><code>${k}</code></td><td>${dsVal(k).replace('.',',').replace('px',' px')}</td></tr>`).join('')+`</tbody></table>`;
@@ -42,7 +44,7 @@ function dsRender(){
   h+=`<div class="ds-2"><div><h3>Počty docházky</h3><div class="tile"><div class="ch">Děti</div><div class="c-counts">${t('',['21','Přítomni'])}${t('t-abs',['4','Absence'])}${t('t-dop',['1','Dopolední'])}${t('t-odp',['20','Odpolední'])}</div></div></div>`
     +`<div><h3>Karta</h3><div class="tile has-kresba">${kresba('akce','kresba-k')}<div class="ch">Akce</div><p>Společné putování Ďábličákem</p><p style="color:var(--color-text-muted)">8:00–8:30, Vozovna Kobylisy</p><button class="cardlink">Detail akce <span aria-hidden="true">→</span></button></div></div></div>`;
   h+=`<h3>Docházka</h3><div class="ds-row">`+Object.values(CODES).map(([n,i,b])=>`<span class="bdg" style="color:${i};background:${b}">${n}</span>`).join('')+`</div>`;
-  h+=`<h2>Kresby</h2><p>Linoryty, vždy v barvě textu. Pták v hlavičce se mění podle ročního období.</p><div class="ds-kr">${[4,7,10,1].map(m=>kresbaPtacek(m)).join('')}${['akce','tridnice','basnicka','jidlo','sestava'].map(k=>kresba(k)).join('')}</div>`;
+  h+=`<h2>${DS_JAATA?'Obrázky z vlny':'Kresby'}</h2><p>${DS_JAATA?'Volné věci z vlny, schválně nedokonalé. Panenka v hlavičce se mění podle ročního období a karty jdou přes ni. Chomáčky jsou odrážky.':'Linoryty, vždy v barvě textu. Pták v hlavičce se mění podle ročního období.'}</p><div class="ds-kr">${[4,7,10,1].map(m=>kresbaPtacek(m)).join('')}${['akce','tridnice','basnicka','jidlo','sestava',...(DS_JAATA?['odrazka_0','odrazka_1','odrazka_2','odrazka_3']:[])].map(k=>kresba(k)).join('')}</div>`;
   const p=NAHR_PRAVIDLA[SKOLA.id];
   h+=`<h2>Čím se školka liší v obsahu</h2><table class="ds-t"><tbody><tr><td>Název v menu</td><td>${SKOLA.is}</td></tr><tr><td>Celý název</td><td>${SKOLA.plny}</td></tr><tr><td>Náhrady</td><td>${p.typ==='balik'?'Pevný počet hodin na školní rok podle docházky. Omluvy ho nemění, polovina se čerpá v 1. pololetí.':`${Math.round(p.p*100)} % z omluvených hodin.`}${p.overeno?'':' <span class="ds-ne">Pravidlo je potřeba ověřit se školkou.</span>'}</td></tr></tbody></table>`;
   document.getElementById('ds').innerHTML=h+`</main>`;
