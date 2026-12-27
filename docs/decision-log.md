@@ -2472,13 +2472,19 @@ vede zpátky k „Od dneška". Přechod do jiné sekce listování vrátí na v�
 
 ## Kuchyň může počty porcí upravit (27. 12. 2026)
 
-Designérka: role Kuchyň potřebuje počet porcí měnit, dřív šlo jen o čtení.
+Designérka: role Kuchyň potřebuje počet porcí měnit, dřív šlo jen o čtení. **Každá školka si
+svoje počty upravuje sama** a ostatní mají vidět, že už jsou finální – dnes se na to ptají
+na WhatsAppu.
 
-- **Výchozí počet dává dál docházka**, kuchyň ho může přepsat tlačítkem „Upravit počty":
-  dnešek i objednávku na další den, pro každou školku a každý chod zvlášť.
-- U přepsaného čísla je vždy vidět původní („z docházky 22"). Součty, „navíc" i celkem se
-  přepočítají. „Vrátit počty z docházky" úpravu zruší.
-- Ukládá se jen rozdíl proti docházce (`KUCH_UPR`); co kuchyň nepřepsala, se s docházkou mění dál.
+- **Výchozí počet dává dál docházka**, přepsat ho jde tlačítkem „Upravit" u školky: dnešek
+  i objednávku na další den. Políčka jsou přímo na místě čísel v řádku; první verze s jedním
+  formulářem pro všechny školky byla nepřehledná (designérka).
+- U přepsaného čísla je vždy vidět původní („z docházky 22"). Součty a „navíc" se přepočítají.
+  „Vrátit počty z docházky" úpravu zruší. Ukládá se jen rozdíl proti docházce (`KUCH_UPR`).
+- **„Hotovo" za školku a dnešek** (`KUCH_HOTOVO`, s časem) – zaškrtávátko u každé školky, nahoře
+  souhrn „Hotovo má 1 ze 3 školek. Čeká se na: …". Když se dnešní počty po „Hotovo" změní,
+  zaškrtnutí se zruší: platí jen pro to, co školka naposledy potvrdila.
 - Porce bez alergenu a oběd k vyzvednutí se dál počítají z dětí, ručně se nemění.
-- **Otevřené pro vývoj:** co se má stát, když se docházka změní až po ruční úpravě (teď platí
-  číslo z kuchyně a vedle něj je nové číslo z docházky).
+- **Otevřené:** kdo zapisuje za Jaatu a Maatu (v prototypu je v roli jen Ksenia a může upravit
+  všechny tři; v ostrém provozu má každá školka měnit jen svůj řádek). A co se stane, když se
+  po „Hotovo" změní docházka.

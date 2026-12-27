@@ -161,20 +161,29 @@
 .kuch-sekce{font-family:var(--font-serif);font-size:var(--text-heading);font-weight:600;color:var(--color-primary-strong);margin:var(--space-lg) 2px var(--space-sm)}
 .kuch-sekce:first-child{margin-top:0}
 .kuch-navic{color:var(--state-warn-ink);font-weight:600}
-/* ruční úprava porcí: nadpis karty s tlačítkem, formulář školka × chod, původní počet pod číslem */
-.kuch-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-sm)}
-.kuch-h .ch{margin-bottom:0}
-.kuch-btn{width:auto;flex:none;white-space:nowrap;min-height:44px;padding:0 18px;font-size:var(--text-small)}
+/* ruční úprava porcí: každá školka svůj řádek; původní počet z docházky pod číslem */
+.kuch-btn{width:auto;min-height:44px;padding:0 6px;white-space:nowrap}
 .kuch .np b{text-align:right}
-.kuch-upr{display:block;font-size:var(--text-note);font-weight:500;color:var(--state-warn-ink)}
-.kuch-form{display:grid;grid-template-columns:minmax(56px,1fr) repeat(3,minmax(0,1.2fr));gap:var(--space-md) var(--space-sm);align-items:start;max-width:620px;font-size:var(--text-body)}
-.kuch-form>b{padding-top:12px}
-.kuch-form>b.kf-suma{padding-left:12px}
-.kf-h{font-size:var(--text-note);color:var(--color-text-muted)}
+.kuch-zitra .np>span:first-child{flex:1}
+.kuch-tab .pin{width:72px;min-height:44px;margin:0}
+.kuch-tab .dt-no{white-space:nowrap}
+.kuch-tab .kuch-akce{margin:0}
+.kuch-tab .kuch-akce .btn-primary,.kuch-tab .kuch-akce .btn-ghost{padding:0 14px}
+.kuch-upr{display:block;white-space:nowrap;font-size:var(--text-note);font-weight:500;color:var(--state-warn-ink)}
+.kuch-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);max-width:480px;margin-top:var(--space-sm)}
+.kf-h{display:block;font-size:var(--text-note);color:var(--color-text-muted);margin-bottom:4px;white-space:nowrap}
 .kuch-form .pin{min-height:44px;width:100%;margin:0}
 .kuch-form .kuch-upr{margin-top:2px;color:var(--color-text-muted)}
-.kuch-akce{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-lg) 0 var(--space-sm)}
+.kuch-akce{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-md) 0 var(--space-sm)}
 .kuch-akce button{width:auto;min-height:44px;padding:0 20px}
+.kuch-akce .zsdil{padding:0 4px}
+/* „Hotovo" za školku + souhrn nahoře */
+.kuch-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap;font-size:var(--text-small)}
+.kuch-check input{width:20px;height:20px;margin:0;accent-color:var(--color-primary)}
+.kuch-check.on{color:var(--state-ok-ink);font-weight:600}
+.kuch-stav{margin:0 2px var(--space-sm);font-size:var(--text-body)}
+.kuch-stav.on{color:var(--state-ok-ink);font-weight:600}
+.kk-akce{display:flex;align-items:center;gap:var(--space-md)}
 .kuch-tabwrap{overflow-x:auto;min-width:0}
 .kuch-tab{display:none}
 .kuch-celkem td{font-weight:600;border-top:2px solid var(--color-border-strong)}
@@ -182,9 +191,12 @@
 .kuch-karta:first-child{border-top:none}
 .kk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
 @media (min-width:900px){
+  #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
+}
+/* tabulka až tam, kde se vejde i s „Hotovo“ a úpravou; pod tím karty */
+@media (min-width:1240px){
   .kuch-karty{display:none}
   .kuch-tab{display:table;width:100%}
-  #content > .kuch{column-span:all}   /* celý přehled kuchyně mimo masonry sloupce */
 }
 
 /* Třídnice – denní zápis. Pole jsou dlaždice s popiskem a podpisem „kdo a kdy doplnil";
