@@ -79,7 +79,7 @@ function renderFondChild(i){
     (c.fondLog&&c.fondLog.length
       ? c.fondLog.map((l,k)=>`<div class="np"><span>${esc(l.name)} (${l.date})</span><b style="color:var(--color-danger)">−${l.amt} Kč</b>${jeHospodar()?`<button class="odbtn ghostred fond-undo" onclick="vratitDiteti(${i},${k})" title="Vrátit ${l.amt} Kč zpět na fond">Vrátit</button>`:''}</div>`).join('')
       : `<div class="empty">Zatím se nic nečerpalo.</div>`)+
-    (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí průvodce s právy hospodářky.</div>`)+`</div>`;
+    (jeHospodar()?`<button class="addbtn" onclick="pridatDiteti(${i})">+ Čerpání jen tomuto dítěti</button>`:`<div class="note2">Opravy provádí ten, kdo spravuje kulturní fond.</div>`)+`</div>`;
   h+=`</div>`;
   return h+`</div>`;
 }

@@ -5,7 +5,7 @@
 /* Hospodářka je v prototypu role bez konkrétního člověka – kdo ji ve Vhaaji dělá, zatím nevíme
    (Míša je průvodkyně, designérka 30. 10. 2026). Nemá telefon ani řádek v rozpisu sestavy. */
 const JA_PODLE_ROLE={pruvodce:'Darča',vedouci:'Táňa',kuchyn:'Ksenia'};
-const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Hospodářka',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:'kmenová data a fond',phone:''};
+const JA_HOSPODARKA={n:UCET?UCET.jmeno.split(' ')[0]:'Kulturní fond',sur:UCET?UCET.jmeno.split(' ')[1]:'',fce:UCET?'kulturní fond':'fond a údaje dětí',phone:''};
 const ja=()=>role==='hospodarka'?JA_HOSPODARKA:([...guides,...ZAZEMI].find(g=>g.n===JA_PODLE_ROLE[role])||guides[0]);
 // délka služby v hodinách ("07:30"–"16:00" → 8,5)
 const hodinySluzby=d=>{if(!serving(d))return 0;const m=t=>(+t.split(':')[0])*60+(+t.split(':')[1]);return (m(d.e)-m(d.s))/60;};
