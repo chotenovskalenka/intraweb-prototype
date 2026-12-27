@@ -1862,7 +1862,7 @@ html[data-skolka="spolecna"] .tile.has-kresba>.ch{padding-right:0;min-height:0}
 .va-karty .cardlink:hover{background:var(--wash-primary);text-decoration:none}
 @media (max-width:1179px){.va-panel{grid-template-columns:1fr 1fr}.va-sk:nth-child(odd){border-left:none}.va-sk:nth-child(n+3){border-top:1px solid var(--color-border)}
   .va-karty{grid-template-columns:1fr 1fr}.va-karty>.tile:last-child{grid-column:1/-1}}
-@media (max-width:720px){.sidebar{display:block}.sb-foot{display:none}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
+@media (max-width:720px){.sidebar{display:block}.sb-foot{display:flex;align-items:center;margin:8px 0 0;padding:4px 4px 0 16px}.sb-kdo{padding:0;margin-right:auto}.sb-foot .sb-item{padding:9px 10px;min-height:44px;font-size:var(--text-small)}.sb-foot .sb-item .ic{display:none}.topbar-a{padding:16px 16px 4px}.content-wrap{padding:12px 16px 24px}.main>.appfoot{width:calc(100% - 32px)}
   .va-karty{grid-template-columns:minmax(0,1fr)}.ttl-a{font-size:26px}
   .content-wrap .vhead-row>.vhead+.vhead-act{width:100%;margin-left:0;flex-wrap:wrap}}
 @media (max-width:480px){.va-panel{grid-template-columns:minmax(0,1fr)}.va-sk{border-left:none}.va-sk+.va-sk{border-top:1px solid var(--color-border)}}
@@ -1962,6 +1962,11 @@ button.li-r .li-c{flex-direction:row;align-items:center;gap:16px}
 .nh-n.ds-warn{color:var(--state-warn-ink)}
 @media (max-width:1179px){.va-sk:first-child .cardlink{border-radius:0}.va-sk:nth-child(3) .cardlink{border-bottom-left-radius:var(--radius-card)}}
 @media (max-width:480px){.va-sk:nth-child(3) .cardlink{border-radius:0}.va-sk:last-child .cardlink{border-radius:0 0 var(--radius-card) var(--radius-card)}}
+/* vedení jediné školky (Kouzlo lesa): výběr školky ani její název v řádcích nedávají smysl */
+.jedna-skolka .filters,.jedna-skolka .vyber-skolky,.jedna-skolka .va-row small:has(>.skz){display:none}
+.jedna-skolka .va-panel{grid-template-columns:minmax(0,1fr)}
+.jedna-skolka .cap-fill,.jedna-skolka .skz{--skb:var(--color-accent-soft)}
+.jedna-skolka .sb-brand{border-bottom:1px solid var(--color-border)}
 </style>
 </head>
 <body>
@@ -2217,7 +2222,7 @@ function zpravaShrnuti(z){
 <script>
 /* ŠKOLKY – jediné místo, kde se nastavuje, čím se školky liší: název, kontakty, logo
    a pravidlo náhrad. Barvy jsou v styles/skolky.css, pozadí v jaata-vlna.css a maata-papir.css.
-   Školka se volí odkazem ?skolka=vhaaji | jaata | maata (stejně jako ?role=), výchozí je Vhaaji.
+   Školka se volí odkazem ?skolka=vhaaji | jaata | maata | kouzlo (stejně jako ?role=), výchozí je Vhaaji.
    Kuchyň a vedení pracují se všemi školkami najednou, mají proto společný vzhled (`spolecna`): stejné písmo a karty,
    neutrální barva, žádné postavy ani obrázky. Školka se v nich pozná podle barevné tečky u názvu (skolkaZn).
    Načítá se hned po shared.js, před data.js. */
@@ -2292,6 +2297,10 @@ const SKOLY={
     },
     kontakt:{email:'maata@maata.cz',phone:'+420 739 415 070',adresa:'Květnová 553/52, Praha – Ďáblice'}},
 };
+/* KOUZLO LESA – cizí školka s vlastním vstupem (designérka 27. 12. 2026): nevidí nic z MaHaJa, vzhled má jako Maata.
+   Lístky v menu jsou logo Maaty, proto tu nejsou; vlastní logo a kontakty zatím chybí. */
+SKOLY.kouzlo={...SKOLY.maata,id:'kouzlo',vzhled:'maata',nazev:'Kouzlo lesa',is:'IS Kouzlo lesa',plny:'Kouzlo lesa',znacka:'',logo:'',
+  kontakt:{email:'doplní školka',phone:'doplní školka',adresa:'doplní školka'}};
 /* Pravidla náhrad. `procento` = podíl z omluvených hodin (příručka Vhaaji: 20 %).
    `balik` = pevný počet hodin na školní rok podle počtu dnů v týdnu a délky dne; omluvy ho
    nezvyšují a polovina se má vyčerpat v 1. pololetí (příručka Maaty 2024/25, „Bonusy").
@@ -2312,12 +2321,18 @@ const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
-const SKOLA=SKOLY[document.querySelector('.admin')||SKOLKA_URL.get('role')==='kuchyn'?'spolecna':(SKOLKA_URL.get('skolka')||'').toLowerCase()]||SKOLY.vhaaji;
-document.documentElement.dataset.skolka=SKOLA.id;
+const SKOLKA_CHCE=(SKOLKA_URL.get('skolka')||'').toLowerCase();
+/* vedení a kuchyň jsou společné pro MaHaJa; vedení Kouzla lesa má svůj vstup jen se svou školkou. Přihlášení bez školky = MaHaJa. */
+const SKOLA=SKOLY[document.querySelector('.admin')?(SKOLKA_CHCE==='kouzlo'?'kouzlo':'spolecna'):SKOLKA_URL.get('role')==='kuchyn'?'spolecna':SKOLKA_CHCE]
+  ||(document.querySelector('.prihl')?SKOLY.spolecna:SKOLY.vhaaji);
+document.documentElement.dataset.skolka=SKOLA.vzhled||SKOLA.id;
+if(SKOLA.id!=='spolecna')document.querySelectorAll('a[href*="MaHaJa"]').forEach(a=>{a.href=a.getAttribute('href').replace('IS MaHaJa',SKOLA.is);});
 document.title=document.title.replace('Vhaaji',SKOLA.nazev);
 document.querySelectorAll('.is-nazev').forEach(el=>{el.textContent=SKOLA.is;});
 // ikona v záložce prohlížeče je logo Vhaaji – jiná školka ho nesmí nosit
 if(SKOLA.id!=='vhaaji')document.querySelectorAll('link[rel="icon"]').forEach(l=>{if(SKOLA.znacka)l.href='data:image/svg+xml,'+encodeURIComponent(SKOLA.znacka);else if(SKOLA.logo)l.href=SKOLA.logo;else l.remove();});
+/* Ukázkový obsah je společný a místy zmiňuje sesterské školky; Kouzlo lesa o nich vědět nemá, takové položky vypadnou */
+const bezSester=a=>{if(SKOLA.id==='kouzlo')for(let i=a.length-1;i>=0;i--)if(/Jaat|Maat/.test(JSON.stringify(a[i])))a.splice(i,1);return a;};
 /* fotka předmětu místo kresby (výřez z většího snímku) */
 function predmet(k,cls){const [src,W,H,x,y,w,h,vyska,presah]=SKOLA.predmety[k];
   let st='';
@@ -2332,6 +2347,32 @@ const skolaZnacka=()=>(SKOLA.znacka||(SKOLA.logo?`<img class="brand-mark" src="$
 /* název školky s barevnou tečkou – pro kuchyň a vedení, kde jsou školky vedle sebe. Barva nikdy sama, vždy s názvem. */
 const skolkaZn=(nazev,za='')=>{const k={'Vhaaji':'vhaaji','Jaata':'jaata','Maata':'maata','Kouzlo lesa':'kouzlo'}[nazev];
   return k?`<span class="skz skz-${k}">${nazev}${za}</span>`:nazev+za;};
+</script>
+<script>
+/* ÚČTY – ukázka přihlášení a střídání rolí (designérka 27. 12. 2026). Jeden člověk = jeden účet, rolí může mít víc.
+   Kdo je přihlášený, nese v prototypu odkaz (?ucet=), nic se neukládá. Lidé i kontakty jsou smyšlení.
+   role: [klíč, název, školka (null = ta, ve které se přihlásil), upřesnění]. Kouzlo lesa má účty zvlášť, s MaHaJa se nepotkají. */
+const UCTY={
+  katerina:{jmeno:'Kateřina Dvořáková',tel:'774512908',mail:'k.dvorakova@email.cz',role:[
+    ['rodic','Rodič','vhaaji','Eliška a Matěj'],['hospodarka','Hospodářka','vhaaji',''],['vedeni','Vedení','spolecna','']]},
+  jan:{jmeno:'Jan Dvořák',tel:'603847221',mail:'j.dvorak@email.cz',role:[['rodic','Rodič','vhaaji','Eliška a Matěj']]},
+  alice:{jmeno:'Alice Borová',tel:'731200400',mail:'a.borova@email.cz',sit:'kouzlo',role:[
+    ['vedeni','Vedení','kouzlo',''],['rodic','Rodič','kouzlo','Eliška a Matěj']]},
+};
+const UCET_ID=SKOLKA_URL.get('ucet'), UCET=UCTY[UCET_ID]||null;
+// v dist/ se soubory jmenují prototyp_*.html, v src/ bez předpony
+const appSoubor=n=>(/prototyp_[^/]*$/.test(location.pathname)?'prototyp_':'')+n+'.html';
+const skolkaDotaz=id=>id==='spolecna'?'':'skolka='+id;
+const urlPrihlaseni=(...x)=>appSoubor('prihlaseni')+'?'+[skolkaDotaz(SKOLA.id==='kouzlo'?'kouzlo':SKOLA.id),...x].filter(Boolean).join('&');
+function urlRole(id,[klic,,skolka]){
+  const app=klic==='rodic'?'rodic':klic==='vedeni'?'admin':'pruvodce';
+  return appSoubor(app)+'?'+[app==='pruvodce'?'role='+klic:'',skolkaDotaz(skolka),'ucet='+id].filter(Boolean).join('&');
+}
+window.odhlasit=()=>{location.href=urlPrihlaseni();};
+window.prepnoutRoli=()=>{location.href=urlPrihlaseni('ucet='+UCET_ID);};
+/* pata menu ve všech appkách: přepnutí role (jen kdo jich má víc) a odhlášení */
+const uctyPata=cls=>(UCET&&UCET.role.length>1?`<button class="${cls}" onclick="prepnoutRoli()"><span class="ic">⇄</span>Přepnout roli</button>`:'')
+  +`<button class="${cls}" onclick="odhlasit()"><span class="ic">⏻</span>Odhlásit se</button>`;
 </script>
 <script>
 /* SHARED: ikony menu – čárové (Lucide styl, stroke=currentColor, takže se obarví podle
@@ -2545,6 +2586,10 @@ let ZAPISY=[
     {text:'Revize dřevěných herních prvků na zahradě – dva prvky určeny k opravě, dočasně ohrazeny.',stitky:['bezpečnost','provoz']},
     {text:'Kontrola lékárniček a expirací léčiv, prošlé položky vyřazeny a doplněny.',stitky:['hygiena','bezpečnost']},
   ]},
+  {id:'z10',dt:20260512,datum:'12. 5. 2026',typ:'porada',skolka:'Kouzlo lesa',nazev:'Provozní porada – květen',ucastnici:['vedení'],odstavce:[
+    {text:'Doplněna lékárnička na vycházky, zkontrolovány expirace.',stitky:['hygiena','bezpečnost']},
+    {text:'Domluven letní provoz a obsazení služeb v červenci.',stitky:['provoz','personál']},
+  ]},
   {id:'z9',dt:20260602,datum:'2. 6. 2026',typ:'porada',skolka:'Vhaaji',nazev:'Provozní porada – červen',ucastnici:['Táňa','vedení'],odstavce:[
     {text:'Uzávěrka docházky a náhrad před koncem školního roku, kontrola nevyčerpaných náhrad.',stitky:['provoz']},
     {text:'Plán letního provozu a personální pokrytí prázdninových týdnů.',stitky:['personál','provoz']},
@@ -2716,6 +2761,14 @@ function dochazkaDne(sk,d){
   const n=s=>deti.filter(x=>x.stav===s).length, pr=DOCH_PRUVODCI[sk];
   return {deti,pritomno:n('ok'),omluveno:n('om'),nevyreseno:n('ne'),pruvodci:pr[d]?pr[d].length:pr,jmena:pr[d]||[]};
 }
+
+/* Vedení Kouzla lesa vidí jen svou školku: data ostatních se z appky odstraní, ne jen schovají. */
+if(SKOLA.id==='kouzlo'){
+  const nech=(a,ano)=>{for(let i=a.length-1;i>=0;i--)if(!ano(a[i]))a.splice(i,1);};
+  nech(SKOLKY,s=>s.id==='kouzlo');nech(NAHRADY_DETI,c=>c.skolka==='kouzlo');nech(FAKTURY,f=>f.skolkaId==='kouzlo');
+  nech(AKTUALITY,a=>a.recip.kouzlo);AKTUALITY.forEach(a=>{a.recip={kouzlo:a.recip.kouzlo};});
+  nech(ZAPISY,z=>z.skolka==='Kouzlo lesa');nech(UPOZORNENI,u=>!u.skolka||u.skolka==='Kouzlo lesa');
+}
 </script>
 <script>
 /* SCREEN: ADMIN_PREHLED – co vyžaduje akci tento týden (draft-admin 4.1).
@@ -2762,7 +2815,7 @@ function renderPrehled(){
   const kCerp=NAHRADY_DETI.reduce((s,c)=>s+Math.max(0,z(c)),0);
   h+=`<div class="tile"><div class="ch">Výkyvy v náhradách</div><div class="dl-big nh-minus">${minus.length}<span>dětí v záporu</span></div>`
     +minus.slice(0,3).map(c=>`<div class="va-row"><div><b>${c.n} ${c.sur}</b><small>${skolkaZn(c.skN)}</small></div><b class="nh-minus">${fmtHod(z(c))} h</b></div>`).join('')
-    +(nad.length?`<div class="va-row"><span>Čerpá víc než dvojnásobek průměru</span><b>${nad.length} dětí</b></div>`:'')
+    +(nad.length?`<div class="va-row"><span>Čerpá víc než dvojnásobek průměru</span><b>${nad.length} ${nad.length===1?'dítě':nad.length<5?'děti':'dětí'}</b></div>`:'')
     +`<div class="va-row"><span>Nevyčerpáno, propadne 30.&nbsp;6.</span><b>${fmtHod(kCerp)} h</b></div>`
     +vaPata('Děti v záporu','goNahradyMinus()')+`</div>`;
 
@@ -3032,7 +3085,7 @@ function renderPoForm(){
   h+=`<div class="field"><div class="l">Typ</div><div class="pchips">`
     +`<button class="${f.typ==='porada'?'on':''}" onclick="poFType('porada')">Porada</button>`
     +`<button class="${f.typ==='evaluace'?'on':''}" onclick="poFType('evaluace')">Evaluace</button></div></div>`;
-  h+=`<div class="field"><div class="l">Školka</div><div class="pchips">`
+  h+=`<div class="field vyber-skolky"><div class="l">Školka</div><div class="pchips">`
     +SKOLKY.map(s=>`<button class="${f.skolka===s.nazev?'on':''}" onclick="poFSkolka('${s.nazev}')">${skolkaZn(s.nazev)}</button>`).join('')+`</div></div>`;
   h+=`<div class="field"><div class="l">Text</div><textarea class="pta" id="nzText" oninput="nzStav()" placeholder="Zápis z porady…">${escTa(f.text)}</textarea></div>`;
   h+=`<div class="field"><div class="l">Štítky</div><div class="pchips">`
@@ -3322,7 +3375,7 @@ function renderMatrika(){
   if(mtOpen)return renderMatrikaDite(NAHRADY_DETI.find(c=>c.id===mtOpen));
   const vse=NAHRADY_DETI.filter(c=>mtSkolka==='vse'||c.skolka===mtSkolka), nekompl=vse.filter(c=>matrikaChybi(c).length);
   let h=`<div class="nh-sum">`
-    +`<div class="tile nh-k"><div class="nh-l">Dětí</div><div class="nh-n">${vse.length}</div><div class="nh-s">${mtSkolka==='vse'?'ve 4 školkách':SKOLKY.find(s=>s.id===mtSkolka).nazev}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">Dětí</div><div class="nh-n">${vse.length}</div><div class="nh-s">${SKOLKY.length===1?SKOLKY[0].nazev:mtSkolka==='vse'?'ve 4 školkách':SKOLKY.find(s=>s.id===mtSkolka).nazev}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Předškoláci</div><div class="nh-n">${vse.filter(c=>c.predskolak).length}</div><div class="nh-s">nástup do ZŠ 2026</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Alergici</div><div class="nh-n">${vse.filter(c=>c.alergie).length}</div><div class="nh-s">pro kuchyň a výlety</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Neúplná matrika</div><div class="nh-n ${nekompl.length?'nh-minus':''}">${nekompl.length}</div><div class="nh-s">${nekompl.length?'chybí údaje pro výkaz':'vše vyplněno'}</div></div>`
@@ -3651,7 +3704,7 @@ function traRenderEvaluace(){
     .map(([k,l])=>`<button class="${traSk===k?'on':''}" onclick="traFiltr('sk','${k}')">${skolkaZn(l)}</button>`).join('')+`</div>`;
   h+=`<div class="nh-bar no-print"><label class="nh-pr">Období <select class="pin" onchange="traFiltr('ob',this.value)">${TRA_OBDOBI.map(([k,l])=>`<option value="${k}"${traOb===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
   const obLab=TRA_OBDOBI.find(o=>o[0]===traOb)[1];
-  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
+  h+=`<div class="vypis-head"><div><div class="vh-t">Evaluace ${SKOLKY.length===1?SKOLKY[0].nazev:traSk==='vse'?'všech školek':SKOLKY.find(s=>s.id===traSk).nazev}</div><div class="vh-s">${obLab}, převzato z třídnic</div></div><button class="btn-ghost no-print" onclick="window.print()">Tisk výpisu (PDF)</button></div><div class="tile li-tile">`;
   tydny.forEach(({w,i})=>sks.forEach(s=>{
     const r=traTyden(s.id,i), ev=r.dny.filter(d=>d.pole.evaluace);
     if(!ev.length&&!r.uzavreni&&!r.uzavreniChybi)return;
@@ -3688,7 +3741,9 @@ const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 
 let section='prehled';
 // kdo je přihlášený – pata menu, stejně jako v průvodcovské appce
-const PRIHLASENA={jmeno:'Radka Polatová',role:'vedení Maata'};
+const PRIHLASENA=UCET?{jmeno:UCET.jmeno,role:SKOLA.id==='kouzlo'?'vedení Kouzlo lesa':'vedení'}
+  :SKOLA.id==='kouzlo'?{jmeno:'Alice Borová',role:'vedení Kouzlo lesa'}:{jmeno:'Radka Polatová',role:'vedení Maata'};
+document.querySelector('.admin').classList.toggle('jedna-skolka',SKOLKY.length===1);
 
 // Sekce mimo 3.1 zatím renderují decentní placeholder (navigace nevede do prázdna).
 function renderPlaceholder(){
@@ -3702,7 +3757,7 @@ function renderSidebar(){
   el.innerHTML=`<div class="sb-brand">${skolaZnacka()}</div>`
     +`<div class="sb-nav">`+SECTIONS.map(s=>`<button class="sb-item ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')+`</div>`
     +`<div class="sb-foot"><div class="sb-kdo">${PRIHLASENA.jmeno}<small>${PRIHLASENA.role}</small></div>`
-    +`<button class="sb-item" onclick="showToast('Odhlášení – jen náhled, v prototypu nefunguje')"><span class="ic">${icon('odhlasit')||'⏻'}</span>Odhlásit se</button></div>`;
+    +uctyPata('sb-item')+`</div>`;
 }
 // Primární akce sekce – v topbaru vedle nadpisu, stejně jako v průvodcovské appce.
 // Dřív to byl pruh .addbig přes celou šířku obsahu; táž akce tak vypadala v každé appce jinak.
