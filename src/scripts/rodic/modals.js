@@ -46,6 +46,7 @@ window.ucetSaveTel=()=>{
   showToast('Telefon uložen ✓');render();
 };
 window.ucetSaveEmail=()=>{
+  if([ucetEdit.emailMatka,ucetEdit.emailOtec].some(m=>m.trim()&&!/^\S+@\S+\.\S+$/.test(m.trim()))){showToast('Zkontrolujte e-mail, chybí zavináč nebo tečka');return;}
   ACCOUNT.emailMatka=ucetEdit.emailMatka;ACCOUNT.emailOtec=ucetEdit.emailOtec;
   showToast('E-mail uložen ✓');render();
 };
