@@ -2653,3 +2653,5 @@ z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlu
 - **Přehled rodiče na počítači má kostru průvodců** (designérka, týž den: „takové rozházené"). Tři různě dlouhé sloupce nahradil panel
   Dítě dnes | vzkazy oběma směry | program, pod ním průvodci s narozeninami | básnička | jídlo, dole novinky | kalendář.
   Kalendář ukazuje na počítači pět akcí a odkaz na celý, dřív celý měsíc. Pořadí na mobilu se nezměnilo.
+- **Rozcestník podle školek** (designérka, týž den: ukázat design vývojáři). Karta školky = její pozadí a postava, rodič, vedoucí průvodce, design systém.
+  Ostatní role a vedení jsou v řádku pod kartami. Obrázky jsou zmenšené kopie z appky, vložené přímo v `index.html`.

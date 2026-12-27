@@ -51,7 +51,7 @@ Kontext z briefů, který drží celý projekt:
 ## Project structure
 
 ```text
-index.html              root rozcestník (links to the three dist builds) — hosting entry point
+index.html              root rozcestník, one card per school (parent, lead guide, design system) + other roles — hosting entry point
 build.sh                inlines src/ modules → single-file dist/*.html
 /src
   pruvodce.html         shell: head + static markup + <link>/<script> tags
