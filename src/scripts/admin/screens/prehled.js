@@ -9,7 +9,6 @@ const vaPata=(lab,onclick)=>`<button class="cardlink" onclick="${onclick}">${lab
 // vysvětlivka u ikonky: ukáže se po najetí, na dotyk i z klávesnice (Esc ji zavře)
 const vaTip=(id,text)=>`<span class="va-tip"><button type="button" aria-label="Co znamená nevyřešeno" aria-describedby="tip-${id}" onkeydown="if(event.key==='Escape')this.blur()">i</button><span class="va-tip-t" role="tooltip" id="tip-${id}">${text}</span></span>`;
 function renderPrehled(){
-  if(vaSkolka)return renderDochSkolky();
   // (a) dnes ve školkách; nevyřešená absence je úkol pro vedoucí, obsazenost = místa ve školce
   let h=`<div class="va-panel">`;
   SKOLKY.forEach(s=>{const d=dochazkaDne(s.id,TODAYD),obs=obsazeno(s),full=obs>=s.kapacita;
@@ -55,30 +54,6 @@ function renderPrehled(){
   });
   h+=vaPata('Doplnit v matrice',"mtNekompl=true;go('deti')")+`</div></div>`;
   return h;
-}
-/* ── Detail docházky jedné školky (designérka 27. 12. 2026: „co když se bude chtít podívat na detail").
-   Jen čtení – docházku zapisuje a nevyřešené uzavírá vedoucí průvodce. Kdo chybí, je nahoře. */
-let vaSkolka=null, vaDen=TODAYD;
-window.openVaSkolku=id=>{vaSkolka=id;vaDen=TODAYD;render();window.scrollTo(0,0);};
-window.closeVaSkolku=()=>{vaSkolka=null;render();window.scrollTo(0,0);};
-window.vaStepDen=x=>{vaDen=Math.max(1,Math.min(TODAYD,vaDen+x));render();};
-// dítě se otevře v matrice a šipka zpět vrátí sem
-window.vaDite=id=>{const sk=vaSkolka,d=vaDen;go('deti');mtOpen=id;mtZpet=()=>{go('prehled');vaSkolka=sk;vaDen=d;render();};render();window.scrollTo(0,0);};
-const vaHlavicka=()=>`<div class="dnav"><button onclick="vaStepDen(-1)" ${vaDen<=1?'disabled':''} aria-label="Předchozí den">‹</button><span>${DOW[wd(vaDen)]} ${vaDen}. 6. 2026</span>`
-  +`<button onclick="vaStepDen(1)" ${vaDen>=TODAYD?'disabled':''} aria-label="Další den">›</button></div>`;
-function renderDochSkolky(){
-  const s=SKOLKY.find(x=>x.id===vaSkolka), d=dochazkaDne(s.id,vaDen), tridy=s.tridy.length>1;
-  const k=(l,n,t,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${n}</div><div class="nh-s">${t}</div></div>`;
-  let h=`<button class="back" onclick="closeVaSkolku()">← Zpět na přehled</button><div class="nh-sum">`
-    +k('Ve školce',d.pritomno,`z ${d.deti.length} dětí`)+k('Omluveno',d.omluveno,d.omluveno?'důvod je u dítěte':'nikdo')
-    +k('Nevyřešeno',d.nevyreseno,d.nevyreseno?'uzavírá vedoucí průvodce':'vše vyřešeno',d.nevyreseno?'ds-warn':'')
-    +k('Průvodci',d.pruvodci,d.jmena.join(', ')||'ve službě')+`</div>`;
-  const stav=x=>x.stav==='ok'?'<span class="bdg ok">ve školce</span>':x.stav==='om'?'<span class="bdg wait">omluveno</span>':'<span class="bdg part">nevyřešeno</span>';
-  const pozn=x=>x.stav==='om'?`${x.duvod.replace(/^./,z=>z.toUpperCase())}<small>${x.kdy}${x.vcas?'':', bez náhrady'}</small>`:x.stav==='ne'?'Nepřišlo, nikdo neomluvil':'';
-  h+=`<div class="dtab-wrap"><table class="dtab"><thead><tr>${['Dítě',...(tridy?['Třída']:[]),'Docházka','Do kdy','Stav','Důvod a kdo omluvil'].map(x=>`<th><span>${x}</span></th>`).join('')}</tr></thead><tbody>`
-    +d.deti.map(x=>`<tr onclick="vaDite('${x.c.id}')" ${KLAV}><td class="nm">${x.c.n} ${x.c.sur}</td>${tridy?`<td>${x.c.trida}</td>`:''}<td>${REZIM_LAB[dochKod(x.c,vaDen)]}</td><td>${x.stav==='ok'?dochDo(x.c,vaDen):'<span class="dt-no">–</span>'}</td><td>${stav(x)}</td><td>${pozn(x)||'<span class="dt-no">–</span>'}</td></tr>`).join('')+`</tbody></table></div>`;
-  h+=`<div class="nh-cards">`+d.deti.map(x=>`<button class="acard" onclick="vaDite('${x.c.id}')"><span style="flex:1"><span class="aname">${x.c.n} ${x.c.sur}</span><div class="ameta">${x.stav==='om'?`${x.duvod.replace(/^./,z=>z.toUpperCase())} (${x.kdy}${x.vcas?'':', bez náhrady'})`:x.stav==='ne'?'Nepřišlo, nikdo neomluvil':`${REZIM_LAB[dochKod(x.c,vaDen)]}, do ${dochDo(x.c,vaDen)}${tridy?`, ${x.c.trida}`:''}`}</div></span>${stav(x)}</button>`).join('')+`</div>`;
-  return h+`<div class="note2">Docházku zapisují průvodci ve své aplikaci, tady je jen ke čtení. „Bez náhrady" znamená omluvu až po 20:00 předchozího dne. Celodenní docházka je jen v úterý, ostatní dny jsou tyto děti zapsané jako odpolední.</div>`;
 }
 const kc=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 window.goNahradyMinus=()=>{nhSkolka='vse';nhJenMinus=true;nhJenBez=false;nhOpen=null;go('nahrady');};
