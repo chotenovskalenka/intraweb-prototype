@@ -212,7 +212,7 @@ const guides=[
   {n:'Ksenia',sur:'Andramanova',fce:'obědy a svačiny',zaz:true,photo:'Ksenia',phone:'+420 721 472 219'},
   {n:'Eva',sur:'Sionová',fce:'účetnictví',zaz:true,phone:'+420 777 752 533'},
   {n:'Míša',plne:'Michaela',sur:'Hrubínová',photo:'Míša',phone:'+420 733 142 437'},
-  {n:'Táňa',plne:'Tatiana',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
+  {n:'Táňa',sur:'Kynclová',fce:'vedoucí průvodce',photo:'Táňa',h:'7:30–16:00',phone:'+420 775 241 758'},
 ];
 const GUIDES_TODAY=[7,2,3,1];   // dnes ve školce (Táňa, Darča, Honza, Gabča) – dashboard „Průvodci dnes"
 const SCHOOL={name:'Lesní školka Vhaaji',email:'jsme@vhaaji.cz',phone:'+420 603 200 512',adresa:'Ďáblický háj, Praha 8',
