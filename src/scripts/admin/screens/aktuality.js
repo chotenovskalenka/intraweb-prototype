@@ -110,7 +110,7 @@ function akCommit(stav){
     AKTUALITY.unshift({id:'ak'+(akUid++),text:formA.text,urgent:formA.urgent,stav,datum:stav==='odeslana'?dt:'',recip:formA.recip});
   }
 }
-window.akSaveDraft=()=>{akSyncText();akCommit('koncept');akView='list';formA=null;akEditId=null;showToast('Koncept uložen');render();};
+window.akSaveDraft=()=>{akSyncText();if(!formA.text.trim()){showToast('Napište aspoň kousek textu, prázdný koncept nejde uložit');return;}akCommit('koncept');akView='list';formA=null;akEditId=null;showToast('Koncept uložen');render();};
 window.akSend=()=>{akSyncText();if(!hasRecip(formA.recip)||!formA.text.trim())return;akCommit('odeslana');akView='list';formA=null;akEditId=null;showToast('Novinka odeslána');render();};
 
 // odeslání přímo ze seznamu (koncept s vybranými příjemci)
