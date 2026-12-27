@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .ctxhead .pres{font-size:var(--text-small);color:var(--color-text-muted)}.ctxhead .pres b{color:var(--color-primary);font-weight:600}
 .sectip{font-size:var(--text-small);color:var(--color-text-muted);margin:0 2px 9px;min-height:17px}
 /* display:block je nutný – na inline-block <input> se column-span:all neuplatní (zůstal by v půlce sloupce) */
-.search{display:block;width:100%;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);padding:9px 11px;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);background:var(--color-surface);margin-bottom:9px}
+.search{display:block;width:100%;min-height:44px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);padding:9px 11px;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);background:var(--color-surface);margin-bottom:9px}
 .rosterbox{max-height:340px;overflow-y:auto;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:5px;background:rgba(249,247,241,.5)}
 .row{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);margin-bottom:5px;overflow:hidden}.row:last-child{margin-bottom:0}
 .rmain{display:flex;align-items:center;gap:9px;padding:11px 12px;cursor:pointer;min-height:52px}
@@ -285,6 +285,8 @@ table.wt tfoot td{position:sticky;bottom:0;background:var(--color-surface-2);fon
 .pl{display:block;font-size:var(--text-micro);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);margin:9px 0 5px}.pl:first-child{margin-top:0}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
 .pchips button{border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-meta);color:var(--color-text-muted);padding:6px 11px;border-radius:var(--radius-full);cursor:pointer}
+/* na mobilu větší plocha na prst: 40 px viditelných + 2 px okolo */
+@media (max-width:899px){ .pchips button{position:relative;min-height:40px;padding:6px 14px} .pchips button::before{content:"";position:absolute;inset:-3px} }
 .pchips button.on{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
 /* Číselná pole (částka, cena akce) bez spinnerů – částka se píše, ne klikátkem po jedné. */
 .pin[type=number]{appearance:textfield;-moz-appearance:textfield}
@@ -1044,7 +1046,17 @@ const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
    Vkládá se do šablony vedle onclick: `<div onclick="…" ${KLAV}>`. */
-const KLAV=`tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`;
+const KLAV=`tabindex="0" onkeydown="klav(event,this)"`;
+/* Klik překreslí obrazovku a prvek zmizí i s fokusem – vrátí se na tentýž prvek (podle onclick),
+   a když se otevřelo okno, skočí do něj. Jinak by klávesnice začínala pokaždé od začátku. */
+window.klav=(e,el)=>{
+  if(e.target!==el||(e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();const k=el.getAttribute('onclick');el.click();
+  if(document.activeElement&&document.activeElement!==document.body)return;
+  const okno=document.querySelector('#modalRoot > *'), kde=okno||document.getElementById('content');
+  const c=[...kde.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===k)||(okno?okno.querySelector('button,select,input'):kde.querySelector('.back'));
+  if(c)c.focus({preventScroll:!okno});
+};
 const fmt=t=>t?t.replace(/^0(\d:)/,'$1'):t;
 const DOW=['Po','Út','St','Čt','Pá','So','Ne'];
 const wd=d=>(d-1)%7, isWE=d=>wd(d)>=5;
@@ -1283,6 +1295,45 @@ const ICON_KEY={prehled:'prehled',aktuality:'news',novinky:'news',dochazka:'doch
 function icon(key){const k=ICON_KEY[key];return k?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_SVG[k]}</svg>`:'';}
 </script>
 <script>
+/* Děti z Vhaaji – jediný zdroj jmen, docházky, narození, předškoláků, alergií a rodičů.
+   Čte ho průvodcovská appka (data.js) i vedení (admin/data.js), ať se nerozejdou: dřív mělo
+   vedení ve Vhaaji jiné děti a jiný počet alergiků než průvodci (27. 12. 2026).
+   Ostatní školky mají jen smyšlený seed ve vedení. Jména i kontakty jsou smyšlené. */
+const raw=[
+  ['Meda','Nováková','odpolední',true],['Tonička','Procházková','celodenní',true],['Kuba','Svoboda','celodenní',false],
+  ['Eliška','Dvořáková','odpolední',true],['Matěj','Černý','celodenní',true],['Róza','Veselá','dopolední',false],
+  ['Áda','Horáková','celodenní',true],['Vojta','Němec','celodenní',false],['Mína','Marková','celodenní',true],
+  ['Bára','Pospíšilová','celodenní',true],['Šimon','Král','celodenní',false],['Lukáš','Jelínek','celodenní',true],
+  ['Anežka','Kučerová','celodenní',true],['Tobiáš','Veselý','celodenní',false],['Klárka','Fialová','odpolední',true],
+  ['Vilém','Růžička','dopolední',false],['Stela','Doležalová','celodenní',true],['Jonáš','Sedláček','celodenní',false],
+  ['Mia','Pokorná','celodenní',true],['Kryštof','Zeman','celodenní',false],['Linda','Kolářová','dopolední',false],
+  ['Oskar','Urban','celodenní',true],['Zuzka','Malá','celodenní',true],['Edita','Bláhová','celodenní',false],
+  ['Damián','Tichý','dopolední',false],
+];
+/* [předškolák, alergie]. Alergie na mléko má pět dětí – ve školce je to nejčastější alergen
+   a zároveň to drží obrazovku Jídelníček u reálného nejhoršího případu: mléčná svačina se
+   týká pětice, ne jednotlivce. Eliška zůstává bez alergie, ať sedí s rodičovským seedem. */
+const meta=[[false,''],[true,''],[false,'lepek'],[false,''],[true,''],[false,'mléko'],[true,''],[false,'mléko, vejce'],
+  [false,''],[true,'mléko'],[false,''],[false,''],[false,''],[false,''],[true,'arašídy'],[false,''],[true,'mléko'],[false,''],
+  [false,''],[false,''],[false,'celer'],[true,''],[false,'mléko'],[false,''],[false,'']];
+const DETI_VHAAJI=raw.map(([n,sur,plan,spi],i)=>({n,sur,plan,spi,predskolak:meta[i][0],alergie:meta[i][1],
+  nar:n==='Eliška'?'14. 3. 2021':`${((i*7)%27)+1}. ${((i*5)%12)+1}. ${meta[i][0]?2020:2021}`}));   // Eliška sedí s rodičovskou appkou
+/* Příjmení rodičů: dítě má jen svůj tvar, druhý se dohledá v tabulce (jinak vznikal „Petr Dvořáková"). */
+const PRIJMENI=[['Novák','Nováková'],['Procházka','Procházková'],['Svoboda','Svobodová'],['Dvořák','Dvořáková'],['Černý','Černá'],['Veselý','Veselá'],
+  ['Horák','Horáková'],['Němec','Němcová'],['Marek','Marková'],['Pospíšil','Pospíšilová'],['Král','Králová'],['Jelínek','Jelínková'],['Kučera','Kučerová'],
+  ['Fiala','Fialová'],['Růžička','Růžičková'],['Doležal','Doležalová'],['Sedláček','Sedláčková'],['Pokorný','Pokorná'],['Zeman','Zemanová'],['Kolář','Kolářová'],
+  ['Urban','Urbanová'],['Malý','Malá'],['Bláha','Bláhová'],['Tichý','Tichá']];
+const telRodice=(pred,klic)=>`+420 ${pred} ${100+avHash(klic)%900} ${100+avHash(klic+pred)%900}`;
+function parentsFor(c){
+  if(c.n==='Eliška'&&c.sur==='Dvořáková')return [   // stejné jako účet v rodičovské appce
+    {role:'Matka',name:'Kateřina Dvořáková',phone:'+420 774 512 908',email:'k.dvorakova@email.cz'},
+    {role:'Otec',name:'Jan Dvořák',phone:'+420 603 847 221',email:'j.dvorak@email.cz'}];
+  const [otec,matka]=PRIJMENI.find(p=>p.includes(c.sur))||[c.sur,c.sur];const base=c.n.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();return [
+  {role:'Matka',name:'Jana '+matka,phone:telRodice('605',c.n),email:base+'.matka@email.cz'},
+  {role:'Otec',name:'Petr '+otec,phone:telRodice('606',c.sur),email:base+'.otec@email.cz'},
+];}
+</script>
+<script>
 /* DATA: ADMIN – seed pro appku vedení/administrativy (čtyři školky).
    Data se s ostatními appkami NESDÍLEJÍ; kde to dává smysl, čísla sedí s mobilními appkami
    (např. Eliška Dvořáková má neuhrazenou fakturu za březen – viz rodic/data.js). */
@@ -1494,7 +1545,12 @@ const NAHRADY_DETI=(()=>{
   out.forEach(c=>{const base=c.sur.replace(/ová$/,'');c.sur=zen.includes(c.n)?zenske(base):base;});
   // jména, která znají ostatní appky (rodič: Eliška; faktury dřív v PLATBY) – ať sedí napříč appkami
   const ren=(sk,i,n,sur,rezim)=>{const c=out.filter(x=>x.skolka===sk)[i];c.n=n;c.sur=sur;if(rezim)c.rezim=rezim;};
-  ren('vhaaji',0,'Eliška','Dvořáková','O');ren('vhaaji',1,'Kuba','Svoboda');ren('jaata',0,'Tomáš','Beran');ren('maata',0,'Ela','Marešová');
+  // Vhaaji: tytéž děti jako v průvodcovské appce (Eliška a Kuba první kvůli vlastním seedům níž)
+  const REZ={'dopolední':'D','odpolední':'O','celodenní':'C'}, prvni=c=>c.n==='Eliška'?0:c.n==='Kuba'?1:2;
+  DETI_VHAAJI.slice().sort((a,b)=>prvni(a)-prvni(b)).forEach((d,i)=>ren('vhaaji',i,d.n,d.sur,REZ[d.plan]));
+  ren('jaata',0,'Tomáš','Beran');
+  {const x=out.find(c=>c.skolka==='jaata'&&c.n==='Viki'&&c.sur==='Kučerová');if(x)x.sur='Hájková';}   // stejné jméno bylo i v Maatě
+  ren('maata',0,'Ela','Marešová');
   return out;
 })();
 
@@ -1555,6 +1611,10 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
     c.zz=[{role:'Matka',jm:'Jana '+zen(c.sur),tel:`+420 6${String(10+i).padStart(2,'0')} ${100+(i*37)%900} ${100+(i*53)%900}`,mail:base+'.matka@email.cz'}];
     c.gdpr=true; c.lekar=true;
   });
+  // Vhaaji: narození, předškoláci, alergie a rodiče ze sdíleného seznamu
+  NAHRADY_DETI.filter(c=>c.skolka==='vhaaji').forEach(c=>{const d=DETI_VHAAJI.find(x=>x.n===c.n&&x.sur===c.sur), [den,mes,rok]=d.nar.split('. ').map(Number);
+    Object.assign(c,{narozen:d.nar,predskolak:d.predskolak,alergie:d.alergie,zz:parentsFor(d).map(p=>({role:p.role,jm:p.name,tel:p.phone,mail:p.email}))});
+    c.rc=`${String(rok%100).padStart(2,'0')}${String(mes+(c.sur.endsWith('á')?50:0)).padStart(2,'0')}${String(den).padStart(2,'0')}/${c.rc.split('/')[1]}`;});
   // chybějící údaje – rozložení jako v dřívějších upozorněních (Vhaaji 2× kontakt, Maata 1× GDPR) + dvě další
   const v=k=>NAHRADY_DETI.filter(x=>x.skolka===k);
   v('vhaaji')[5].zz=[]; v('vhaaji')[17].zz=[];
@@ -1563,7 +1623,7 @@ const MATRIKA_POLE=[['rc','rodné číslo'],['adresa','bydliště'],['pojistovna
   v('kouzlo')[2].lekar=false;
   // Eliška sedí s rodičovskou appkou (narozena 14. 3. 2021, rodné číslo, bydliště, bez alergie)
   const el=NAHRADY_DETI.find(c=>c.n==='Eliška'&&c.sur==='Dvořáková');
-  Object.assign(el,{narozen:'14. 3. 2021',predskolak:false,alergie:'',rc:'215314/1001',adresa:'Nad Rokoskou 1230/8, Praha 8 – Libeň'});
+  Object.assign(el,{rc:'215314/1001',adresa:'Nad Rokoskou 1230/8, Praha 8 – Libeň'});
   // náhrady stejné jako v rodičovské appce: 5 včas omluvených dní × 7 h = 35 h → 20 % = 7 h,
   // vyčerpáno 1,4 h (úterý 15. 5.) → zbývá 5,6 h (rodič: 4,2 h dostupné + 1,4 h naplánováno)
   Object.assign(el,{omluvenoH:35,cerpanoH:1.4,
@@ -1757,7 +1817,7 @@ function akCommit(stav){
     AKTUALITY.unshift({id:'ak'+(akUid++),text:formA.text,urgent:formA.urgent,stav,datum:stav==='odeslana'?dt:'',recip:formA.recip});
   }
 }
-window.akSaveDraft=()=>{akSyncText();akCommit('koncept');akView='list';formA=null;akEditId=null;showToast('Koncept uložen');render();};
+window.akSaveDraft=()=>{akSyncText();if(!formA.text.trim()){showToast('Napište aspoň kousek textu, prázdný koncept nejde uložit');return;}akCommit('koncept');akView='list';formA=null;akEditId=null;showToast('Koncept uložen');render();};
 window.akSend=()=>{akSyncText();if(!hasRecip(formA.recip)||!formA.text.trim())return;akCommit('odeslana');akView='list';formA=null;akEditId=null;showToast('Novinka odeslána');render();};
 
 // odeslání přímo ze seznamu (koncept s vybranými příjemci)
@@ -1976,7 +2036,7 @@ function renderNahrady(){
   h+=`<div class="dtab-wrap"><table class="dtab nh-tab"><thead><tr>${col('dite','Dítě')}${col('skolka','Školka · třída')}<th><span>Docházka</span></th><th><span>Pravidlo</span></th>`
     +`<th><span>Omluveno</span></th>${col('pripsano','Připsáno')}${col('cerpano','Čerpáno')}${col('zbyva','Zbývá')}${nahled?'<th><span>Změna</span></th>':''}</tr></thead><tbody>`
     +list.map(c=>{const pr=nhPravidlo(c),z=zbyva(c),d=pripsano(c)-pripsanoPlatne(c);
-      return `<tr onclick="openNahrada('${c.id}')"><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
+      return `<tr onclick="openNahrada('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td><td>${REZIM_LAB[c.rezim]}</td>`
         +`<td>${pravidloKr(pr,c)}${!nahled&&!NAHR_PRAVIDLA[c.skolka].overeno?' <span class="bdg part" title="Pravidlo této školky není v podkladech – převzato z Vhaaji">ověřit</span>':''}</td>`
         +`<td>${fmtHod(c.omluvenoH)} h</td><td>${fmtHod(pripsano(c))} h</td><td>${fmtHod(c.cerpanoH)} h</td>`
         +`<td class="${z<0?'nh-minus':''}"><b>${fmtHod(z)} h</b></td>${nahled?`<td class="${d<0?'nh-minus':d>0?'nh-plus':''}">${d?(d>0?'+':'')+fmtHod(d)+' h':'–'}</td>`:''}</tr>`;}).join('')
@@ -2044,6 +2104,9 @@ function plList(){
     .filter(f=>!plQuery||norm(f.dite).includes(norm(plQuery)))
     .sort((a,b)=>(plKResi?b.poDnu-a.poDnu:0)||kZaplate(b)-kZaplate(a)||a.dite.localeCompare(b.dite,'cs'));
 }
+// školné a stravné mají jiné datum vystavení i splatnosti – když se liší, řekne se obojí
+const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f[k]))].join(', '), a=u('skolne'), b=u('stravne'), bezR=x=>x.replace(/ 20\d\d/g,'').replace(/\. /g,'.\u00a0');
+  return !b||a===b?a:`školné ${bezR(a)}, stravné ${bezR(b)}`;};
 function plKResiHlava(){
   const v=platbyKResi().filter(f=>plSkolka==='vse'||f.skolkaId===plSkolka), n=st=>v.filter(f=>f.stav===st).length;
   const k=(l,num,s,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${num}</div><div class="nh-s">${s}</div></div>`;
@@ -2064,9 +2127,9 @@ function renderPlatby(){
     +`<button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${m.lab}</span>`
     +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div></div></div>`;
   h+=`<div class="nh-sum">`
-    +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur · vystaveno ${m.vyst}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur, vystaveno ${plTermin(mesic,'vyst')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Uhrazeno</div><div class="nh-n">${kc(sum(uhr))} Kč</div><div class="nh-s">${uhr.length} faktur</div></div>`
-    +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur · splatnost ${m.spl}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur, splatnost ${plTermin(mesic,'spl')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Po splatnosti</div><div class="nh-n ${poSpl.length?'nh-minus':''}">${poSpl.length}</div><div class="nh-s">${poSpl.length?'poslat upomínku':'nic po splatnosti'}</div></div>`
     +`</div>`;
   // vystavení – dvě akce jako v dnešním intrawebu, ale s náhledem dřív, než se něco stane
@@ -2093,7 +2156,7 @@ function renderPlatby(){
   const vse=list.every(f=>plSel.has(f.id));
   h+=`<div class="dtab-wrap"><table class="dtab pl-tab"><thead><tr><th class="pl-ck"><span><input type="checkbox" ${vse?'checked':''} onchange="plVybratVse(this.checked)" aria-label="Vybrat vše"></span></th>`
     +['Dítě','Školka','Období','Částka','K úhradě','Splatnost','Stav'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
-    +list.map(f=>{const st=PLATBASTAVY[f.stav];return `<tr onclick="plTog('${f.id}')"><td class="pl-ck"><input type="checkbox" ${plSel.has(f.id)?'checked':''} onclick="event.stopPropagation();plTog('${f.id}')" aria-label="Vybrat ${f.dite}"></td>`
+    +list.map(f=>{const st=PLATBASTAVY[f.stav];return `<tr onclick="plTog('${f.id}')" ${KLAV}><td class="pl-ck"><input type="checkbox" tabindex="-1" ${plSel.has(f.id)?'checked':''} onclick="event.stopPropagation();plTog('${f.id}')" aria-label="Vybrat ${f.dite}"></td>`
       +`<td class="nm">${f.dite}</td><td>${f.skolka}</td><td>${f.obdobi}</td><td>${kc(f.castka)} Kč</td>`
       +`<td>${kZaplate(f)?`<b>${kc(kZaplate(f))} Kč</b>`:'<span class="dt-no">–</span>'}</td>`
       +`<td>${f.spl}${f.poDnu?` <span class="dt-no">· ${f.poDnu} dní po</span>`:''}</td>`
@@ -2169,7 +2232,7 @@ function renderMatrika(){
   const list=mtList();
   if(!list.length)return h+`<div class="empty">Nikdo neodpovídá filtru.</div>`;
   h+=`<div class="dtab-wrap"><table class="dtab mt-tab"><thead><tr>`+['Dítě','Školka · třída','Narozen','Docházka','Předškolák','Alergie','Matrika'].map(x=>`<th><span>${x}</span></th>`).join('')+`</tr></thead><tbody>`
-    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')"><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td>`
+    +list.map(c=>{const ch=matrikaChybi(c);return `<tr onclick="openMt('${c.id}')" ${KLAV}><td class="nm">${c.n} ${c.sur}</td><td>${c.skN}${c.trida!==c.skN?` <span class="dt-no">· ${c.trida}</span>`:''}</td>`
       +`<td>${c.narozen}</td><td>${REZIM_LAB[c.rezim]}</td><td>${c.predskolak?'<span class="bdg ok">ano</span>':'<span class="dt-no">–</span>'}</td>`
       +`<td>${c.alergie?`<span class="mt-al">${c.alergie}</span>`:'<span class="dt-no">–</span>'}</td>`
       +`<td>${ch.length?`<span class="bdg part">chybí: ${ch.join(', ')}</span>${mtPozvano.has(c.id)?' <span class="dt-no">· pozváno</span>':''}`:'<span class="bdg ok">kompletní</span>'}</td></tr>`;}).join('')
@@ -2324,20 +2387,28 @@ const TRA_POZN=['Ráno delší loučení, po svačině pohoda.','Dopoledne ve dv
   'Básnička týdne už celá zpaměti.','Rýma a kašel, odpoledne zvýšená teplota – rodiče vyzvedli dřív.','Mokré ponožky, v batohu chyběly náhradní – napsat rodičům.',
   'Pomoc nejmenším s holinkami, hezká péče.','Strkání ve frontě na oběd, promluvili jsme si.','Kresba pohádky plná detailů, poprvé postava s rukama.',
   'Při výletu celá cesta bez stížností.'];
-// Eliška (jediné dítě společné s průvodcovskou appkou) – stejná poznámka jako tam
-const TRA_POZN_VHAAJI_TED=[{n:'Eliška',sur:'Dvořáková',d:2,t:'Odpoledne vyzvedla babička, loučení v pohodě. Celý den hodně povídala o hvězdárně.',kdo:'Gabča'}];
+// Vhaaji tento týden – stejné děti i texty jako v průvodcovské appce (TR_DETI)
+const TRA_POZN_VHAAJI_TED=[
+  {n:'Eliška',sur:'Dvořáková',d:2,t:'Odpoledne vyzvedla babička, loučení v pohodě. Celý den hodně povídala o hvězdárně.',kdo:'Gabča'},
+  {n:'Mia',sur:'Pokorná',d:3,t:'Narozeninový kruh – sama zapálila svíčku, celé dopoledne zářila.',kdo:'Honza'},
+  {n:'Meda',sur:'Nováková',d:1,t:'Celé dopoledne s Toničkou u tanečků, odpoledne unavená.',kdo:'Darča'},
+  {n:'Matěj',sur:'Černý',d:1,t:'Postavil s Vojtou největší domeček, ostatní ho obdivovali.',kdo:'Táňa'},
+  {n:'Matěj',sur:'Černý',d:2,t:'Cestou zpět bolely nohy, chvíli nesen.',kdo:'Gabča'},
+  {n:'Vojta',sur:'Němec',d:2,t:'Šišky třídil s velkým zaujetím, vydržel u toho nejdéle ze všech.',kdo:'Gabča'},
+  {n:'Anežka',sur:'Kučerová',d:2,t:'Ráno dlouhé loučení s maminkou, pak v pohodě. Sledovat (maminka psala do vzkazů).',kdo:'Gabča'},
+  {n:'Klárka',sur:'Fialová',d:1,t:'Při rytmice se drží stranou, zkusit jí dát roli (bubínek).',kdo:'Darča'},
+  {n:'Oskar',sur:'Urban',d:1,t:'Odřené koleno u potoka – ošetřeno, rodičům řečeno při vyzvednutí.',kdo:'Táňa'},
+];
 /* Poznámky k dětem jedné školky za týden – zhruba u tří čtvrtin dětí (Jaata: 19 z 23)
    jedna až dvě poznámky ke dnům se zápisem. Deterministicky – každý render ukazuje totéž. */
 function traPoznamky(r,si,wi){
   const deti=NAHRADY_DETI.filter(c=>c.skolka===r.sk.id), dny=r.dny.filter(d=>d.n);
   if(!dny.length)return [];
-  /* Vhaaji tento týden: průvodcovská appka má poznámky u 7 dětí – tady stejný počet;
-     jména se s adminem kryjí jen u Elišky, ta má i stejný text. */
   if(r.sk.id==='vhaaji'&&r.w.aktualni){
-    const pevne=TRA_POZN_VHAAJI_TED.map(p=>({c:deti.find(c=>c.n===p.n&&c.sur===p.sur)||{n:p.n,sur:p.sur,trida:''},
-      pozn:[{den:r.dny.find(d=>d.d===p.d),t:p.t,kdo:p.kdo}]}));
-    const ostatni=traPoznamkyGen(deti.filter(c=>!pevne.some(p=>p.c===c)),dny,si,wi).slice(0,7-pevne.length);
-    return [...pevne,...ostatni].sort((a,b)=>(a.c.sur||'').localeCompare(b.c.sur||'','cs'));
+    const m=new Map();
+    TRA_POZN_VHAAJI_TED.forEach(p=>{const c=deti.find(c=>c.n===p.n&&c.sur===p.sur);if(!m.has(c))m.set(c,[]);
+      m.get(c).push({den:r.dny.find(d=>d.d===p.d),t:p.t,kdo:p.kdo});});
+    return [...m].map(([c,pozn])=>({c,pozn})).sort((a,b)=>a.c.sur.localeCompare(b.c.sur,'cs'));
   }
   return traPoznamkyGen(deti,dny,si,wi);
 }
@@ -2541,7 +2612,10 @@ function render(){
   renderSidebar();
   document.getElementById('content').innerHTML=RENDER[section]();
 }
-window.go=s=>{section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti')mtOpen=null;if(s!=='tridnice')traDetail=null;render();};
+window.go=s=>{
+  // filtry zapnuté proklikem platí jen do odchodu ze sekce, příště se otevře celá
+  if(s!==section){if(section==='nahrady')nhJenMinus=false;if(section==='deti')mtNekompl=false;if(section==='platby'){plQuery='';plStav='vse';plSel.clear();}}
+  section=s;plKResi=false;if(s!=='aktuality')akView='list';if(s!=='porady'){poOpen=null;poNew=false;}if(s!=='nahrady')nhOpen=null;if(s!=='deti')mtOpen=null;if(s!=='tridnice')traDetail=null;render();};
 
 render();
 </script>

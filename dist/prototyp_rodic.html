@@ -251,7 +251,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .ctxhead .pres{font-size:var(--text-small);color:var(--color-text-muted)}.ctxhead .pres b{color:var(--color-primary);font-weight:600}
 .sectip{font-size:var(--text-small);color:var(--color-text-muted);margin:0 2px 9px;min-height:17px}
 /* display:block je nutný – na inline-block <input> se column-span:all neuplatní (zůstal by v půlce sloupce) */
-.search{display:block;width:100%;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);padding:9px 11px;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);background:var(--color-surface);margin-bottom:9px}
+.search{display:block;width:100%;min-height:44px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);padding:9px 11px;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);background:var(--color-surface);margin-bottom:9px}
 .rosterbox{max-height:340px;overflow-y:auto;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:5px;background:rgba(249,247,241,.5)}
 .row{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);margin-bottom:5px;overflow:hidden}.row:last-child{margin-bottom:0}
 .rmain{display:flex;align-items:center;gap:9px;padding:11px 12px;cursor:pointer;min-height:52px}
@@ -319,6 +319,8 @@ table.wt tfoot td{position:sticky;bottom:0;background:var(--color-surface-2);fon
 .pl{display:block;font-size:var(--text-micro);text-transform:uppercase;letter-spacing:.04em;color:var(--color-text-muted);margin:9px 0 5px}.pl:first-child{margin-top:0}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
 .pchips button{border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-meta);color:var(--color-text-muted);padding:6px 11px;border-radius:var(--radius-full);cursor:pointer}
+/* na mobilu větší plocha na prst: 40 px viditelných + 2 px okolo */
+@media (max-width:899px){ .pchips button{position:relative;min-height:40px;padding:6px 14px} .pchips button::before{content:"";position:absolute;inset:-3px} }
 .pchips button.on{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
 /* Číselná pole (částka, cena akce) bez spinnerů – částka se píše, ne klikátkem po jedné. */
 .pin[type=number]{appearance:textfield;-moz-appearance:textfield}
@@ -792,7 +794,7 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .ev .evt{font-weight:600;font-size:var(--text-body);color:var(--color-primary-strong)}
 .ev .evd{font-size:var(--text-small);color:var(--color-text);margin-top:3px}
 .ev .evd b{font-weight:600}
-.maplink{display:inline-block;margin-top:8px;font-size:var(--text-meta);color:var(--color-primary);font-weight:600;text-decoration:none;border:1px solid var(--color-primary);border-radius:var(--radius-sm);padding:6px 12px}
+.maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:var(--text-meta);color:var(--color-primary);font-weight:600;text-decoration:none;border:1px solid var(--color-primary);border-radius:var(--radius-sm);padding:6px 12px}
 .gps{font-size:var(--text-micro);color:var(--color-text-hint);margin-top:6px}
 .gchips{display:flex;gap:8px;flex-wrap:wrap}
 .gchip{min-height:44px;display:flex;align-items:center;gap:6px;border:1px solid var(--color-border-strong);background:var(--color-surface-2);border-radius:var(--radius-full);padding:4px 12px 4px 4px;font-family:var(--font-sans);font-size:var(--text-small);font-weight:600;color:var(--color-text);cursor:pointer}
@@ -826,7 +828,7 @@ input.pin[type=date],input.pin[type=time]{min-height:44px}
 .song-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .song-t{font-size:var(--text-body);font-weight:600;color:var(--color-text)}
 .song-tag{font-size:var(--text-chip);font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--color-text-muted);background:var(--color-surface-2);padding:2px 7px;border-radius:var(--radius-xs)}
-.song-yt{margin-left:auto;font-size:var(--text-note);font-weight:600;color:var(--color-danger);text-decoration:none;white-space:nowrap}
+.song-yt{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px auto;font-size:var(--text-note);font-weight:600;color:var(--color-danger);text-decoration:none;white-space:nowrap}
 .song-week{font-size:var(--text-micro);color:var(--color-text-muted);margin:2px 0 4px}
 .song-tx{font-size:var(--text-small);line-height:var(--leading-normal);color:var(--color-text)}
 /* kontakty – průvodci rovnou rozbalení v mřížce */
@@ -918,8 +920,8 @@ select.pf-in{cursor:pointer}
 .alertsub{display:block;font-size:var(--text-chip);color:var(--color-text-hint);margin-top:3px}
 button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-family:var(--font-sans)}
 .newsbox{padding-bottom:8px}
-.newsrow{display:flex;align-items:baseline;gap:9px;width:100%;background:none;border:none;border-top:1px solid var(--color-border);padding:9px 0;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);cursor:pointer;text-align:left;line-height:var(--leading-normal)}
-.newsrow:first-of-type{border-top:none;padding-top:2px}
+.newsrow{display:flex;align-items:baseline;gap:9px;width:100%;background:none;border:none;border-top:1px solid var(--color-border);padding:12px 0;font-family:var(--font-sans);font-size:var(--text-small);color:var(--color-text);cursor:pointer;text-align:left;line-height:var(--leading-normal)}
+.newsrow:first-of-type{border-top:none}
 /* .newsrow zůstává pro výpis novinek na dashboardu; obrazovka Novinky používá karty (.news-grid). */
 .newsdate{font-size:var(--text-micro);color:var(--color-text-muted);min-width:36px;flex-shrink:0}
 .newsline{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1009,7 +1011,7 @@ button.alerttile{display:block;width:100%;text-align:left;cursor:pointer;font-fa
 .filters button.danger{color:var(--color-danger)}
 .filters button.danger.on{color:var(--color-danger);border-bottom-color:var(--color-danger)}
 /* stažení PDF u faktury */
-.fbtn{flex:0 0 auto;border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-micro);font-weight:600;color:var(--color-text-muted);padding:5px 10px;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap}
+.fbtn{flex:0 0 auto;min-height:44px;border:1px solid var(--color-border-strong);background:var(--color-surface);font-family:var(--font-sans);font-size:var(--text-micro);font-weight:600;color:var(--color-text-muted);padding:5px 10px;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap}
 /* neuhrazená faktura – zvýrazněný řádek + rovnou rozevřená platba s QR */
 .frow-due .fo{color:var(--color-danger)}
 .pay-box{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px;margin:2px 0 8px}
@@ -1797,7 +1799,17 @@ const escTa=s=>(s||'').replace(/</g,'&lt;');
 /* Klikací prvek, který není tlačítko (karta, buňka tabulky, den v kalendáři): atributy, díky
    kterým na něj dosáhne i klávesnice – Tab ho vybere, Enter nebo mezerník ho spustí.
    Vkládá se do šablony vedle onclick: `<div onclick="…" ${KLAV}>`. */
-const KLAV=`tabindex="0" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"`;
+const KLAV=`tabindex="0" onkeydown="klav(event,this)"`;
+/* Klik překreslí obrazovku a prvek zmizí i s fokusem – vrátí se na tentýž prvek (podle onclick),
+   a když se otevřelo okno, skočí do něj. Jinak by klávesnice začínala pokaždé od začátku. */
+window.klav=(e,el)=>{
+  if(e.target!==el||(e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();const k=el.getAttribute('onclick');el.click();
+  if(document.activeElement&&document.activeElement!==document.body)return;
+  const okno=document.querySelector('#modalRoot > *'), kde=okno||document.getElementById('content');
+  const c=[...kde.querySelectorAll('[onclick]')].find(x=>x.getAttribute('onclick')===k)||(okno?okno.querySelector('button,select,input'):kde.querySelector('.back'));
+  if(c)c.focus({preventScroll:!okno});
+};
 const fmt=t=>t?t.replace(/^0(\d:)/,'$1'):t;
 const DOW=['Po','Út','St','Čt','Pá','So','Ne'];
 const wd=d=>(d-1)%7, isWE=d=>wd(d)>=5;
@@ -2135,9 +2147,9 @@ const EVMAP={
   11:[{t:'Předškolácký den',type:'rozvrh'},{t:'Narozeniny – Tobiáš',type:'naro',vek:5}],
   13:[{t:'Brigáda na zahradě',type:'akce'}],
   18:[{t:'Kroužek Živly se Shaunem (14:00)',type:'rozvrh'}],
-  20:[{t:'Tatínkovský den',type:'akce'}],
+  19:[{t:'Dědečkovský den',type:'akce'}],
+  23:[{t:'Zahradní slavnost v Jaatě',type:'akce'},{t:'Společné focení tříd',type:'akce'}],
   24:[{t:'Výprava do lesa',type:'akce'}],
-  27:[{t:'Společné focení tříd',type:'akce'}],
   30:[{t:'Konec školního roku',type:'org'},{t:'Závěrečné posezení s rodiči',type:'akce'}],
 };
 const TYPELAB={akce:'akce',naro:'narozeniny',rozvrh:'rozvrh',org:'organizace'};
@@ -2179,7 +2191,7 @@ function nahFrom(origin,stav,extra){
     exp:fmtD(exp),expT:+exp,puvod:'omluva '+origin.getDate()+'. '+(origin.getMonth()+1)+'.'},extra||{});
 }
 const NAHLAB={dostupna:'Dostupná',naplanovana:'Naplánovaná',vyuzita:'Využitá',expirovana:'Expirovaná',nevznikla:'Nevznikla'};
-const OMLAB={vcas:'Včas',['po-deadlinu']:'Po deadlinu',zrusena:'Zrušena'};
+const OMLAB={vcas:'Včas',['po-deadlinu']:'Po termínu',zrusena:'Zrušena'};
 /* Číselník důvodů absence. Výběr je povinný (rozhodnutí 10. 9. 2026) – proto má „jiné"
    zůstat: vynucený výběr bez únikové kategorie vyrábí nepravdivá data, ne lepší. */
 const DUVODY=[['nemoc','Nemoc'],['rodinné důvody','Rodinné důvody'],['dovolená','Dovolená'],['jiné','Jiné']];
@@ -2342,8 +2354,8 @@ const NEWS=[
    full:'Sbírka krmiva a konzerv pro místní útulek stále běží, sběrná krabice je u vstupu. Za dosavadní příspěvky moc děkujeme, útulek už si jednu dávku vyzvedl.\n\nSbíráme až do konce června, poslední odvoz plánujeme na začátku prázdnin.'},
   {id:'nw11',t:'Sběr papíru: 340 kg',from:'Honza',time:'14:30',date:'16. 5.',until:25,
    full:'Za dubnovo-květnové kolo sběru papíru jsme dohromady odevzdali 340 kg. Výtěžek půjde na doplnění výtvarných potřeb a nářadí na zahradu.\n\nDěkujeme všem, kdo nosili – zvlášť rodinám, které to táhly ve velkém.'},
-  {id:'nw12',t:'Focení na zahradní slavnosti 20. 6.',from:'Táňa',time:'13:15',date:'15. 5.',until:20,
-   full:'Fotografka k nám dorazí 20. 6. odpoledne, kdy proběhne i společné focení tříd. Pokud nechcete, aby bylo vaše dítě na společné fotce, dejte prosím vědět předem.\n\nJednotlivé portréty dětí budou k objednání zvlášť, informace pošleme s předstihem.'},
+  {id:'nw12',t:'Focení na zahradní slavnosti 23. 6.',from:'Táňa',time:'13:15',date:'15. 5.',until:23,
+   full:'Fotografka dorazí 23. 6. na zahradní slavnost do Jaaty, kdy proběhne i společné focení tříd. Pokud nechcete, aby bylo vaše dítě na společné fotce, dejte prosím vědět předem.\n\nJednotlivé portréty dětí budou k objednání zvlášť, informace pošleme s předstihem.'},
   {id:'nw13',t:'Od září nový průvodce',from:'Darča',time:'11:50',date:'14. 5.',until:30,
    full:'Od září k nám nastoupí nový průvodce, momentálně dokončuje kurz lesní pedagogiky. Během června se s dětmi postupně seznámí na pár návštěvách.\n\nVíc informací pošleme, jakmile bude jasný rozvrh na příští školní rok.'},
   {id:'nw14',t:'Dětský den se povedl',from:'Míša',time:'18:45',date:'2. 5.',until:15,
@@ -2554,7 +2566,7 @@ function renderDayPicker(){
   // Šipky měsíců: prototyp má data jen pro červen 2026 → posun dá toast (stejně jako v Docházce).
   let h=`<div class="daypicker" onclick="event.stopPropagation()"><div class="dp-head"><button class="dp-nav" onclick="stepPickMonth(-1)" aria-label="Předchozí měsíc">‹</button><div class="dp-title">červen 2026</div><button class="dp-nav" onclick="stepPickMonth(1)" aria-label="Další měsíc">›</button></div><div class="dpcal">`;
   ['P','Ú','S','Č','P','S','N'].forEach(x=>h+=`<div class="dph">${x}</div>`);
-  for(let d=1;d<=30;d++){if(isWE(d)){h+=`<div class="dpcell we">${d}</div>`;continue;}h+=`<div class="dpcell${d===TODAY?' today':''}${d===dashDay?' sel':''}" onclick="pickDashDay(${d})">${d}</div>`;}
+  for(let d=1;d<=30;d++){if(isWE(d)){h+=`<div class="dpcell we">${d}</div>`;continue;}h+=`<div class="dpcell${d===TODAY?' today':''}${d===dashDay?' sel':''}" onclick="pickDashDay(${d})" ${KLAV} role="button">${d}</div>`;}
   return h+`</div></div>`;
 }
 window.stepDay=dir=>{let d=dashDay+dir;while(d>=1&&d<=30&&isWE(d))d+=dir;if(d>=1&&d<=30)dashDay=d;render();};
@@ -2642,12 +2654,12 @@ function renderTyden(){
   const wend=Math.min(weekStart+4,30);
   let h=bulkControls();
   for(let i=0;i<5;i++){const d=weekStart+i;if(d>30)break;const cd=code(cur(),d);const bs=bulk&&selSet.has(d);
-    h+=`<div class="wkrow${d===TODAY?' today':''}${!editable(d)?' locked':''}${bs?' bsel':''}"><div class="wkmain" onclick="pick(${d})">`+(bulk?`<span class="bchk ${selSet.has(d)?'on':''}"></span>`:'')+`<span class="d">${DOW[wd(d)]} <span>${d}. 6.</span></span><span class="cur">${!editable(d)?'<span class="lockflag">🔒 uzavřeno</span>':''}${chip(cd)}</span></div></div>`;}
+    h+=`<div class="wkrow${d===TODAY?' today':''}${!editable(d)?' locked':''}${bs?' bsel':''}"><div class="wkmain" onclick="pick(${d})" ${KLAV} role="button">`+(bulk?`<span class="bchk ${selSet.has(d)?'on':''}"></span>`:'')+`<span class="d">${DOW[wd(d)]} <span>${d}. 6.</span></span><span class="cur">${!editable(d)?'<span class="lockflag">🔒 uzavřeno</span>':''}${chip(cd)}</span></div></div>`;}
   return h;}
 function renderMesic(){let h=bulkControls()+'<div class="cal">';
   DOW.forEach(x=>h+=`<div class="h">${x}</div>`);
   for(let d=1;d<=30;d++){if(isWE(d)){h+=`<div class="cell we"><span class="dnum">${d}</span></div>`;continue;}const cd=code(cur(),d),s=bulk?selSet.has(d):sel===d;
-    h+=`<div class="cell${d===TODAY?' today':''}${!editable(d)?' lock':''}${s?' sel':''}" onclick="pick(${d})"><span class="dnum">${d}</span><span class="mk" style="color:${CODES[cd][1]}">${CODES[cd][0].toLowerCase()}</span></div>`;}
+    h+=`<div class="cell${d===TODAY?' today':''}${!editable(d)?' lock':''}${s?' sel':''}" onclick="pick(${d})" ${KLAV} role="button"><span class="dnum">${d}</span><span class="mk" style="color:${CODES[cd][1]}">${CODES[cd][0].toLowerCase()}</span></div>`;}
   h+='</div>';
   return h;}
 function nahRow(n){
@@ -2837,6 +2849,7 @@ window.pfDelAlergie=a=>{const i=pfEdit.alergie.indexOf(a);if(i>=0)pfEdit.alergie
 window.profCancel=()=>{pfEdit=null;overlay=null;render();};
 window.profSave=()=>{
   const p=PROFIL[cur().n], d=pfEdit;
+  if(d.leky&&!d.lekyText.trim()){showToast('Doplňte, jaké léky dítě užívá');return;}
   p.adresa=d.adresa;p.jazyky=d.jazyky;p.pojistovna=d.pojistovna;p.sourozenci=d.sourozenci;
   p.alergie=d.alergie.slice();p.leky=d.leky;p.lekyText=d.leky?d.lekyText:'';p.bryle=d.bryle;p.bryleText=d.bryle?d.bryleText:'';
   p.strava=d.strava;p.dieta=d.dieta;p.usinani=d.usinani;p.bavi=d.bavi;p.nesouhlas=d.nesouhlas;
@@ -2948,7 +2961,7 @@ function renderKalendar(){
   for(let d=1;d<=dim;d++){const evs=isJune?(EVMAP[d]||[]):[];
     const bars=evs.slice(0,3).map(e=>`<span class="gbar g-${e.type}"></span>`).join('');
     const we=wdLocal(kalY,kalM,d)>=5, today=isJune&&d===3;
-    h+=`<div class="gcell${today?' gtoday':''}${d===kalSel?' gsel':''}${we?' gwe':''}" onclick="kalPick(${d})"><span class="gn">${d}</span><span class="gbars">${bars}</span></div>`;}
+    h+=`<div class="gcell${today?' gtoday':''}${d===kalSel?' gsel':''}${we?' gwe':''}" onclick="kalPick(${d})" ${KLAV} role="button" aria-pressed="${d===kalSel}" aria-label="${d}. ${kalM+1}. ${kalY}"><span class="gn">${d}</span><span class="gbars">${bars}</span></div>`;}
   h+=`</div></div><div class="kal-side">`;
   const sevs=isJune?(EVMAP[kalSel]||[]):[];
   h+=`<div class="gday">${DOW[wdLocal(kalY,kalM,kalSel)]} ${kalSel}. ${MONTHS_G[kalM]}</div>`;
@@ -3141,6 +3154,9 @@ window.openUcet=()=>{
 window.ucetSet=(f,v)=>{ucetEdit[f]=v;};
 window.ucetCancel=()=>{ucetEdit=null;overlay=null;render();};
 window.ucetSaveTel=()=>{
+  const tel=[ucetEdit.telMatka,ucetEdit.telOtec].map(t=>t.trim()).filter(Boolean);
+  if(!tel.length){showToast('Nechte prosím aspoň jedno telefonní číslo');return;}
+  if(tel.some(t=>!/^\+?[\d ]+$/.test(t)||t.replace(/\D/g,'').length<9)){showToast('Zkontrolujte telefon, má mít aspoň 9 číslic');return;}
   ACCOUNT.telMatka=ucetEdit.telMatka;ACCOUNT.telOtec=ucetEdit.telOtec;
   showToast('Telefon uložen ✓');render();
 };
@@ -3166,7 +3182,7 @@ function omGrid(){
   for(let d=1;d<=30;d++){
     if(isWE(d)||d<omDraft.od){h+=`<div class="dpcell we">${d}</div>`;continue;}
     const sel=omDraft.do===d, rng=d>=omDraft.od&&d<=omDraft.do;
-    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}" onclick="omPick(${d})">${d}</div>`;
+    h+=`<div class="dpcell${sel?' sel':rng?' rng':''}" onclick="omPick(${d})" ${KLAV} role="button">${d}</div>`;
   }
   return h+`</div>`;
 }
