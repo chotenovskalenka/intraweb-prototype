@@ -2739,3 +2739,23 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
 
 - Designérka: docházka v menu vedení chyběla, byla jen za přehledem. Je z ní sekce hned pod Přehledem: všechny školky nebo jedna,
   po dnech, kdo chybí nahoře. Odkaz „Docházka dětí" z přehledu otevře tutéž sekci s vybranou školkou. Dál jen ke čtení.
+
+## Celodenní den podle školky (27. 12. 2026)
+
+- V podkladech k vyúčtování Jaaty (červen, listopad a prosinec 2026) připadají všechny pobyty do 17:00 na čtvrtek. Jaata má proto
+  celodenní docházku ve čtvrtek, Vhaaji dál v úterý. Platí ve všech třech aplikacích (`celoden` v `skoly.js`).
+- **K ověření:** celodenní den Maaty a Kouzla lesa v podkladech není, převzato úterý.
+- Opraveno: využitá náhrada Elišky měla datum 15. 5., což je pátek. Nově 19. 5. (úterý), v Jaatě 21. 5.
+
+## Vedení: docházka po týdnech a měsících (27. 12. 2026)
+
+- Designérka schválila: vedle dne i **Týden** a **Měsíc**, náhrada **fialově**. Mřížka děti × dny vychází z „Podkladů" v dnešním IS.
+  V buňce je hodina, do kdy dítě zůstává (13 / 15 / 17), u absence „om" nebo „ne". Stav tak nenese jen barva.
+- Měsíc ukazuje dny, obědy a stravné po dětech a dá se z něj stravné za květen rovnou vystavit. Náhled v Platbách vede zpět
+  na kontrolu. Částky faktur se počítají ze stejné docházky, dřív byly nezávislé.
+- Klepnutím na datum se otevře den s důvody omluv. Rozsah je květen a červen 2026, budoucí dny jsou plán.
+- Ukázková data srovnaná: dítě s celodenní docházkou už náhradu nečerpá na delší den (jen na tábor), odpolední jen na celodenní den.
+- **K ověření u Radky:** že fialová v dnešním IS znamená čerpanou náhradu. Ze snímků plyne jen to, že je vždy u dne prodlouženého
+  proti plánu; stejné prodloužení je ale někdy oranžové (hlavně pravidelné středy). Druhá možnost je placený pobyt navíc.
+- **K ověření:** jestli se účtuje jídlo u neomluvené a pozdě omluvené absence (prototyp ho neúčtuje) a dny v týdnu u dětí v Maatě,
+  které nechodí každý den (prototyp je zatím ukazuje pět dní).

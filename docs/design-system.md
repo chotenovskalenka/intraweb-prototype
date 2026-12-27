@@ -189,6 +189,7 @@ Každý stav má `-ink` (text) a `-bg` (světlá výplň). **Nikdy nebarvit stav
 | info | `--state-info-*` | naplánováno/čeká | náhrada naplánovaná, platba čeká na spárování, odpolední docházka |
 | warn | `--state-warn-*` | pozor/částečně | omluvenka po deadlinu, částečně uhrazeno, dopolední docházka |
 | danger | `--state-danger-*` | problém | neomluveno, po splatnosti, náhrada nevznikla |
+| makeup | `--state-makeup-*` | čerpaná náhrada (fialová) | den, kdy dítě zůstává déle, v docházce vedení |
 | neutral | `--state-neutral-*` | využito/omluveno | náhrada využitá, omluveno |
 | muted | `--state-muted-*` | neaktivní | expirováno, zrušeno, archivováno |
 | brand | `--state-brand-*` | zvýraznění značkou | celodenní docházka, odeslaná aktualita |
