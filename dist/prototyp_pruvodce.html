@@ -2308,6 +2308,11 @@ const NAHR_PRAVIDLA={
   maata:{typ:'balik',pololeti:.5,overeno:true,
     dopoledne:{2:44,3:66,4:100,5:110},celyDen:{2:60,3:90,4:120,5:150}},
 };
+/* Do kdy děti zůstávají (designérka 27. 12. 2026): Vhaaji a Jaata do 13:30 / 15:00 / 17:00, celodenní jen v úterý.
+   Maata má podle příručky 2024/25 dopolední do 13:00 – ověřit. Kouzlo lesa v podkladech není, převzato z Vhaaji.
+   `h` = délka dne v hodinách, počítá se z ní náhrada. */
+const DOCH_CASY={zaklad:{D:'13:30',O:'15:00',C:'17:00',h:{D:5.5,O:7,C:9}},maata:{D:'13:00',O:'15:00',C:'17:00',h:{D:5,O:7,C:9}}};
+const dochCasy=id=>DOCH_CASY[id]||DOCH_CASY.zaklad;
 const balikHodin=(pr,rezim,dnu)=>(rezim==='D'?pr.dopoledne:pr.celyDen)[dnu||5];
 
 const SKOLKA_URL=new URLSearchParams(location.search);
@@ -3450,9 +3455,9 @@ const CTX={rano:['Kdo dnes přišel',''],
   vyprava:['Na výpravě',''],
   obed:['Oběd – všichni',''],
   spi:['Spáči v maringotce','Zaškrtnuté dítě je ve školce. Odškrtnutím ho zapíšeš jako absenci – zaškrtnutím ho vrátíš zpět.'],
-  poobede:['Dopolední docházka','Tyhle děti odcházejí po obědě.'],
-  celodenni:['Celodenní docházka','Úterní dlouhý den – tyhle děti zůstávají až do 17:00.'],
-  odpoledni:['Odpolední docházka','Tyhle děti zůstávají i odpoledne (do 15:00).'],
+  poobede:['Dopolední docházka',`Tyhle děti odcházejí po obědě (do ${dochCasy(SKOLA.id).D}).`],
+  celodenni:['Celodenní docházka',`Úterní dlouhý den – tyhle děti zůstávají až do ${dochCasy(SKOLA.id).C}.`],
+  odpoledni:['Odpolední docházka',`Tyhle děti zůstávají i odpoledne (do ${dochCasy(SKOLA.id).O}).`],
   neprit:['Absence','']};
 function counts(){const o={};TABS_BY().forEach(([k])=>o[k]=data.filter(c=>inTab(c,k)).length);o.pres=data.filter(here).length;return o;}
 /* Jeden štítek režimu na řádek, vždy podle KÓDU DNE (ne přihlášeného plánu): celodenní plán je
@@ -5147,7 +5152,7 @@ function renderMujProfil(){
    jídla porce bez alergenu. Jména jen tam, kde je kuchyň opravdu potřebuje: oběd
    k vyzvednutí a alergie na výdej (ten se tiskne na papír, u výdeje se do mobilu nekouká).
 
-   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:00
+   Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:30
    (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní v úterý do 17:00. */
 // další pracovní den – na ten se objednává
 function kuchDalsiDen(){let z=TODAYD+1;while(isWE(z)&&z<30)z++;return z;}
