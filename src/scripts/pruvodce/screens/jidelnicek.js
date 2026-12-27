@@ -16,7 +16,7 @@
       svačina byla slaná"). Měřilo špatnou věc, tak je pryč. */
 
 /* Kolik porcí jednoho jídla musí být bez kterého alergenu. Vrací [[alergen, počet]]. */
-const ALERGEN_BEZ={lepek:'lepku',ryby:'ryb','arašídy':'arašídů','sója':'sóji','mléko':'mléka','skořápkové plody':'skořápkových plodů',celer:'celeru'};
+const ALERGEN_BEZ={lepek:'lepku',ryby:'ryb','arašídy':'arašídů','sója':'sóji','mléko':'mléka','skořápkové plody':'skořápkových plodů',celer:'celeru',vejce:'vajec'};
 function porceBez(kody,deti){
   if(!kody)return [];
   const koho=deti||data;   // jídelníček: všechny děti; kuchyň: jen ty, které dnes jedí

@@ -3,6 +3,7 @@ const SECTIONS=[
   ['prehled','Přehled','⌂'],
   ['dochazka','Docházka','✓'],
   ['tridnice','Třídnice','▤'],
+  ['objednavka','Objednávka','➤'],
   ['jidelnicek','Jídelníček','▯'],
   ['novinky','Novinky','✉'],
   ['vzkazy','Vzkazy','✉'],
@@ -18,10 +19,10 @@ const TITLES=Object.fromEntries(SECTIONS.map(s=>[s[0],s[1]]));
 TITLES.mujprofil='Můj profil';   // mimo menu – otevírá se z paty menu
 // Sekce viditelné pro aktuální roli. Kulturní fond vede hospodářka – řadový průvodce
 // ani vedoucí ho v menu nemají (a přímý go('fond') je vrátí na přehled).
-const SEKCE_ROLE={fond:()=>jeHospodar()};
+const SEKCE_ROLE={fond:()=>jeHospodar(),objednavka:()=>false};   // objednávku obědů má jen kuchyň (níž)
 /* Kuchyň (Ksenia, obědy a svačiny) nedělá práci s dětmi – vidí jen svůj přehled porcí,
    jídelníček, který zadává, a kontakty. Ostatní sekce by jí jen překážely v menu. */
-const KUCHYN_SEKCE=['prehled','jidelnicek','kontakty','mujprofil'];
+const KUCHYN_SEKCE=['prehled','objednavka','jidelnicek','kontakty','mujprofil'];
 const sekceVidi=k=>role==='kuchyn'?KUCHYN_SEKCE.includes(k):(!SEKCE_ROLE[k]||SEKCE_ROLE[k]());
 
 let section='prehled', drawerOpen=false, wquery='';
@@ -58,7 +59,7 @@ let shiftT=SHIFT_AKT;
 let akceM=AKCE_AKT;   // listovaný měsíc akcí   // listovaný týden rozpisu služeb
 let detiFilter='all', detiQuery='', detiOpen=-1, odQuery='', kalSel=3, kalY=2026, kalM=5, cellM=null, detailA=null, monthDay=-1, denDay=3, weekStart=1;
 
-const RENDER={prehled:()=>role==='kuchyn'?renderKuchyn():renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
+const RENDER={prehled:()=>role==='kuchyn'?renderKuchyn():renderPrehled(),dochazka:renderDochazka,tridnice:renderTridnice,novinky:renderNovinky,vzkazy:renderVzkazy,jidelnicek:renderJidelnicek,objednavka:renderObjednavka,akce:()=>akceView==='mesic'?renderKalendar():renderAkce(),priprava:renderPriprava,pruvodci:renderPruvodci,kalendar:renderKalendar,deti:renderDeti,fotky:renderFotky,fond:renderFond,kontakty:renderKontakty,mujprofil:renderMujProfil};
 
 function renderDrawer(){
   const d=document.getElementById('drawer');
@@ -82,6 +83,7 @@ function render(){
     // Docházka: přepínač Den/Týden a listování data v řádku nadpisu, ne pod ním (ladění C, 28. 10. 2026)
     : section==='dochazka' ? `<h1 class="dh-t">Docházka</h1>${renderDochNav()}`
     : section==='tridnice' ? `<h1 class="dh-t">Třídnice</h1>${trHlavicka()}`
+    : section==='objednavka' ? `<h1 class="dh-t">Objednávka na ${objDatum()}</h1>`
     : section==='deti' ? detiHlavicka()
     : section==='akce' ? `<h1 class="dh-t">Kalendář a akce</h1>${akceHlavicka()}`
     : section==='priprava' ? `<h1 class="dh-t">Příprava</h1>${temaHlavicka()}`
@@ -110,11 +112,11 @@ function navPush(){const st=navStav(),h=history.state;
   if(h&&h.s===st.s&&h.dite===st.dite&&h.fc===st.fc)return;history.pushState(st,'');}
 window.addEventListener('popstate',e=>{const st=e.state||{s:'prehled',dite:-1,fc:-1};
   section=sekceVidi(st.s)?st.s:'prehled';detiOpen=st.dite>=0?st.dite:-1;fondChild=st.fc>=0?st.fc:-1;
-  drawerOpen=false;render();});
+  drawerOpen=false;kuchEdit=null;kuchDraft=null;render();});
 // z detailu dítěte / fondu jde tlačítko „Zpět" tou samou cestou jako systémové zpět
 window.navZpet=()=>{if(history.state&&(history.state.dite>=0||history.state.fc>=0))history.back();
   else{detiOpen=-1;fondChild=-1;render();}};
-window.go=s=>{if(!sekceVidi(s))s='prehled';section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
+window.go=s=>{if(!sekceVidi(s))s='prehled';kuchEdit=null;kuchDraft=null;section=s;drawerOpen=false;detiOpen=-1;fondChild=-1;render();navPush();};
 window.togHosp=()=>{if(ROLE_PINNED)return;
   const p=['pruvodce','vedouci','hospodarka','kuchyn'];role=p[(p.indexOf(role)+1)%p.length];
   render();showToast('Role: '+ROLE_LABEL[role]);};

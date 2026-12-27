@@ -6,6 +6,8 @@
 
    Počty se odvozují z docházky, nikde nejsou natvrdo: dopolední docházka je do 13:00
    (oběd ano, odpolední svačina ne), odpolední do 15:00, celodenní v úterý do 17:00. */
+// další pracovní den – na ten se objednává
+function kuchDalsiDen(){let z=TODAYD+1;while(isWE(z)&&z<30)z++;return z;}
 function porceDne(d){
   const k=c=>getCode(c,d);
   const jedi=data.filter(c=>{const x=k(c);return x&&x!=='OM';});
@@ -32,7 +34,7 @@ function kuchynVhaaji(){
   const p=porceDne(TODAYD);
   // včerejší objednávka = plán na dnešek po deadlinu (bez dnešních ranních omluv)
   const objednano=data.filter(c=>{const k=Object.prototype.hasOwnProperty.call(c.att,TODAYD)?c.att[TODAYD]:baseCode(c,TODAYD);return k&&k!=='OM';}).length;
-  let z=TODAYD+1; while(isWE(z)&&z<30)z++;
+  const z=kuchDalsiDen();
   const pz=porceDne(z);
   return {nazev:'Vhaaji',zive:true,zapsano:data.length,objednano,dop:p.dop,obed:p.obed,odp:p.odpN,vyzv:p.vyzv.length,
     alergie:alergieSouhrn(p.jedi),zitra:{dop:pz.dop,obed:pz.obed,odp:pz.odpN}};
@@ -73,7 +75,7 @@ const kuchAkce=()=>`<div class="kuch-akce"><button class="btn-primary" onclick="
   +`${KUCH_UPR[kuchEdit.kdy][kuchEdit.nazev]?`<button class="zsdil" onclick="kuchVratit()">Vrátit počty z docházky</button>`:''}</div>`;
 function kuchForm(kdy,s){
   const c=kdy==='dnes'?s:s.zitra;
-  return `<div class="kuch-form">`+KUCH_CHODY.map(ch=>`<div><span class="kf-h">${ch[1]}</span>${kuchPole(s,c,ch)}</div>`).join('')+`</div>`+kuchAkce();
+  return `<div class="kuch-form">`+KUCH_CHODY.filter(([k])=>kdy==='dnes'||k==='obed').map(ch=>`<div><span class="kf-h">${ch[1]}</span>${kuchPole(s,c,ch)}</div>`).join('')+`</div>`+kuchAkce();
 }
 const kuchNajdi=()=>{const s=kuchynSkolky().find(x=>x.nazev===kuchEdit.nazev);return kuchEdit.kdy==='dnes'?s:s.zitra;};
 // změna dnešních čísel po „Hotovo" = už to není to, co školka potvrdila
@@ -101,7 +103,7 @@ const algTxt=a=>a.length?a.map(([n,c])=>`${n} ${c}`).join(', '):'<span class="dt
 function renderKuchyn(){
   const sk=kuchynSkolky(), sum=k=>sk.reduce((n,s)=>n+s[k],0);
   const sumNavic=sk.reduce((n,s)=>n+navic(s),0), sumObj=sum('objednano');
-  let z=TODAYD+1; while(isWE(z)&&z<30)z++;
+  const z=kuchDalsiDen();
   const sumAuto=k=>{const a=sk.reduce((n,s)=>n+s.auto[k],0);return a!==sum(k)?`, z docházky ${a}`:'';};
 
   // ── nahoře: součty za všechny školky – „jen se koukne a ví" ──
@@ -123,16 +125,14 @@ function renderKuchyn(){
   const bunka=(s,i,cislo)=>kuchUpravuje('dnes',s)?kuchPole(s,s,KUCH_CHODY[i]):cislo;
   h+=`<div class="kuch-tabwrap"><table class="dtab kuch-tab"><thead><tr><th><span>Školka</span></th><th><span>Dop. svačina</span></th><th><span>Oběd</span></th><th><span>Objednáno</span></th><th><span>Navíc</span></th><th><span>Odp. svačina</span></th><th><span>Alergie dnes</span></th><th><span>Na dnešek</span></th><th></th></tr></thead><tbody>`
     +sk.map(s=>`<tr><td><b>${s.nazev}</b></td><td>${bunka(s,0,`${s.dop}${kuchAuto(s,'dop')}`)}</td><td>${bunka(s,1,`<b>${s.obed}</b>${s.vyzv?` <span class="dt-no">(${s.vyzv} k vyzv.)</span>`:''}${kuchAuto(s,'obed')}`)}</td><td>${s.objednano}</td><td>${navic(s)?`<b class="kuch-navic">${navic(s)}</b>`:'<span class="dt-no">–</span>'}</td><td>${bunka(s,2,`${s.odp}${kuchAuto(s,'odp')}`)}</td><td class="kuch-al">${algTxt(s.alergie)}</td>${kuchUpravuje('dnes',s)?`<td colspan="2">${kuchAkce()}</td>`:`<td>${kuchCheck(s)}</td><td>${kuchTlacitko('dnes',s)}</td>`}</tr>`).join('')
-    +`<tr class="kuch-celkem"><td>Celkem</td><td>${sum('dop')}</td><td><b>${sum('obed')}</b></td><td>${sumObj}</td><td>${sumNavic?`<b class="kuch-navic">${sumNavic}</b>`:'–'}</td><td>${sum('odp')}</td><td></td><td></td><td></td></tr>`
     +`</tbody></table></div>`;
   h+=`<div class="note2" style="margin-top:8px">„Navíc" = obědy objednané včera, které dnes nikdo nesní – dítě ráno nedorazilo. Svačiny chystá každá školka sama podle aktuálního čísla, proto u nich nic navíc nevzniká.</div></div>`;
 
-  // ── zítřek na objednávku ──
-  const zAuto=x=>KUCH_CHODY.some(([k])=>x[k]!==x.auto[k])?`<span class="kuch-upr">z docházky ${x.auto.obed} (svačiny ${x.auto.dop} / ${x.auto.odp})</span>`:'';
-  h+=`<div class="tile kuch-zitra"><div class="ch">Objednávka na ${DOW[wd(z)]}&nbsp;${z}.&nbsp;6.</div>`
-    +sk.map(s=>`<div class="np"><span>${s.nazev}</span><b>${s.zitra.obed} obědů <span class="dt-no">(svačiny ${s.zitra.dop} / ${s.zitra.odp})</span>${zAuto(s.zitra)}</b>${kuchUpravuje('zitra',s)?'':kuchTlacitko('zitra',s)}</div>${kuchUpravuje('zitra',s)?kuchForm('zitra',s):''}`).join('')
-    +`<div class="np vyk-suma"><span>Celkem obědů</span><b>${sk.reduce((n,s)=>n+s.zitra.obed,0)}</b></div>`
-    +`<div class="note2" style="margin-top:8px">Podle přihlášek k ${TEDCAS}. Omluvy do 20:00 dnes se ještě odečtou; zítřejší ranní omluvy už ne – z nich je pak „navíc".</div></div>`;
+  // ── zítřek: jen stav, počty a mail kuchyni mají vlastní sekci (objednavka.js) ──
+  const ks=objCelkem(sk);
+  h+=`<div class="tile"><div class="ch">Objednávka na ${objDatum().replace(/ /g,'&nbsp;')}</div>`
+    +`<div class="np"><span>${objStav(sk)}</span><b>${ks} ${obedyPl(ks)}</b></div>`
+    +`<button class="cardlink" onclick="go('objednavka')">Otevřít objednávku<span class="cl-sip" aria-hidden="true">→</span></button></div>`;
 
   // ── detail Vhaaji: co se vaří, porce bez alergenu, oběd k vyzvednutí, alergie na výdej ──
   const p=porceDne(TODAYD), menu=jidelnicekDen(TODAYD);

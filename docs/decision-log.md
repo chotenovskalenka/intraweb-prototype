@@ -2488,3 +2488,24 @@ na WhatsAppu.
 - **Otevřené:** kdo zapisuje za Jaatu a Maatu (v prototypu je v roli jen Ksenia a může upravit
   všechny tři; v ostrém provozu má každá školka měnit jen svůj řádek). A co se stane, když se
   po „Hotovo" změní docházka.
+
+## Objednávka obědů jako vlastní sekce s mailem kuchyni (27. 12. 2026)
+
+Designérka: karta „Objednávka na zítřek" pod dnešní tabulkou vypadala jako duplicita; chce ji jako
+samostatnou sekci a zvažuje, že by objednávka šla **mailem do kuchyně, která vaří**. Opora
+v rozhovorech: obědy se dnes objednávají večer po 20:00 přes WhatsApp skupinu a kuchyň musí
+čísla znát v 7:00 ráno.
+
+- **Sekce Objednávka** (jen role kuchyn, `screens/objednavka.js`): vlevo počty po školkách
+  s „Upravit", vpravo náhled mailu a „Odeslat do kuchyně". Přehled ukazuje jen celkový počet,
+  stav a odkaz.
+- **Objednávají se jen obědy**, svačiny si školky chystají samy – z objednávky zmizely.
+- **Porce bez alergenu** se počítají po dětech: „1 bez mléka a vajec" je jedna porce. V mailu jsou
+  jen počty, **žádná jména dětí**.
+- Když se po odeslání počty změní, je to vidět a jde poslat **oprava** s novými čísly.
+- Z přehledu zmizel řádek „Celkem" – opakoval tři čísla nahoře.
+- Odeslání je v prototypu naoko, adresa kuchyně chybí.
+
+**Otevřené:** kdo a kdy odesílá (ručně, nebo automaticky po 20:00 – Radka dnes nechává rodičům
+40–60 minut navíc); adresa kuchyně a jestli jí mail vyhovuje; jestli má mít „Hotovo" za školku
+i objednávka; jestli kuchyň přijetí potvrzuje.
