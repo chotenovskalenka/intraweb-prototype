@@ -130,7 +130,7 @@ function renderDashHead(){
     +`<button class="dh-step dh-step-dnes" onclick="toggleDashPicker(event)" aria-label="Vybrat den">${today?'dnes':'jiný den'} ▾</button>`
     +`<button class="dh-step" onclick="stepDay(1)" aria-label="Další den">›</button>`
     +(dashPickerOpen?renderDayPicker():'')+`</div>`
-    +`<ul class="c-lines">${radky.map(r=>`<li>${kresba('odrazka')}<span>${r}</span></li>`).join('')}</ul>`
+    +`<ul class="c-lines">${radky.map((r,i)=>`<li>${kresbaOdrazka(i)}<span>${r}</span></li>`).join('')}</ul>`
     +kresbaPtacek(6,'c-bird')+`</div>`;
 }
 // ▾ otevře kompaktní kalendář-dropdown pod šipkami (u datumového nadpisu).

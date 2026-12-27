@@ -38,7 +38,7 @@ function renderPrehledHead(){
   if(ryt&&role!=='kuchyn')radky.push(`Dnes je <b>${ryt.prog}</b>`);
   if(ryt&&ryt.krouzek&&role!=='kuchyn')radky.push(esc(ryt.krouzek));
   return `<div class="dash-head c-head"><h1 class="dh-t">${den.charAt(0).toUpperCase()+den.slice(1)} ${TODAYD}. 6. 2026</h1>`
-    +`<ul class="c-lines">${radky.map(r=>`<li>${kresba('odrazka')}<span>${r}</span></li>`).join('')}</ul>`
+    +`<ul class="c-lines">${radky.map((r,i)=>`<li>${kresbaOdrazka(i)}<span>${r}</span></li>`).join('')}</ul>`
     +kresbaPtacek(6,'c-bird')+`</div>`;
 }
 function renderPrehled(){

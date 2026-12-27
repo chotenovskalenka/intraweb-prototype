@@ -8,10 +8,15 @@ const KRESBY={"ptacek_jaro":{"vb":"0 0 1462 1076","svg":"<g> <path d=\"M855.25,6
 const KRESBA_K=80;
 // optické doladění: třídnice (sešit) je hutná a vyplní celé plátno, na oko působila větší
 const KRESBA_OPT={tridnice:.9};
-function kresba(k,cls){const x=KRESBY[k];if(!x)return '';
+function kresba(k,cls){
+  if(typeof SKOLA!=='undefined'&&SKOLA.predmety){if(SKOLA.predmety[k])return predmet(k,cls);}
+  const x=KRESBY[k];if(!x)return '';
   let st='';
   if((cls||'').includes('kresba-k')){const [,,w,h]=x.vb.split(' ').map(Number),r=Math.sqrt(w/h),z=KRESBA_K*(KRESBA_OPT[k]||1);
     st=` style="width:${Math.round(z*r)}px;height:${Math.round(z/r)}px;margin-top:${Math.round((KRESBA_K-z/r)/2)}px"`;}
   return `<svg class="kresba ${cls||''}" viewBox="${x.vb}"${st} aria-hidden="true" focusable="false">${x.svg}</svg>`;}
 /* Roční období podle měsíce (školní rok začíná podzimem): jaro 3–5, léto 6–8, podzim 9–11, zima 12–2. */
-function kresbaPtacek(m,cls){const o=m>=3&&m<=5?'jaro':m>=6&&m<=8?'leto':m>=9&&m<=11?'podzim':'zima';return kresba('ptacek_'+o,cls);}
+const OBDOBI_URL=new URLSearchParams(location.search).get('obdobi');   // náhled: ?obdobi=jaro|leto|podzim|zima
+/* odrážky v hlavičce: školka s fotkami je střídá (chomáčky vlny), jinak jedna kresba */
+const kresbaOdrazka=i=>kresba(typeof SKOLA!=='undefined'&&SKOLA.predmety?'odrazka_'+i%4:'odrazka');
+function kresbaPtacek(m,cls){const o=cls&&['jaro','leto','podzim','zima'].includes(OBDOBI_URL)?OBDOBI_URL:m>=3&&m<=5?'jaro':m>=6&&m<=8?'leto':m>=9&&m<=11?'podzim':'zima';return kresba('ptacek_'+o,cls);}
