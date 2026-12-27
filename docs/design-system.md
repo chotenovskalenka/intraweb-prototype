@@ -417,7 +417,13 @@ dítěte, kulturní fond a CSV exporty.
 - **Mění se:** barevné tokeny (`styles/skolky.css`), pozadí hlavičky, obrázky (`predmety` v `scripts/skoly.js`),
   název, logo, kontakty a pravidlo náhrad (`scripts/skoly.js`).
 - **Nemění se:** písmo, mezery, rozložení a význam stavových barev.
-- **Akvarel a linoryt patří jen Vhaaji.** Maata má zatím přebarvený akvarel (`skolky-pozadi.css`), vlastní vzhled ji čeká.
+- **Akvarel a linoryt patří jen Vhaaji.** Jaata má vlnu, Maata stříhaný papír.
+- **Maata – stříhaný malovaný papír** (`maata-papir.css`): hlavním motivem jsou tři lístky z loga, mění se s ročním
+  obdobím. V hlavičce jsou bledé papírové lístky jen za nadpisem, řádky pod ním leží na čisté krémové. Tlačítka mají plnou
+  oranžovou z loga s tmavým textem, odkazy ztmavenou. V menu jsou z loga jen lístky (`SKOLA.znacka`), protože název
+  stojí hned vedle.
+- **Maata – mezery:** obrázky na kartách mají nejvýš 54 px (`predmetVyska`) a přesahují kartu o 8 px. Mezi kartami je na
+  počítači všude 20 px, na mobilu 12 px.
 - **Jaata:** krémová plocha, ovčí vlna v hlavičce (`jaata-vlna.css`), panenka podle ročního období velká, nakloněná, leží na vlně v pozadí a karty jdou přes ni
   (náhled `?obdobi=jaro|leto|podzim|zima`), chomáčky jako odrážky. Obrázky mají být volné a nedokonalé.
   Barvy z loga: zelená odkazy a výběr, tyrkysová `--color-action` hlavní tlačítka, malinová `--color-pop` / `--tint-pop` počítadla.

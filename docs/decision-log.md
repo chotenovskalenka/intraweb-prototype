@@ -2589,7 +2589,7 @@ pozadí, název a logo**. Tím padá dřívější záměr, že ostatní školky
 
 - **Přepínání** odkazem `?skolka=vhaaji | jaata | maata` (jako `?role=`). Nastavení je na jednom místě:
   `scripts/skoly.js` (název, kontakty, logo, pravidlo náhrad), `styles/skolky.css` (barevné tokeny),
-  `styles/skolky-pozadi.css` (akvarel). Kuchyň je společná, má vždy vzhled Vhaaji. Vedení se nemění.
+  `styles/skolky-pozadi.css` (akvarel, později zrušený). Kuchyň je společná, má vždy vzhled Vhaaji. Vedení se nemění.
 - **Barvy (návrh, čeká na potvrzení designérky)** vycházejí z log a webů: Maata oranžová (na maata.cz
   patří Maatě, zelená Vhaaji), Jaata modrofialová z plstěné vlny. Zelená z loga Jaaty by se nedala
   odlišit od Vhaaji. Oranžová je pro text a tlačítka ztmavená kvůli AA a Maata má proto červenější
@@ -2617,3 +2617,14 @@ dopoledne a celé dny); pravidlo Jaaty.
 
 **Design systém** má každá školka na živé stránce `src/design-system.html?skolka=…`. Hodnoty čte
 z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlumený štítek pod AA (4,4 : 1) – opraveno.
+
+## Maata: lístky z loga ze stříhaného papíru (27. 12. 2026)
+
+- Designérka porovnala dvě varianty hlavičky (lístky z loga / dětské postavičky) a vybrala **lístky**.
+- V menu zůstaly z loga **jen tři lístky**, celé logo by vedle „IS Maata" název opakovalo. Lístky jsou překreslené
+  jako vektor podle loga z webu školky (to má jen 203 px na šířku); před ostrým nasazením nahradit originálem od školky.
+- **Obrázky na kartách zmenšené** ze 78 na 54 px, moc přesahovaly. Díky tomu mohly být mezery mezi kartami stejné a hlavička
+  průvodců nižší. Platí jen pro Maatu.
+- Přebarvený akvarel (`skolky-pozadi.css`) je smazaný, žádná školka ho už nepoužívá.
+- Obrázky jsou vygenerované podle lístků a postaviček na webu školky. **Před zveřejněním je potřeba souhlas školky.**
+- **Jaata:** vlna je posunutá tak, aby pod nadpisem stránky byl vždy světlý pramen.
