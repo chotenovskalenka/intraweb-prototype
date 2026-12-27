@@ -22,7 +22,7 @@ function renderPrehled(){
   // (b) platby k řešení – jen po splatnosti a čekající na spárování (ne všechny neuhrazené)
   const kResi=platbyKResi().sort((a,b)=>b.poDnu-a.poDnu);
   const suma=kResi.reduce((s,p)=>s+(p.castka-(p.uhrazeno||0)),0);
-  h+=`<button class="tile dash-link" onclick="go('platby')"><div class="ch">Platby k řešení <span class="dl-arr">›</span></div>`
+  h+=`<button class="tile dash-link" onclick="goPlatbyKResi()"><div class="ch">Platby k řešení <span class="dl-arr">›</span></div>`
     +`<div class="dl-big">${kResi.length}<span>· ${kc(suma)} Kč</span></div>`;
   kResi.slice(0,4).forEach(p=>{const st=PLATBASTAVY[p.stav];
     h+=`<div class="pay-row"><div class="pay-main"><div class="pay-nm">${p.dite} <span class="pay-sk">· ${p.skolka}</span></div><div class="pay-sub">${p.obdobi}</div></div>`
