@@ -2720,6 +2720,7 @@ e-maily z IS padající do spamu; průvodci pracovní e-mail nemají.
 1. **Telefon nebo e-mail a heslo.** Původní návrh byl jednorázový kód bez hesla, designérka rozhodla pro heslo. Zapomenuté heslo = odkaz do e-mailu.
 2. **Jeden člověk = jeden účet**, rolí může mít víc. Po přihlášení se rovnou otevře **nejvyšší funkce** (designérka), bez otázky „Kam chcete jít?". Pořadí: vedení, vedoucí průvodce, kulturní fond, průvodce, kuchyň, rodič – pořadí je návrh. Krátká hláška řekne, v jaké roli člověk je.
 3. **Přepnutí role je přímo v patičce menu** každé appky (designérka): pod „Přepnout na" jsou ostatní role člověka, stačí jedno klepnutí. Žádná zvláštní stránka ani nové přihlášení. Kdo má jednu roli, nevidí nic.
+   Pod jménem je ve vedení i **Nastavení účtu** (telefon, e-mail, heslo; designérka se po něm ptala). U průvodců a Kulturního fondu zatím chybí, mají jen Můj profil.
 4. Přihlášení se pamatuje 30 dní (jako dnes), na společném zařízení se dá odškrtnout.
 5. Neznámý kontakt dostane stejnou odpověď jako špatné heslo, aby se nedalo zjistit, kdo do školky patří.
 6. Kouzlo lesa má účty zvlášť.
@@ -2733,3 +2734,8 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
 
 - Designérka: přejmenovat. Platí pro volbu role, menu, profil i rozcestník. Klíč v kódu a odkazu zůstává `hospodarka`, práva se nemění
   (fond, údaje dětí, zápis docházky, jídelníček).
+
+## Vedení: Docházka v menu (27. 12. 2026)
+
+- Designérka: docházka v menu vedení chyběla, byla jen za přehledem. Je z ní sekce hned pod Přehledem: všechny školky nebo jedna,
+  po dnech, kdo chybí nahoře. Odkaz „Docházka dětí" z přehledu otevře tutéž sekci s vybranou školkou. Dál jen ke čtení.
