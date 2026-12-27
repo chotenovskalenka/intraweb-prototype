@@ -79,7 +79,7 @@
 .song-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .song-t{font-size:var(--text-body);font-weight:600;color:var(--color-text)}
 .song-tag{font-size:var(--text-chip);font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--color-text-muted);background:var(--color-surface-2);padding:2px 7px;border-radius:var(--radius-xs)}
-.song-yt{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px auto;padding-left:12px;font-size:var(--text-note);font-weight:600;color:var(--color-danger);text-decoration:none;white-space:nowrap}
+.song-yt{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px auto;font-size:var(--text-note);font-weight:600;color:var(--color-danger);text-decoration:none;white-space:nowrap}
 .song-week{font-size:var(--text-micro);color:var(--color-text-muted);margin:2px 0 4px}
 .song-tx{font-size:var(--text-small);line-height:var(--leading-normal);color:var(--color-text)}
 /* kontakty – průvodci rovnou rozbalení v mřížce */

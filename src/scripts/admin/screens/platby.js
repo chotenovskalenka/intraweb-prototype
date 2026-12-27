@@ -22,7 +22,7 @@ function plList(){
     .sort((a,b)=>(plKResi?b.poDnu-a.poDnu:0)||kZaplate(b)-kZaplate(a)||a.dite.localeCompare(b.dite,'cs'));
 }
 // školné a stravné mají jiné datum vystavení i splatnosti – když se liší, řekne se obojí
-const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f[k]))].join(', '), a=u('skolne'), b=u('stravne'), bezR=x=>x.replace(/ 20\d\d/g,'');
+const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f[k]))].join(', '), a=u('skolne'), b=u('stravne'), bezR=x=>x.replace(/ 20\d\d/g,'').replace(/\. /g,'.\u00a0');
   return !b||a===b?a:`školné ${bezR(a)}, stravné ${bezR(b)}`;};
 function plKResiHlava(){
   const v=platbyKResi().filter(f=>plSkolka==='vse'||f.skolkaId===plSkolka), n=st=>v.filter(f=>f.stav===st).length;
