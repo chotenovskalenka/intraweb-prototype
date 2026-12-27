@@ -21,6 +21,9 @@ function plList(){
     .filter(f=>!plQuery||norm(f.dite).includes(norm(plQuery)))
     .sort((a,b)=>(plKResi?b.poDnu-a.poDnu:0)||kZaplate(b)-kZaplate(a)||a.dite.localeCompare(b.dite,'cs'));
 }
+// školné a stravné mají jiné datum vystavení i splatnosti – když se liší, řekne se obojí
+const plTermin=(l,k)=>{const u=dr=>[...new Set(l.filter(f=>f.druh===dr).map(f=>f[k]))].join(', '), a=u('skolne'), b=u('stravne'), bezR=x=>x.replace(/ 20\d\d/g,'');
+  return !b||a===b?a:`školné ${bezR(a)}, stravné ${bezR(b)}`;};
 function plKResiHlava(){
   const v=platbyKResi().filter(f=>plSkolka==='vse'||f.skolkaId===plSkolka), n=st=>v.filter(f=>f.stav===st).length;
   const k=(l,num,s,cls='')=>`<div class="tile nh-k"><div class="nh-l">${l}</div><div class="nh-n ${cls}">${num}</div><div class="nh-s">${s}</div></div>`;
@@ -41,9 +44,9 @@ function renderPlatby(){
     +`<button onclick="stepPlMesic(-1)" ${i<=0?'disabled':''} aria-label="Předchozí měsíc">‹</button><span>${m.lab}</span>`
     +`<button onclick="stepPlMesic(1)" ${i>=FAKT_MESICE_A.length-1?'disabled':''} aria-label="Další měsíc">›</button></div></div></div>`;
   h+=`<div class="nh-sum">`
-    +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur · vystaveno ${m.vyst}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">Vystaveno</div><div class="nh-n">${kc(sum(mesic))} Kč</div><div class="nh-s">${mesic.length} faktur, vystaveno ${plTermin(mesic,'vyst')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Uhrazeno</div><div class="nh-n">${kc(sum(uhr))} Kč</div><div class="nh-s">${uhr.length} faktur</div></div>`
-    +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur · splatnost ${m.spl}</div></div>`
+    +`<div class="tile nh-k"><div class="nh-l">K úhradě</div><div class="nh-n">${kc(kZ.reduce((s,f)=>s+kZaplate(f),0))} Kč</div><div class="nh-s">${kZ.length} faktur, splatnost ${plTermin(mesic,'spl')}</div></div>`
     +`<div class="tile nh-k"><div class="nh-l">Po splatnosti</div><div class="nh-n ${poSpl.length?'nh-minus':''}">${poSpl.length}</div><div class="nh-s">${poSpl.length?'poslat upomínku':'nic po splatnosti'}</div></div>`
     +`</div>`;
   // vystavení – dvě akce jako v dnešním intrawebu, ale s náhledem dřív, než se něco stane
