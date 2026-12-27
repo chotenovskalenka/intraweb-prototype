@@ -2576,3 +2576,8 @@ opraveny, pravidla provozu a vzhled čekají na designérku. Co se tím změnilo
 (`goPlatbyKResi`), upomínka jen po splatnosti a u částečně uhrazených (`lzeUpominat`), omluva
 u průvodců jen s důvodem (`omlCeka`, u jiných dnů `child.omluvy`), rozpis mění jen vedoucí
 (`smiSmeny`), povinná odpověď na oběd u dnešní absence, novinka z přehledu rodiče rovnou v detailu.
+
+**Body 7–17 zprávy (27. 12. 2026):** děti z Vhaaji žijí v jediném souboru `src/scripts/deti-vhaaji.js`,
+čte ho průvodcovská appka i vedení (dřív měl každý jiné). Klikací řádky a dny mají `${KLAV}`, po
+Enteru se fokus vrací na tentýž prvek (`klav` ve `shared.js`). Škola v přírodě se v ukázkovém červnu
+neukazuje, je to speciální akce. Filtry z přehledu vedení se ruší při odchodu ze sekce (`go`).

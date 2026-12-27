@@ -5,8 +5,8 @@ hospodářka, kuchyň a vedení. Technický průchod skriptem v prohlížeči, n
 
 **Výsledek:** žádná obrazovka nespadla, nic nepřetéká do strany, žádné tlačítko nevolá
 neexistující funkci. Chyby byly v ukládání, v kontrole formulářů a v údajích, které si mezi
-aplikacemi odporovaly. Jasné chyby jsou opravené, matoucí místa rozhodnutá, zbývají drobnosti
-a otázky k ukázkovým datům.
+aplikacemi odporovaly. Jasné chyby jsou opravené, matoucí místa rozhodnutá a drobnosti
+hotové. K ověření zbývají dvě data akcí (body 15 a 16).
 
 ## Opraveno
 
@@ -35,7 +35,7 @@ a otázky k ukázkovým datům.
 - Otcové se jmenovali „Petr Dvořáková", telefony měly šest číslic.
 - U některých dětí v matrice neodpovídalo rodné číslo pohlaví.
 
-## Rozhodnutí a otevřené body
+## Rozhodnutí a dodělané body
 
 **Matoucí** – rozhodnuto a hotovo 27. 12. 2026 (designérka souhlasila se všemi návrhy)
 
@@ -49,27 +49,25 @@ a otázky k ukázkovým datům.
 5. **Oběd při dnešní absenci (rodič).** Bez odpovědi, zda si ho vyzvedne, absence nejde odeslat.
 6. **Novinka z přehledu (rodič)** se otevře rovnou, zpět vede na přehled.
 
-**Drobnosti**
+**Drobnosti** – hotovo 27. 12. 2026
 
-7. Pozdní omluvenka se na přehledu jmenuje „Po termínu", v seznamu „Po deadlinu". Návrh: „Po termínu".
-8. Rodič může vymazat oba telefony, nebo zaškrtnout „Užívá léky" a nenapsat jaké.
-9. Malé plochy na prst (pod 40 px): zaškrtávátka a hledání v docházce, místa a „?" v třídnici,
-   řádky novinek, „Otevřít mapu", „PDF", „Poslech".
-10. Některé řádky a dny nejdou ovládat klávesnicí: týden a kalendář u rodiče, tabulky akcí, dětí
-    a fondu, tabulky ve vedení.
-11. Vystavené stravné za květen se v souhrnu Plateb tváří jako vystavené 9. 5. a splatné 23. 5.
-12. Filtr zapnutý proklikem z přehledu vedení (neúplná matrika, náhrady v záporu) zůstane zapnutý
-    i při příštím otevření sekce.
-13. Koncept novinky ve vedení jde uložit úplně prázdný.
+7. Pozdní omluvenka se všude jmenuje „Po termínu".
+8. Rodič musí nechat aspoň jeden telefon (nejméně 9 číslic) a u „Užívá léky" napsat jaké.
+9. Větší plochy na prst: hledání, místa v třídnici a další volby, řádky novinek, „Otevřít mapu",
+   „PDF", „Poslech". Zaškrtávátko v docházce a „?" v třídnici měly dost velkou plochu už předtím,
+   jen je menší jejich kresba.
+10. Dny v kalendářích, týden v docházce i řádky tabulek jdou ovládat klávesnicí.
+11. Souhrn Plateb ukazuje zvlášť datum školného a stravného, když se liší.
+12. Filtr z přehledu vedení platí jen do odchodu ze sekce.
+13. Prázdný koncept novinky nejde uložit.
 
-**Ukázková data, ke kterým chybí skutečnost**
+**Ukázková data** – hotovo 27. 12. 2026
 
-14. Škola v přírodě probíhá 1.–5. 6., a přitom je dnes ve školce 21 dětí.
-15. Průvodci mají 19. 6. Dědečkovský den, kalendář 20. 6. (sobota) Tatínkovský den.
-16. Focení na zahradní slavnosti je v novince 20. 6., slavnost v akcích 23. 6., společné focení
-    v kalendáři 27. 6. (sobota).
-17. Vedení má kromě Elišky a Kuby jiné děti než průvodcovská aplikace, liší se proto i alergie.
-    Počty dětí (25, dnes 21) sedí.
+14. Škola v přírodě je z června 2026 pryč (speciální akce, ne běžný provoz). V loňském archivu zůstala.
+15. 19. 6. je všude Dědečkovský den. Vybráno proto, že ho průvodci měli i loni; **k ověření**.
+16. Zahradní slavnost v Jaatě a společné focení jsou všude 23. 6. Vybráno podle akcí průvodců; **k ověření**.
+17. Průvodci i vedení mají ve Vhaaji stejných 25 dětí ze společného seznamu (`deti-vhaaji.js`):
+    jména, docházka, narození, předškoláci, alergie, rodiče a poznámky z tohoto týdne v třídnici.
 
 ## Co sedí napříč aplikacemi
 

@@ -103,6 +103,7 @@ The admin app loads its CSS in the order `tokens.css → base.css → layout-adm
 - **Section routing:** `SECTIONS` is an array of `[key, label, icon]`. `RENDER` maps each section key to a `renderX()` function (defined in `screens/<key>.js`). `section` holds the active key; the drawer navigation calls `go(key)`.
 - **Handlers are global.** Inline `onclick=`/`oninput=` in the generated HTML call functions assigned to `window.*`. When adding interactivity, define the handler as `window.foo = ...` in the relevant screen file and reference it inline in the template string.
 - **Overlays / modals differ per app.** Guide: nullable state vars (`modal`, `shiftM`, `cellM`, `detailA`) drive `renderModalRoot()` filling `#modalRoot` (`pruvodce/modals.js`). Parent: an `overlay` state var renders inline into `#content` (`rodic/modals.js`).
+- **Vhaaji children** (names, attendance regime, birth dates, preschoolers, allergies, parents) live once in `src/scripts/deti-vhaaji.js`, loaded before `data.js` by both the guide and the admin app. Don't duplicate them.
 - **Data is seeded demo data** in-memory (`raw`/`data`/`AKCE`/`GUIDESHIFT` in the guide; `children`/`NEWS`/`EVENTS`/`MENUS` in the parent), in each app's `data.js`. Mutations are lost on reload — this is a prototype, not persisted.
 - **Avatars** are generated deterministically as inline SVG from a name hash (`avHash` → `avatar()` in `shared.js`); no image assets.
 - **Focus preservation:** because `render()` destroys inputs, search fields use `renderKeepFocus()` to avoid losing cursor position on each keystroke.
