@@ -2469,3 +2469,16 @@ jídlem, alergeny jako štítek pod ním.
 Designérka chce možnost jít i zpět (mění rozhodnutí z 27. 11. 2026). Výchozí je dál „Od dneška";
 šipka ‹ v hlavičce ukáže celý aktuální týden (i dny, co už byly) a pak starší týdny, šipka ›
 vede zpátky k „Od dneška". Přechod do jiné sekce listování vrátí na výchozí.
+
+## Kuchyň může počty porcí upravit (27. 12. 2026)
+
+Designérka: role Kuchyň potřebuje počet porcí měnit, dřív šlo jen o čtení.
+
+- **Výchozí počet dává dál docházka**, kuchyň ho může přepsat tlačítkem „Upravit počty":
+  dnešek i objednávku na další den, pro každou školku a každý chod zvlášť.
+- U přepsaného čísla je vždy vidět původní („z docházky 22"). Součty, „navíc" i celkem se
+  přepočítají. „Vrátit počty z docházky" úpravu zruší.
+- Ukládá se jen rozdíl proti docházce (`KUCH_UPR`); co kuchyň nepřepsala, se s docházkou mění dál.
+- Porce bez alergenu a oběd k vyzvednutí se dál počítají z dětí, ručně se nemění.
+- **Otevřené pro vývoj:** co se má stát, když se docházka změní až po ruční úpravě (teď platí
+  číslo z kuchyně a vedle něj je nové číslo z docházky).
