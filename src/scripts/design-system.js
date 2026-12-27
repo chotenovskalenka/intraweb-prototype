@@ -3,7 +3,7 @@
 const DS_TXT={
   vhaaji:{zdroj:'vhaaji.cz: akvarel v zelené, okrové a růžové, ruční linoryt v logu.',hlavni:'Zelená z akvarelu.'},
   jaata:{zdroj:'jaata.cz: krémová plocha, ovčí vlna a plstěné panenky. Barvy jsou z loga.',hlavni:'Zelená z písmen loga pro odkazy a výběr, tyrkysová pro hlavní tlačítka, malinová pro počítadla. Všechny jsou ztmavené, aby se daly číst.'},
-  maata:{zdroj:'maata.cz: tři lístky loga v oranžové, korálové a zelené.',hlavni:'Oranžová, která na webu patří Maatě. Pro text a tlačítka je ztmavená, aby se dala číst.'},
+  maata:{zdroj:'maata.cz: tři lístky loga v oranžové, korálové a zelené.',hlavni:'Oranžová, která na webu patří Maatě. Tlačítka ji mají plnou s tmavým textem, odkazy ztmavenou, aby se daly číst.'},
 }[SKOLA.id];
 const DS_JAATA=SKOLA.id==='jaata';   // vlna místo akvarelu, vlastní barva tlačítek a počítadel
 const dsCss=getComputedStyle(document.documentElement);
@@ -26,12 +26,13 @@ const DS_STAVY=[['ok','V pořádku','zaplaceno, včas'],['info','Informace','odp
 function dsRender(){
   const t=(k,b)=>`<div class="c-tile ${k}"><span class="num">${b[0]}</span><span class="lab">${b[1]}</span></div>`;
   let h=`<header class="ds-hero"><div><nav class="ds-tabs" aria-label="Školka">`+Object.values(SKOLY).map(s=>`<a href="?skolka=${s.id}"${s.id===SKOLA.id?' aria-current="page"':''}>${s.nazev}</a>`).join('')+`</nav>
-    <div class="ds-zn">${SKOLA.logo?`<img src="${SKOLA.logo}" alt="Logo ${SKOLA.nazev}">`:''}<div><h1>${SKOLA.nazev}</h1><p>Design systém pro rodičovskou a průvodcovskou appku</p></div></div></div></header><main class="ds-in">`;
+    <div class="ds-zn">${SKOLA.znacka||(SKOLA.logo?`<img src="${SKOLA.logo}" alt="Logo ${SKOLA.nazev}">`:'')}<div><h1>${SKOLA.nazev}</h1><p>Design systém pro rodičovskou a průvodcovskou appku</p></div></div></div></header><main class="ds-in">`;
   h+=`<h2>Odkud vzhled vychází</h2><p>${DS_TXT.zdroj}</p><p><b>Hlavní barva:</b> ${DS_TXT.hlavni}</p>${SKOLA.logo?'':'<p class="ds-ne">Logo zatím chybí, appka ukazuje jen název.</p>'}`;
   h+=`<h2>Barvy školky</h2><p>Jen tyhle barvy se mezi školkami liší.</p>`+dsVzorky([
     ['--color-primary','Hlavní','odkazy, ikony, výběr'],['--color-primary-strong','Hlavní tmavá',DS_JAATA?'výrazné odkazy':'nadpisy, hlavní tlačítko'],...(DS_JAATA?[['--color-action','Tlačítko','hlavní tlačítko'],['--color-pop','Počítadlo','číslo u nadpisu'],['--tint-pop','Pod počítadlem','světlá plocha']]:[]),['--color-on-primary','Text na hlavní','popisek tlačítka'],
     ['--tint-brand','Světlá plocha',DS_JAATA?'vedlejší tlačítko':'vedlejší tlačítko, počítadlo'],['--color-accent-soft','Doplňková','jen dekorace, nikdy text'],['--color-bg','Pozadí','stránka'],['--color-surface','Karta','plochy s obsahem'],['--color-danger','Upozornění','chyby, dluhy, absence']]);
   h+=DS_JAATA?`<h3>Vlna v hlavičce</h3><p>Ovčí vlna s barevnými chomáčky přes horní okraj. Dole se rozplyne do krémového pozadí, nic ji neuřízne. Kontrast je snížený už v obrázku, aby se nadpis dobře četl.</p><div style="height:240px;border-radius:22px;background:var(--hlavicka) center top/cover no-repeat"></div>`
+    :SKOLA.predmety?`<h3>Papír v hlavičce</h3><p>Stříhaný a trhaný papír přes horní okraj, řádky pod nadpisem leží na čisté ploše.</p><div style="height:240px;border-radius:22px;background:var(--hlavicka) center top/cover no-repeat"></div>`
     :`<h3>Akvarel v pozadí</h3><p>V appce je v hlavičce s krytím 32 % a dole se rozplývá. Tvary jsou stejné, mění se jen barvy.</p><div style="height:220px;border-radius:22px;background:var(--wc-band) center/cover"></div>`;
   h+=`<h2>Čitelnost</h2><p>Nejmenší povolený poměr textu a podkladu je 4,5 : 1 (WCAG AA). Hodnoty se počítají přímo z barev výše.</p><table class="ds-t"><thead><tr><th>Ukázka</th><th>Kde</th><th>Tokeny</th><th>Poměr</th></tr></thead><tbody>`
     +DS_PARY.map(([i,b,n,min=4.5])=>{const k=dsKontrast(i,b,b==='--color-bg'?'--color-bg':undefined);return `<tr><td><span class="ds-vz" style="color:var(${i});background:linear-gradient(var(${b}),var(${b})),var(--color-surface)">Eliška 14:30</span></td><td>${n}</td><td><code>${i}<br>${b}</code></td><td class="${k<min?'ds-ne':''}">${k.toFixed(1).replace('.',',')} : 1</td></tr>`;}).join('')+`</tbody></table>`;

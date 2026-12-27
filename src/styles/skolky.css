@@ -1,21 +1,27 @@
 /* VZHLED ŠKOLEK – Maata a Jaata přepisují barvy a pozadí, Jaata i obrázky (scripts/skoly.js, predmety).
    Písmo, rozložení a stavové barvy jsou společné, aby znamenaly všude totéž.
    Školku nastavuje scripts/skoly.js atributem <html data-skolka>. Bez něj platí Vhaaji.
-   Akvarel patří Vhaaji. Jaata má vlnu (jaata-vlna.css), Maata zatím přebarvený akvarel (skolky-pozadi.css). */
+   Akvarel patří Vhaaji. Jaata má vlnu (jaata-vlna.css), Maata stříhaný papír (maata-papir.css). */
 
-/* MAATA – oranžová, korálová a zelená ze tří lístků loga. Hlavní je oranžová (na maata.cz
-   patří Maatě, korálová Minimaatě a zelená Vhaaji); pro text a tlačítka ztmavená kvůli čitelnosti. */
+/* MAATA – svět maata.cz: barvy tří lístků loga, stříhaný papír, černý nápis. Hlavní je oranžová (na webu
+   patří Maatě, korálová Minimaatě a zelená Vhaaji). Tlačítka jsou v plné oranžové s tmavým textem,
+   odkazy v ní ztmavené kvůli čitelnosti. Pozadí krémové, ne čistě bílé. */
 html[data-skolka="maata"]{
-  --color-bg:#F3EFE8;
-  --color-surface:#FBF8F2;
-  --color-surface-2:#ECE4D8;
-  --color-primary:#A05600;
+  --color-bg:#FBF6EC;
+  --color-surface:#FFFDF8;
+  --color-surface-2:#F1E8DA;
+  --color-text:#231F20;
+  --color-text-muted:#5A5352;
+  --color-text-hint:#6A6260;
+  --color-primary:#9A4F00;
   --color-primary-strong:#8A4700;
-  --tint-brand:#FBE9CC;
-  --color-on-primary:#FFF8EC;
+  --color-action:#FAA626; --color-on-action:#231F20;
+  --color-pop:#B02A3C; --tint-pop:#FCE3E0;
+  --tint-brand:#FDEBCB;
+  --color-on-primary:#FFFDF8;
   --color-accent-soft:#F05A5B;
   --color-danger:#B02A3C;            /* víc do červena, aby se nepletla s oranžovou */
-  --wash-primary:rgba(160,86,0,.07);
+  --wash-primary:rgba(250,166,38,.09);
   --soft-primary:rgba(250,166,38,.20);
   --edge-primary:rgba(160,86,0,.24);
   --wash-danger:rgba(176,42,60,.07);
@@ -23,10 +29,11 @@ html[data-skolka="maata"]{
   --edge-danger:rgba(176,42,60,.28);
   --state-danger-bg:rgba(176,42,60,.08);
   --state-brand-bg:rgba(250,166,38,.20);
-  --surface-card:rgba(251,248,242,.92);
-  --surface-card-soft:rgba(251,248,242,.55);
-  --wc-veil-1:rgba(243,239,232,.48);
-  --wc-veil-2:rgba(243,239,232,.7);
+  --surface-card-soft:rgba(255,253,248,.65);
+  --shadow-card:0 0 0 1px rgba(74,58,34,.07),0 6px 18px rgba(74,58,34,.08);
+  --wc-brand:none; --wc-band:none;
+  --wc-veil-1:transparent; --wc-veil-2:transparent;
+  --motiv-naklon:-7deg;
 }
 
 /* JAATA – svět jaata.cz: krémová plocha a na ní věci z vlny (rouno, chomáče, panenky).
@@ -46,48 +53,50 @@ html[data-skolka="jaata"]{
   --wc-brand:none; --wc-band:none;
   --wc-veil-1:transparent; --wc-veil-2:transparent;
   --blob-r:46% 54% 50% 50% / 58% 52% 48% 42%;   /* oblázek */
+  --motiv-naklon:12deg;
 }
-html[data-skolka="jaata"] .dh-t{color:var(--color-text)}
+/* společné pro školky s vlastním pozadím a obrázky (Jaata, Maata) */
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .dh-t{color:var(--color-text)}
 /* vlna je jen nahoře za nadpisem a vpravo pod panenkou; řádky „Dnes je…" leží na čisté béžové (designérka 27. 12. 2026) */
-html[data-skolka="jaata"] .screen::before{height:270px;opacity:1;
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen::before{height:270px;opacity:1;
   background:var(--hlavicka) center -30px/980px auto no-repeat;
   --maska:linear-gradient(#000 30px,transparent 84px),radial-gradient(150px 250px at calc(100% - 62px) 0,#000 55%,transparent);
   -webkit-mask-image:var(--maska);mask-image:var(--maska)}
-html[data-skolka="jaata"] .screen::after{display:none}
-html[data-skolka="jaata"] .drawer .dh{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
-html[data-skolka="jaata"] .brand-mark{width:74px;height:auto}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen::after{display:none}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .drawer .dh{background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .brand-mark{width:74px;height:auto}
 .kresba.foto{background-repeat:no-repeat}
 /* obrázek přesahuje přes horní okraj karty, aby text mohl začít hned pod nadpisem */
 .tile>.kresba-k.foto{top:-26px}
-html[data-skolka="jaata"] .tile.has-kresba>.ch{padding-right:96px;min-height:34px}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .tile.has-kresba>.ch{padding-right:96px;min-height:34px}
 .c-head .c-bird.foto{height:auto}
 /* panenka je hlavní motiv: velká, nakloněná a s měkkým stínem leží na vlně v pozadí. Karty jdou přes ni a v mezerách
    mezi nimi je vidět dál, neořezávat (lišta proto nesmí tvořit vlastní vrstvu). Určuje se výškou, období mají různý poměr stran. */
-html[data-skolka="jaata"]{--surface-card:var(--color-surface)}   /* neprůhledné, ať panenka pod kartou neprosvítá */
-html[data-skolka="jaata"] .screen{overflow-x:clip}   /* roh nakloněné panenky nesmí roztáhnout stránku do strany */
-html[data-skolka="jaata"] .screen:has(.c-head) .scroll>.topbar{z-index:auto}
-html[data-skolka="jaata"] .topbar:has(.c-head)>.kidsel{position:relative;z-index:3}
-html[data-skolka="jaata"] .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 140px)}
-html[data-skolka="jaata"] .c-head .c-bird{width:auto;height:192px;top:14px;right:-8px;z-index:0;pointer-events:none;
-  transform:rotate(12deg);filter:drop-shadow(0 1px 1px rgba(70,48,20,.30)) drop-shadow(-3px 6px 7px rgba(70,48,20,.30))}
-html[data-skolka="jaata"] .p-head .c-bird{height:192px;top:62px}
+html:is([data-skolka="jaata"],[data-skolka="maata"]){--surface-card:var(--color-surface)}   /* neprůhledné, ať panenka pod kartou neprosvítá */
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen{overflow-x:clip}   /* roh nakloněné panenky nesmí roztáhnout stránku do strany */
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head) .scroll>.topbar{z-index:auto}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .topbar:has(.c-head)>.kidsel{position:relative;z-index:3}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{position:relative;z-index:1;max-width:calc(100% - 140px)}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{width:auto;height:192px;top:14px;right:-8px;z-index:0;pointer-events:none;
+  transform:rotate(var(--motiv-naklon));filter:drop-shadow(0 1px 1px rgba(70,48,20,.30)) drop-shadow(-3px 6px 7px rgba(70,48,20,.30))}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .p-head .c-bird{height:192px;top:62px}
 @media (max-width:379px){   /* úzký mobil: vlasy nesmí zasahovat do data */
-  html[data-skolka="jaata"] .c-head:not(.p-head) .c-bird{top:34px}
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head:not(.p-head) .c-bird{top:34px}
 }
-html[data-skolka="jaata"] .c-head .c-lines li .kresba{width:20px;height:20px;margin-top:1px;background-position:center!important;background-size:contain!important}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba{width:20px;height:20px;margin-top:1px;background-position:center!important;background-size:contain!important}
 @media (min-width:900px){
-  html[data-skolka="jaata"] .screen::before{height:330px;background-size:max(1400px,100%) auto;background-position:center -60px;
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen::before{height:330px;background-size:max(1400px,100%) auto;background-position:center -60px;
     --maska:linear-gradient(#000 70px,transparent 146px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
   /* průvodci mají řádky hned pod nadpisem: nadpis nahoru, vlna končí výš */
-  html[data-skolka="jaata"] .screen:has(.c-head):not(:has(.p-head))::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
-  html[data-skolka="jaata"] .c-head .c-bird{height:286px;top:4px;right:22px}
-  html[data-skolka="jaata"] .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
-  html[data-skolka="jaata"] .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
-  html[data-skolka="jaata"] .c-head .c-lines li .kresba{width:26px;height:26px;margin-top:-1px}
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .screen:has(.c-head):not(:has(.p-head))::before{--maska:linear-gradient(#000 40px,transparent 104px),radial-gradient(330px 320px at calc(100% - 150px) 0,#000 58%,transparent)}
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-bird{height:286px;top:4px;right:22px}
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .scroll>.topbar:has(.c-head){min-height:178px;align-content:start;align-items:flex-start}   /* u průvodců by jinak karta zakryla půl panenky */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines{max-width:calc(100% - 70px)}   /* lišta sama nechává vpravo místo na kresbu */
+  html:is([data-skolka="jaata"],[data-skolka="maata"]) .c-head .c-lines li .kresba{width:26px;height:26px;margin-top:-1px}
 }
 /* na vlně by drobný zelený popisek neměl dost kontrastu */
-html[data-skolka="jaata"] .burger-lb{color:var(--color-text)}
-html[data-skolka="jaata"] .burger-ic i{background:var(--color-text)}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .burger-lb{color:var(--color-text)}
+html:is([data-skolka="jaata"],[data-skolka="maata"]) .burger-ic i{background:var(--color-text)}
 /* Barvy z loga Jaaty (změřené): písmena #008C42, tmavší okraj #00672B, světle zelená #78C35A,
    tyrkysová postavička #00AB9A, malinová postavička #E73976. Na text a tlačítka jsou ztmavené,
    aby měly kontrast aspoň 4,5 : 1. --color-action = hlavní tlačítko, --color-pop = počítadla.
@@ -99,6 +108,35 @@ html[data-skolka="jaata"]{   /* tyrkysová tlačítka, zelené odkazy a výběr 
   --wash-primary:rgba(120,195,90,.09); --soft-primary:rgba(120,195,90,.2); --edge-primary:rgba(0,103,43,.24); --state-brand-bg:rgba(120,195,90,.2)}
 html[data-skolka="jaata"] :is(.btn-primary,.addbig,.omluvbtn,.savebtn,.odbtn):not(:disabled,.dis,.danger,.ghost,.ghostred,.tr-btn-danger){background:var(--color-action)}
 html[data-skolka="jaata"] .c-badge{background:var(--tint-pop);color:var(--color-pop)}
+/* Maata: tmavý text na oranžovém tlačítku. Papír má vlastní okraj, proto se nerozplývá, jen je celý výš než řádky.
+   Lístky jsou širší než panenka, proto nižší. */
+html[data-skolka="maata"] :is(.btn-primary,.addbig,.omluvbtn,.savebtn,.odbtn):not(:disabled,.dis,.danger,.ghost,.ghostred,.tr-btn-danger){background:var(--color-action);color:var(--color-on-action)}
+html[data-skolka="maata"] .c-badge{background:var(--tint-pop);color:var(--color-pop)}
+html[data-skolka="maata"] .screen::before{-webkit-mask-image:none!important;mask-image:none!important;height:240px;background-repeat:repeat-x}
+html[data-skolka="maata"] .screen::before{background-size:900px auto;background-position:center -156px}
+html[data-skolka="maata"] .c-head .c-bird{height:154px;top:34px;right:-14px}
+html[data-skolka="maata"] .p-head .c-bird{height:154px;top:78px}
+html[data-skolka="maata"] .c-head .c-lines{max-width:calc(100% - 158px)}
+@media (min-width:900px){
+  html[data-skolka="maata"] .c-head .c-lines{max-width:calc(100% - 100px)}
+  html[data-skolka="maata"] .screen::before{background-size:max(1400px,100%) auto;background-position:center -206px}
+  html[data-skolka="maata"] .screen:has(.c-head):not(:has(.p-head))::before{background-position:center -254px}
+  html[data-skolka="maata"] .c-head .c-bird{height:256px;top:6px;right:14px}
+}
+/* Maata: mezery. Obrázky na kartách jsou menší a přesahují jen o kousek, nemusí se pro ně nechávat místo navíc,
+   a tak jsou mezi kartami všude stejné mezery (20 px na počítači) a obsah začíná stejně daleko od nadpisu. */
+html[data-skolka="maata"] .brand-mark{width:40px;height:40px}
+html[data-skolka="maata"] .tile>.kresba-k.foto{top:-8px}
+html[data-skolka="maata"] .tile.has-kresba>.ch{padding-right:74px;min-height:0}
+html[data-skolka="maata"] .c-head .c-lines{margin:6px 0}
+@media (min-width:900px){
+  html[data-skolka="maata"] .c-head .c-lines{margin:14px 0 0}
+  html[data-skolka="maata"] #content>.dash-row{margin-bottom:20px}
+  html[data-skolka="maata"] .dash3 .tile,html[data-skolka="maata"] #content>.neuhr{margin-bottom:20px}
+  html[data-skolka="maata"] .dash-c{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr)}   /* jídlo je nejdelší, v širším sloupci nenatahuje ostatní karty */
+  html[data-skolka="maata"] .scroll>.topbar:has(.c-head):not(:has(.p-head)){min-height:124px}
+  html[data-skolka="maata"] .c-head:not(.p-head) .c-bird{height:214px;top:2px}
+}
 /* Jaata: pod nadpisem stránky je vždy světlý pramen, vlna je proto přichycená k levému okraji obsahu, ne ke středu.
    (286 px = menu a okraj; 50vw - 369px = levý okraj obsahu na širokém monitoru.) */
 html[data-skolka="jaata"] .screen::before{background-repeat:repeat-x;background-size:1960px auto;background-position:-256px -86px}
