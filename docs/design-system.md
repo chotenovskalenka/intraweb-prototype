@@ -409,6 +409,17 @@ třídě bývají dvě Toničky; celé jméno se v úzkém sloupci láme na dva 
 dítěte, kulturní fond a CSV exporty.
 
 
+## Školky – Vhaaji, Jaata, Maata (27. 12. 2026)
+
+Živý přehled pro každou školku: `src/design-system.html?skolka=vhaaji | jaata | maata` (po buildu
+`dist/prototyp_design-system.html`). Barvy, kontrast a komponenty čte přímo z kódu.
+
+- **Mění se:** barevné tokeny značky a pozadí (`styles/skolky.css`), akvarel (`skolky-pozadi.css`),
+  název, logo, kontakty a pravidlo náhrad (`scripts/skoly.js`).
+- **Nemění se:** písmo, tvary, mezery, rozložení, kresby a význam stavových barev.
+- Světlá značková plocha je `--tint-brand`; `--tint-green` patří stavu „přítomni" a je společná.
+- Nová školka = blok v `skoly.js`, blok tokenů v `skolky.css` a akvarel. Komponenty se neupravují.
+
 ## Skin Vhaaji – „Deník z háje" (27. 10. 2026)
 
 Vizuální směr C, vybraný designérkou z konceptu tří variant a doladěný ručně ve Figmě

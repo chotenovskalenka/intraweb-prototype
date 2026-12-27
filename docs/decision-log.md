@@ -2581,3 +2581,29 @@ u průvodců jen s důvodem (`omlCeka`, u jiných dnů `child.omluvy`), rozpis m
 čte ho průvodcovská appka i vedení (dřív měl každý jiné). Klikací řádky a dny mají `${KLAV}`, po
 Enteru se fokus vrací na tentýž prvek (`klav` ve `shared.js`). Škola v přírodě se v ukázkovém červnu
 neukazuje, je to speciální akce. Filtry z přehledu vedení se ruší při odchodu ze sekce (`go`).
+
+## Školky: Maata a Jaata (27. 12. 2026)
+
+**Rozhodnutí (Lenka):** písmo zůstává všem školkám stejné (Alegreya + Lexend), mění se **barvy,
+pozadí, název a logo**. Tím padá dřívější záměr, že ostatní školky drží Bricolage + Inter.
+
+- **Přepínání** odkazem `?skolka=vhaaji | jaata | maata` (jako `?role=`). Nastavení je na jednom místě:
+  `scripts/skoly.js` (název, kontakty, logo, pravidlo náhrad), `styles/skolky.css` (barevné tokeny),
+  `styles/skolky-pozadi.css` (akvarel). Kuchyň je společná, má vždy vzhled Vhaaji. Vedení se nemění.
+- **Barvy (návrh, čeká na potvrzení designérky)** vycházejí z log a webů: Maata oranžová (na maata.cz
+  patří Maatě, zelená Vhaaji), Jaata modrofialová z plstěné vlny. Zelená z loga Jaaty by se nedala
+  odlišit od Vhaaji. Oranžová je pro text a tlačítka ztmavená kvůli AA a Maata má proto červenější
+  barvu upozornění, aby se s ní nepletla.
+- **Pozadí** je tatáž ruční malba z vhaaji.cz přebarvená do tří barev školky.
+- **Loga** Maaty a Jaaty zatím chybí (`logo:null` = ukáže se jen název).
+- Děti, průvodci, akce a texty programu jsou dál ukázková data Vhaaji.
+
+**Náhrady Maaty podle příručky 2024/25** („Bonusy"): pevný počet hodin na školní rok podle počtu dnů
+v týdnu a délky dne, 44–110 h pro dopoledne a 60–150 h pro celé dny. Omluva počet nemění, polovina se
+čerpá v 1. pololetí. Admin dřív počítal 30 / 80 / 100 h, to je ale Terčin návrh, ne pravidlo Maaty;
+zůstal jen v náhledu pravidla. Rodič v Maatě vidí „Bonusové hodiny" místo „Dostupné náhrady".
+**K ověření:** platí tabulka i pro 2025/26; počítá se docházka do 15:00 jako celý den (příručka zná jen
+dopoledne a celé dny); pravidlo Jaaty.
+
+**Design systém** má každá školka na živé stránce `src/design-system.html?skolka=…`. Hodnoty čte
+z tokenů appek a počítá kontrast, takže nemůže zastarat. Hned našla utlumený štítek pod AA (4,4 : 1) – opraveno.
