@@ -2717,14 +2717,14 @@ Otázky pro vývojáře:
 Designérka: vymyslet přihlášení do MaHaJa pro člověka s více rolemi. Podklad z výzkumu: zapomenutá hesla, hesla typu jméno dítěte,
 e-maily z IS padající do spamu; průvodci pracovní e-mail nemají.
 
-1. **Bez hesla:** telefon nebo e-mail z matriky → jednorázový šestimístný kód (SMS nebo e-mail, platí 10 minut).
-2. **Jeden člověk = jeden účet**, rolí může mít víc. S jednou rolí jde rovnou do appky, s více rolemi se objeví „Kam chcete jít?".
+1. **Telefon nebo e-mail a heslo.** Původní návrh byl jednorázový kód bez hesla, designérka rozhodla pro heslo. Zapomenuté heslo = odkaz do e-mailu.
+2. **Jeden člověk = jeden účet**, rolí může mít víc. S jednou rolí jde rovnou do appky, výběr nevidí. S více rolemi se po přihlášení objeví „Kam chcete jít?".
 3. **Přepnout roli** je dole v menu každé appky, jen pro toho, kdo jich má víc. Nové přihlášení není potřeba.
 4. Přihlášení se pamatuje 30 dní (jako dnes), na společném zařízení se dá odškrtnout.
-5. Neznámý kontakt dostane stejnou odpověď jako špatný kód, aby se nedalo zjistit, kdo do školky patří.
+5. Neznámý kontakt dostane stejnou odpověď jako špatné heslo, aby se nedalo zjistit, kdo do školky patří.
 6. Kouzlo lesa má účty zvlášť.
 
-V prototypu: `src/prihlaseni.html` (`?skolka=`, bez ní MaHaJa; `?ucet=` = volba role), ukázkové účty v `src/scripts/ucty.js`. Nic se neposílá, platí kód 123456.
+V prototypu: `src/prihlaseni.html` (`?skolka=`, bez ní MaHaJa; `?ucet=` = volba role), ukázkové účty v `src/scripts/ucty.js`. Nic se neposílá, platí heslo „ukazka".
 
-Otázky pro vývojáře: cena a dodavatel SMS; omezení počtu pokusů; zda vedení (rodná čísla, platby) potřebuje druhé ověření; přihlášení napříč doménami školek.
-Otevřené pro designérku: má se příště otevřít rovnou naposledy použitá role?
+Otázky pro vývojáře: pravidla pro bezpečné heslo (dnes i jméno dítěte); obnova hesla pro lidi bez e-mailu; omezení počtu pokusů; zda vedení (rodná čísla, platby) potřebuje druhé ověření; přihlášení napříč doménami školek.
+Návrh: dokud přihlášení trvá, otevře se rovnou naposledy použitá role; volba se ukáže jen po novém přihlášení. V prototypu to vidět není.
