@@ -160,7 +160,7 @@ window.sdilejZaznam=(i,k,ano)=>{const r=zaznamyFor(i)[k];if(!r)return;r.sdileno=
   showToast(ano?`${r.nazev} teď uvidí rodiče v aplikaci`:`${r.nazev} už rodiče nevidí`);};
 window.exportDeti=()=>{
   const list=detiList();
-  stahniCSV('deti-vhaaji-2026-06.csv',['Jméno','Režim docházky','Věk','Narozeniny','Předškolák','Alergie'],
+  stahniCSV(`deti-${SKOLA.id}-2026-06.csv`,['Jméno','Režim docházky','Věk','Narozeniny','Předškolák','Alergie'],
     list.map(x=>{const c=x.c;return [full(c),c.plan,c.vek,c.nar,c.predskolak?'ano':'',c.alergie||''];}));
   showToast('Staženo '+pocetDeti(list.length)+' ✓');
 };

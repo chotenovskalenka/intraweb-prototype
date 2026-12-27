@@ -19,6 +19,8 @@
   --text-display:26px;     /* datum v hlavičce přehledu */
   --text-number:34px;
   /* Plochy: karty bez linky, měkký stín, větší zaoblení; počty docházky jako „skvrny" */
+  --surface-card:rgba(249,247,241,.92);
+  --surface-card-soft:rgba(249,247,241,.55);
   --radius-lg:22px;
   --radius-card:22px;
   --shadow-card:0 2px 10px rgba(31,42,46,.06);
@@ -28,7 +30,7 @@
 body{font-family:var(--font-sans)}
 
 /* ---------- Karty ---------- */
-.tile{background:rgba(249,247,241,.92);border:none;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px 18px}
+.tile{background:var(--surface-card);border:none;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px 18px}
 .ch{font-family:var(--font-serif);font-weight:500;font-size:var(--text-heading);color:var(--color-text);line-height:var(--leading-snug)}
 .vhead,.ttl,.modal h3{font-family:var(--font-serif);font-weight:500;color:var(--color-text)}
 .tlab{letter-spacing:.06em;font-weight:600;font-size:var(--text-chip)}
@@ -39,7 +41,7 @@ body{font-family:var(--font-sans)}
 .btn-primary,.addbig{background:var(--color-primary-strong);border-radius:var(--radius-full);font-weight:500}
 .btn-ghost{border-radius:var(--radius-full)}
 .cardlink{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:44px;margin-top:12px;padding:10px 18px;
-  border:1px solid var(--edge-primary);border-radius:var(--radius-full);background:var(--tint-green);color:var(--color-primary-strong);font-weight:600}
+  border:1px solid var(--edge-primary);border-radius:var(--radius-full);background:var(--tint-brand);color:var(--color-primary-strong);font-weight:600}
 .cardlink:hover{background:var(--soft-primary)}
 
 /* ---------- Kresby ---------- */
@@ -90,7 +92,7 @@ body{font-family:var(--font-sans)}
 .zprow .zp-head{display:flex;align-items:baseline;gap:8px}
 .zprow .zp-cas{font-size:var(--text-note);color:var(--color-text-muted)}
 .zprow .zp-typ{font-weight:600;color:var(--color-text)}
-.c-badge{display:inline-block;min-width:20px;padding:2px 7px;border-radius:var(--radius-full);background:var(--tint-green);color:var(--color-primary-strong);font-family:var(--font-sans);font-size:var(--text-chip);font-weight:600;text-align:center;margin-left:8px;vertical-align:3px}
+.c-badge{display:inline-block;min-width:20px;padding:2px 7px;border-radius:var(--radius-full);background:var(--tint-brand);color:var(--color-primary-strong);font-family:var(--font-sans);font-size:var(--text-chip);font-weight:600;text-align:center;margin-left:8px;vertical-align:3px}
 .prehl-abs .pa-r.ok{color:var(--state-neutral-ink)}
 .tr-dash-cap{font-size:var(--text-note);font-weight:500;color:var(--color-text-muted);margin:2px 0 4px}
 .tr-dash-dalsi{font-size:var(--text-note);color:var(--color-text-muted);padding:4px 0}
@@ -104,7 +106,7 @@ body{font-family:var(--font-sans)}
 
 /* ---------- Horní lišta: přihlášený uživatel ---------- */
 .c-who{display:flex;align-items:center;gap:8px;margin-left:auto;background:none;border:none;cursor:pointer;font-family:var(--font-sans);text-align:left;min-height:44px;padding:0}
-.c-who .c-av{width:30px;height:30px;border-radius:50%;background:var(--tint-green);color:var(--color-primary-strong);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
+.c-who .c-av{width:30px;height:30px;border-radius:50%;background:var(--tint-brand);color:var(--color-primary-strong);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
 .c-who .c-nm{display:block;font-size:13px;font-weight:500;color:var(--color-text);line-height:1.2}
 .c-who .c-rl{display:block;font-size:var(--text-note);color:var(--color-text-muted);line-height:1.2}
 
@@ -112,7 +114,7 @@ body{font-family:var(--font-sans)}
 .dash-c{display:flex;flex-direction:column}
 @media (min-width:900px){
   .dash-row>.tile{border-radius:0;box-shadow:none;background:none}
-  .dash-row{border-radius:var(--radius-card);background:rgba(249,247,241,.92);box-shadow:var(--shadow-card)}
+  .dash-row{border-radius:var(--radius-card);background:var(--surface-card);box-shadow:var(--shadow-card)}
   /* mezera k mřížce pod ní: mezera mezi kartami (20 px) + místo na kresby, které přečnívají nad kartu */
   #content>.dash-row{margin-bottom:32px}
   /* Průvodci + akce | básnička | třídnice (Figma „C · desktop") | dnešní jídlo jako sloupec úplně
@@ -188,7 +190,7 @@ body{font-family:var(--font-sans)}
 .search,.pin{border-radius:14px;background:var(--color-surface)}
 /* soupis bez rámečku kolem, každé dítě jako karta */
 .rosterbox{border:none;background:none;padding:2px}
-.row{border:none;border-radius:18px;background:rgba(249,247,241,.92);box-shadow:var(--shadow-card);margin-bottom:8px}
+.row{border:none;border-radius:18px;background:var(--surface-card);box-shadow:var(--shadow-card);margin-bottom:8px}
 .rnote{border-radius:12px}
 .chk{border-radius:10px}
 .chk.on{background:var(--color-primary-strong);border-color:var(--color-primary-strong)}
@@ -236,10 +238,10 @@ body{font-family:var(--font-sans)}
 
 /* ---------- Docházka: hlavička v jednom řádku, kompaktní dlaždice (28. 10. 2026) ---------- */
 /* Přepínač Den/Týden a listování data mají stejnou pilulku: plocha karty, bez linky, měkký stín. */
-.dfield .dsw,.dfield .dnav{background:rgba(249,247,241,.92);border:none;box-shadow:var(--shadow-card);padding:4px;min-height:52px;align-items:center}
+.dfield .dsw,.dfield .dnav{background:var(--surface-card);border:none;box-shadow:var(--shadow-card);padding:4px;min-height:52px;align-items:center}
 .dfield .dsw button.on{background:var(--color-primary-strong)}
 /* akce v řádku nadpisu (Jídelníček: Upravit) na stejné ploše jako listování – šedá obrys na akvarelu vypadala jako vypnutá */
-.dfield .btn-ghost{min-height:52px;padding:0 20px;border:none;background:rgba(249,247,241,.92);box-shadow:var(--shadow-card);color:var(--color-primary-strong);font-weight:600}
+.dfield .btn-ghost{min-height:52px;padding:0 20px;border:none;background:var(--surface-card);box-shadow:var(--shadow-card);color:var(--color-primary-strong);font-weight:600}
 .dashhead>.dfield{margin:0}
 @media (min-width:900px){
   .dashhead>.dfield{margin-left:auto}
@@ -310,7 +312,7 @@ button.chk.ro{cursor:default}
 /* co s jiným dnem role smí – pokračování nadpisu soupisu, tlumeně */
 .ctxhead .t-pozn{font-family:var(--font-sans);font-size:var(--text-small);font-weight:400;color:var(--color-text-muted)}
 /* Spí: bíle průsvitná výplň s čárkovaným okrajem (přehled i docházka) – na akvarelu jinak „díra" */
-.c-tile.t-spi,.doch-counts .tab.k-spi{background:rgba(249,247,241,.55)}
+.c-tile.t-spi,.doch-counts .tab.k-spi{background:var(--surface-card-soft)}
 
 /* ---------- Třídnice ve vzhledu C (28. 10. 2026) ---------- */
 /* popisek pole jako nadpis karty – dřív drobné verzálky s prostrkáním, hůř čitelné */
@@ -353,7 +355,7 @@ button.chk.ro{cursor:default}
   font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--color-text-muted);line-height:1}
 .tr-info::before{content:"";position:absolute;inset:-8px}
 .tr-info[aria-expanded="true"]{background:var(--color-primary-strong);border-color:var(--color-primary-strong);color:var(--color-on-primary)}
-.tr-info-t{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tint-green);font-size:var(--text-note);line-height:var(--leading-normal);color:var(--color-text)}
+.tr-info-t{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tint-brand);font-size:var(--text-note);line-height:var(--leading-normal);color:var(--color-text)}
 .tr-meta-r{align-items:center}
 /* psaní vlastního příspěvku: podpis, potvrzení „Uloženo" a „Hotovo" pod polem; hotový zápis s „Upravit" */
 .tr-psani{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
@@ -364,7 +366,7 @@ button.chk.ro{cursor:default}
 .tr-pr-f .tr-kdo{margin:0}
 .tr-upravit{min-height:44px;margin:-10px -4px -10px 0;padding:0 4px;border:none;background:none;cursor:pointer;
   font-family:var(--font-sans);font-size:var(--text-note);font-weight:600;color:var(--color-primary)}
-.tr-pr-muj{background:var(--tint-green)}
+.tr-pr-muj{background:var(--tint-brand)}
 .tr-osa .tr-pr-muj{background:none}
 /* Třídnice: datum v listování otevře kalendář telefonu (průhledné pole přes popisek) */
 .tr-datum{position:relative;display:inline-block;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
@@ -420,7 +422,7 @@ button.chk.ro{cursor:default}
 .ib-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ib-osa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
 .ib-osa .tlab{margin:0 4px 0 0}
-.ib-osa-b{font-size:var(--text-small);padding:6px 12px;border-radius:999px;background:rgba(249,247,241,.92);box-shadow:var(--shadow-card);color:var(--color-text-muted)}
+.ib-osa-b{font-size:var(--text-small);padding:6px 12px;border-radius:999px;background:var(--surface-card);box-shadow:var(--shadow-card);color:var(--color-text-muted)}
 .ib-osa-b b{color:var(--color-text);font-weight:600}
 .ib-osa-b.on{background:var(--color-primary-strong);color:var(--color-on-primary)}.ib-osa-b.on b{color:var(--color-on-primary)}
 .ib-pruh{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:12px}
@@ -462,7 +464,7 @@ button.chk.ro{cursor:default}
 @media (min-width:900px){.drawer .dh{background:none}}
 /* Docházka průvodců (30. 10. 2026): dnešek celým sloupcem, buňky bez šedé výplně (dřív šedé
    byly všechny editovatelné a dnešek v nich zanikal), úzký sloupec jmen, čas na jeden řádek. */
-.wt-sest{max-height:none;border:none;border-radius:var(--radius-card);box-shadow:var(--shadow-card);background:rgba(249,247,241,.92)}
+.wt-sest{max-height:none;border:none;border-radius:var(--radius-card);box-shadow:var(--shadow-card);background:var(--surface-card)}
 .wt-sest table.wt thead th{background:transparent;font-size:var(--text-small);padding:12px 6px}
 .wt-sest table.wt th,.wt-sest table.wt td{padding:12px 6px}
 .wt-sest table.wt td.ced{background:transparent}
@@ -535,7 +537,7 @@ button.chk.ro{cursor:default}
 .dash3 .tile>.cardlink:hover{background:var(--wash-primary)}
 /* listování dny hned u data */
 .p-head .dh-nav{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px;border-radius:var(--radius-full);
-  background:rgba(249,247,241,.92);box-shadow:var(--shadow-card);position:relative;z-index:2}
+  background:var(--surface-card);box-shadow:var(--shadow-card);position:relative;z-index:2}
 .p-head .dh-step{min-width:44px;min-height:44px;border:none;background:none;border-radius:var(--radius-full);font:inherit;
   font-size:var(--text-body);color:var(--color-primary-strong);cursor:pointer}
 .p-head .dh-step-dnes{padding:0 14px;font-weight:600}

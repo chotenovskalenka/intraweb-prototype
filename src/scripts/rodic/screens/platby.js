@@ -79,7 +79,7 @@ window.downloadFaktura=id=>{
       'Variabilni symbol: '+vsFmt(x.vs),
       'Vystaveno: '+x.vystaveno+'   Splatnost: '+x.splatnost,
       x.paid?'Stav: uhrazeno':'Stav: neuhrazeno',
-      'Lesni skolka Vhaaji (demo)']),
+      `${SKOLA.plny} (demo)`]),
     'application/pdf');
   showToast('Stahuji fakturu ✓');
 };

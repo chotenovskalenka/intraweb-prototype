@@ -34,7 +34,8 @@
   --soft-accent:rgba(200,188,133,.14);
   --edge-accent:rgba(200,188,133,.30);
   /* UI tinty (směr whitespace + barva) – světlé kategorie/stavy */
-  --tint-green:#E3EDE7;
+  --tint-brand:#E3EDE7;   /* světlá značková plocha (vedlejší tlačítko, počítadlo) – mění se se školkou */
+  --tint-green:#E3EDE7;   /* přítomni – stav, společný všem školkám */
   --tint-rose:#F1E1DC;
   --tint-ochre:#F1EAD2;
   --tint-blue:#DEE7EA;
@@ -52,7 +53,7 @@
   --state-warn-ink:var(--color-accent-ink);  --state-warn-bg:rgba(200,188,133,.22);
   --state-danger-ink:var(--color-danger);    --state-danger-bg:rgba(176,73,47,.08);
   --state-neutral-ink:var(--color-text-muted);--state-neutral-bg:rgba(92,101,96,.14);
-  --state-muted-ink:var(--color-text-hint);  --state-muted-bg:rgba(31,42,46,.07);
+  --state-muted-ink:var(--color-text-hint);  --state-muted-bg:rgba(31,42,46,.05);
   --state-brand-ink:var(--color-primary);    --state-brand-bg:rgba(43,112,89,.12);
   /* Škála rádiusů (4.7). Dřív žilo v CSS osm různých hodnot a čtyři z nich (8/9/10/11 px)
      dělaly tutéž práci — zaoblení malých ovládacích prvků. Nové zaoblení ber odsud.

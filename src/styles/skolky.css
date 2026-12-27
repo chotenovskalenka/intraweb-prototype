@@ -1,0 +1,52 @@
+/* BARVY ŠKOLEK – Maata a Jaata přepisují jen barevné tokeny. Písmo, tvary, rozložení i kresby
+   zůstávají stejné jako u Vhaaji (rozhodnutí designérky 27. 12. 2026).
+   Školku nastavuje scripts/skoly.js atributem <html data-skolka>. Bez něj platí Vhaaji.
+   Stavové barvy (přítomen, omluven, po termínu…) jsou společné, aby znamenaly všude totéž.
+   Zdroj barev: loga a weby maata.cz a jaata.cz. Akvarel je v skolky-pozadi.css. */
+
+/* MAATA – oranžová, korálová a zelená ze tří lístků loga. Hlavní je oranžová (na maata.cz
+   patří Maatě, korálová Minimaatě a zelená Vhaaji); pro text a tlačítka ztmavená kvůli čitelnosti. */
+html[data-skolka="maata"]{
+  --color-bg:#F3EFE8;
+  --color-surface:#FBF8F2;
+  --color-surface-2:#ECE4D8;
+  --color-primary:#A05600;
+  --color-primary-strong:#8A4700;
+  --tint-brand:#FBE9CC;
+  --color-on-primary:#FFF8EC;
+  --color-accent-soft:#F05A5B;
+  --color-danger:#B02A3C;            /* víc do červena, aby se nepletla s oranžovou */
+  --wash-primary:rgba(160,86,0,.07);
+  --soft-primary:rgba(250,166,38,.20);
+  --edge-primary:rgba(160,86,0,.24);
+  --wash-danger:rgba(176,42,60,.07);
+  --soft-danger:rgba(176,42,60,.11);
+  --edge-danger:rgba(176,42,60,.28);
+  --state-danger-bg:rgba(176,42,60,.08);
+  --state-brand-bg:rgba(250,166,38,.20);
+  --surface-card:rgba(251,248,242,.92);
+  --surface-card-soft:rgba(251,248,242,.55);
+  --wc-veil-1:rgba(243,239,232,.48);
+  --wc-veil-2:rgba(243,239,232,.7);
+}
+
+/* JAATA – modrofialová a růžová z plstěné vlny na jaata.cz, tyrkysová z loga. Hlavní je
+   modrofialová: zelená z loga by se nedala odlišit od Vhaaji. */
+html[data-skolka="jaata"]{
+  --color-bg:#EFEFF1;
+  --color-surface:#FAFAF9;
+  --color-surface-2:#E3E4EA;
+  --color-primary:#4A58A8;
+  --color-primary-strong:#364182;
+  --tint-brand:#E4E6F4;
+  --color-on-primary:#F6F6FD;
+  --color-accent-soft:#D9599F;
+  --wash-primary:rgba(74,88,168,.07);
+  --soft-primary:rgba(74,88,168,.12);
+  --edge-primary:rgba(74,88,168,.22);
+  --state-brand-bg:rgba(74,88,168,.12);
+  --surface-card:rgba(250,250,249,.92);
+  --surface-card-soft:rgba(250,250,249,.55);
+  --wc-veil-1:rgba(239,239,241,.48);
+  --wc-veil-2:rgba(239,239,241,.7);
+}

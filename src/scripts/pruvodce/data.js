@@ -81,7 +81,7 @@ const ZAZEMI=[
   {n:'Ksenia',sur:'Andramanova',fce:'obědy a svačiny',phone:'+420 721 472 219'},
   {n:'Eva',sur:'Sionová',fce:'účetnictví',phone:'+420 777 752 533'},
 ];
-const SCHOOL={name:'Lesní školka Vhaaji',email:'vhaaji@vhaaji.cz',phone:'+420 720 000 111',adresa:'Ďáblický háj, Praha 8'};
+const SCHOOL={name:SKOLA.plny,email:'vhaaji@vhaaji.cz',phone:'+420 720 000 111',adresa:'Ďáblický háj, Praha 8',...SKOLA.kontakt};
 
 let RYTMUS=[
   {d:0,prog:'Rytmika',krouzek:'Tanečky s Niki'},

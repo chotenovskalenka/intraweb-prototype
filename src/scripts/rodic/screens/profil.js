@@ -52,7 +52,7 @@ function renderProfil(){
 window.downloadDoc=i=>{
   const d=SOUHLASY[i], c=cur(), title=`${d.t} – ${c.n} ${c.sur}`;
   if(d.f==='PDF')downloadBlob(dlName(d.t)+'.pdf',makePDF(title),'application/pdf');
-  else downloadBlob(dlName(d.t)+'.docx',`${title}\n\nDemo dokument – Lesní školka Vhaaji.`,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  else downloadBlob(dlName(d.t)+'.docx',`${title}\n\nDemo dokument – ${SKOLA.plny}.`,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   showToast('Stahuji '+d.t+' ✓');
 };
 window.downloadDepistaz=t=>{const c=cur();downloadBlob(dlName(t)+'.pdf',makePDF(`${t} – ${c.n} ${c.sur}`),'application/pdf');showToast('Stahuji '+t+' ✓');};

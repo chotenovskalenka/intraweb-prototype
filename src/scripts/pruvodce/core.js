@@ -67,7 +67,7 @@ function renderDrawer(){
   const d=document.getElementById('drawer');
   d.classList.toggle('on',drawerOpen);
   document.getElementById('scrim').classList.toggle('on',drawerOpen);
-  d.innerHTML=`<div class="dh"><img class="brand-mark" src="${VHAAJI_LOGO}" alt=""><span class="brand-txt">IS Vhaaji</span><button class="dclose" onclick="closeDrawer()" aria-label="Zavřít menu">✕</button></div>`+SECTIONS.filter(s=>sekceVidi(s[0])).map(s=>`<button class="ditem ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')
+  d.innerHTML=`<div class="dh">${skolaZnacka()}<button class="dclose" onclick="closeDrawer()" aria-label="Zavřít menu">✕</button></div>`+SECTIONS.filter(s=>sekceVidi(s[0])).map(s=>`<button class="ditem ${section===s[0]?'on':''}" onclick="go('${s[0]}')"><span class="ic">${icon(s[0])||s[2]}</span>${s[1]}</button>`).join('')
     // pata menu jako v rodičovské appce: kdo je přihlášený (→ profil s výkazem) a odhlášení (P6)
     // pod jménem role – horní lišta ji už neukazuje; přepínač role jen v prototypu bez ?role=
     +`<div class="dfoot"><button class="ditem ${section==='mujprofil'?'on':''}" onclick="go('mujprofil')"><span class="dfoot-acc">${ja().n} ${ja().sur}<small>${ROLE_POPIS[role]}</small></span></button>`

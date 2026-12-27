@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="styles/screens-rodic.css">
 <link rel="stylesheet" href="styles/watercolor.css">
 <link rel="stylesheet" href="styles/skin-vhaaji.css">
+<link rel="stylesheet" href="styles/skolky-pozadi.css">
+<link rel="stylesheet" href="styles/skolky.css">
 </head>
 <body>
 <div class="phone"><div class="screen">
@@ -22,21 +24,22 @@
   <div class="scroll">
     <div class="topbar"><button class="burger" onclick="openDrawer()" aria-label="Otevřít menu"><span class="burger-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="burger-lb">Menu</span></button><div class="dashhead" id="dashhead"></div><span class="ttl" id="ttl">Přehled</span><div class="kidsel" id="kidsel"></div></div>
     <div id="content"></div>
-    <footer class="appfoot"><span>IS Vhaaji (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
+    <footer class="appfoot"><span><span class="is-nazev">IS Vhaaji</span> (prototyp)</span><button class="sos-link" onclick="openSos()">Nahlásit chybu na IS</button></footer>
   </div>
 </div></div>
 <div id="modalRoot"></div>
 <div class="sos-scrim" id="sosScrim" onclick="closeSos()"><div class="modal sos-modal" role="dialog" aria-modal="true" aria-label="Nahlásit chybu na IS" onclick="event.stopPropagation()">
   <h3>Nahlásit chybu na IS</h3>
   <p class="sos-p">Něco v systému nefunguje nebo se chová divně? Napište nám – čím konkrétnější popis (co jste dělali a co se stalo), tím rychleji to opravíme.</p>
-  <div class="sos-row"><span>E-mail podpory</span><a href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS Vhaaji">podpora-is@vhaaji.cz</a></div>
+  <div class="sos-row"><span>E-mail podpory</span><a href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS">podpora-is@vhaaji.cz</a></div>
   <div class="sos-row"><span>Telefon (Po–Pá 9–15 h)</span><a href="tel:+420720999000">+420 720 999 000</a></div>
-  <div class="mbtns"><button class="btn-ghost" onclick="closeSos()">Zavřít</button><a class="btn-primary" href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS Vhaaji">Napsat e-mail</a></div>
+  <div class="mbtns"><button class="btn-ghost" onclick="closeSos()">Zavřít</button><a class="btn-primary" href="mailto:podpora-is@vhaaji.cz?subject=Chyba v IS">Napsat e-mail</a></div>
 </div></div>
 <div class="lb-scrim" id="lbScrim" onclick="closeLightbox()"><img class="lb-img" id="lbImg" alt="Tématický plán"><a class="lb-dl" id="lbDl" download onclick="event.stopPropagation()">Stáhnout ↓</a></div>
 <div id="toast" class="toast"></div>
 
 <script src="scripts/shared.js"></script>
+<script src="scripts/skoly.js"></script>
 <script src="scripts/icons.js"></script>
 <script src="scripts/kresby.js"></script>
 <script src="scripts/photos.js"></script>

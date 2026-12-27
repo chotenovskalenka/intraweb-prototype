@@ -99,7 +99,7 @@ window.onFondSearch=v=>{fondQuery=v;renderKeepFocus();};
 window.setFondSort=k=>{if(fondSort===k)fondDir=-fondDir;else{fondSort=k;fondDir=1;}render();};
 window.exportFond=()=>{
   const list=fondList();
-  stahniCSV('kulturni-fond-vhaaji-2026-06.csv',['Jméno','Zůstatek (Kč)','Předškolák','Počet čerpání'],
+  stahniCSV(`kulturni-fond-${SKOLA.id}-2026-06.csv`,['Jméno','Zůstatek (Kč)','Předškolák','Počet čerpání'],
     list.map(({c})=>[full(c),c.fond,c.predskolak?'ano':'',(c.fondLog||[]).length]));
   showToast('Staženo '+pocetDeti(list.length)+' ✓');
 };

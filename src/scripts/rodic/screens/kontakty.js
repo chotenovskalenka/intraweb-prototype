@@ -29,8 +29,8 @@ function renderKontakty(){
     +ktRadky('Průvodci',pru)+ktRadky('Zázemí',zaz)+`</tbody></table></div>`;
   h+=`<div class="kt-mob">${ktSeznam('Průvodci',pru)}${ktSeznam('Zázemí',zaz)}</div>`;
   h+=`<div class="k-sec">WhatsApp skupiny</div><div class="gcards">`
-    +waCard('Rodiče vhaaji 🌳','Společná skupina všech rodičů',WA_SKUPINA,SCHOOL.wa)
-    +waCard(`${c.n} ${c.sur} – vhaaji`,'Třídní skupina',PHOTOS[c.n]||WA_SKUPINA,c.wa)
+    +waCard(`Rodiče ${SKOLA.nazev} 🌳`,'Společná skupina všech rodičů',WA_SKUPINA,SCHOOL.wa)
+    +waCard(`${c.n} ${c.sur} – ${SKOLA.nazev}`,'Třídní skupina',PHOTOS[c.n]||WA_SKUPINA,c.wa)
     +`</div>`;
   h+=`<div class="k-bottom">`;
   h+=`<div class="tile skolka"><img class="dubanek-pop" src="${DUBANEK}" alt="Dubánek"><div class="skolka-info"><div class="gcard-n">${SCHOOL.name}</div>

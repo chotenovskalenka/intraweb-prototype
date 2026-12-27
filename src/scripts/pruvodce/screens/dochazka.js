@@ -149,7 +149,7 @@ function rosterHTML(d=denDay){
       +noteLine
       +(dnes?`<div class="edit" style="display:${open===i&&zapis?'block':'none'}">${open===i&&zapis?editPanel(c,i):''}</div>`:'')+`</div>`;
   });
-  if(!shown)out='<div class="empty">'+(tab==='neprit'?(dnes?'Všichni dorazili. Všichni jsme Vhaaji.':'Nikdo nechybí.'):(query?'Nic nenalezeno.':'Nic tu není.'))+'</div>';
+  if(!shown)out='<div class="empty">'+(tab==='neprit'?(dnes?`Všichni dorazili. Všichni jsme ${SKOLA.nazev}.`:'Nikdo nechybí.'):(query?'Nic nenalezeno.':'Nic tu není.'))+'</div>';
   return out;
 }
 function renderDochazka(){

@@ -106,7 +106,7 @@ function renderPrehled(){
         +(det?`<span class="pa-pozn">${det}</span>`:'')+`</button>`;
     });
   }else{
-    blkNeprijde+=`<div class="empty" style="padding:6px">Dorazí všichni. Všichni jsme Vhaaji.</div>`;
+    blkNeprijde+=`<div class="empty" style="padding:6px">Dorazí všichni. Všichni jsme ${SKOLA.nazev}.</div>`;
   }
   blkNeprijde+=`</div></div>`;
 
