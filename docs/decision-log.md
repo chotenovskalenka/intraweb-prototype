@@ -2760,3 +2760,15 @@ Dokud přihlášení trvá, měla by appka po návratu zůstat v roli, kde člov
   proti plánu; stejné prodloužení je ale někdy oranžové (hlavně pravidelné středy). Druhá možnost je placený pobyt navíc.
 - **K ověření:** jestli se účtuje jídlo u neomluvené a pozdě omluvené absence (prototyp ho neúčtuje) a dny v týdnu u dětí v Maatě,
   které nechodí každý den (prototyp je zatím ukazuje pět dní).
+
+## Práva vedení a lhůta rodiče (27. 12. 2026)
+
+- **Vedení má stejné pravomoci jako vedoucí průvodce** (designérka), a to ve všech školkách: zapisuje a opravuje docházku, uzavírá nevyřešené absence,
+  mění rozpis průvodců, píše do třídnice. Nahrazuje dřívější „docházka vedení jen ke čtení". Prototyp je zatím beze změny, vedení v něm docházku a třídnici jen čte.
+- **Rodič omlouvá do 20:00 předchozího dne** (designérka). Dnešní docházku nezapisuje. Prototyp navíc nechává rodiče do 8:30 nahlásit, že dítě dnes nepřijde (bez náhrady);
+  jestli to má zůstat, je otevřené.
+
+## Mezery převedené na tokeny (27. 12. 2026)
+
+Podrobnosti v design-system.md „Mezery". Škála má nově půlkroky `-tight`, aby se schválený vzhled neposunul. Porovnáno před a po převodu na 342 obrazovkách
+(4 školky, všechny role, šířky 360–1440 px): nic nepřetéká, neořezává se ani se nezmenšily dotykové plochy.

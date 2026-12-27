@@ -258,6 +258,16 @@ na mezeru" a dopisovalo se inline (`style="margin-top:18px"` bylo v šablonách 
 | `--space-xl` | 24 px | mezi sekcemi stránky |
 | `--space-2xl` | 32 px | velké předěly, patička |
 | `--space-3xl` | 48 px | spodní vzduch stránky |
+| `--space-2xs` | 2 px | řádek a jeho popisek |
+| `--space-sm-tight` | 6 px | těsnější půlkroky pro husté řádky, štítky |
+| `--space-md-tight` | 10 px | a tlačítka; název říká, před kterým |
+| `--space-lg-tight` | 14 px | stupněm stojí |
+| `--space-xl-tight` | 20 px | mezi kartami na počítači |
+
+**Převod 27. 12. 2026:** `margin`, `padding` a `gap` ve všech appkách čtou ze škály. Půlkroky přibyly proto, že 6, 10, 14 a 20 px
+nesly přes 370 míst schváleného vzhledu; nahodilé hodnoty (3, 5, 7, 9, 11, 13, 15, 18, 22 px) se zaokrouhlily o 1–2 px. V px zůstává:
+1 px, rozměry rozložení nad 24 px, hodnoty v `calc()`, odsazení za tečkou školky (19 px) a kalendář podle Googlu.
+Odkaz v patě karty (`.cardlink`) sahá k okraji karty záporným okrajem, který se musí rovnat jejímu `padding` (`--space-lg`).
 
 **Pravidlo:** odsazení nese **komponenta, ne místo použití**. Když nová obrazovka potřebuje mezeru
 navíc, je to signál, že ji má špatně nastavenou komponenta – oprav ji tam, ne inline.

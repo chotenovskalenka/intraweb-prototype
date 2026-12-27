@@ -59,26 +59,26 @@ v neutrálním vzhledu.
 
 ## 3. Role a práva
 
-Stav prototypu. Práva jsou v kódu na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
+Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách (**platí**). Prototyp to zatím neukazuje: docházku a třídnici má vedení jen ke čtení
+a rozpis průvodců tam není. Ostatní práva odpovídají prototypu, v kódu jsou na jednom místě, `src/scripts/pruvodce/core.js` (`smiZapisovat`, `smiJinyDen`…).
 
 | Co | Průvodce | Vedoucí průvodce | Kulturní fond | Kuchyň | Vedení | Rodič |
 |---|---|---|---|---|---|---|
 | Číst docházku | ano | ano | ano | jen počty porcí | všechny školky | své dítě |
-| Zapsat dnešní docházku | ne | ano | ano | ne | ne | omluva do 8:30 |
-| Opravit minulý nebo budoucí den | ne | ano | ne | ne | ne | jen budoucí |
-| Uzavřít nevyřešenou absenci | ne | ano | ano | ne | ne | ne |
-| Měnit rozpis průvodců | ne | ano | ne | ne | ne | ne |
+| Zapsat dnešní docházku | ne | ano | ano | ne | ano | ne, omluvit ji může do 20:00 předchozího dne |
+| Opravit minulý nebo budoucí den | ne | ano | ne | ne | ano | jen budoucí |
+| Uzavřít nevyřešenou absenci | ne | ano | ano | ne | ano | ne |
+| Měnit rozpis průvodců | ne | ano | ne | ne | ano | ne |
 | Měnit jídelníček | ne | ne | ano | ano | ne | ne |
 | Upravit počty porcí, poslat objednávku | ne | ne | ne | ano | ne | ne |
 | Spravovat kulturní fond | ne | ne | ano | ne | ne | vidí zůstatek dítěte |
 | Psát novinky | ano | ano | ano | ne | ano | ne |
-| Psát do třídnice | ano | ano | ano | ne | jen čte | ne |
+| Psát do třídnice | ano | ano | ano | ne | ano | ne |
 | Faktury, náhrady, matrika | ne | ne | ne | ne | ano | své platby a náhrady |
 
 - **Jeden člověk má jeden účet a může mít víc rolí.** Po přihlášení se otevře nejvyšší z nich, ostatní jsou v patičce menu
   pod „Přepnout na". Pořadí (**návrh**): vedení, vedoucí průvodce, Kulturní fond, průvodce, kuchyň, rodič.
 - Role `hospodarka` se v textech všude jmenuje **Kulturní fond**, klíč v kódu zůstal starý.
-- **Ověřit:** jestli má vedení docházku i opravovat. V dnešním IS může, v prototypu jen čte.
 
 ## 4. Pravidla provozu
 
@@ -87,8 +87,8 @@ Stav prototypu. Práva jsou v kódu na jednom místě, `src/scripts/pruvodce/cor
 | Kdy | Kdo | Výsledek | Štítek |
 |---|---|---|---|
 | do 20:00 předchozího dne | rodič | omluveno, náhrada vznikne | platí |
-| po 20:00 a ráno do 8:30 | rodič | omluveno, náhrada nevznikne | návrh |
-| po 8:30 | vedoucí průvodce nebo Kulturní fond | omluveno, náhrada nikdy | návrh |
+| po 20:00 a ráno do 8:30 | rodič jen nahlásí, že dítě nepřijde | omluveno, náhrada nevznikne | návrh, ověřit, jestli zůstane |
+| po 8:30 | vedoucí průvodce, Kulturní fond nebo vedení | omluveno, náhrada nikdy | návrh |
 | nikdo neomluvil | odškrtne vedoucí průvodce | „nepřišlo, nevyřešeno", dokud se neuzavře | návrh |
 
 - Důvod je povinný a nemá předvolbu: nemoc, rodinné důvody, dovolená, jiné.
@@ -162,8 +162,8 @@ Vychází z průzkumu dnešního IS, neúplného. Oprav, prosím, co nesedí. U 
 | Délka lesní dopolední docházky | 8:00–13:00, **5 h** | do 13:30, **5,5 h**, mění to i výši náhrady |
 | Platnost náhrad | nastavení „počet dnů pro výpočet náhrad: **300**" | propadají **30. 6.** |
 | Plná třída | v den s plnou kapacitou nejde náhradu přidat | kapacita se u náhrad **nehlídá**, v ostré verzi musí |
-| Omluva po 20:00 | už jen „neomluveno" | „omluveno" bez náhrady, rodič může ráno do 8:30 |
-| Oprava docházky vedením | ano | ne, jen čtení |
+| Omluva po 20:00 | už jen „neomluveno" | rodič může do 8:30 nahlásit absenci, „omluveno" bez náhrady (návrh) |
+| Oprava docházky vedením | ano | jen čtení, v ostré verzi **má umět opravovat** |
 | Fialová ve vyúčtování | bez legendy, vždy u dne delšího, než má dítě v plánu | čerpaná náhrada (**ověřit**) |
 | Dny v týdnu | cena podle počtu dnů, děti nechodí nutně každý den | počet dnů má vliv jen na balík Maaty, v mřížce docházky chodí všichni pět dní |
 
@@ -202,7 +202,8 @@ Neopisuj čísla, ber tokeny: `skin-vhaaji.css` a `skolky.css` přepisují čás
 - **Písmo:** Alegreya pro nadpisy a čísla, Lexend pro ostatní text. Stejné pro všechny školky. V ostré verzi je hostuj u sebe, ne z Google Fonts.
 - **Barvy:** školka mění značkové barvy, pozadí hlavičky, obrázky a logo. **Význam stavů (`--state-*`) je všude stejný,** odstín se drobně liší jen u upozornění (Maata), utlumených šedých a značkového stavu.
   Stav nikdy nenese jen barva, vždy i text.
-- **Mezery:** škála je `--space-*`, ale v CSS prototypu je většina mezer zatím zapsaná v px. Při převodu je zaokrouhli na nejbližší krok. `--color-action` a `--color-pop` mají jen Jaata a Maata, Vhaaji a společný vzhled mají tlačítka v `--color-primary-strong`.
+- **Mezery:** jen přes `--space-*`. Kroky s `-tight` jsou těsnější půlkroky pro husté řádky. V px zůstaly jen rozměry rozložení (nad 24 px), hodnoty ve výpočtech a kalendář.
+- **Tlačítka:** `--color-action` a `--color-pop` mají jen Jaata a Maata, Vhaaji a společný vzhled mají tlačítka v `--color-primary-strong`.
 - **Šířky:** hlavní zlom je **900 px**. Pod ním mobil s vysouvacím menu, od něj širší rozložení. Vedení má tabulky od 1240 px, pod tím karty.
   Měsíc docházky se na úzkém displeji posouvá do strany a jméno zůstává vlevo.
 - **Dotyk:** cíle alespoň 44 × 44 px, výjimky jsou v [design-system.md](design-system.md).
@@ -265,7 +266,7 @@ Při každém nasazení připravit krátký popis, co je nového a co zmizelo.
 
 ### Na vedení
 
-1. **Blokuje krok 1:** platí hranice 8:30 a omluva po 20:00 „bez náhrady"? Smí docházku opravovat i vedení?
+1. **Blokuje krok 1:** rodič omlouvá do 20:00 předchozího dne. Smí po ní ještě ráno do 8:30 nahlásit, že dítě nepřijde (bez náhrady), nebo to po 20:00 řeší jen školka?
 2. **Blokuje krok 3:** délka dopolední docházky (5 h, nebo 5,5 h), platnost náhrad, pravidlo Jaaty, tabulka Maaty pro letošní rok.
 3. **Blokuje krok 4:** význam fialové ve vyúčtování, účtování jídla při neomluvené a pozdní absenci, celodenní den Maaty.
 4. **Blokuje krok 5:** adresa kuchyně, kdo objednávku pošle, když chybí člověk, který ji posílá, a jestli kuchyň přijetí potvrzuje.

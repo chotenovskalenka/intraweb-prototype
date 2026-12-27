@@ -49,7 +49,7 @@ Nepřebírej vykreslování přes `innerHTML`, globální proměnné, ukázková
 ## Role
 
 Rodič, průvodce, vedoucí průvodce, Kulturní fond, kuchyň, vedení. Jeden člověk má jeden účet a může mít víc rolí.
-Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na serveru u každého čtení i zápisu**, skrytí tlačítka nestačí.
+Vedení má stejná práva jako vedoucí průvodce, ale ve všech školkách. Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na serveru u každého čtení i zápisu**, skrytí tlačítka nestačí.
 
 ## Pravidla, která se nesmí rozbít
 
@@ -77,7 +77,7 @@ Kdo co smí, je v tabulce v kapitole 3 předání. Práva se ověřují **na ser
 - Barvy, mezery, zaoblení a velikosti písma jen přes tokeny, nikdy natvrdo.
 - Školka mění značkové barvy, pozadí, obrázky a logo. Význam stavů `--state-*` je všude stejný, odstín se drobně liší jen u upozornění (Maata), utlumených šedých a značkového stavu. Stav nikdy nenese jen barva, vždy i text.
 - Velikosti písma, řádkování, zaoblení a škála mezer jsou pro všechny školky společné. Výjimka je tvar skvrny s počtem (`--blob-r`) v Jaatě.
-- V CSS prototypu je většina mezer zapsaná v px, ne přes `--space-*`. Při převodu je zaokrouhli na nejbližší krok škály.
+- Mezery ber z `--space-*`. Kroky s `-tight` jsou těsnější půlkroky pro husté řádky a štítky.
 - Vedení a kuchyň mají neutrální společný vzhled bez obrázků.
 - Barvy loga a obrázků z design systému nejsou barvy pro text. Na text a tlačítka ber jen ty s tokenem.
 - Písmo: Alegreya pro nadpisy a velká čísla, Lexend pro zbytek.
